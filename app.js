@@ -2070,7 +2070,7 @@
       return `
         <div class="card">
           <h3 style="margin-top:0;color:var(--primary);">${title}</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:6px;">
             ${items
               .map((txt, i) => {
                 const k = `${keyPrefix}_${i}`;

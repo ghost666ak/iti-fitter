@@ -1,4 +1,4 @@
-const CACHE_NAME = "iti-fitter-pwa-v9";
+const CACHE_NAME = "iti-fitter-pwa-v10";
 
 const CORE_ASSETS = [
   "./",
