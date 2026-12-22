@@ -3,6 +3,76 @@
 
   const STORAGE_KEY = "iti_fitter_progress_v2";
   const THEME_KEY = "iti_fitter_theme_v1";
+  const SHORTCUTS_KEY = "iti_fitter_shortcuts_v1";
+  const REMINDER_KEY = "iti_fitter_reminder_v1";
+
+  const SHORTCUT_CATALOG = [
+    { view: "dashboard", shortLabel: "होम", label: "डैशबोर्ड (Home)", icon: () => IC.home },
+    { view: "notes-current", shortLabel: "नोट्स", label: "अध्याय नोट्स (Notes)", icon: () => IC.book },
+    { view: "qbank", shortLabel: "बैंक", label: "Official प्रश्न बैंक", icon: () => IC.library },
+    { view: "pyqbank", shortLabel: "PYQ", label: "CBT PYQ प्रैक्टिस बैंक", icon: () => IC.noteDoc },
+    { view: "quiz", shortLabel: "क्विज़", label: "CBT क्विज़ / Mock Test", icon: () => IC.quiz },
+    { view: "flashcards", shortLabel: "रिवाइज़", label: "फ्लैशकार्ड (Flashcards)", icon: () => IC.cards },
+    { view: "cheatsheet", shortLabel: "फॉर्मूला", label: "फॉर्मूला शीट (Cheat Sheet)", icon: () => IC.ruler },
+    { view: "syllabus", shortLabel: "सिलेबस", label: "सिलेबस रोडमैप", icon: () => IC.listCheck },
+    { view: "settings", shortLabel: "सेटिंग्स", label: "सेटिंग्स (Settings)", icon: () => IC.settings }
+  ];
+  const DEFAULT_SHORTCUTS = ["dashboard", "notes-current", "qbank", "quiz", "flashcards"];
+
+  function loadShortcuts() {
+    try {
+      const raw = localStorage.getItem(SHORTCUTS_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        const valid = new Set(SHORTCUT_CATALOG.map((s) => s.view));
+        if (Array.isArray(arr)) {
+          const unique = [];
+          arr.forEach((v) => {
+            if (valid.has(v) && !unique.includes(v) && unique.length < 5) unique.push(v);
+          });
+          DEFAULT_SHORTCUTS.concat(SHORTCUT_CATALOG.map((s) => s.view)).forEach((v) => {
+            if (!unique.includes(v) && unique.length < 5) unique.push(v);
+          });
+          return unique;
+        }
+      }
+    } catch {}
+    return [...DEFAULT_SHORTCUTS];
+  }
+
+  function saveShortcuts(arr) {
+    try {
+      localStorage.setItem(SHORTCUTS_KEY, JSON.stringify(arr));
+    } catch {}
+  }
+
+  function getDefaultReminder() {
+    return {
+      enabled: false,
+      time: "20:00",
+      days: [0, 1, 2, 3, 4, 5, 6],
+      focus: "mixed",
+      message: "ITI Fitter Revision Time! आज का एक टॉपिक पढ़ें और 10 CBT प्रश्न हल करें।",
+      lastNotifiedDate: "",
+      dismissedDate: ""
+    };
+  }
+
+  function loadReminder() {
+    try {
+      const raw = localStorage.getItem(REMINDER_KEY);
+      if (raw) {
+        return { ...getDefaultReminder(), ...JSON.parse(raw) };
+      }
+    } catch {}
+    return getDefaultReminder();
+  }
+
+  function saveReminder(rem) {
+    try {
+      localStorage.setItem(REMINDER_KEY, JSON.stringify(rem));
+    } catch {}
+  }
 
   const STATUS_LABELS = {
     not_started: "Not Started (बाकी)",
@@ -30,18 +100,49 @@
     return getQuestionBank();
   }
 
+  window.handleDiagramError = function (imgEl, src) {
+    if (!imgEl || !imgEl.parentElement) return;
+    if (!imgEl.dataset.retried) {
+      imgEl.dataset.retried = "1";
+      imgEl.src = src + (src.includes("?") ? "&" : "?") + "t=" + Date.now();
+      return;
+    }
+    const wrap = imgEl.parentElement;
+    wrap.innerHTML = "";
+    const msg = document.createElement("div");
+    msg.style.cssText = "font-size:0.84rem;color:var(--text-muted);padding:6px;";
+    msg.textContent = "चित्र लोड नहीं हो सका। ";
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "btn btn-sm";
+    retryBtn.textContent = "पुनः प्रयास करें";
+    retryBtn.addEventListener("click", () => {
+      wrap.innerHTML = "";
+      const fresh = document.createElement("img");
+      fresh.className = "q-figure-img";
+      fresh.alt = "Question diagram";
+      fresh.src = `${src}?t=${Date.now()}`;
+      fresh.addEventListener("click", () => window.openImageZoom && window.openImageZoom(src, "Question Diagram"));
+      fresh.addEventListener("error", () => window.handleDiagramError(fresh, src));
+      wrap.appendChild(fresh);
+    });
+    msg.appendChild(retryBtn);
+    wrap.appendChild(msg);
+  };
+
   function renderQuestionFigure(q) {
     if (!q.img) return "";
-    return `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.img}" alt="Question diagram" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('${q.img}', 'Question Diagram')" /></div>`;
+    return `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.img}" alt="Question diagram" decoding="async" onerror="window.handleDiagramError && window.handleDiagramError(this, '${q.img}')" onclick="window.openImageZoom && window.openImageZoom('${q.img}', 'Question Diagram')" /></div>`;
   }
 
   function renderOptionFigure(q, oi) {
     if (!q.optionImgs || !q.optionImgs[oi]) return "";
-    return `<img class="opt-figure-img" src="${q.optionImgs[oi]}" alt="Option ${String.fromCharCode(65 + oi)}" loading="lazy" />`;
+    return `<img class="opt-figure-img" src="${q.optionImgs[oi]}" alt="Option ${String.fromCharCode(65 + oi)}" decoding="async" />`;
   }
 
   let deferredInstallPrompt = null;
   let isRestoringHistory = false;
+  let lastNonSettingsSnapshot = null;
 
   function pushNavHistory(entry) {
     if (isRestoringHistory) return;
@@ -185,24 +286,80 @@
     return all[0];
   }
 
-  // Theme
+  // Theme (System Auto when THEME_KEY is null/empty/"system", explicit Light/Dark once user picks)
+  function getSystemTheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function getThemePref() {
+    const val = localStorage.getItem(THEME_KEY);
+    if (val === "light" || val === "dark") return val;
+    return "system";
+  }
+
+  function applyTheme() {
+    const pref = getThemePref();
+    const resolved = pref === "system" ? getSystemTheme() : pref;
+    document.documentElement.setAttribute("data-theme", resolved);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", resolved === "dark" ? "#0f172a" : "#1d4ed8");
+    updateThemeBtn(resolved, pref);
+  }
+
+  function setThemePref(pref) {
+    if (pref === "light" || pref === "dark") {
+      localStorage.setItem(THEME_KEY, pref);
+    } else {
+      localStorage.removeItem(THEME_KEY);
+    }
+    applyTheme();
+  }
+
   function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY) || "light";
-    document.documentElement.setAttribute("data-theme", saved);
-    updateThemeBtn(saved);
+    applyTheme();
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSysChange = () => {
+        if (getThemePref() === "system") applyTheme();
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSysChange);
+      else if (mq.addListener) mq.addListener(onSysChange);
+    }
   }
 
   function toggleTheme() {
     const cur = document.documentElement.getAttribute("data-theme") || "light";
     const next = cur === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(THEME_KEY, next);
-    updateThemeBtn(next);
+    setThemePref(next);
+    if (state.view === "settings") renderSettings(document.getElementById("mainContent"));
   }
 
-  function updateThemeBtn(theme) {
+  function updateThemeBtn(theme, pref) {
     const btn = document.getElementById("themeToggleBtn");
-    if (btn) btn.innerHTML = theme === "dark" ? IC.sun : IC.moon;
+    if (btn) {
+      btn.innerHTML = theme === "dark" ? IC.sun : IC.moon;
+      const modeLabel = pref === "system" ? `System (${theme === "dark" ? "Dark" : "Light"})` : theme === "dark" ? "Dark" : "Light";
+      btn.setAttribute("title", `थीम: ${modeLabel} (बदलने के लिए क्लिक करें)`);
+    }
+  }
+
+  function renderMobileBottomNav() {
+    const nav = document.getElementById("mobileBottomNav");
+    if (!nav) return;
+    const shortcuts = loadShortcuts();
+    nav.innerHTML = shortcuts
+      .map((viewKey) => {
+        const meta = SHORTCUT_CATALOG.find((s) => s.view === viewKey) || SHORTCUT_CATALOG[0];
+        return `<button class="mnav-btn" data-view="${meta.view}">${meta.icon()}<span>${meta.shortLabel}</span></button>`;
+      })
+      .join("");
+    nav.querySelectorAll(".mnav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchView(btn.getAttribute("data-view"));
+        closeMobileSidebar(false);
+      });
+    });
+    setActiveNavTabs();
   }
 
   // Sidebar & Navigation
@@ -278,12 +435,53 @@
       const match = v === state.view || (v === "notes-current" && state.view === "notes");
       b.classList.toggle("active", match);
     });
+    const settingsBtn = document.getElementById("settingsTopBtn");
+    if (settingsBtn) {
+      settingsBtn.style.background = state.view === "settings" ? "var(--primary-soft)" : "";
+      settingsBtn.style.borderColor = state.view === "settings" ? "var(--primary)" : "";
+      settingsBtn.style.color = state.view === "settings" ? "var(--primary)" : "";
+    }
+  }
+
+  function leaveSettings() {
+    if (history.state && history.state.view === "settings" && lastNonSettingsSnapshot) {
+      try {
+        history.back();
+        return;
+      } catch {}
+    }
+    if (lastNonSettingsSnapshot) {
+      const snap = lastNonSettingsSnapshot;
+      if (snap.quizActive && state.quiz) {
+        state.view = "quiz";
+        setActiveNavTabs();
+        renderSubjectTree();
+        renderActiveQuiz(document.getElementById("mainContent"));
+        return;
+      }
+      if (snap.view === "notes" && snap.chapterId) {
+        openChapter(snap.chapterId);
+        return;
+      }
+      switchView(snap.view || "dashboard");
+      return;
+    }
+    switchView("dashboard");
   }
 
   function switchView(viewName) {
     if (viewName === "notes-current") {
       openChapter(state.progress.lastChapterId || state.currentChapterId || "tt_1_safety");
       return;
+    }
+    if (viewName === "settings" && state.view !== "settings") {
+      lastNonSettingsSnapshot = {
+        view: state.view || "dashboard",
+        chapterId: state.view === "notes" ? state.currentChapterId : null,
+        quizActive: Boolean(state.view === "quiz" && state.quiz && !state.quiz.submitted)
+      };
+    } else if (viewName !== "settings") {
+      lastNonSettingsSnapshot = { view: viewName, chapterId: null, quizActive: false };
     }
     state.view = viewName;
     pushNavHistory({ view: viewName, chapterId: null, quizActive: false, overlay: null });
@@ -298,11 +496,13 @@
     else if (viewName === "flashcards") renderFlashcards(main);
     else if (viewName === "cheatsheet") renderCheatsheet(main);
     else if (viewName === "syllabus") renderSyllabus(main);
+    else if (viewName === "settings") renderSettings(main);
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function openChapter(chapterId) {
+    lastNonSettingsSnapshot = { view: "notes", chapterId, quizActive: false };
     state.view = "notes";
     state.currentChapterId = chapterId;
     pushNavHistory({ view: "notes", chapterId, quizActive: false, overlay: null });
@@ -382,8 +582,35 @@
 
     const totalBankCount = getQuestionBank().length;
     const totalPyqCount = getPyqBank().length;
+    const rem = loadReminder();
+    const todayStr = getLocalDateStr();
+    const showRemBanner = rem.enabled && rem.lastNotifiedDate === todayStr && rem.dismissedDate !== todayStr;
+    const reminderBannerHtml = showRemBanner
+      ? `
+      <div class="reminder-banner">
+        <div>
+          <strong style="display:flex;align-items:center;gap:6px;">${IC.bell} पढ़ाई रिमाइंडर (Study Reminder)</strong>
+          <div style="font-size:0.88rem;margin-top:2px;">${rem.message}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" id="remStartActionBtn">${IC.play} अभी शुरू करें</button>
+          <button class="btn btn-sm" id="remDismissBtn">ठीक है (Dismiss)</button>
+        </div>
+      </div>
+    `
+      : "";
+
+    const userShortcuts = loadShortcuts();
+    const quickShortcutsHtml = userShortcuts
+      .map((vk) => {
+        const meta = SHORTCUT_CATALOG.find((s) => s.view === vk);
+        if (!meta) return "";
+        return `<button class="btn btn-sm" data-quick-view="${meta.view}">${meta.icon()} ${meta.shortLabel}</button>`;
+      })
+      .join("");
 
     container.innerHTML = `
+      ${reminderBannerHtml}
       <section class="hero-card">
         <span class="badge badge-amber" style="margin-bottom:8px;">DGT / NCVT ITI Fitter (NSQF Level 4) — All Students Portal</span>
         <h1>ITI Fitter Year 1 CBT — संपूर्ण अध्ययन व परीक्षा तैयारी</h1>
@@ -395,6 +622,11 @@
           <button class="btn" id="dashPyqBankBtn">${IC.library} CBT PYQ Bank (${totalPyqCount})</button>
           <button class="btn" id="dashCustomQuizBtn">${IC.sliders} Custom Quiz Builder</button>
           <button class="btn" id="dashFlashBtn">${IC.cards} Flashcards</button>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">क्विक शॉर्टकट्स:</span>
+          ${quickShortcutsHtml}
+          <button class="btn btn-sm" id="dashEditShortcutsBtn" title="शॉर्टकट्स बदलें">${IC.settings} कस्टमाइज़</button>
         </div>
       </section>
 
@@ -465,6 +697,31 @@
     document.getElementById("dashQBankBtn").addEventListener("click", () => switchView("qbank"));
     document.getElementById("dashPyqBankBtn").addEventListener("click", () => switchView("pyqbank"));
     document.getElementById("dashCustomQuizBtn").addEventListener("click", () => switchView("quiz"));
+    document.getElementById("dashEditShortcutsBtn").addEventListener("click", () => switchView("settings"));
+    container.querySelectorAll("[data-quick-view]").forEach((b) => {
+      b.addEventListener("click", () => switchView(b.getAttribute("data-quick-view")));
+    });
+    const remStartBtn = document.getElementById("remStartActionBtn");
+    if (remStartBtn) {
+      remStartBtn.addEventListener("click", () => {
+        const curRem = loadReminder();
+        curRem.dismissedDate = getLocalDateStr();
+        saveReminder(curRem);
+        if (curRem.focus === "pyq") switchView("pyqbank");
+        else if (curRem.focus === "TT" || curRem.focus === "ES") startPresetQuiz(curRem.focus);
+        else if (curRem.focus === "WCS") startPresetQuiz("WCS");
+        else switchView("flashcards");
+      });
+    }
+    const remDisBtn = document.getElementById("remDismissBtn");
+    if (remDisBtn) {
+      remDisBtn.addEventListener("click", () => {
+        const curRem = loadReminder();
+        curRem.dismissedDate = getLocalDateStr();
+        saveReminder(curRem);
+        renderDashboard(container);
+      });
+    }
     document.getElementById("dashStartMockBtn").addEventListener("click", () => startPresetQuiz("FULL_MOCK"));
     const smBtn = document.getElementById("sprintMockBtn");
     if (smBtn) smBtn.addEventListener("click", () => startPresetQuiz("FULL_MOCK"));
@@ -716,6 +973,44 @@
     });
   }
 
+  const CHAPTER_QUIZ_MAP = {
+    tt_1_safety: { sub: "TT", topics: ["Safety"] },
+    tt_2_tools_overview: { sub: "TT", topics: ["Hand & Marking Tools", "Basic Fitting"], kw: /tool|hammer|vice|file|chisel|caliper|rule|hacksaw|spanner|औजार|हथौड़ा|रेती|छेनी/i },
+    tt_3_steel_rule: { sub: "TT", topics: ["Steel Rule & Calipers", "Measuring Instruments"], kw: /steel rule|shrink rule|hook rule|0\.5\s*mm|स्टील रूल/i },
+    tt_4_calipers: { sub: "TT", topics: ["Steel Rule & Calipers", "Measuring Instruments"], kw: /caliper|vernier|jenny|odd.?leg|कैलीपर|वर्नियर/i },
+    tt_5_micrometer: { sub: "TT", topics: ["Micrometer", "Measuring Instruments"], kw: /micrometer|thimble|ratchet|anvil|spindle|0\.01\s*mm|माइक्रोमीटर/i },
+    tt_6_marking: { sub: "TT", topics: ["Marking Tools", "Hand & Marking Tools"], kw: /punch|scriber|surface plate|angle plate|v-block|bevel|divider|trammel|try square|marking|पंच|स्क्राइबर|मार्किंग|ट्राई स्क्वायर/i },
+    tt_7_basic_fitting: { sub: "TT", topics: ["Basic Fitting", "Hand & Marking Tools"] },
+    tt_8_materials: { sub: "TT", topics: ["Materials", "Engineering Materials"] },
+    tt_9_sheet_metal: { sub: "TT", topics: ["Sheet Metal", "Sheet Metal & Soldering"] },
+    tt_10_welding: { sub: "TT", topics: ["Welding"], kw: /weld|arc|gas|electrode|acetylene|oxygen|braz|solder|flux|वेल्ड|सोल्डर|ब्रेज/i },
+    tt_11_drilling_threads: { sub: "TT", topics: ["Drilling & Threads", "Drilling & Fasteners"], kw: /drill|tap|die|thread|ream|counter|ड्रिल|टैप|थ्रेड/i },
+    tt_12_fits_grinding: { sub: "TT", topics: ["Fits & Gauges"], kw: /grind|scrap|fit|tolerance|clearance|gauge|feeler|plug|slip|ग्राइंड|गेज|फिट/i },
+    tt_13_lathe_maint: { sub: "TT", topics: ["Lathe"], kw: /lathe|chuck|tailstock|carriage|lubric|bearing|maintenance|belt|pulley|लेथ|चक|बेयरिंग/i },
+    es_1_comm_soft: { sub: "ES", topics: ["Intro to ES", "Self-Management", "Communication", "Workplace Ethics", "Basic English", "Ethics & Etiquette", "English & Communication"] },
+    es_2_digital_ai: { sub: "ES", topics: ["ICT & Digital", "ICT & AI"], kw: /computer|internet|email|excel|word|paint|browser|wifi|bluetooth|network|lan|wan|ram|rom|shortcut|ctrl|कंप्यूटर|इंटरनेट|ईमेल/i },
+    es_3_finance_career: { sub: "ES", topics: ["Career & Resume", "Financial Literacy", "Legal Literacy", "Entrepreneurship", "Career & Interview", "Environment"], kw: /resume|interview|bank|gst|upi|kyc|entrepreneur|swot|posh|environment|pollution|रिज्यूमे|इंटरव्यू|उद्यमी/i },
+    wcs_1_math: { sub: "WCS", topics: ["Units", "Square Root", "Pythagoras", "Mensuration", "Maths & Mensuration"] },
+    wcs_2_science: { sub: "WCS", topics: ["Power", "Heat", "Electricity", "Density", "Levers", "Work, Power & Machines", "Heat & Electricity"] },
+    ed_1_basics: { sub: "ED", topics: ["Sheets", "Title Block", "Lines", "Dimensioning", "Instruments", "Sheets & Dimensioning", "Tools & Geometry"] },
+    ed_2_projections: { sub: "ED", topics: ["Projections", "Isometric", "Polygons", "Material Symbols", "Engineering Drawing"] }
+  };
+
+  function getChapterQuizQuestions(chapterId) {
+    const bank = getQuestionBank();
+    const cfg = CHAPTER_QUIZ_MAP[chapterId];
+    if (!cfg) return bank;
+    const subPool = bank.filter((q) => q.subject === cfg.sub);
+    const matched = subPool.filter((q) => {
+      const inTopic = cfg.topics.includes(q.topic);
+      if (!cfg.kw) return inTopic;
+      const text = `${q.q} ${q.options.join(" ")} ${q.exp}`;
+      if (inTopic && cfg.topics.length === 1) return true;
+      return cfg.kw.test(text);
+    });
+    return matched.length ? matched : subPool;
+  }
+
   // ==================== NOTES READER VIEW ====================
   function renderChapter(container, chapterId) {
     const note = window.ITI_NOTES[chapterId];
@@ -730,6 +1025,8 @@
     const nextCh = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
     const curStatus = state.progress.chapters[chapterId] || "not_started";
     const nextRec = getNextTopicRecommendation();
+    const subCode = chapterId.startsWith("es_") ? "ES" : chapterId.startsWith("wcs_") ? "WCS" : chapterId.startsWith("ed_") ? "ED" : "TT";
+    const chapterQs = getChapterQuizQuestions(chapterId);
 
     const statusOptions = Object.entries(STATUS_LABELS)
       .map(([k, v]) => `<option value="${k}" ${k === curStatus ? "selected" : ""}>${v}</option>`)
@@ -776,10 +1073,11 @@
 
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <strong>अभ्यास करके पक्का करें:</strong> इस विषय के CBT प्रश्न हल करें या प्रिंट निकालें।
+          <strong>अभ्यास करके पक्का करें:</strong> केवल इस अध्याय (${chapterQs.length} प्रश्न) या पूरे विषय के CBT प्रश्न हल करें।
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" id="chapterQuizBtn">${IC.quiz} विषय का क्विज़ दें</button>
+          <button class="btn btn-primary btn-sm" id="chapterQuizBtn">${IC.quiz} इस अध्याय का क्विज़ (${chapterQs.length} प्रश्न)</button>
+          <button class="btn btn-sm" id="subjectQuizBtn">पूरा ${subCode} क्विज़</button>
           <button class="btn btn-sm" onclick="window.print()">${IC.print} Print Notes</button>
         </div>
       </div>
@@ -804,7 +1102,19 @@
     }
 
     document.getElementById("chapterQuizBtn").addEventListener("click", () => {
-      const subCode = chapterId.startsWith("es_") ? "ES" : chapterId.startsWith("wcs_") ? "WCS" : chapterId.startsWith("ed_") ? "ED" : "TT";
+      launchQuizWithConfig({
+        questions: shuffle(chapterQs),
+        label: `${note.title} — Chapter Quiz`,
+        timerOn: true,
+        timerMin: Math.max(10, chapterQs.length),
+        marksCorrect: 2,
+        negMarks: 0,
+        hintsEnabled: true,
+        instantFeedback: false
+      });
+    });
+
+    document.getElementById("subjectQuizBtn").addEventListener("click", () => {
       startPresetQuiz(subCode);
     });
 
@@ -1663,9 +1973,10 @@
         <p style="color:var(--text-muted);margin-bottom:10px;">मोबाइल पर कभी भी 5 मिनट में याद करने के लिए। कार्ड पर टैप करके उत्तर देखें।</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           ${tags
-            .map(
-              (t) => `<button class="btn btn-sm ${state.flashcardTag === t ? "btn-primary" : ""}" data-fc-tag="${t}">${t}</button>`
-            )
+            .map((t) => {
+              const cnt = t === "ALL" ? window.ITI_FLASHCARDS.length : window.ITI_FLASHCARDS.filter((f) => f.tag === t).length;
+              return `<button class="btn btn-sm ${state.flashcardTag === t ? "btn-primary" : ""}" data-fc-tag="${t}">${t} (${cnt})</button>`;
+            })
             .join("")}
           <button class="btn btn-sm" id="shuffleFcBtn">${IC.shuffle} Shuffle</button>
         </div>
@@ -1805,6 +2116,316 @@
         state.progress.checklistChecks[cb.getAttribute("data-chk-key")] = cb.checked;
         saveProgress();
       });
+    });
+  }
+
+  // ==================== SETTINGS & REMINDERS ====================
+  function getLocalDateStr(d) {
+    const dt = d || new Date();
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  }
+
+  function showStudyWebNotification(rem, isTest) {
+    const title = isTest ? "ITI Fitter — Test Study Reminder" : "ITI Fitter — पढ़ाई का समय!";
+    const body = rem.message || "आज का एक टॉपिक पढ़ें और 10 CBT प्रश्न हल करें।";
+    const opts = {
+      body,
+      icon: "icons/icon-192.png",
+      badge: "icons/icon-192.png",
+      tag: "iti-fitter-study-reminder",
+      renotify: true
+    };
+    if ("Notification" in window && Notification.permission === "granted") {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => {
+            if (reg && reg.showNotification) return reg.showNotification(title, opts);
+            new Notification(title, opts);
+          })
+          .catch(() => {
+            try { new Notification(title, opts); } catch {}
+          });
+      } else {
+        try { new Notification(title, opts); } catch {}
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function checkStudyReminder() {
+    const rem = loadReminder();
+    if (!rem.enabled) return;
+    const now = new Date();
+    const day = now.getDay();
+    if (!Array.isArray(rem.days) || !rem.days.includes(day)) return;
+    const nowHHMM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    const today = getLocalDateStr(now);
+    if (nowHHMM >= (rem.time || "20:00") && rem.lastNotifiedDate !== today) {
+      rem.lastNotifiedDate = today;
+      saveReminder(rem);
+      showStudyWebNotification(rem, false);
+      if (state.view === "dashboard") {
+        renderDashboard(document.getElementById("mainContent"));
+      }
+    }
+  }
+
+  function startReminderScheduler() {
+    checkStudyReminder();
+    setInterval(checkStudyReminder, 30000);
+  }
+
+  function downloadReminderIcs(rem) {
+    const [hh, mm] = (rem.time || "20:00").split(":");
+    const now = new Date();
+    const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+    const dayCodes = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+    const byDay = (rem.days && rem.days.length ? rem.days : [0, 1, 2, 3, 4, 5, 6]).map((d) => dayCodes[d]).join(",");
+    const safeDesc = (rem.message || "ITI Fitter Revision Time").replace(/[\r\n]/g, " ");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//ITI Fitter Study Portal//Reminder//EN",
+      "BEGIN:VEVENT",
+      `UID:iti-fitter-reminder-${Date.now()}@local`,
+      `DTSTAMP:${ymd}T000000Z`,
+      `DTSTART:${ymd}T${hh}${mm}00`,
+      `DURATION:PT15M`,
+      `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
+      "SUMMARY:ITI Fitter — Study & CBT Revision",
+      `DESCRIPTION:${safeDesc}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT0M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${safeDesc}`,
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "iti_fitter_study_reminder.ics";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function renderSettings(container) {
+    const themePref = getThemePref();
+    const sysTheme = getSystemTheme();
+    const shortcuts = loadShortcuts();
+    const rem = loadReminder();
+    const notifSupported = "Notification" in window;
+    const notifPerm = notifSupported ? Notification.permission : "unsupported";
+    const dayLabels = ["रवि (Sun)", "सोम (Mon)", "मंगल (Tue)", "बुध (Wed)", "गुरु (Thu)", "शुक्र (Fri)", "शनि (Sat)"];
+
+    const slotRowsHtml = shortcuts
+      .map(
+        (curView, slotIdx) => `
+      <div class="shortcut-slot-row">
+        <strong>स्लॉट ${slotIdx + 1} (${slotIdx === 0 ? "1st" : slotIdx === 1 ? "2nd" : slotIdx === 2 ? "3rd" : (slotIdx + 1) + "th"}):</strong>
+        <select class="field-select" data-shortcut-slot="${slotIdx}">
+          ${SHORTCUT_CATALOG.map((opt) => {
+            const usedAt = shortcuts.indexOf(opt.view);
+            const suffix = usedAt !== -1 && usedAt !== slotIdx ? ` (स्लॉट ${usedAt + 1} से Swap होगा)` : "";
+            return `<option value="${opt.view}" ${opt.view === curView ? "selected" : ""}>${opt.label}${suffix}</option>`;
+          }).join("")}
+        </select>
+      </div>
+    `
+      )
+      .join("");
+
+    container.innerHTML = `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="icon-btn" id="settingsBackBtn" aria-label="वापस जाएं" title="वापस जाएं">${ICON_PREV}</button>
+          <h1 style="margin:0;font-size:1.35rem;display:flex;align-items:center;gap:8px;">${IC.settings} सेटिंग्स (Settings)</h1>
+        </div>
+        <p style="margin:8px 0 0;color:var(--text-muted);font-size:0.9rem;">थीम, शॉर्टकट्स और पढ़ाई रिमाइंडर नोटिफिकेशन को अपनी पसंद से कस्टमाइज़ करें।</p>
+      </div>
+
+      <!-- Theme Preference -->
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.12rem;display:flex;align-items:center;gap:8px;">${IC.sun} थीम मोड (Appearance / Theme)</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);">
+          <strong>System (Auto)</strong> चुनने पर डिवाइस के सिस्टम थीम के हिसाब से Light/Dark अपने-आप बदलता है (अभी सिस्टम: <strong>${sysTheme === "dark" ? "Dark" : "Light"}</strong>)। यदि आप Light या Dark चुनते हैं, तो सिस्टम थीम बदलने पर भी आपका चुना हुआ थीम सेव रहेगा।
+        </p>
+        <div class="segmented-group" role="group" aria-label="Theme Mode">
+          <button class="seg-btn ${themePref === "system" ? "active" : ""}" data-theme-pref="system">${IC.smartphone} System (Auto)</button>
+          <button class="seg-btn ${themePref === "light" ? "active" : ""}" data-theme-pref="light">${IC.sun} Light</button>
+          <button class="seg-btn ${themePref === "dark" ? "active" : ""}" data-theme-pref="dark">${IC.moon} Dark</button>
+        </div>
+      </div>
+
+      <!-- Customizable Shortcuts -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="margin:0;font-size:1.12rem;display:flex;align-items:center;gap:8px;">${IC.sliders} शॉर्टकट्स कस्टमाइज़ करें (Mobile Bottom Bar & Quick Bar)</h2>
+          <button class="btn btn-sm" id="resetShortcutsBtn">${IC.refresh} डिफ़ॉल्ट करें</button>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);">तय करें कि 1st से 5th स्थान पर कौन-सा शॉर्टकट दिखेगा (duplicate रोकने के लिए पहले से मौजूद शॉर्टकट अपने-आप swap हो जाता है):</p>
+        ${slotRowsHtml}
+        <div id="shortcutStatusMsg" style="font-size:0.82rem;color:var(--success);margin-top:4px;"></div>
+      </div>
+
+      <!-- Optional & Customisable Study Reminder Notifications -->
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.12rem;display:flex;align-items:center;gap:8px;">${IC.bell} पढ़ाई रिमाइंडर नोटिफिकेशन (Optional Study Reminders)</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);">रोज़ाना या चुने हुए दिनों पर पढ़ने व अभ्यास के लिए वैकल्पिक रिमाइंडर सेट करें।</p>
+
+        <div class="chip-row" style="align-items:center;">
+          <label class="check-chip">
+            <input type="checkbox" id="remEnabledChk" ${rem.enabled ? "checked" : ""} />
+            <span><strong>Study Reminder चालू रखें (Enable)</strong></span>
+          </label>
+          <span class="badge ${notifPerm === "granted" ? "badge-green" : notifPerm === "denied" ? "badge-red" : "badge-amber"}" style="padding:5px 10px;">
+            Browser Permission: ${notifPerm}
+          </span>
+        </div>
+
+        <div class="control-grid">
+          <label class="field-label">रिमाइंडर समय (Time)
+            <input type="time" id="remTimeInp" class="field-input" value="${rem.time}" />
+          </label>
+          <label class="field-label">रिविज़न फोकस (Target Activity)
+            <select id="remFocusSel" class="field-select">
+              <option value="mixed" ${rem.focus === "mixed" ? "selected" : ""}>Flashcards / Mixed Revision</option>
+              <option value="TT" ${rem.focus === "TT" ? "selected" : ""}>Trade Theory Quiz</option>
+              <option value="ES" ${rem.focus === "ES" ? "selected" : ""}>Employability Skills Quiz</option>
+              <option value="WCS" ${rem.focus === "WCS" ? "selected" : ""}>WCS + Engg. Drawing Quiz</option>
+              <option value="pyq" ${rem.focus === "pyq" ? "selected" : ""}>CBT PYQ Practice Bank</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field-label" style="margin-top:8px;">कस्टम संदेश (Custom Notification Message)
+          <input type="text" id="remMsgInp" class="field-input" value="${rem.message.replace(/"/g, "&quot;")}" />
+        </label>
+
+        <div style="margin-top:10px;font-weight:600;font-size:0.86rem;">दिन चुनें (Repeat Days):</div>
+        <div class="chip-row">
+          ${dayLabels
+            .map(
+              (lbl, dIdx) => `
+            <label class="check-chip">
+              <input type="checkbox" data-rem-day="${dIdx}" ${rem.days.includes(dIdx) ? "checked" : ""} />
+              <span>${lbl}</span>
+            </label>
+          `
+            )
+            .join("")}
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <button class="btn btn-primary btn-sm" id="remSaveBtn">${IC.checkCircle} रिमाइंडर सेव करें</button>
+          <button class="btn btn-sm" id="remTestBtn">${IC.bell} Test Notification भेजें</button>
+          <button class="btn btn-sm" id="remIcsBtn">${IC.download} Phone Calendar (.ics) अलार्म डाउनलोड</button>
+        </div>
+        <div id="remStatusMsg" style="font-size:0.83rem;color:var(--success);margin-top:8px;"></div>
+        <div class="callout tip" style="margin-top:12px;margin-bottom:0;">
+          <strong>सुझाव:</strong> Browser Notification तब दिखता है जब ऐप/ब्राउज़र खुला या सक्रिय हो। यदि ऐप बंद रहने पर भी पक्का मोबाइल अलार्म चाहिए, तो ऊपर दिए <strong>Phone Calendar (.ics)</strong> बटन से एक बार अपने फोन कैलेंडर में जोड़ लें।
+        </div>
+      </div>
+    `;
+
+    // Back button
+    const backBtn = document.getElementById("settingsBackBtn");
+    if (backBtn) backBtn.addEventListener("click", leaveSettings);
+
+    // Theme listeners
+    container.querySelectorAll("[data-theme-pref]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setThemePref(btn.getAttribute("data-theme-pref"));
+        renderSettings(container);
+      });
+    });
+
+    // Shortcuts listeners (prevent duplicates by auto-swapping slots)
+    container.querySelectorAll("[data-shortcut-slot]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const idx = Number(sel.getAttribute("data-shortcut-slot"));
+        const next = loadShortcuts();
+        const prevVal = next[idx];
+        const newVal = sel.value;
+        const dupIdx = next.indexOf(newVal);
+        let note = "✅ शॉर्टकट अपडेट हो गया!";
+        if (dupIdx !== -1 && dupIdx !== idx) {
+          next[dupIdx] = prevVal;
+          note = `🔄 Duplicate रोकने के लिए स्लॉट ${idx + 1} और स्लॉट ${dupIdx + 1} आपस में बदल दिए गए।`;
+        }
+        next[idx] = newVal;
+        saveShortcuts(next);
+        renderMobileBottomNav();
+        renderSettings(container);
+        const sMsg = document.getElementById("shortcutStatusMsg");
+        if (sMsg) sMsg.textContent = note;
+      });
+    });
+    document.getElementById("resetShortcutsBtn").addEventListener("click", () => {
+      saveShortcuts([...DEFAULT_SHORTCUTS]);
+      renderMobileBottomNav();
+      renderSettings(container);
+    });
+
+    // Reminder listeners
+    function collectRemFromForm() {
+      const days = [];
+      container.querySelectorAll("[data-rem-day]").forEach((cb) => {
+        if (cb.checked) days.push(Number(cb.getAttribute("data-rem-day")));
+      });
+      return {
+        ...loadReminder(),
+        enabled: document.getElementById("remEnabledChk").checked,
+        time: document.getElementById("remTimeInp").value || "20:00",
+        focus: document.getElementById("remFocusSel").value,
+        message: document.getElementById("remMsgInp").value.trim() || getDefaultReminder().message,
+        days: days.length ? days : [0, 1, 2, 3, 4, 5, 6]
+      };
+    }
+
+    document.getElementById("remEnabledChk").addEventListener("change", async (e) => {
+      if (e.target.checked && "Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      const next = collectRemFromForm();
+      saveReminder(next);
+      renderSettings(container);
+    });
+
+    document.getElementById("remSaveBtn").addEventListener("click", async () => {
+      const next = collectRemFromForm();
+      if (next.enabled && "Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      next.lastNotifiedDate = "";
+      next.dismissedDate = "";
+      saveReminder(next);
+      const msg = document.getElementById("remStatusMsg");
+      if (msg) msg.textContent = "✅ रिमाइंडर सेटिंग सेव हो गई!";
+      checkStudyReminder();
+    });
+
+    document.getElementById("remTestBtn").addEventListener("click", async () => {
+      const next = collectRemFromForm();
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      const sent = showStudyWebNotification(next, true);
+      const msg = document.getElementById("remStatusMsg");
+      if (msg) {
+        msg.textContent = sent
+          ? "🔔 Test notification भेजा गया!"
+          : "⚠️ Browser notification अनुमति नहीं मिली — ऐप के अंदर डैशबोर्ड पर इन-ऐप रिमाइंडर बैनर काम करेगा (या .ics कैलेंडर अलार्म उपयोग करें)।";
+      }
+    });
+
+    document.getElementById("remIcsBtn").addEventListener("click", () => {
+      const next = collectRemFromForm();
+      saveReminder(next);
+      downloadReminderIcs(next);
     });
   }
 
@@ -2051,6 +2672,11 @@
         }
         if (target.view === "notes" && target.chapterId) {
           openChapter(target.chapterId);
+        } else if (target.view === "quiz" && target.quizActive && state.quiz) {
+          state.view = "quiz";
+          setActiveNavTabs();
+          renderSubjectTree();
+          renderActiveQuiz(document.getElementById("mainContent"));
         } else {
           switchView(target.view || "dashboard");
         }
@@ -2064,12 +2690,21 @@
   function init() {
     initTheme();
     setupPWA();
+    renderMobileBottomNav();
+    startReminderScheduler();
     updateSidebarProgress();
     renderSubjectTree();
     setupSearch();
     setupBackHandler();
 
     document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    const settingsBtn = document.getElementById("settingsTopBtn");
+    if (settingsBtn) {
+      settingsBtn.addEventListener("click", () => {
+        if (state.view === "settings") leaveSettings();
+        else switchView("settings");
+      });
+    }
     document.getElementById("goHomeBtn").addEventListener("click", () => switchView("dashboard"));
 
     const fastBtn = document.getElementById("fastTrackToggleBtn");
@@ -2079,7 +2714,7 @@
       fastBtn.classList.toggle("active", state.fastTrackMode);
     });
 
-    document.querySelectorAll(".nav-pill, .mnav-btn").forEach((btn) => {
+    document.querySelectorAll(".nav-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchView(btn.getAttribute("data-view"));
         closeMobileSidebar(false);
@@ -2100,7 +2735,7 @@
     const params = new URLSearchParams(window.location.search);
     const initialView = params.get("view");
     const initialPreset = params.get("preset");
-    const validViews = new Set(["dashboard", "qbank", "quiz", "flashcards", "cheatsheet", "syllabus", "notes-current"]);
+    const validViews = new Set(["dashboard", "qbank", "pyqbank", "quiz", "flashcards", "cheatsheet", "syllabus", "settings", "notes-current"]);
 
     if (initialPreset === "FULL_MOCK") {
       startPresetQuiz("FULL_MOCK");
