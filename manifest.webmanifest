@@ -1,0 +1,79 @@
+{
+  "name": "ITI Fitter Study & CBT Prep",
+  "short_name": "ITI Fitter",
+  "description": "Offline-ready ITI Fitter Year 1 CBT Notes, Official Question Bank, Custom CBT Quiz Builder & Flashcards.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Official Question Bank",
+      "short_name": "Question Bank",
+      "description": "321 Official AITT & NIMI questions with answers",
+      "url": "./index.html?view=qbank",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "75-Q Full CBT Mock Test",
+      "short_name": "CBT Mock",
+      "description": "Start 75-question NIMI CBT Mock Test",
+      "url": "./index.html?view=quiz&preset=FULL_MOCK",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Quick Flashcards",
+      "short_name": "Flashcards",
+      "description": "5-minute Active Recall Flashcards",
+      "url": "./index.html?view=flashcards",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Formula Cheat Sheet",
+      "short_name": "Formulas",
+      "description": "Least counts, angles & formulas at a glance",
+      "url": "./index.html?view=cheatsheet",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

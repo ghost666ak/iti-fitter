@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="ITI Fitter (NSQF Level 4) Offline Study Notes, Official Question Bank, Custom CBT Quiz Builder & Flashcards." />
+  <title>ITI Fitter — Exam Notes, Question Bank & CBT Prep</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggleBtn" class="icon-btn mobile-only" aria-label="Toggle Menu" aria-expanded="false" title="मेनू खोलें / बंद करें">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand" id="goHomeBtn" role="button" tabindex="0">
+        <span class="brand-badge">ITI</span>
+        <div>
+          <div class="brand-title">ITI Fitter Study Portal</div>
+          <div class="brand-sub">DGT / NCVT Year 1 CBT • Offline PWA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-search" id="topbarSearchBox">
+      <input type="search" id="globalSearchInput" placeholder="टॉपिक, टूल या फॉर्मूला खोजें (Micrometer, 5S, Ohm)..." autocomplete="off" />
+      <button id="closeMobileSearchBtn" class="icon-btn mobile-only" aria-label="Close Search" title="बंद करें">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="searchResultsDropdown" class="search-dropdown hidden"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="mobileSearchBtn" class="icon-btn mobile-only" aria-label="Open Search" title="खोजें">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button id="installPwaBtn" class="pill-btn hidden" title="Android / Desktop App के रूप में इंस्टॉल करें">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Install</span>
+      </button>
+      <button id="fastTrackToggleBtn" class="pill-btn" title="सिर्फ परीक्षा में ज़्यादा आने वाले High-Yield पॉइंट्स हाइलाइट करें">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Exam Mode</span>
+      </button>
+      <button id="themeToggleBtn" class="icon-btn" title="डार्क / लाइट थीम बदलें" aria-label="Toggle Theme"></button>
+    </div>
+  </header>
+
+  <!-- Main App Layout -->
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-nav-tabs">
+        <button class="nav-pill active" data-view="dashboard"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> डैशबोर्ड</button>
+        <button class="nav-pill" data-view="qbank"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> प्रश्न बैंक</button>
+        <button class="nav-pill" data-view="pyqbank"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> PYQ प्रैक्टिस बैंक</button>
+        <button class="nav-pill" data-view="quiz"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> CBT क्विज़</button>
+        <button class="nav-pill" data-view="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg> फ्लैशकार्ड</button>
+        <button class="nav-pill" data-view="cheatsheet"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><line x1="14.5" y1="6.5" x2="11.5" y2="9.5"/><line x1="10.5" y1="10.5" x2="7.5" y2="13.5"/></svg> फॉर्मूला शीट</button>
+        <button class="nav-pill" data-view="syllabus"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></svg> सिलेबस</button>
+      </div>
+
+      <div class="sidebar-progress-box">
+        <div class="progress-row">
+          <span>कुल तैयारी (Practised/Mastered)</span>
+          <strong id="sidebarProgressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebarProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-title">विषय और अध्याय (Subjects)</div>
+      <nav id="subjectTree" class="subject-tree"></nav>
+    </aside>
+
+    <!-- Backdrop for Mobile Sidebar -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="main-content">
+      <!-- Dynamic views rendered by app.js -->
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Quick Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="mnav-btn active" data-view="dashboard"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>होम</span></button>
+    <button class="mnav-btn" data-view="notes-current"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>नोट्स</span></button>
+    <button class="mnav-btn" data-view="qbank"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>बैंक</span></button>
+    <button class="mnav-btn" data-view="quiz"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>क्विज़</span></button>
+    <button class="mnav-btn" data-view="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 2h14a2 2 0 0 1 2 2v12"/></svg><span>रिवाइज़</span></button>
+  </nav>
+
+  <!-- Photo & Diagram Zoom Modal -->
+  <div id="photoModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="photoModalTitle">Reference View</h3>
+        <button id="closePhotoModalBtn" class="icon-btn" aria-label="Close">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="photoModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Classic Non-Module Scripts (100% file:// & PWA ServiceWorker compatible) -->
+  <script src="data/icons.js"></script>
+  <script src="data/syllabus.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/notes_tt_1.js"></script>
+  <script src="data/notes_tt_2.js"></script>
+  <script src="data/notes_core.js"></script>
+  <script src="data/flashcards.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="data/official_aitt_sets.js"></script>
+  <script src="data/pyq_bank.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
