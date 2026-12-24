@@ -5,6 +5,8 @@
   const THEME_KEY = "iti_fitter_theme_v1";
   const SHORTCUTS_KEY = "iti_fitter_shortcuts_v1";
   const REMINDER_KEY = "iti_fitter_reminder_v1";
+  const PREFS_KEY = "iti_fitter_prefs_v1";
+  const APP_VERSION = "v19";
 
   const SHORTCUT_CATALOG = [
     { view: "dashboard", shortLabel: "होम", label: "डैशबोर्ड (Home)", icon: () => IC.home },
@@ -72,6 +74,47 @@
     try {
       localStorage.setItem(REMINDER_KEY, JSON.stringify(rem));
     } catch {}
+  }
+
+  function getDefaultPrefs() {
+    return {
+      defaultStudyMode: "remember", // remember | normal | exam
+      lastExamMode: false,
+      examHideDetail: false,
+      notesFontSize: "normal", // small | normal | large
+      quizDefaultSource: "official", // official | pyq | all
+      quizDefaultMarks: 2,
+      quizDefaultHints: true,
+      quizDefaultInstant: false
+    };
+  }
+
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) return { ...getDefaultPrefs(), ...JSON.parse(raw) };
+    } catch {}
+    return getDefaultPrefs();
+  }
+
+  function savePrefs(prefs) {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch {}
+  }
+
+  function applyPrefsToDOM(prefs) {
+    const p = prefs || loadPrefs();
+    document.documentElement.setAttribute("data-font", p.notesFontSize || "normal");
+    document.body.classList.toggle("exam-hide-detail", Boolean(p.examHideDetail));
+  }
+
+  function applyQuizDefaultsToBuilder(prefs) {
+    const p = prefs || loadPrefs();
+    state.builder.source = p.quizDefaultSource || "official";
+    state.builder.marksCorrect = Number(p.quizDefaultMarks) || 2;
+    state.builder.hintsEnabled = p.quizDefaultHints !== false;
+    state.builder.instantFeedback = Boolean(p.quizDefaultInstant);
   }
 
   const STATUS_LABELS = {
@@ -152,6 +195,7 @@
         cur &&
         cur.view === entry.view &&
         cur.chapterId === entry.chapterId &&
+        (cur.subSectionId || null) === (entry.subSectionId || null) &&
         cur.quizActive === entry.quizActive &&
         cur.overlay === entry.overlay
       ) {
@@ -175,7 +219,12 @@
   let state = {
     view: "dashboard",
     currentChapterId: "tt_1_safety",
+    currentSubSectionId: null,
     fastTrackMode: false,
+    selectMode: false,
+    selectedChapters: {},
+    expandedChapters: {},
+    collapsedSubjects: {},
     progress: loadProgress(),
     quiz: null,
     qbankFilter: {
@@ -199,6 +248,7 @@
     builder: {
       source: "official", // official | pyq | all
       subjects: ["TT", "ES", "WCS", "ED"],
+      chapters: [], // empty = all chapters in selected subjects
       topic: "ALL",
       totalQ: 20,
       distMode: "auto", // auto | pct | count
@@ -227,7 +277,9 @@
     return {
       hasStarted: false,
       lastChapterId: null,
+      lastSubSectionId: null,
       chapters: map,
+      subSections: {},
       lastScore: null,
       quizHistory: [],
       checklistChecks: {}
@@ -243,7 +295,9 @@
       return {
         hasStarted: Boolean(parsed.hasStarted),
         lastChapterId: parsed.lastChapterId || null,
+        lastSubSectionId: parsed.lastSubSectionId || null,
         chapters: { ...def.chapters, ...(parsed.chapters || {}) },
+        subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
         lastScore: parsed.lastScore || null,
         quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
         checklistChecks: parsed.checklistChecks || {}
@@ -272,18 +326,44 @@
 
   function getNextTopicRecommendation() {
     const all = getAllChaptersFlat();
-    if (!state.progress.hasStarted) return all[0];
-    // Find first chapter that is still not_started or learning/needs_revision after last visited or overall
+    if (!state.progress.hasStarted) {
+      const firstSubs = getChapterSubSections(all[0].id);
+      return !state.fastTrackMode && firstSubs.length
+        ? { ...all[0], subSectionId: firstSubs[0].id, subTitle: firstSubs[0].title }
+        : { ...all[0], subSectionId: null, subTitle: null };
+    }
+    if (!state.fastTrackMode) {
+      const curChId = state.view === "notes" ? state.currentChapterId : null;
+      const curSubId = state.view === "notes" ? state.currentSubSectionId : null;
+      for (const ch of all) {
+        const chSt = state.progress.chapters[ch.id] || "not_started";
+        if (chSt === "practised" || chSt === "mastered") continue;
+        const subs = getChapterSubSections(ch.id);
+        if (subs.length) {
+          const nextSub = subs.find((s) => {
+            if (getSubSectionState(ch.id, s.id) === "done") return false;
+            if (curChId === ch.id && curSubId === s.id) return false;
+            return true;
+          });
+          if (nextSub) {
+            return { ...ch, subSectionId: nextSub.id, subTitle: nextSub.title };
+          }
+          continue;
+        }
+        if (chSt === "not_started" || chSt === "learning" || chSt === "needs_revision") {
+          return { ...ch, subSectionId: null, subTitle: null };
+        }
+      }
+    }
     const lastIdx = state.progress.lastChapterId
       ? all.findIndex((c) => c.id === state.progress.lastChapterId)
       : -1;
-    // Prefer first uncompleted chapter from beginning or next after last finished
     const firstNotStarted = all.find((c) => (state.progress.chapters[c.id] || "not_started") === "not_started");
-    if (firstNotStarted) return firstNotStarted;
+    if (firstNotStarted) return { ...firstNotStarted, subSectionId: null, subTitle: null };
     const needsRev = all.find((c) => ["learning", "needs_revision"].includes(state.progress.chapters[c.id]));
-    if (needsRev) return needsRev;
-    if (lastIdx >= 0 && lastIdx + 1 < all.length) return all[lastIdx + 1];
-    return all[0];
+    if (needsRev) return { ...needsRev, subSectionId: null, subTitle: null };
+    if (lastIdx >= 0 && lastIdx + 1 < all.length) return { ...all[lastIdx + 1], subSectionId: null, subTitle: null };
+    return { ...all[0], subSectionId: null, subTitle: null };
   }
 
   // Theme (System Auto when THEME_KEY is null/empty/"system", explicit Light/Dark once user picks)
@@ -362,37 +442,440 @@
     setActiveNavTabs();
   }
 
+  // Helpers: Toast, Subsections, Share, Kebab Menu & Quiz Redirect
+  let toastTimerId = null;
+  function showToast(message) {
+    let el = document.getElementById("appToastBanner");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "appToastBanner";
+      el.className = "app-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.remove("hidden");
+    if (toastTimerId) clearTimeout(toastTimerId);
+    toastTimerId = setTimeout(() => {
+      el.classList.add("hidden");
+    }, 2400);
+  }
+
+  function getChapterSubSections(chapterId) {
+    const note = window.ITI_NOTES[chapterId];
+    return note && Array.isArray(note.subSections) ? note.subSections : [];
+  }
+
+  function getSubSectionKey(chapterId, subId) {
+    return `${chapterId}::${subId}`;
+  }
+
+  function getSubSectionState(chapterId, subId) {
+    return (state.progress.subSections && state.progress.subSections[getSubSectionKey(chapterId, subId)]) || "none";
+  }
+
+  function setSubSectionState(chapterId, subId, val) {
+    if (!state.progress.subSections) state.progress.subSections = {};
+    const key = getSubSectionKey(chapterId, subId);
+    if (!val || val === "none") delete state.progress.subSections[key];
+    else state.progress.subSections[key] = val;
+    state.progress.hasStarted = true;
+    saveProgress();
+  }
+
+  function stripHtmlToPlain(html) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html || "";
+    return (tmp.textContent || tmp.innerText || "").replace(/\s+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  const LIVE_SITE_URL = "https://iti-fitter.vercel.app/";
+
+  function getShareLink(chapterId, subSectionId) {
+    const base =
+      location.protocol === "http:" || location.protocol === "https:"
+        ? `${location.origin}${location.pathname}`
+        : LIVE_SITE_URL;
+    const params = new URLSearchParams();
+    if (chapterId) params.set("ch", chapterId);
+    if (subSectionId) params.set("sub", subSectionId);
+    const qs = params.toString();
+    return qs ? `${base}?${qs}` : base;
+  }
+
+  function openShareModal(title, fullText, shareUrl) {
+    const modal = document.getElementById("photoModal");
+    if (!modal) return;
+    document.getElementById("photoModalTitle").textContent = "नोट्स शेयर करें (Share Notes)";
+    const waHref = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+    const tgHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(fullText)}`;
+    const body = document.getElementById("photoModalBody");
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:0.86rem;color:var(--text-muted);">नीचे दिए गए विकल्प से पूरा टेक्स्ट व लिंक शेयर करें:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-success btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">${IC.share} WhatsApp पर भेजें</a>
+          <a class="btn btn-primary btn-sm" href="${tgHref}" target="_blank" rel="noopener noreferrer">${IC.share} Telegram पर भेजें</a>
+          <button type="button" class="btn btn-sm" id="shareModalCopyBtn">${IC.copy} Text कॉपी करें</button>
+        </div>
+        <textarea id="sharePreviewArea" readonly style="width:100%;min-height:190px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:0.84rem;line-height:1.5;resize:vertical;"></textarea>
+      </div>
+    `;
+    const ta = document.getElementById("sharePreviewArea");
+    if (ta) ta.value = fullText;
+    document.getElementById("shareModalCopyBtn")?.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(fullText);
+        } else if (ta) {
+          ta.select();
+          document.execCommand("copy");
+        }
+        showToast("टेक्स्ट कॉपी हो गया!");
+      } catch {
+        showToast("कॉपी नहीं हो सका।");
+      }
+    });
+    modal.classList.remove("hidden");
+    document.body.classList.add("overlay-open");
+    pushNavHistory({ view: state.view, chapterId: state.currentChapterId, subSectionId: state.currentSubSectionId, quizActive: Boolean(state.quiz), overlay: "modal" });
+  }
+
+  async function shareNotesText(title, bodyText, shareUrl) {
+    const link = shareUrl || LIVE_SITE_URL;
+    const fullText = `${title}\n\n${bodyText}\n\n🔗 ऑनलाइन पढ़ें: ${link}\n— ITI Fitter Study Portal`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text: fullText });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    openShareModal(title, fullText, link);
+  }
+
+  function buildChapterShareText(chapterId, subSectionId) {
+    const note = window.ITI_NOTES[chapterId];
+    const shareUrl = getShareLink(chapterId, subSectionId);
+    if (!note) return { title: "ITI Fitter Notes", text: "", shareUrl };
+    if (subSectionId) {
+      const sub = getChapterSubSections(chapterId).find((s) => s.id === subSectionId);
+      if (sub) {
+        const text = (sub.sections || [])
+          .map((sec) => `${sec.heading}\n${stripHtmlToPlain(sec.html)}`)
+          .join("\n\n");
+        return { title: `${note.title} — ${sub.title}`, text: text.slice(0, 3200), shareUrl };
+      }
+    }
+    const text = `${note.summary}\n\n` + (note.sections || [])
+      .map((sec) => `${sec.heading}\n${stripHtmlToPlain(sec.html)}`)
+      .join("\n\n");
+    return { title: `${note.title} [Summary]`, text: text.slice(0, 3200), shareUrl };
+  }
+
+  function redirectToQuizBuilder({ subjects, chapters, topic }) {
+    closeKebabMenu();
+    if (state.quiz && !state.quiz.submitted) {
+      const hasAns = state.quiz.answers.some((a) => a !== null);
+      if (hasAns && !window.confirm("एक क्विज़ अभी चल रहा है — क्या आप उसे छोड़कर Manual Quiz Builder खोलना चाहते हैं?")) {
+        return;
+      }
+      if (state.quiz.timerId) clearInterval(state.quiz.timerId);
+      state.quiz = null;
+    } else if (state.quiz && state.quiz.submitted) {
+      state.quiz = null;
+    }
+
+    if (Array.isArray(subjects) && subjects.length) {
+      state.builder.subjects = [...subjects];
+    }
+    state.builder.chapters = Array.isArray(chapters) ? [...chapters] : [];
+    state.builder.topic = topic || "ALL";
+    state.builder.distMode = "auto";
+    state.selectMode = false;
+    state.selectedChapters = {};
+    closeMobileSidebar(false);
+    switchView("quiz");
+    showToast("Manual Quiz Builder चुने हुए विकल्प के साथ तैयार है!");
+  }
+
+  function closeKebabMenu() {
+    const existing = document.getElementById("sidebarKebabMenu");
+    if (existing) existing.remove();
+  }
+
+  function positionKebabMenu(menu, anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    menu.style.top = "0px";
+    menu.style.left = "0px";
+    document.body.appendChild(menu);
+    const mw = menu.offsetWidth || 225;
+    const mh = menu.offsetHeight || 220;
+    let left = Math.min(rect.right - mw + 6, window.innerWidth - mw - 10);
+    if (left < 10) left = Math.min(rect.left, window.innerWidth - mw - 10);
+    let top = rect.bottom + 4;
+    if (top + mh > window.innerHeight - 10) {
+      top = Math.max(10, rect.top - mh - 4);
+    }
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
+  }
+
+  function openKebabMenu(type, payload, anchorEl) {
+    const prev = document.getElementById("sidebarKebabMenu");
+    const sameKey = `${type}:${payload.id}:${payload.subId || ""}`;
+    if (prev && prev.dataset.menuKey === sameKey) {
+      prev.remove();
+      return;
+    }
+    closeKebabMenu();
+
+    const menu = document.createElement("div");
+    menu.id = "sidebarKebabMenu";
+    menu.className = "kebab-menu";
+    menu.dataset.menuKey = sameKey;
+    menu.setAttribute("role", "menu");
+
+    if (type === "subject") {
+      const sub = window.ITI_SYLLABUS.subjects.find((s) => s.id === payload.id);
+      if (!sub) return;
+      const hasAnySubs = sub.chapters.some((c) => getChapterSubSections(c.id).length > 0);
+      menu.innerHTML = `
+        <button class="kebab-menu-item" data-act="sub-quiz">${IC.zap} Quick Test (Quiz Builder)</button>
+        <button class="kebab-menu-item" data-act="sub-select">${IC.checkSquare} Select Chapters</button>
+        ${!state.fastTrackMode && hasAnySubs ? `
+          <div class="kebab-menu-sep"></div>
+          <button class="kebab-menu-item" data-act="sub-expand-all">${IC.chevronDown} सभी Topics खोलें</button>
+          <button class="kebab-menu-item" data-act="sub-collapse-all">${IC.chevronRight} सभी Topics समेटें</button>
+        ` : ""}
+      `;
+      menu.querySelector('[data-act="sub-quiz"]').addEventListener("click", () => {
+        redirectToQuizBuilder({ subjects: [sub.id], chapters: [], topic: "ALL" });
+      });
+      menu.querySelector('[data-act="sub-select"]').addEventListener("click", () => {
+        closeKebabMenu();
+        state.selectMode = true;
+        state.collapsedSubjects[sub.id] = false;
+        renderSubjectTree();
+      });
+      menu.querySelector('[data-act="sub-expand-all"]')?.addEventListener("click", () => {
+        closeKebabMenu();
+        state.collapsedSubjects[sub.id] = false;
+        sub.chapters.forEach((c) => {
+          if (getChapterSubSections(c.id).length) state.expandedChapters[c.id] = true;
+        });
+        renderSubjectTree();
+      });
+      menu.querySelector('[data-act="sub-collapse-all"]')?.addEventListener("click", () => {
+        closeKebabMenu();
+        sub.chapters.forEach((c) => { state.expandedChapters[c.id] = false; });
+        renderSubjectTree();
+      });
+    } else if (type === "chapter") {
+      const chId = payload.id;
+      const subId = payload.subId;
+      const hasSubs = getChapterSubSections(chId).length > 0;
+      const curSt = state.progress.chapters[chId] || "not_started";
+      const statusShort = {
+        not_started: "बाकी",
+        learning: "पढ़ रहे",
+        needs_revision: "Revision",
+        practised: "Practised",
+        mastered: "Mastered"
+      };
+      menu.innerHTML = `
+        ${!state.fastTrackMode && hasSubs ? `<button class="kebab-menu-item" data-act="ch-summary">${IC.book} Summary खोलें</button>` : ""}
+        <button class="kebab-menu-item" data-act="ch-quiz">${IC.zap} Quick Test (Quiz Builder)</button>
+        <button class="kebab-menu-item" data-act="ch-select">${IC.checkSquare} Select</button>
+        <button class="kebab-menu-item" data-act="ch-share">${IC.share} Share Summary</button>
+        <div class="kebab-menu-sep"></div>
+        <div class="kebab-status-label">Mark for Status</div>
+        <div class="kebab-status-chips">
+          ${Object.entries(statusShort)
+            .map(([k, lbl]) => `<button class="kebab-status-chip ${k === curSt ? "active" : ""}" data-ch-st="${k}">${lbl}</button>`)
+            .join("")}
+        </div>
+      `;
+      menu.querySelector('[data-act="ch-summary"]')?.addEventListener("click", () => {
+        closeKebabMenu();
+        openChapter(chId, null);
+        closeMobileSidebar();
+      });
+      menu.querySelector('[data-act="ch-quiz"]').addEventListener("click", () => {
+        redirectToQuizBuilder({ subjects: [subId], chapters: [chId], topic: "ALL" });
+      });
+      menu.querySelector('[data-act="ch-select"]').addEventListener("click", () => {
+        closeKebabMenu();
+        state.selectMode = true;
+        state.selectedChapters[chId] = true;
+        renderSubjectTree();
+      });
+      menu.querySelector('[data-act="ch-share"]').addEventListener("click", () => {
+        closeKebabMenu();
+        const { title, text, shareUrl } = buildChapterShareText(chId, null);
+        shareNotesText(title, text, shareUrl);
+      });
+      menu.querySelectorAll("[data-ch-st]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextSt = btn.getAttribute("data-ch-st");
+          state.progress.chapters[chId] = nextSt;
+          state.progress.hasStarted = true;
+          saveProgress();
+          closeKebabMenu();
+          renderSubjectTree();
+          if (state.view === "notes" && state.currentChapterId === chId) {
+            renderChapter(document.getElementById("mainContent"), chId, state.currentSubSectionId);
+          }
+          showToast(`स्थिति अपडेट: ${STATUS_LABELS[nextSt] || nextSt}`);
+        });
+      });
+    } else if (type === "topic") {
+      const chId = payload.id;
+      const subId = payload.subId;
+      const subjectCode = payload.subjectCode;
+      const curState = getSubSectionState(chId, subId);
+      menu.innerHTML = `
+        <button class="kebab-menu-item" data-act="tp-done">${IC.check} ${curState === "done" ? "Unread करें" : "पढ़ा गया (Mark Done)"}</button>
+        <button class="kebab-menu-item" data-act="tp-rev">${IC.star} ${curState === "revision" ? "Revision हटाएँ" : "Mark for Revision"}</button>
+        <button class="kebab-menu-item" data-act="tp-quiz">${IC.zap} Quick Test (Quiz Builder)</button>
+        <button class="kebab-menu-item" data-act="tp-share">${IC.share} Share Topic</button>
+      `;
+      menu.querySelector('[data-act="tp-done"]').addEventListener("click", () => {
+        setSubSectionState(chId, subId, curState === "done" ? "none" : "done");
+        closeKebabMenu();
+        renderSubjectTree();
+        if (state.view === "notes" && state.currentChapterId === chId) {
+          renderChapter(document.getElementById("mainContent"), chId, state.currentSubSectionId);
+        }
+      });
+      menu.querySelector('[data-act="tp-rev"]').addEventListener("click", () => {
+        setSubSectionState(chId, subId, curState === "revision" ? "none" : "revision");
+        closeKebabMenu();
+        renderSubjectTree();
+        if (state.view === "notes" && state.currentChapterId === chId) {
+          renderChapter(document.getElementById("mainContent"), chId, state.currentSubSectionId);
+        }
+      });
+      menu.querySelector('[data-act="tp-quiz"]').addEventListener("click", () => {
+        redirectToQuizBuilder({ subjects: [subjectCode], chapters: [chId], topic: "ALL" });
+      });
+      menu.querySelector('[data-act="tp-share"]').addEventListener("click", () => {
+        closeKebabMenu();
+        const { title, text, shareUrl } = buildChapterShareText(chId, subId);
+        shareNotesText(title, text, shareUrl);
+      });
+    }
+
+    positionKebabMenu(menu, anchorEl);
+  }
+
   // Sidebar & Navigation
   function renderSubjectTree() {
     const tree = document.getElementById("subjectTree");
     if (!tree) return;
     const nextRec = state.progress.hasStarted ? getNextTopicRecommendation() : null;
+    const expandedMap = state.expandedChapters || {};
+    const collapsedSubs = state.collapsedSubjects || {};
 
-    tree.innerHTML = window.ITI_SYLLABUS.subjects
+    const subjectsHtml = window.ITI_SYLLABUS.subjects
       .map((sub) => {
         const chaptersHtml = sub.chapters
           .map((ch) => {
             const st = state.progress.chapters[ch.id] || "not_started";
             const dot = `<span class="status-dot ${st}" title="${STATUS_LABELS[st] || st}"></span>`;
-            const activeCls = state.view === "notes" && state.currentChapterId === ch.id ? "active" : "";
-            const nextTag = nextRec && nextRec.id === ch.id ? `<span class="badge badge-amber">NEXT</span>` : "";
+            const subs = getChapterSubSections(ch.id);
+            const hasSubs = subs.length > 0;
+            const showSubs = !state.fastTrackMode && hasSubs;
+            const isExpanded = Boolean(expandedMap[ch.id]);
+            const isChActive = state.view === "notes" && state.currentChapterId === ch.id;
+            const isSummaryActive = isChActive && !state.currentSubSectionId;
+            const nextTag = nextRec && nextRec.id === ch.id && !nextRec.subSectionId ? `<span class="badge badge-amber">NEXT</span>` : "";
             const nbTag = ch.notebookSynced ? `<span title="हस्तलिखित नोट्स उपलब्ध" style="color:var(--text-muted);display:inline-flex;vertical-align:middle;">${IC.noteDoc}</span>` : "";
+
+            if (state.selectMode) {
+              const checked = Boolean(state.selectedChapters[ch.id]);
+              return `
+                <div class="chapter-item-wrap">
+                  <div class="chapter-row ${checked ? "active" : ""}">
+                    <input type="checkbox" class="sidebar-select-chk" data-select-ch="${ch.id}" ${checked ? "checked" : ""} aria-label="Select ${ch.title}" />
+                    <button type="button" class="chapter-main-btn" data-toggle-select-row="${ch.id}">
+                      <span style="display:flex;align-items:center;gap:5px;min-width:0;">${dot}<span class="chapter-title-text">${ch.title}</span></span>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }
+
+            const subListHtml =
+              showSubs && isExpanded
+                ? `<div class="subsection-list">
+                    ${subs
+                      .map((sec) => {
+                        const subSt = getSubSectionState(ch.id, sec.id);
+                        const markIcon =
+                          subSt === "done"
+                            ? `<span class="sub-state-icon done" title="पढ़ा गया">✓</span>`
+                            : subSt === "revision"
+                            ? `<span class="sub-state-icon revision" title="Revision के लिए चिह्नित">★</span>`
+                            : `<span class="sub-state-icon none">•</span>`;
+                        const subActive = isChActive && state.currentSubSectionId === sec.id ? "active" : "";
+                        const subNextTag =
+                          nextRec && nextRec.id === ch.id && nextRec.subSectionId === sec.id
+                            ? `<span class="badge badge-amber">NEXT</span>`
+                            : "";
+                        return `
+                          <div class="subsection-row ${subActive}">
+                            <button type="button" class="subsection-main-btn" data-open-sub="${ch.id}::${sec.id}">
+                              ${markIcon}
+                              <span class="chapter-title-text" style="flex:1;">${sec.title}</span>
+                              ${subNextTag}
+                            </button>
+                            <button type="button" class="kebab-btn" data-kebab-topic="${ch.id}::${sec.id}::${sub.id}" aria-label="Topic Options" title="Topic विकल्प">
+                              ${IC.moreVertical}
+                            </button>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>`
+                : "";
+
             return `
-              <button class="chapter-link ${activeCls}" data-chapter="${ch.id}">
-                <span style="display:flex;align-items:center;gap:4px;">${dot}<span>${ch.title}</span> ${nbTag}</span>
-                ${nextTag}
-              </button>
+              <div class="chapter-item-wrap">
+                <div class="chapter-row ${isChActive && (!showSubs || isSummaryActive) ? "active" : ""}">
+                  ${
+                    showSubs
+                      ? `<button type="button" class="expand-btn" data-expand-ch="${ch.id}" aria-label="Toggle Topics" aria-expanded="${isExpanded}">
+                          ${isExpanded ? IC.chevronDown : IC.chevronRight}
+                        </button>`
+                      : ""
+                  }
+                  <button type="button" class="chapter-main-btn" data-chapter-row="${ch.id}">
+                    <span style="display:flex;align-items:center;gap:5px;min-width:0;">${dot}<span class="chapter-title-text">${ch.title}</span> ${nbTag}</span>
+                    ${nextTag}
+                  </button>
+                  <button type="button" class="kebab-btn" data-kebab-chapter="${ch.id}::${sub.id}" aria-label="Chapter Options" title="अध्याय विकल्प">
+                    ${IC.moreVertical}
+                  </button>
+                </div>
+                ${subListHtml}
+              </div>
             `;
           })
           .join("");
 
         return `
           <div class="subject-group">
-            <button class="subject-header" data-toggle-subject="${sub.id}">
-              <span>${sub.title}</span>
-              <span class="badge ${sub.badgeClass}">${sub.badge}</span>
-            </button>
-            <div class="subject-chapters" id="sub-list-${sub.id}">
+            <div class="subject-row">
+              <button type="button" class="subject-header" data-toggle-subject="${sub.id}">
+                <span>${sub.title}</span>
+                <span class="badge ${sub.badgeClass}">${sub.badge}</span>
+              </button>
+              <button type="button" class="kebab-btn" data-kebab-subject="${sub.id}" aria-label="Subject Options" title="विषय विकल्प">
+                ${IC.moreVertical}
+              </button>
+            </div>
+            <div class="subject-chapters ${collapsedSubs[sub.id] ? "hidden" : ""}" id="sub-list-${sub.id}">
               ${chaptersHtml}
             </div>
           </div>
@@ -400,18 +883,135 @@
       })
       .join("");
 
-    tree.querySelectorAll("[data-chapter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openChapter(btn.getAttribute("data-chapter"));
-        closeMobileSidebar();
+    const selectedIds = Object.keys(state.selectedChapters).filter((k) => state.selectedChapters[k]);
+    const selectBarHtml = state.selectMode
+      ? `
+      <div class="sidebar-select-bar">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;">
+          <strong>${selectedIds.length} अध्याय चयनित</strong>
+          <button type="button" class="btn btn-sm" id="selectAllChBtn" style="min-height:28px;padding:3px 8px;font-size:0.74rem;">All / Clear</button>
+        </div>
+        <div class="sidebar-select-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="selQuickTestBtn" ${selectedIds.length ? "" : "disabled"}>${IC.zap} Quick Test</button>
+          <select id="selBulkStatus" class="status-select" style="min-height:36px;padding:4px 8px;font-size:0.78rem;flex:1;" ${selectedIds.length ? "" : "disabled"}>
+            <option value="">Mark Status...</option>
+            ${Object.entries(STATUS_LABELS).map(([k, lbl]) => `<option value="${k}">${lbl}</option>`).join("")}
+          </select>
+          <button type="button" class="btn btn-sm" id="selCancelBtn">रद्द</button>
+        </div>
+      </div>
+    `
+      : "";
+
+    tree.innerHTML = subjectsHtml + selectBarHtml;
+
+    if (state.selectMode) {
+      tree.querySelectorAll("[data-select-ch]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const cid = cb.getAttribute("data-select-ch");
+          state.selectedChapters[cid] = cb.checked;
+          renderSubjectTree();
+        });
       });
-    });
+      tree.querySelectorAll("[data-toggle-select-row]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = btn.getAttribute("data-toggle-select-row");
+          state.selectedChapters[cid] = !state.selectedChapters[cid];
+          renderSubjectTree();
+        });
+      });
+      document.getElementById("selectAllChBtn")?.addEventListener("click", () => {
+        const all = getAllChaptersFlat();
+        const allChecked = all.every((c) => state.selectedChapters[c.id]);
+        all.forEach((c) => { state.selectedChapters[c.id] = !allChecked; });
+        renderSubjectTree();
+      });
+      document.getElementById("selQuickTestBtn")?.addEventListener("click", () => {
+        if (!selectedIds.length) return;
+        const subSet = new Set();
+        getAllChaptersFlat().forEach((c) => {
+          if (selectedIds.includes(c.id)) subSet.add(c.subjectId);
+        });
+        redirectToQuizBuilder({ subjects: Array.from(subSet), chapters: selectedIds, topic: "ALL" });
+      });
+      document.getElementById("selBulkStatus")?.addEventListener("change", (e) => {
+        const st = e.target.value;
+        if (!st || !selectedIds.length) return;
+        selectedIds.forEach((cid) => { state.progress.chapters[cid] = st; });
+        state.progress.hasStarted = true;
+        saveProgress();
+        state.selectMode = false;
+        state.selectedChapters = {};
+        renderSubjectTree();
+        showToast(`${selectedIds.length} अध्यायों की स्थिति अपडेट की गई!`);
+      });
+      document.getElementById("selCancelBtn")?.addEventListener("click", () => {
+        state.selectMode = false;
+        state.selectedChapters = {};
+        renderSubjectTree();
+      });
+    } else {
+      tree.querySelectorAll("[data-expand-ch]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const chId = btn.getAttribute("data-expand-ch");
+          state.expandedChapters[chId] = !state.expandedChapters[chId];
+          renderSubjectTree();
+        });
+      });
+
+      tree.querySelectorAll("[data-chapter-row]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chId = btn.getAttribute("data-chapter-row");
+          const subs = getChapterSubSections(chId);
+          if (!state.fastTrackMode && subs.length) {
+            state.expandedChapters[chId] = !state.expandedChapters[chId];
+            renderSubjectTree();
+          } else {
+            openChapter(chId, null);
+            closeMobileSidebar();
+          }
+        });
+      });
+
+      tree.querySelectorAll("[data-open-sub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [chId, subId] = btn.getAttribute("data-open-sub").split("::");
+          openChapter(chId, subId);
+          closeMobileSidebar();
+        });
+      });
+
+      tree.querySelectorAll("[data-kebab-subject]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openKebabMenu("subject", { id: btn.getAttribute("data-kebab-subject") }, btn);
+        });
+      });
+
+      tree.querySelectorAll("[data-kebab-chapter]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const [id, subId] = btn.getAttribute("data-kebab-chapter").split("::");
+          openKebabMenu("chapter", { id, subId }, btn);
+        });
+      });
+
+      tree.querySelectorAll("[data-kebab-topic]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const [id, subId, subjectCode] = btn.getAttribute("data-kebab-topic").split("::");
+          openKebabMenu("topic", { id, subId, subjectCode }, btn);
+        });
+      });
+    }
 
     tree.querySelectorAll("[data-toggle-subject]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-toggle-subject");
+        state.collapsedSubjects[id] = !state.collapsedSubjects[id];
         const box = document.getElementById(`sub-list-${id}`);
-        if (box) box.classList.toggle("hidden");
+        if (box) box.classList.toggle("hidden", Boolean(state.collapsedSubjects[id]));
       });
     });
   }
@@ -460,7 +1060,7 @@
         return;
       }
       if (snap.view === "notes" && snap.chapterId) {
-        openChapter(snap.chapterId);
+        openChapter(snap.chapterId, snap.subSectionId || null);
         return;
       }
       switchView(snap.view || "dashboard");
@@ -470,21 +1070,25 @@
   }
 
   function switchView(viewName) {
+    closeKebabMenu();
     if (viewName === "notes-current") {
-      openChapter(state.progress.lastChapterId || state.currentChapterId || "tt_1_safety");
+      const chId = state.progress.lastChapterId || state.currentChapterId || "tt_1_safety";
+      const subId = state.fastTrackMode ? null : state.progress.lastSubSectionId || null;
+      openChapter(chId, subId);
       return;
     }
     if (viewName === "settings" && state.view !== "settings") {
       lastNonSettingsSnapshot = {
         view: state.view || "dashboard",
         chapterId: state.view === "notes" ? state.currentChapterId : null,
+        subSectionId: state.view === "notes" ? state.currentSubSectionId : null,
         quizActive: Boolean(state.view === "quiz" && state.quiz && !state.quiz.submitted)
       };
     } else if (viewName !== "settings") {
-      lastNonSettingsSnapshot = { view: viewName, chapterId: null, quizActive: false };
+      lastNonSettingsSnapshot = { view: viewName, chapterId: null, subSectionId: null, quizActive: false };
     }
     state.view = viewName;
-    pushNavHistory({ view: viewName, chapterId: null, quizActive: false, overlay: null });
+    pushNavHistory({ view: viewName, chapterId: null, subSectionId: null, quizActive: false, overlay: null });
     setActiveNavTabs();
     renderSubjectTree();
 
@@ -501,20 +1105,32 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function openChapter(chapterId) {
-    lastNonSettingsSnapshot = { view: "notes", chapterId, quizActive: false };
+  function openChapter(chapterId, subSectionId) {
+    closeKebabMenu();
+    const subs = getChapterSubSections(chapterId);
+    let resolvedSubId = !state.fastTrackMode && subSectionId && subs.some((s) => s.id === subSectionId)
+      ? subSectionId
+      : null;
+
+    if (!state.fastTrackMode && resolvedSubId) {
+      state.expandedChapters[chapterId] = true;
+    }
+
+    lastNonSettingsSnapshot = { view: "notes", chapterId, subSectionId: resolvedSubId, quizActive: false };
     state.view = "notes";
     state.currentChapterId = chapterId;
-    pushNavHistory({ view: "notes", chapterId, quizActive: false, overlay: null });
+    state.currentSubSectionId = resolvedSubId;
+    pushNavHistory({ view: "notes", chapterId, subSectionId: resolvedSubId, quizActive: false, overlay: null });
     state.progress.hasStarted = true;
     state.progress.lastChapterId = chapterId;
+    state.progress.lastSubSectionId = resolvedSubId;
     if ((state.progress.chapters[chapterId] || "not_started") === "not_started") {
       state.progress.chapters[chapterId] = "learning";
     }
     saveProgress();
     setActiveNavTabs();
     renderSubjectTree();
-    renderChapter(document.getElementById("mainContent"), chapterId);
+    renderChapter(document.getElementById("mainContent"), chapterId, resolvedSubId);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -535,12 +1151,12 @@
       : null;
 
     const primaryCtaHtml = !state.progress.hasStarted
-      ? `<button class="btn btn-primary" data-open-ch="${all[0].id}">${IC.play} Get Started — शुरू करें (${all[0].title})</button>`
-      : `<button class="btn btn-primary" data-open-ch="${nextTopic.id}">${IC.zap} Next Topic Ready — ${nextTopic.title}</button>`;
+      ? `<button class="btn btn-primary" data-open-ch="${all[0].id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.play} Get Started — शुरू करें (${nextTopic.subTitle || all[0].title})</button>`
+      : `<button class="btn btn-primary" data-open-ch="${nextTopic.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.zap} Next Topic Ready — ${nextTopic.subTitle || nextTopic.title}</button>`;
 
     const resumeCtaHtml =
-      state.progress.hasStarted && lastCh && lastCh.id !== nextTopic.id
-        ? `<button class="btn" data-open-ch="${lastCh.id}">${IC.book} जारी रखें: ${lastCh.title}</button>`
+      state.progress.hasStarted && lastCh && (lastCh.id !== nextTopic.id || (state.progress.lastSubSectionId || null) !== (nextTopic.subSectionId || null))
+        ? `<button class="btn" data-open-ch="${lastCh.id}" data-open-sub="${state.fastTrackMode ? "" : (state.progress.lastSubSectionId || "")}">${IC.book} जारी रखें: ${lastCh.title}</button>`
         : "";
 
     const weightageHtml = pat.breakdown
@@ -677,8 +1293,7 @@
           </div>
           <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
             <button class="btn btn-sm btn-primary" id="copySummaryBtn">${IC.copy} Progress Summary कॉपी</button>
-            <button class="btn btn-sm" id="exportJsonBtn">${IC.download} Backup JSON</button>
-            <button class="btn btn-sm" id="resetProgBtn">${IC.refresh} Reset Progress</button>
+            <button class="btn btn-sm" id="dashBackupSettingsBtn">${IC.settings} Backup / Restore &amp; Settings</button>
           </div>
           <div id="summaryStatusMsg" style="font-size:0.8rem;color:var(--success);margin-top:6px;"></div>
         </div>
@@ -692,7 +1307,7 @@
     `;
 
     container.querySelectorAll("[data-open-ch]").forEach((b) => {
-      b.addEventListener("click", () => openChapter(b.getAttribute("data-open-ch")));
+      b.addEventListener("click", () => openChapter(b.getAttribute("data-open-ch"), b.getAttribute("data-open-sub") || null));
     });
     document.getElementById("dashQBankBtn").addEventListener("click", () => switchView("qbank"));
     document.getElementById("dashPyqBankBtn").addEventListener("click", () => switchView("pyqbank"));
@@ -728,16 +1343,7 @@
     document.getElementById("dashFlashBtn").addEventListener("click", () => switchView("flashcards"));
     document.getElementById("dashCheatBtn").addEventListener("click", () => switchView("cheatsheet"));
     document.getElementById("copySummaryBtn").addEventListener("click", copyProgressSummary);
-    document.getElementById("exportJsonBtn").addEventListener("click", exportProgressJson);
-    document.getElementById("resetProgBtn").addEventListener("click", () => {
-      if (!window.confirm("क्या आप वाकई अपनी पूरी प्रगति (अध्याय स्टेटस, क्विज़ इतिहास और सिलेबस चेकलिस्ट) रीसेट करना चाहते हैं?")) {
-        return;
-      }
-      state.progress = getDefaultProgress();
-      saveProgress();
-      renderSubjectTree();
-      renderDashboard(container);
-    });
+    document.getElementById("dashBackupSettingsBtn")?.addEventListener("click", () => switchView("settings"));
   }
 
   // ==================== QUESTION BANK VIEWS (SHARED RENDERER) ====================
@@ -1019,28 +1625,40 @@
     ed_2_projections: { sub: "ED", topics: ["Projections", "Isometric", "Polygons", "Material Symbols", "Engineering Drawing"] }
   };
 
-  function getChapterQuizQuestions(chapterId) {
-    const bank = getQuestionBank();
+  function matchesChapterFilter(q, chapterId) {
+    const cfg = CHAPTER_QUIZ_MAP[chapterId];
+    if (!cfg) return true;
+    if (q.subject !== cfg.sub) return false;
+    const inTopic = cfg.topics.includes(q.topic);
+    if (!cfg.kw) return inTopic;
+    const text = `${q.q} ${q.options.join(" ")} ${q.exp || ""}`;
+    if (inTopic && cfg.topics.length === 1) return true;
+    return inTopic || cfg.kw.test(text);
+  }
+
+  function getChapterQuizQuestions(chapterId, customBank) {
+    const bank = customBank || getQuestionBank();
     const cfg = CHAPTER_QUIZ_MAP[chapterId];
     if (!cfg) return bank;
     const subPool = bank.filter((q) => q.subject === cfg.sub);
-    const matched = subPool.filter((q) => {
-      const inTopic = cfg.topics.includes(q.topic);
-      if (!cfg.kw) return inTopic;
-      const text = `${q.q} ${q.options.join(" ")} ${q.exp}`;
-      if (inTopic && cfg.topics.length === 1) return true;
-      return cfg.kw.test(text);
-    });
+    const matched = subPool.filter((q) => matchesChapterFilter(q, chapterId));
     return matched.length ? matched : subPool;
   }
 
   // ==================== NOTES READER VIEW ====================
-  function renderChapter(container, chapterId) {
+  function renderChapter(container, chapterId, subSectionId) {
     const note = window.ITI_NOTES[chapterId];
     if (!note) {
       container.innerHTML = `<div class="card"><h2>अध्याय नहीं मिला</h2></div>`;
       return;
     }
+
+    const subs = getChapterSubSections(chapterId);
+    const activeSub = !state.fastTrackMode && subSectionId ? subs.find((s) => s.id === subSectionId) : null;
+    const isSubView = Boolean(activeSub);
+    const subIdx = isSubView ? subs.findIndex((s) => s.id === activeSub.id) : -1;
+    const isLastSub = isSubView && subIdx === subs.length - 1;
+    const showChapterQuizCard = !isSubView || isLastSub;
 
     const all = getAllChaptersFlat();
     const idx = all.findIndex((c) => c.id === chapterId);
@@ -1055,7 +1673,8 @@
       .map(([k, v]) => `<option value="${k}" ${k === curStatus ? "selected" : ""}>${v}</option>`)
       .join("");
 
-    const sectionsHtml = note.sections
+    const activeSections = isSubView ? activeSub.sections || [] : note.sections || [];
+    const sectionsHtml = activeSections
       .map(
         (sec) => `
       <div class="section-block card">
@@ -1071,52 +1690,179 @@
         ? `<button class="btn btn-sm" id="viewPhotosBtn">${IC.camera} हस्तलिखित रेफरेंस पेज देखें (${note.photos.length})</button>`
         : "";
 
+    const modeBadge = isSubView
+      ? `<span class="badge badge-purple">Detailed Topic</span>`
+      : subs.length
+      ? `<span class="badge badge-amber">${state.fastTrackMode ? "Exam Mode Summary" : "Chapter Summary"}</span>`
+      : "";
+
+    const subToolbarHtml = isSubView
+      ? (() => {
+          const curSubSt = getSubSectionState(chapterId, activeSub.id);
+          return `
+            <div class="subsection-toolbar">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="backToSummaryBtn">${ICON_PREV} Chapter Summary देखें</button>
+                <button type="button" class="btn btn-sm ${curSubSt === "done" ? "btn-success" : ""}" id="toggleSubDoneBtn">
+                  ${IC.check} ${curSubSt === "done" ? "पढ़ा गया (Done)" : "Mark Read"}
+                </button>
+                <button type="button" class="btn btn-sm ${curSubSt === "revision" ? "btn-accent" : ""}" id="toggleSubRevBtn">
+                  ${IC.star} ${curSubSt === "revision" ? "Revision Marked" : "Needs Revision"}
+                </button>
+              </div>
+              <button type="button" class="btn btn-sm" id="shareCurrentNoteBtn">${IC.share} Share</button>
+            </div>
+          `;
+        })()
+      : !state.fastTrackMode && subs.length
+      ? `
+        <div class="subsection-toolbar">
+          <span style="font-size:0.84rem;color:var(--text-muted);">यह संक्षिप्त <strong>Summary</strong> है — विस्तार से समझने के लिए नीचे किसी भी टॉपिक को खोलें।</span>
+          <button type="button" class="btn btn-sm" id="shareCurrentNoteBtn">${IC.share} Share Summary</button>
+        </div>
+      `
+      : "";
+
+    const subCardsHtml =
+      !isSubView && !state.fastTrackMode && subs.length
+        ? `
+      <div class="card subsection-cards-section">
+        <h2 style="margin-top:0;font-size:1.1rem;color:var(--primary);">📚 विस्तृत अध्ययन — Topics (Subsections)</h2>
+        <p style="margin:0 0 8px;font-size:0.86rem;color:var(--text-muted);">प्रत्येक भाग को गहराई से, उदाहरणों और प्रैक्टिकल टिप्स के साथ पढ़ने के लिए चुनें:</p>
+        <div class="subsection-cards-grid">
+          ${subs
+            .map((sec) => {
+              const st = getSubSectionState(chapterId, sec.id);
+              const isNextSub = nextRec && nextRec.id === chapterId && nextRec.subSectionId === sec.id;
+              const badge =
+                st === "done"
+                  ? `<span class="badge badge-green">✓ पढ़ा गया</span>`
+                  : isNextSub
+                  ? `<span class="badge badge-amber">NEXT</span>`
+                  : st === "revision"
+                  ? `<span class="badge badge-amber">★ Revision</span>`
+                  : `<span class="badge badge-blue">विस्तार पढ़ें →</span>`;
+              return `
+                <button type="button" class="subsection-card-btn" data-jump-sub="${sec.id}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                    <strong style="font-size:0.9rem;">${sec.title}</strong>
+                    ${badge}
+                  </div>
+                  ${sec.summary ? `<span style="font-size:0.8rem;color:var(--text-muted);">${sec.summary}</span>` : ""}
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `
+        : "";
+
+    let footerNavHtml = "";
+    if (isSubView) {
+      const prevSub = subIdx > 0 ? subs[subIdx - 1] : null;
+      const nextSub = subIdx >= 0 && subIdx < subs.length - 1 ? subs[subIdx + 1] : null;
+      footerNavHtml = `
+        <div class="chapter-footer-nav">
+          ${
+            prevSub
+              ? `<button class="btn" id="prevSubBtn">${ICON_PREV} पिछला टॉपिक: ${prevSub.title}</button>`
+              : `<button class="btn" id="prevSubSummaryBtn">${ICON_PREV} Summary</button>`
+          }
+          ${
+            nextSub
+              ? `<button class="btn btn-primary" id="nextSubBtn" style="margin-left:auto;">अगला टॉपिक: ${nextSub.title} ${ICON_NEXT}</button>`
+              : nextCh
+              ? `<button class="btn btn-primary" id="nextChBtn" style="margin-left:auto;">अगला अध्याय: ${nextCh.title} ${ICON_NEXT}</button>`
+              : ""
+          }
+        </div>
+      `;
+    } else {
+      footerNavHtml = `
+        <div class="chapter-footer-nav">
+          ${prevCh ? `<button class="btn" id="prevChBtn">${ICON_PREV} पिछला: ${prevCh.title}</button>` : ""}
+          ${nextCh ? `<button class="btn btn-primary" id="nextChBtn" style="${!prevCh ? "margin-left:auto;" : ""}">अगला: ${nextCh.title} ${ICON_NEXT}</button>` : ""}
+        </div>
+      `;
+    }
+
     container.innerHTML = `
       <div class="card">
         <div class="chapter-header">
           <div>
             <div class="chapter-meta">
               <span class="badge badge-blue">${note.subject}</span>
+              ${modeBadge}
               ${note.notebookSynced ? `<span class="badge badge-green">Handwritten Notes Available</span>` : ""}
-              ${nextRec && nextRec.id === chapterId && state.progress.hasStarted ? `<span class="badge badge-amber">Next Topic Ready</span>` : ""}
+              ${
+                nextRec &&
+                nextRec.id === chapterId &&
+                state.progress.hasStarted &&
+                ((!isSubView && !nextRec.subSectionId) || (isSubView && nextRec.subSectionId === activeSub.id))
+                  ? `<span class="badge badge-amber">Next Topic Ready</span>`
+                  : ""
+              }
             </div>
-            <h1 class="chapter-title">${note.title}</h1>
+            <h1 class="chapter-title">${isSubView ? activeSub.title : note.title}</h1>
+            ${isSubView ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;">अध्याय: ${note.title}</div>` : ""}
           </div>
-          <div class="chapter-header-actions">
-            <select id="chapterStatusSelect" class="status-select" aria-label="Chapter Status">
-              ${statusOptions}
-            </select>
-            ${photoBtn}
-          </div>
+          ${
+            !isSubView || photoBtn
+              ? `<div class="chapter-header-actions">
+                  ${
+                    !isSubView
+                      ? `<select id="chapterStatusSelect" class="status-select" aria-label="Chapter Status">
+                          ${statusOptions}
+                        </select>`
+                      : ""
+                  }
+                  ${photoBtn}
+                </div>`
+              : ""
+          }
         </div>
-        <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">${note.summary}</p>
+        <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">${isSubView && activeSub.summary ? activeSub.summary : note.summary}</p>
+        ${subToolbarHtml}
       </div>
 
+      ${subCardsHtml}
       ${sectionsHtml}
 
+      ${
+        showChapterQuizCard
+          ? `
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <strong>अभ्यास करके पक्का करें:</strong> केवल इस अध्याय (${chapterQs.length} प्रश्न) या पूरे विषय के CBT प्रश्न हल करें।
+          <strong>पूरा अध्याय अभ्यास (Complete Chapter Test):</strong> पूरे अध्याय (${chapterQs.length} प्रश्न) या पूरे विषय के CBT प्रश्न हल करें।
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn btn-primary btn-sm" id="chapterQuizBtn">${IC.quiz} इस अध्याय का क्विज़ (${chapterQs.length} प्रश्न)</button>
+          <button class="btn btn-sm" id="chapterBuilderBtn">${IC.sliders} Custom Test में खोलें</button>
           <button class="btn btn-sm" id="subjectQuizBtn">पूरा ${subCode} क्विज़</button>
           <button class="btn btn-sm" onclick="window.print()">${IC.print} Print Notes</button>
+          ${
+            isLastSub
+              ? `<select id="chapterStatusFooterSelect" class="status-select" aria-label="Chapter Status" title="पूरे अध्याय का स्टेटस">${statusOptions}</select>`
+              : ""
+          }
         </div>
       </div>
+      `
+          : ""
+      }
 
-      <div class="chapter-footer-nav">
-        ${prevCh ? `<button class="btn" id="prevChBtn">${ICON_PREV} पिछला: ${prevCh.title}</button>` : ""}
-        ${nextCh ? `<button class="btn btn-primary" id="nextChBtn" style="${!prevCh ? "margin-left:auto;" : ""}">अगला: ${nextCh.title} ${ICON_NEXT}</button>` : ""}
-      </div>
+      ${footerNavHtml}
     `;
 
-    document.getElementById("chapterStatusSelect").addEventListener("change", (e) => {
+    function handleChapterStatusChange(e) {
       state.progress.chapters[chapterId] = e.target.value;
       state.progress.hasStarted = true;
       saveProgress();
       renderSubjectTree();
-    });
+    }
+    document.getElementById("chapterStatusSelect")?.addEventListener("change", handleChapterStatusChange);
+    document.getElementById("chapterStatusFooterSelect")?.addEventListener("change", handleChapterStatusChange);
 
     if (photoBtn) {
       document.getElementById("viewPhotosBtn").addEventListener("click", () => {
@@ -1124,7 +1870,29 @@
       });
     }
 
-    document.getElementById("chapterQuizBtn").addEventListener("click", () => {
+    document.getElementById("backToSummaryBtn")?.addEventListener("click", () => openChapter(chapterId, null));
+    document.getElementById("toggleSubDoneBtn")?.addEventListener("click", () => {
+      const cur = getSubSectionState(chapterId, activeSub.id);
+      setSubSectionState(chapterId, activeSub.id, cur === "done" ? "none" : "done");
+      renderSubjectTree();
+      renderChapter(container, chapterId, activeSub.id);
+    });
+    document.getElementById("toggleSubRevBtn")?.addEventListener("click", () => {
+      const cur = getSubSectionState(chapterId, activeSub.id);
+      setSubSectionState(chapterId, activeSub.id, cur === "revision" ? "none" : "revision");
+      renderSubjectTree();
+      renderChapter(container, chapterId, activeSub.id);
+    });
+    document.getElementById("shareCurrentNoteBtn")?.addEventListener("click", () => {
+      const { title, text, shareUrl } = buildChapterShareText(chapterId, isSubView ? activeSub.id : null);
+      shareNotesText(title, text, shareUrl);
+    });
+
+    container.querySelectorAll("[data-jump-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => openChapter(chapterId, btn.getAttribute("data-jump-sub")));
+    });
+
+    document.getElementById("chapterQuizBtn")?.addEventListener("click", () => {
       launchQuizWithConfig({
         questions: shuffle(chapterQs),
         label: `${note.title} — Chapter Quiz`,
@@ -1138,12 +1906,24 @@
       });
     });
 
-    document.getElementById("subjectQuizBtn").addEventListener("click", () => {
+    document.getElementById("chapterBuilderBtn")?.addEventListener("click", () => {
+      redirectToQuizBuilder({ subjects: [subCode], chapters: [chapterId], topic: "ALL" });
+    });
+
+    document.getElementById("subjectQuizBtn")?.addEventListener("click", () => {
       startPresetQuiz(subCode);
     });
 
-    if (prevCh) document.getElementById("prevChBtn").addEventListener("click", () => openChapter(prevCh.id));
-    if (nextCh) document.getElementById("nextChBtn").addEventListener("click", () => openChapter(nextCh.id));
+    if (isSubView) {
+      const prevSub = subIdx > 0 ? subs[subIdx - 1] : null;
+      const nextSub = subIdx >= 0 && subIdx < subs.length - 1 ? subs[subIdx + 1] : null;
+      if (prevSub) document.getElementById("prevSubBtn")?.addEventListener("click", () => openChapter(chapterId, prevSub.id));
+      document.getElementById("prevSubSummaryBtn")?.addEventListener("click", () => openChapter(chapterId, null));
+      if (nextSub) document.getElementById("nextSubBtn")?.addEventListener("click", () => openChapter(chapterId, nextSub.id));
+    }
+
+    if (prevCh) document.getElementById("prevChBtn")?.addEventListener("click", () => openChapter(prevCh.id, null));
+    if (nextCh) document.getElementById("nextChBtn")?.addEventListener("click", () => openChapter(nextCh.id, null));
 
     if (chapterId === "tt_4_calipers") mountVernierSimulator();
     if (chapterId === "tt_5_micrometer") mountMicrometerSimulator();
@@ -1263,6 +2043,16 @@
     pushNavHistory({ view: state.view, chapterId: state.currentChapterId, quizActive: Boolean(state.quiz), overlay: "modal" });
   }
 
+  function getBuilderFilteredPool(bank, b) {
+    const activeChapters = Array.isArray(b.chapters) ? b.chapters : [];
+    return bank.filter((q) => {
+      if (!b.subjects.includes(q.subject)) return false;
+      if (activeChapters.length > 0 && !activeChapters.some((cid) => matchesChapterFilter(q, cid))) return false;
+      if (b.topic !== "ALL" && q.topic !== b.topic) return false;
+      return true;
+    });
+  }
+
   // ==================== MANUAL QUIZ BUILDER & CBT ENGINE ====================
   function renderQuizHome(container) {
     if (state.quiz) {
@@ -1271,6 +2061,7 @@
     }
 
     const b = state.builder;
+    if (!Array.isArray(b.chapters)) b.chapters = [];
     const bank = getQuizBuilderBank(b.source);
     const officialLen = getQuestionBank().length;
     const pyqLen = getPyqBank().length;
@@ -1281,11 +2072,13 @@
       WCS: bank.filter((q) => q.subject === "WCS").length,
       ED: bank.filter((q) => q.subject === "ED").length
     };
-    const selectedPool = bank.filter((q) => {
-      if (!b.subjects.includes(q.subject)) return false;
-      if (b.topic !== "ALL" && q.topic !== b.topic) return false;
-      return true;
+    const allChapters = getAllChaptersFlat();
+    b.chapters = b.chapters.filter((cid) => {
+      const ch = allChapters.find((c) => c.id === cid);
+      return ch && b.subjects.includes(ch.subjectId);
     });
+    const selectedPool = getBuilderFilteredPool(bank, b);
+    const availChapters = allChapters.filter((c) => b.subjects.includes(c.subjectId) && !b.chapters.includes(c.id));
     const allTopics = ["ALL", ...Array.from(new Set(bank.filter((q) => b.subjects.includes(q.subject)).map((q) => q.topic)))];
     if (!allTopics.includes(b.topic)) b.topic = "ALL";
 
@@ -1375,6 +2168,34 @@
           `
             )
             .join("")}
+        </div>
+
+        <div style="margin:10px 0 4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span style="font-weight:700;font-size:0.86rem;">अध्याय फ़िल्टर (Chapter Filter — Optional):</span>
+            ${b.chapters.length ? `<button type="button" class="btn btn-sm" id="bldClearChaptersBtn" style="min-height:30px;padding:3px 10px;font-size:0.76rem;">सभी अध्याय दिखाएँ (Clear)</button>` : ""}
+          </div>
+          <div class="chip-row">
+            ${
+              b.chapters.length
+                ? b.chapters
+                    .map((cid) => {
+                      const chObj = allChapters.find((c) => c.id === cid);
+                      const lbl = chObj ? chObj.title : cid;
+                      return `<button type="button" class="check-chip" data-remove-bld-ch="${cid}" title="फ़िल्टर हटाएँ" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary);">${lbl} ✕</button>`;
+                    })
+                    .join("")
+                : `<span style="font-size:0.82rem;color:var(--text-muted);">अभी सभी चुने गए विषयों के अध्याय शामिल हैं।</span>`
+            }
+            ${
+              availChapters.length
+                ? `<select id="bldAddChapterSel" class="field-select" style="width:auto;min-width:210px;min-height:36px;padding:4px 10px;font-size:0.84rem;">
+                    <option value="">+ किसी अध्याय को फ़िल्टर में जोड़ें...</option>
+                    ${availChapters.map((c) => `<option value="${c.id}">${c.subjectId}: ${c.title}</option>`).join("")}
+                  </select>`
+                : ""
+            }
+          </div>
         </div>
 
         <div class="control-grid">
@@ -1498,6 +2319,24 @@
         renderQuizHome(container);
       });
     });
+    document.getElementById("bldClearChaptersBtn")?.addEventListener("click", () => {
+      b.chapters = [];
+      renderQuizHome(container);
+    });
+    container.querySelectorAll("[data-remove-bld-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.getAttribute("data-remove-bld-ch");
+        b.chapters = b.chapters.filter((x) => x !== cid);
+        renderQuizHome(container);
+      });
+    });
+    document.getElementById("bldAddChapterSel")?.addEventListener("change", (e) => {
+      const cid = e.target.value;
+      if (cid && !b.chapters.includes(cid)) {
+        b.chapters.push(cid);
+        renderQuizHome(container);
+      }
+    });
     document.getElementById("bldTopicSel").addEventListener("change", (e) => {
       b.topic = e.target.value;
       renderQuizHome(container);
@@ -1537,7 +2376,7 @@
   function startCustomQuizFromBuilder() {
     const b = state.builder;
     const bank = getQuizBuilderBank(b.source);
-    const pool = bank.filter((q) => b.subjects.includes(q.subject) && (b.topic === "ALL" || q.topic === b.topic));
+    const pool = getBuilderFilteredPool(bank, b);
     if (!pool.length) return;
 
     let chosen = [];
@@ -2331,24 +3170,48 @@
     URL.revokeObjectURL(a.href);
   }
 
+  function importProgressJsonText(rawText) {
+    const parsed = JSON.parse(rawText);
+    if (!parsed || typeof parsed !== "object" || typeof parsed.chapters !== "object") {
+      throw new Error("अमान्य बैकअप फ़ाइल प्रारूप");
+    }
+    const def = getDefaultProgress();
+    state.progress = {
+      hasStarted: Boolean(parsed.hasStarted),
+      lastChapterId: parsed.lastChapterId || null,
+      lastSubSectionId: parsed.lastSubSectionId || null,
+      chapters: { ...def.chapters, ...(parsed.chapters || {}) },
+      subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
+      lastScore: parsed.lastScore || null,
+      quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+      checklistChecks: parsed.checklistChecks && typeof parsed.checklistChecks === "object" ? parsed.checklistChecks : {}
+    };
+    saveProgress();
+    renderSubjectTree();
+  }
+
   function renderSettings(container) {
     const themePref = getThemePref();
     const sysTheme = getSystemTheme();
+    const prefs = loadPrefs();
     const shortcuts = loadShortcuts();
     const rem = loadReminder();
     const notifSupported = "Notification" in window;
     const notifPerm = notifSupported ? Notification.permission : "unsupported";
     const dayLabels = ["रवि (Sun)", "सोम (Mon)", "मंगल (Tue)", "बुध (Wed)", "गुरु (Thu)", "शुक्र (Fri)", "शनि (Sat)"];
+    const isStandalone = window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone);
+    const allChs = getAllChaptersFlat();
+    const doneChs = allChs.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).length;
 
     const slotRowsHtml = shortcuts
       .map(
         (curView, slotIdx) => `
       <div class="shortcut-slot-row">
-        <strong>स्लॉट ${slotIdx + 1} (${slotIdx === 0 ? "1st" : slotIdx === 1 ? "2nd" : slotIdx === 2 ? "3rd" : (slotIdx + 1) + "th"}):</strong>
+        <strong>स्लॉट ${slotIdx + 1}:</strong>
         <select class="field-select" data-shortcut-slot="${slotIdx}">
           ${SHORTCUT_CATALOG.map((opt) => {
             const usedAt = shortcuts.indexOf(opt.view);
-            const suffix = usedAt !== -1 && usedAt !== slotIdx ? ` (स्लॉट ${usedAt + 1} से Swap होगा)` : "";
+            const suffix = usedAt !== -1 && usedAt !== slotIdx ? ` (स्लॉट ${usedAt + 1} से Swap)` : "";
             return `<option value="${opt.view}" ${opt.view === curView ? "selected" : ""}>${opt.label}${suffix}</option>`;
           }).join("")}
         </select>
@@ -2363,37 +3226,119 @@
           <button class="icon-btn" id="settingsBackBtn" aria-label="वापस जाएं" title="वापस जाएं">${ICON_PREV}</button>
           <h1 class="title-with-icon" style="margin:0;font-size:1.35rem;">${IC.settings} <span>सेटिंग्स (Settings)</span></h1>
         </div>
-        <p style="margin:8px 0 0;color:var(--text-muted);font-size:0.9rem;">थीम, शॉर्टकट्स और पढ़ाई रिमाइंडर नोटिफिकेशन को अपनी पसंद से कस्टमाइज़ करें।</p>
+        <p style="margin:8px 0 0;color:var(--text-muted);font-size:0.9rem;">थीम, पढ़ने का फ़ॉन्ट, Exam Mode, डिफ़ॉल्ट क्विज़, डेटा बैकअप, शॉर्टकट्स और रिमाइंडर सेट करें।</p>
       </div>
 
-      <!-- Theme Preference -->
+      <!-- Theme & Reading Preferences -->
       <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.sun} <span>थीम मोड (Appearance / Theme)</span></h2>
-        <p style="font-size:0.86rem;color:var(--text-muted);">
-          <strong>System (Auto)</strong> चुनने पर डिवाइस के सिस्टम थीम के हिसाब से Light/Dark अपने-आप बदलता है (अभी सिस्टम: <strong>${sysTheme === "dark" ? "Dark" : "Light"}</strong>)। यदि आप Light या Dark चुनते हैं, तो सिस्टम थीम बदलने पर भी आपका चुना हुआ थीम सेव रहेगा।
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.sun} <span>थीम व पढ़ने का अनुभव (Appearance &amp; Reading)</span></h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
+          <strong>System (Auto)</strong> चुनने पर डिवाइस के हिसाब से Light/Dark बदलता है (सिस्टम: <strong>${sysTheme === "dark" ? "Dark" : "Light"}</strong>)।
         </p>
-        <div class="segmented-group" role="group" aria-label="Theme Mode">
+        <div class="segmented-group" role="group" aria-label="Theme Mode" style="margin-bottom:14px;">
           <button class="seg-btn ${themePref === "system" ? "active" : ""}" data-theme-pref="system">${IC.smartphone} System (Auto)</button>
           <button class="seg-btn ${themePref === "light" ? "active" : ""}" data-theme-pref="light">${IC.sun} Light</button>
           <button class="seg-btn ${themePref === "dark" ? "active" : ""}" data-theme-pref="dark">${IC.moon} Dark</button>
         </div>
+
+        <div class="control-grid">
+          <label class="field-label">नोट्स फ़ॉन्ट साइज (Notes Text Size)
+            <select id="prefFontSizeSel" class="field-select">
+              <option value="small" ${prefs.notesFontSize === "small" ? "selected" : ""}>छोटा (Compact)</option>
+              <option value="normal" ${prefs.notesFontSize === "normal" ? "selected" : ""}>सामान्य (Default)</option>
+              <option value="large" ${prefs.notesFontSize === "large" ? "selected" : ""}>बड़ा (Easy Reading)</option>
+            </select>
+          </label>
+          <label class="field-label">शुरुआती अध्ययन मोड (Startup Study Mode)
+            <select id="prefStudyModeSel" class="field-select">
+              <option value="remember" ${prefs.defaultStudyMode === "remember" ? "selected" : ""}>अंतिम चुना मोड याद रखें (Remember)</option>
+              <option value="normal" ${prefs.defaultStudyMode === "normal" ? "selected" : ""}>हमेशा Normal Mode (विस्तृत)</option>
+              <option value="exam" ${prefs.defaultStudyMode === "exam" ? "selected" : ""}>हमेशा Exam Mode (Summary)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="notes-font-preview">प्रीव्यू: <strong>Micrometer</strong> का Least Count <code>0.01 mm</code> होता है।</div>
+
+        <div class="chip-row" style="margin-top:10px;">
+          <label class="check-chip">
+            <input type="checkbox" id="prefExamHideDetailChk" ${prefs.examHideDetail ? "checked" : ""} />
+            <span>Exam Mode में सामान्य थ्योरी को पूरी तरह छिपाएँ (सिर्फ Exam/Formula बॉक्स दिखें)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Default Quiz Preferences -->
+      <div class="card">
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.quiz} <span>डिफ़ॉल्ट क्विज़ सेटिंग्स (Quiz Builder Defaults)</span></h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">Manual Quiz Builder खोलते समय ये विकल्प पहले से चुने रहेंगे:</p>
+        <div class="control-grid">
+          <label class="field-label">डिफ़ॉल्ट प्रश्न बैंक (Default Source)
+            <select id="prefQuizSourceSel" class="field-select">
+              <option value="official" ${prefs.quizDefaultSource === "official" ? "selected" : ""}>Official NIMI &amp; AITT</option>
+              <option value="pyq" ${prefs.quizDefaultSource === "pyq" ? "selected" : ""}>CBT PYQ Bank</option>
+              <option value="all" ${prefs.quizDefaultSource === "all" ? "selected" : ""}>Combined All</option>
+            </select>
+          </label>
+          <label class="field-label">डिफ़ॉल्ट अंक प्रति प्रश्न (Marks/Q)
+            <select id="prefQuizMarksSel" class="field-select">
+              <option value="1" ${Number(prefs.quizDefaultMarks) === 1 ? "selected" : ""}>+1 Mark (NIMI Drill)</option>
+              <option value="2" ${Number(prefs.quizDefaultMarks) === 2 ? "selected" : ""}>+2 Marks (NCVT CBT)</option>
+              <option value="4" ${Number(prefs.quizDefaultMarks) === 4 ? "selected" : ""}>+4 Marks</option>
+            </select>
+          </label>
+        </div>
+        <div class="chip-row">
+          <label class="check-chip">
+            <input type="checkbox" id="prefQuizHintsChk" ${prefs.quizDefaultHints !== false ? "checked" : ""} />
+            <span>${IC.bulb} Hints डिफ़ॉल्ट रूप से ON रखें</span>
+          </label>
+          <label class="check-chip">
+            <input type="checkbox" id="prefQuizInstantChk" ${prefs.quizDefaultInstant ? "checked" : ""} />
+            <span>${IC.zap} Instant Practice Feedback डिफ़ॉल्ट ON रखें</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Data Backup, Restore & Safe Reset -->
+      <div class="card">
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.download} <span>डेटा बैकअप, रीस्टोर व रीसेट (Data &amp; Backup)</span></h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
+          अध्याय प्रगति: <strong>${doneChs}/${allChs.length}</strong> | क्विज़ इतिहास: <strong>${state.progress.quizHistory.length}</strong>। दूसरे डिवाइस पर ट्रांसफ़र करने के लिए Backup JSON डाउनलोड करें और वहाँ Import करें।
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="setExportJsonBtn">${IC.download} Backup JSON डाउनलोड</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ${IC.upload || IC.copy} Backup JSON रीस्टोर (Import)
+            <input type="file" id="setImportJsonInp" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button type="button" class="btn btn-sm" id="setCopySummaryBtn">${IC.copy} Progress Summary कॉपी</button>
+        </div>
+        <div style="padding-top:10px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetQuizHistBtn">${IC.refresh} सिर्फ क्विज़ इतिहास रीसेट</button>
+          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetNotesProgBtn">${IC.refresh} सिर्फ नोट्स प्रगति रीसेट</button>
+          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetAllBtn">${IC.refresh} सब कुछ रीसेट करें</button>
+        </div>
+        <div id="backupStatusMsg" style="font-size:0.83rem;color:var(--success);margin-top:8px;"></div>
       </div>
 
       <!-- Customizable Shortcuts -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.sliders} <span>शॉर्टकट्स कस्टमाइज़ करें (Mobile Bottom Bar & Quick Bar)</span></h2>
+          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.sliders} <span>शॉर्टकट्स कस्टमाइज़ करें (Mobile Bar &amp; Dashboard)</span></h2>
           <button class="btn btn-sm" id="resetShortcutsBtn">${IC.refresh} डिफ़ॉल्ट करें</button>
         </div>
-        <p style="font-size:0.86rem;color:var(--text-muted);">तय करें कि 1st से 5th स्थान पर कौन-सा शॉर्टकट दिखेगा (duplicate रोकने के लिए पहले से मौजूद शॉर्टकट अपने-आप swap हो जाता है):</p>
-        ${slotRowsHtml}
-        <div id="shortcutStatusMsg" style="font-size:0.82rem;color:var(--success);margin-top:4px;"></div>
+        <p style="font-size:0.84rem;color:var(--text-muted);">1st से 5th स्लॉट चुनें (duplicate होने पर स्लॉट अपने-आप swap हो जाता है):</p>
+        <div class="shortcuts-grid">
+          ${slotRowsHtml}
+        </div>
+        <div id="shortcutStatusMsg" style="font-size:0.82rem;color:var(--success);margin-top:6px;"></div>
       </div>
 
       <!-- Optional & Customisable Study Reminder Notifications -->
       <div class="card">
         <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.bell} <span>पढ़ाई रिमाइंडर नोटिफिकेशन (Optional Study Reminders)</span></h2>
-        <p style="font-size:0.86rem;color:var(--text-muted);">रोज़ाना या चुने हुए दिनों पर पढ़ने व अभ्यास के लिए वैकल्पिक रिमाइंडर सेट करें।</p>
+        <p style="font-size:0.84rem;color:var(--text-muted);">रोज़ाना या चुने हुए दिनों पर पढ़ने व अभ्यास के लिए वैकल्पिक रिमाइंडर सेट करें।</p>
 
         <div class="chip-row" style="align-items:center;">
           <label class="check-chip">
@@ -2445,15 +3390,15 @@
         </div>
         <div id="remStatusMsg" style="font-size:0.83rem;color:var(--success);margin-top:8px;"></div>
         <div class="callout tip" style="margin-top:12px;margin-bottom:0;">
-          <strong>सुझाव:</strong> Browser Notification तब दिखता है जब ऐप/ब्राउज़र खुला या सक्रिय हो। यदि ऐप बंद रहने पर भी पक्का मोबाइल अलार्म चाहिए, तो ऊपर दिए <strong>Phone Calendar (.ics)</strong> बटन से एक बार अपने फोन कैलेंडर में जोड़ लें।
+          <strong>सुझाव:</strong> Browser Notification तब दिखता है जब ऐप/ब्राउज़र खुला या सक्रिय हो। पक्के मोबाइल अलार्म के लिए <strong>Phone Calendar (.ics)</strong> जोड़ सकते हैं।
         </div>
       </div>
 
-      <!-- Offline Diagram Cache -->
+      <!-- Offline Diagram Cache & App Info -->
       <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.download} <span>ऑफ़लाइन डायग्राम कैश (Offline Diagrams)</span></h2>
-        <p style="font-size:0.86rem;color:var(--text-muted);">
-          सभी प्रश्न बैंक और PYQ डायग्राम (~2.1 MB) को एक साथ अपने डिवाइस में सेव करें ताकि बिना इंटरनेट भी हर चित्र तुरंत दिखे।
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.smartphone} <span>ऑफ़लाइन कैश व ऐप अपडेट (Offline &amp; App Info)</span></h2>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
+          ऐप वर्ज़न: <strong>${APP_VERSION}</strong> | मोड: <strong>${isStandalone ? "Installed PWA App" : "Web Browser"}</strong>
         </p>
         <div class="progress-row" style="margin-bottom:6px;">
           <span id="offlineMediaStatusText">जाँच हो रही है...</span>
@@ -2462,7 +3407,13 @@
         <div class="progress-track" style="margin-bottom:12px;">
           <div id="offlineMediaBar" class="progress-fill" style="width: 0%"></div>
         </div>
-        <button class="btn btn-primary btn-sm" id="cacheAllDiagramsBtn">${IC.download} सभी Diagrams Offline सेव करें</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="cacheAllDiagramsBtn">${IC.download} सभी Diagrams Offline सेव करें</button>
+          <button type="button" class="btn btn-sm" id="clearDiagramsCacheBtn">${IC.refresh} डायग्राम कैश रीफ्रेश</button>
+          <button type="button" class="btn btn-sm" id="checkAppUpdateBtn">${IC.refresh} App Update चेक करें</button>
+          ${deferredInstallPrompt ? `<button type="button" class="btn btn-accent btn-sm" id="settingsInstallPwaBtn">${IC.download} App इंस्टॉल करें</button>` : ""}
+        </div>
+        <div id="appCacheStatusMsg" style="font-size:0.82rem;color:var(--text-muted);margin-top:8px;"></div>
       </div>
     `;
 
@@ -2470,12 +3421,125 @@
     const backBtn = document.getElementById("settingsBackBtn");
     if (backBtn) backBtn.addEventListener("click", leaveSettings);
 
-    // Theme listeners
+    // Theme & Reading Preference listeners
     container.querySelectorAll("[data-theme-pref]").forEach((btn) => {
       btn.addEventListener("click", () => {
         setThemePref(btn.getAttribute("data-theme-pref"));
         renderSettings(container);
       });
+    });
+
+    document.getElementById("prefFontSizeSel").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), notesFontSize: e.target.value };
+      savePrefs(next);
+      applyPrefsToDOM(next);
+      showToast("नोट्स फ़ॉन्ट साइज अपडेट हो गया!");
+    });
+
+    document.getElementById("prefStudyModeSel").addEventListener("change", (e) => {
+      const val = e.target.value;
+      const next = { ...loadPrefs(), defaultStudyMode: val };
+      savePrefs(next);
+      if (val === "normal" || val === "exam") {
+        const wantExam = val === "exam";
+        if (state.fastTrackMode !== wantExam) {
+          document.getElementById("fastTrackToggleBtn")?.click();
+        }
+      }
+      showToast("शुरुआती अध्ययन मोड सेव हो गया!");
+    });
+
+    document.getElementById("prefExamHideDetailChk").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), examHideDetail: e.target.checked };
+      savePrefs(next);
+      applyPrefsToDOM(next);
+      showToast(e.target.checked ? "Exam Mode में सामान्य थ्योरी अब पूरी तरह छिपेगी।" : "Exam Mode में सामान्य थ्योरी हल्की दिखेगी।");
+    });
+
+    // Quiz Defaults listeners
+    document.getElementById("prefQuizSourceSel").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultSource: e.target.value };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+      showToast("डिफ़ॉल्ट प्रश्न बैंक सेव हो गया!");
+    });
+    document.getElementById("prefQuizMarksSel").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultMarks: Number(e.target.value) };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+      showToast("डिफ़ॉल्ट अंक सेव हो गए!");
+    });
+    document.getElementById("prefQuizHintsChk").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultHints: e.target.checked };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+    });
+    document.getElementById("prefQuizInstantChk").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultInstant: e.target.checked };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+    });
+
+    // Data Backup, Import & Safe Reset listeners
+    const bkpMsg = document.getElementById("backupStatusMsg");
+    document.getElementById("setExportJsonBtn").addEventListener("click", () => {
+      exportProgressJson();
+      if (bkpMsg) bkpMsg.textContent = "✅ Backup JSON फ़ाइल डाउनलोड शुरू हो गई।";
+    });
+    document.getElementById("setImportJsonInp").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          importProgressJsonText(String(reader.result || ""));
+          renderSettings(container);
+          showToast("✅ बैकअप सफलतापूर्वक रीस्टोर हो गया!");
+        } catch {
+          if (bkpMsg) {
+            bkpMsg.style.color = "var(--danger)";
+            bkpMsg.textContent = "⚠️ अमान्य JSON बैकअप फ़ाइल — कृपया सही बैकअप चुनें।";
+          }
+        }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("setCopySummaryBtn").addEventListener("click", async () => {
+      const all = getAllChaptersFlat();
+      const done = all.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).map((c) => c.title);
+      const nextRec = getNextTopicRecommendation();
+      const txt = `=== ITI Fitter Progress ===\nCompleted (${done.length}/${all.length}): ${done.join(", ") || "None"}\nNext: ${nextRec ? (nextRec.subTitle || nextRec.title) : "All Done"}`;
+      const ok = await copyTextSafe(txt);
+      if (bkpMsg) bkpMsg.textContent = ok ? "✅ Progress Summary क्लिपबोर्ड पर कॉपी हो गया!" : "⚠️ कॉपी नहीं हो सका।";
+    });
+    document.getElementById("setResetQuizHistBtn").addEventListener("click", () => {
+      if (!window.confirm("क्या आप केवल क्विज़ इतिहास और अंतिम स्कोर हटाना चाहते हैं? (नोट्स की प्रगति सुरक्षित रहेगी)")) return;
+      state.progress.quizHistory = [];
+      state.progress.lastScore = null;
+      saveProgress();
+      renderSettings(container);
+      showToast("क्विज़ इतिहास साफ़ कर दिया गया।");
+    });
+    document.getElementById("setResetNotesProgBtn").addEventListener("click", () => {
+      if (!window.confirm("क्या आप सभी अध्याय व टॉपिक की प्रगति (Not Started / Done / Revision) रीसेट करना चाहते हैं?")) return;
+      const def = getDefaultProgress();
+      state.progress.chapters = def.chapters;
+      state.progress.subSections = {};
+      state.progress.lastChapterId = null;
+      state.progress.lastSubSectionId = null;
+      state.progress.hasStarted = false;
+      saveProgress();
+      renderSubjectTree();
+      renderSettings(container);
+      showToast("नोट्स प्रगति रीसेट कर दी गई।");
+    });
+    document.getElementById("setResetAllBtn").addEventListener("click", () => {
+      if (!window.confirm("क्या आप वाकई अपनी पूरी प्रगति (अध्याय स्टेटस, टॉपिक्स, क्विज़ इतिहास और सिलेबस चेकलिस्ट) रीसेट करना चाहते हैं?")) return;
+      state.progress = getDefaultProgress();
+      saveProgress();
+      renderSubjectTree();
+      renderSettings(container);
+      showToast("सभी प्रगति रीसेट हो गई।");
     });
 
     // Shortcuts listeners (prevent duplicates by auto-swapping slots)
@@ -2527,7 +3591,7 @@
       }
       const next = collectRemFromForm();
       saveReminder(next);
-      renderSettings(container);
+      showToast(next.enabled ? "Study Reminder चालू हो गया।" : "Study Reminder बंद कर दिया गया।");
     });
 
     document.getElementById("remSaveBtn").addEventListener("click", async () => {
@@ -2563,7 +3627,7 @@
       downloadReminderIcs(next);
     });
 
-    // Offline media status & manual cache button
+    // Offline media status, cache clear & app update check
     async function refreshOfflineMediaUI() {
       const txtEl = document.getElementById("offlineMediaStatusText");
       const pctEl = document.getElementById("offlineMediaPct");
@@ -2607,6 +3671,41 @@
         await refreshOfflineMediaUI();
       });
     }
+
+    document.getElementById("clearDiagramsCacheBtn")?.addEventListener("click", async () => {
+      const msgEl = document.getElementById("appCacheStatusMsg");
+      if ("caches" in window) {
+        await caches.delete(MEDIA_CACHE_NAME);
+        await refreshOfflineMediaUI();
+        if (msgEl) msgEl.textContent = "🗑️ डायग्राम कैश साफ़ हो गया — आप फिर से Offline सेव कर सकते हैं।";
+      } else if (msgEl) {
+        msgEl.textContent = "इस मोड में कैश उपलब्ध नहीं है।";
+      }
+    });
+
+    document.getElementById("checkAppUpdateBtn")?.addEventListener("click", async () => {
+      const msgEl = document.getElementById("appCacheStatusMsg");
+      if (!("caches" in window) || (location.protocol !== "http:" && location.protocol !== "https:")) {
+        if (msgEl) msgEl.textContent = "Live site (HTTPS) पर App Update चेक उपलब्ध होता है।";
+        return;
+      }
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) await reg.update();
+        }
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k.startsWith("iti-fitter-pwa-")).map((k) => caches.delete(k)));
+        if (msgEl) msgEl.textContent = "🔄 नया वर्ज़न लोड करने के लिए पेज रीलोड हो रहा है...";
+        setTimeout(() => location.reload(), 600);
+      } catch {
+        if (msgEl) msgEl.textContent = "अपडेट जाँचने में त्रुटि आई।";
+      }
+    });
+
+    document.getElementById("settingsInstallPwaBtn")?.addEventListener("click", () => {
+      document.getElementById("installPwaBtn")?.click();
+    });
   }
 
   // ==================== SEARCH, PWA & UTILITIES ====================
@@ -2659,7 +3758,15 @@
       Object.values(window.ITI_NOTES).forEach((note) => {
         const hay = `${note.title} ${note.summary} ${note.sections.map((s) => s.heading + " " + s.html.replace(/<[^>]+>/g, " ")).join(" ")}`.toLowerCase();
         if (hay.includes(q)) {
-          matches.push({ id: note.id, title: note.title, sub: note.subject });
+          matches.push({ id: note.id, subId: "", title: note.title, sub: `${note.subject} • Summary` });
+        }
+        if (!state.fastTrackMode && Array.isArray(note.subSections)) {
+          note.subSections.forEach((sec) => {
+            const subHay = `${sec.title} ${sec.summary || ""} ${(sec.sections || []).map((x) => x.heading + " " + x.html.replace(/<[^>]+>/g, " ")).join(" ")}`.toLowerCase();
+            if (subHay.includes(q)) {
+              matches.push({ id: note.id, subId: sec.id, title: sec.title, sub: `${note.subject} • ${note.title}` });
+            }
+          });
         }
       });
 
@@ -2667,10 +3774,10 @@
         drop.innerHTML = `<div class="search-item"><div class="search-item-title">कोई परिणाम नहीं मिला</div></div>`;
       } else {
         drop.innerHTML = matches
-          .slice(0, 8)
+          .slice(0, 10)
           .map(
             (m) => `
-          <div class="search-item" data-search-ch="${m.id}">
+          <div class="search-item" data-search-ch="${m.id}" data-search-sub="${m.subId}">
             <div class="search-item-title">${m.title}</div>
             <div class="search-item-meta">${m.sub}</div>
           </div>
@@ -2680,10 +3787,11 @@
         drop.querySelectorAll("[data-search-ch]").forEach((el) => {
           el.addEventListener("click", () => {
             const chId = el.getAttribute("data-search-ch");
+            const subId = el.getAttribute("data-search-sub") || null;
             input.value = "";
             if (box) box.classList.remove("mobile-open");
             drop.classList.add("hidden");
-            openChapter(chId);
+            openChapter(chId, subId);
           });
         });
       }
@@ -2802,6 +3910,28 @@
     }
   }
 
+  async function copyTextSafe(txt) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   function copyProgressSummary() {
     const all = getAllChaptersFlat();
     const done = all.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).map((c) => c.title);
@@ -2820,13 +3950,9 @@
     ].join("\n");
 
     const msgEl = document.getElementById("summaryStatusMsg");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => {
-        if (msgEl) msgEl.textContent = "✅ Progress Summary क्लिपबोर्ड पर कॉपी हो गया!";
-      });
-    } else {
-      if (msgEl) msgEl.textContent = txt;
-    }
+    copyTextSafe(txt).then((ok) => {
+      if (msgEl) msgEl.textContent = ok ? "✅ Progress Summary क्लिपबोर्ड पर कॉपी हो गया!" : txt;
+    });
   }
 
   function exportProgressJson() {
@@ -2937,7 +4063,7 @@
           state.quiz = null;
         }
         if (target.view === "notes" && target.chapterId) {
-          openChapter(target.chapterId);
+          openChapter(target.chapterId, target.subSectionId || null);
         } else if (target.view === "quiz" && target.quizActive && state.quiz) {
           state.view = "quiz";
           setActiveNavTabs();
@@ -2954,6 +4080,14 @@
 
   // ==================== BOOTSTRAP ====================
   function init() {
+    const prefs = loadPrefs();
+    applyPrefsToDOM(prefs);
+    applyQuizDefaultsToBuilder(prefs);
+    if (prefs.defaultStudyMode === "exam" || (prefs.defaultStudyMode === "remember" && prefs.lastExamMode)) {
+      state.fastTrackMode = true;
+      document.body.classList.add("fast-track");
+    }
+
     initTheme();
     setupPWA();
     renderMobileBottomNav();
@@ -2981,16 +4115,42 @@
     });
 
     const fastBtn = document.getElementById("fastTrackToggleBtn");
-    fastBtn.setAttribute("aria-pressed", "false");
+    fastBtn.classList.toggle("active", state.fastTrackMode);
+    fastBtn.setAttribute("aria-pressed", state.fastTrackMode ? "true" : "false");
     fastBtn.addEventListener("click", () => {
+      closeKebabMenu();
       state.fastTrackMode = !state.fastTrackMode;
+      const curPrefs = loadPrefs();
+      curPrefs.lastExamMode = state.fastTrackMode;
+      savePrefs(curPrefs);
       document.body.classList.toggle("fast-track", state.fastTrackMode);
       fastBtn.classList.toggle("active", state.fastTrackMode);
       fastBtn.setAttribute("aria-pressed", state.fastTrackMode ? "true" : "false");
+      if (state.fastTrackMode && state.currentSubSectionId) {
+        state.currentSubSectionId = null;
+        state.progress.lastSubSectionId = null;
+        saveProgress();
+      }
+      renderSubjectTree();
+      if (state.view === "notes" && state.currentChapterId) {
+        renderChapter(document.getElementById("mainContent"), state.currentChapterId, state.currentSubSectionId);
+      }
+      showToast(state.fastTrackMode ? "Exam Mode ON: सिर्फ Summary और High-Yield पॉइंट्स दिखेंगे।" : "Normal Mode ON: विस्तृत Topics/Subsections उपलब्ध हैं।");
     });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#sidebarKebabMenu") && !e.target.closest(".kebab-btn")) {
+        closeKebabMenu();
+      }
+    });
+    document.getElementById("sidebar")?.addEventListener("scroll", closeKebabMenu, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (document.getElementById("sidebarKebabMenu")) {
+          closeKebabMenu();
+          return;
+        }
         const modal = document.getElementById("photoModal");
         if (modal && !modal.classList.contains("hidden")) {
           closePhotoModal(true);
@@ -3044,14 +4204,18 @@
 
     replaceNavHistory({ view: "dashboard", chapterId: null, quizActive: false, overlay: null });
 
-    // Handle PWA App Icon Shortcuts (?view=... & optional ?preset=...)
+    // Handle PWA App Icon Shortcuts (?view=..., ?preset=..., or shared ?ch=...&sub=...)
     const params = new URLSearchParams(window.location.search);
     const initialView = params.get("view");
     const initialPreset = params.get("preset");
+    const initialCh = params.get("ch");
+    const initialSub = params.get("sub");
     const validViews = new Set(["dashboard", "qbank", "pyqbank", "quiz", "flashcards", "cheatsheet", "syllabus", "settings", "notes-current"]);
 
     if (initialPreset === "FULL_MOCK") {
       startPresetQuiz("FULL_MOCK");
+    } else if (initialCh && window.ITI_NOTES[initialCh]) {
+      openChapter(initialCh, initialSub || null);
     } else if (initialView && validViews.has(initialView)) {
       switchView(initialView);
     } else {
