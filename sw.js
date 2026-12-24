@@ -1,4 +1,5 @@
-const CACHE_NAME = "iti-fitter-pwa-v10";
+const CACHE_NAME = "iti-fitter-pwa-v13";
+const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
 
 const CORE_ASSETS = [
   "./",
@@ -28,6 +29,201 @@ const CORE_ASSETS = [
   "./images/diagrams/engineering_drawing_chart.jpg"
 ];
 
+const MEDIA_ASSETS = [
+  "./images/qbank/set1_q11.png",
+  "./images/qbank/set1_q14.png",
+  "./images/qbank/set1_q23.png",
+  "./images/qbank/set1_q24.png",
+  "./images/qbank/set1_q26.png",
+  "./images/qbank/set1_q28.png",
+  "./images/qbank/set1_q30.png",
+  "./images/qbank/set1_q36.png",
+  "./images/qbank/set1_q4.png",
+  "./images/qbank/set1_q45.png",
+  "./images/qbank/set1_q46.png",
+  "./images/qbank/set1_q47.png",
+  "./images/qbank/set1_q48.png",
+  "./images/qbank/set1_q50_opt1.png",
+  "./images/qbank/set1_q50_opt2.png",
+  "./images/qbank/set1_q50_opt3.png",
+  "./images/qbank/set1_q50_opt4.png",
+  "./images/qbank/set1_q6.png",
+  "./images/qbank/set1_q9.png",
+  "./images/qbank/set2_q17.png",
+  "./images/qbank/set2_q2.png",
+  "./images/qbank/set2_q20.png",
+  "./images/qbank/set2_q26.png",
+  "./images/qbank/set2_q27.png",
+  "./images/qbank/set2_q30.png",
+  "./images/qbank/set2_q32.png",
+  "./images/qbank/set2_q33.png",
+  "./images/qbank/set2_q34.png",
+  "./images/qbank/set2_q38.png",
+  "./images/qbank/set2_q45.png",
+  "./images/qbank/set2_q46.png",
+  "./images/qbank/set2_q47.png",
+  "./images/qbank/set2_q49_opt1.png",
+  "./images/qbank/set2_q49_opt2.png",
+  "./images/qbank/set2_q49_opt3.png",
+  "./images/qbank/set2_q49_opt4.png",
+  "./images/qbank/set2_q50.png",
+  "./images/qbank/set2_q7.png",
+  "./images/qbank/set3_q1.png",
+  "./images/qbank/set3_q12.png",
+  "./images/qbank/set3_q13.png",
+  "./images/qbank/set3_q19.png",
+  "./images/qbank/set3_q20.png",
+  "./images/qbank/set3_q21.png",
+  "./images/qbank/set3_q23.png",
+  "./images/qbank/set3_q25.png",
+  "./images/qbank/set3_q26.png",
+  "./images/qbank/set3_q3.png",
+  "./images/qbank/set3_q4.png",
+  "./images/qbank/set3_q45.png",
+  "./images/qbank/set3_q46.png",
+  "./images/qbank/set3_q47.png",
+  "./images/qbank/set3_q48.png",
+  "./images/qbank/set3_q49.png",
+  "./images/qbank/set3_q50_opt1.png",
+  "./images/qbank/set3_q50_opt2.png",
+  "./images/qbank/set3_q50_opt3.png",
+  "./images/qbank/set3_q50_opt4.png",
+  "./images/qbank/set3_q6.png",
+  "./images/pyq/pyq_ed_q11.png",
+  "./images/pyq/pyq_ed_q12.png",
+  "./images/pyq/pyq_ed_q13.png",
+  "./images/pyq/pyq_ed_q14.png",
+  "./images/pyq/pyq_ed_q15.png",
+  "./images/pyq/pyq_ed_q16.png",
+  "./images/pyq/pyq_ed_q17.png",
+  "./images/pyq/pyq_ed_q19.png",
+  "./images/pyq/pyq_ed_q1_opt1.png",
+  "./images/pyq/pyq_ed_q1_opt2.png",
+  "./images/pyq/pyq_ed_q1_opt3.png",
+  "./images/pyq/pyq_ed_q1_opt4.png",
+  "./images/pyq/pyq_ed_q20_opt1.png",
+  "./images/pyq/pyq_ed_q20_opt2.png",
+  "./images/pyq/pyq_ed_q20_opt3.png",
+  "./images/pyq/pyq_ed_q20_opt4.png",
+  "./images/pyq/pyq_ed_q21.png",
+  "./images/pyq/pyq_ed_q22.png",
+  "./images/pyq/pyq_ed_q23_opt1.png",
+  "./images/pyq/pyq_ed_q23_opt2.png",
+  "./images/pyq/pyq_ed_q23_opt3.png",
+  "./images/pyq/pyq_ed_q23_opt4.png",
+  "./images/pyq/pyq_ed_q24.png",
+  "./images/pyq/pyq_ed_q25.png",
+  "./images/pyq/pyq_ed_q2_opt1.png",
+  "./images/pyq/pyq_ed_q2_opt2.png",
+  "./images/pyq/pyq_ed_q2_opt3.png",
+  "./images/pyq/pyq_ed_q2_opt4.png",
+  "./images/pyq/pyq_ed_q3_opt1.png",
+  "./images/pyq/pyq_ed_q3_opt2.png",
+  "./images/pyq/pyq_ed_q3_opt3.png",
+  "./images/pyq/pyq_ed_q3_opt4.png",
+  "./images/pyq/pyq_ed_q4_opt1.png",
+  "./images/pyq/pyq_ed_q4_opt2.png",
+  "./images/pyq/pyq_ed_q4_opt3.png",
+  "./images/pyq/pyq_ed_q4_opt4.png",
+  "./images/pyq/pyq_ed_q5.png",
+  "./images/pyq/pyq_ed_q6.png",
+  "./images/pyq/pyq_ed_q7.png",
+  "./images/pyq/pyq_ed_q8_opt1.png",
+  "./images/pyq/pyq_ed_q8_opt2.png",
+  "./images/pyq/pyq_ed_q8_opt3.png",
+  "./images/pyq/pyq_ed_q8_opt4.png",
+  "./images/pyq/pyq_ed_q9.png",
+  "./images/pyq/pyq_tt_q1.png",
+  "./images/pyq/pyq_tt_q10.png",
+  "./images/pyq/pyq_tt_q102.png",
+  "./images/pyq/pyq_tt_q105.png",
+  "./images/pyq/pyq_tt_q106.png",
+  "./images/pyq/pyq_tt_q107.png",
+  "./images/pyq/pyq_tt_q109.png",
+  "./images/pyq/pyq_tt_q11.png",
+  "./images/pyq/pyq_tt_q119.png",
+  "./images/pyq/pyq_tt_q122.png",
+  "./images/pyq/pyq_tt_q124.png",
+  "./images/pyq/pyq_tt_q125.png",
+  "./images/pyq/pyq_tt_q126.png",
+  "./images/pyq/pyq_tt_q127.png",
+  "./images/pyq/pyq_tt_q128.png",
+  "./images/pyq/pyq_tt_q129.png",
+  "./images/pyq/pyq_tt_q135.png",
+  "./images/pyq/pyq_tt_q14.png",
+  "./images/pyq/pyq_tt_q145.png",
+  "./images/pyq/pyq_tt_q146.png",
+  "./images/pyq/pyq_tt_q149.png",
+  "./images/pyq/pyq_tt_q153.png",
+  "./images/pyq/pyq_tt_q159.png",
+  "./images/pyq/pyq_tt_q16.png",
+  "./images/pyq/pyq_tt_q164.png",
+  "./images/pyq/pyq_tt_q165.png",
+  "./images/pyq/pyq_tt_q172.png",
+  "./images/pyq/pyq_tt_q176.png",
+  "./images/pyq/pyq_tt_q177.png",
+  "./images/pyq/pyq_tt_q184.png",
+  "./images/pyq/pyq_tt_q185.png",
+  "./images/pyq/pyq_tt_q186.png",
+  "./images/pyq/pyq_tt_q195.png",
+  "./images/pyq/pyq_tt_q199.png",
+  "./images/pyq/pyq_tt_q2.png",
+  "./images/pyq/pyq_tt_q204.png",
+  "./images/pyq/pyq_tt_q205.png",
+  "./images/pyq/pyq_tt_q206.png",
+  "./images/pyq/pyq_tt_q208.png",
+  "./images/pyq/pyq_tt_q209.png",
+  "./images/pyq/pyq_tt_q216.png",
+  "./images/pyq/pyq_tt_q217.png",
+  "./images/pyq/pyq_tt_q219.png",
+  "./images/pyq/pyq_tt_q220.png",
+  "./images/pyq/pyq_tt_q221.png",
+  "./images/pyq/pyq_tt_q222.png",
+  "./images/pyq/pyq_tt_q224.png",
+  "./images/pyq/pyq_tt_q225.png",
+  "./images/pyq/pyq_tt_q226.png",
+  "./images/pyq/pyq_tt_q229.png",
+  "./images/pyq/pyq_tt_q27.png",
+  "./images/pyq/pyq_tt_q35.png",
+  "./images/pyq/pyq_tt_q37.png",
+  "./images/pyq/pyq_tt_q40.png",
+  "./images/pyq/pyq_tt_q5.png",
+  "./images/pyq/pyq_tt_q53.png",
+  "./images/pyq/pyq_tt_q72.png",
+  "./images/pyq/pyq_tt_q79.png",
+  "./images/pyq/pyq_tt_q82.png",
+  "./images/pyq/pyq_tt_q85.png",
+  "./images/pyq/pyq_tt_q87.png",
+  "./images/pyq/pyq_tt_q89.png",
+  "./images/pyq/pyq_tt_q93.png",
+  "./images/pyq/pyq_tt_q95.png"
+];
+
+async function precacheMediaAssets() {
+  try {
+    const cache = await caches.open(MEDIA_CACHE_NAME);
+    const missing = [];
+    for (const url of MEDIA_ASSETS) {
+      const hit = await cache.match(url, { ignoreSearch: true });
+      if (!hit) missing.push(url);
+    }
+    const BATCH = 8;
+    for (let i = 0; i < missing.length; i += BATCH) {
+      const slice = missing.slice(i, i + BATCH);
+      await Promise.allSettled(
+        slice.map(async (url) => {
+          const res = await fetch(url, { cache: "no-cache" });
+          if (res && res.status === 200) {
+            await cache.put(url, res);
+          }
+        })
+      );
+    }
+  } catch (err) {
+    console.warn("Media precache skipped:", err);
+  }
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
@@ -37,13 +233,25 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== CACHE_NAME && k !== MEDIA_CACHE_NAME)
+            .map((k) => caches.delete(k))
+        )
       )
-    )
+      .then(() => self.clients.claim())
+      .then(() => {
+        precacheMediaAssets();
+      })
   );
-  self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "PRECACHE_MEDIA") {
+    event.waitUntil(precacheMediaAssets());
+  }
 });
 
 self.addEventListener("fetch", (event) => {
@@ -56,8 +264,13 @@ self.addEventListener("fetch", (event) => {
           if (!response || response.status !== 200 || response.type !== "basic") {
             return response;
           }
+          const reqUrl = event.request.url || "";
+          const targetCache =
+            reqUrl.includes("/images/qbank/") || reqUrl.includes("/images/pyq/")
+              ? MEDIA_CACHE_NAME
+              : CACHE_NAME;
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          caches.open(targetCache).then((cache) => cache.put(event.request, copy));
           return response;
         })
         .catch(() => {

@@ -18,14 +18,14 @@ window.ITI_DIAGRAMS = {
           <circle r="44" fill="#ffffff" stroke="#dc2626" stroke-width="10"/>
           <line x1="-29" y1="-29" x2="29" y2="29" stroke="#dc2626" stroke-width="9"/>
           <text y="65" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">1. निषेध (Prohibition)</text>
-          <text y="82" text-anchor="middle" font-size="11" fill="#dc2626">Prefix: P | Red ≥ 35%</text>
+          <text y="82" text-anchor="middle" font-size="11" fill="var(--danger)">Prefix: P | Red ≥ 35%</text>
         </g>
         <!-- 2. Warning -->
         <g transform="translate(225,70)">
           <polygon points="0,-45 45,35 -45,35" fill="#facc15" stroke="#111827" stroke-width="6" stroke-linejoin="round"/>
           <text y="18" text-anchor="middle" font-size="34" font-weight="900" fill="#111827">!</text>
           <text y="65" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">2. चेतावनी (Warning)</text>
-          <text y="82" text-anchor="middle" font-size="11" fill="#b45309">Prefix: W | Yellow ≥ 50%</text>
+          <text y="82" text-anchor="middle" font-size="11" fill="var(--accent)">Prefix: W | Yellow ≥ 50%</text>
         </g>
         <!-- 3. Mandatory -->
         <g transform="translate(380,70)">
@@ -35,7 +35,7 @@ window.ITI_DIAGRAMS = {
           <circle cx="8" cy="-4" r="4" fill="#2563eb"/>
           <path d="M-20,16 Q0,28 20,16" stroke="#ffffff" stroke-width="4" fill="none"/>
           <text y="65" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">3. अनिवार्य (Mandatory)</text>
-          <text y="82" text-anchor="middle" font-size="11" fill="#2563eb">Prefix: M | Blue ≥ 50%</text>
+          <text y="82" text-anchor="middle" font-size="11" fill="var(--primary)">Prefix: M | Blue ≥ 50%</text>
         </g>
         <!-- 4. Safe Condition -->
         <g transform="translate(535,70)">
@@ -43,7 +43,7 @@ window.ITI_DIAGRAMS = {
           <rect x="-10" y="-26" width="20" height="52" fill="#ffffff"/>
           <rect x="-26" y="-10" width="52" height="20" fill="#ffffff"/>
           <text y="65" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">4. सुरक्षित (Safe Cond.)</text>
-          <text y="82" text-anchor="middle" font-size="11" fill="#16a34a">Prefix: E | Green ≥ 50%</text>
+          <text y="82" text-anchor="middle" font-size="11" fill="var(--success)">Prefix: E | Green ≥ 50%</text>
         </g>
         <!-- 5. Fire Equipment -->
         <g transform="translate(685,70)">
@@ -52,7 +52,7 @@ window.ITI_DIAGRAMS = {
           <rect x="-5" y="-24" width="10" height="10" fill="#ffffff"/>
           <path d="M5,-22 L20,-14" stroke="#ffffff" stroke-width="4"/>
           <text y="65" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">5. अग्निशामक (Fire)</text>
-          <text y="82" text-anchor="middle" font-size="11" fill="#dc2626">Prefix: F | Red ≥ 50%</text>
+          <text y="82" text-anchor="middle" font-size="11" fill="var(--danger)">Prefix: F | Red ≥ 50%</text>
         </g>
       </svg>
       <div class="diagram-caption">चित्र 1: ISO 7010 एवं IS 9457 के अनुसार 5 मुख्य सुरक्षा संकेत (Safety Signs)</div>
@@ -204,7 +204,7 @@ window.ITI_DIAGRAMS = {
         <polygon points="475,65 520,87 475,109" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
         <!-- Angle arc -->
         <path d="M485,70 A25,25 0 0,1 485,104" stroke="#dc2626" stroke-width="2.5" fill="none"/>
-        <text x="555" y="91" font-size="13" font-weight="800" fill="#dc2626">Point Angle = 118°</text>
+        <text x="555" y="91" font-size="13" font-weight="800" fill="var(--danger)">Point Angle = 118°</text>
         <text x="555" y="109" font-size="11" fill="currentColor">(General / Mild Steel)</text>
 
         <text x="47" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Tang</text>
@@ -253,8 +253,8 @@ window.ITI_DIAGRAMS = {
     <div class="diagram-card">
       <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Types of Fits">
         <!-- Zero / Basic Line -->
-        <line x1="30" y1="115" x2="650" y2="115" stroke="#475569" stroke-dasharray="6,4" stroke-width="1.5"/>
-        <text x="35" y="109" font-size="11" fill="#475569">Basic Size / Zero Line</text>
+        <line x1="30" y1="115" x2="650" y2="115" stroke="var(--text-muted)" stroke-dasharray="6,4" stroke-width="1.5"/>
+        <text x="35" y="109" font-size="11" fill="var(--text-muted)">Basic Size / Zero Line</text>
 
         <!-- Clearance Fit -->
         <g transform="translate(90,0)">
