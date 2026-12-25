@@ -1,4 +1,4 @@
-const CACHE_NAME = "iti-fitter-pwa-v19";
+const CACHE_NAME = "iti-fitter-pwa-v28";
 const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
 
 const CORE_ASSETS = [
@@ -242,9 +242,6 @@ self.addEventListener("activate", (event) => {
         )
       )
       .then(() => self.clients.claim())
-      .then(() => {
-        precacheMediaAssets();
-      })
   );
 });
 
@@ -260,9 +257,17 @@ self.addEventListener("fetch", (event) => {
   const isMedia = reqUrl.includes("/images/") || reqUrl.includes("/icons/");
 
   if (isMedia) {
-    // Cache-First for static diagrams and icons
+    // Cache-First for static diagrams and icons (normalize URL key without ?t= cachebuster)
+    let normalizedReq = event.request;
+    try {
+      const u = new URL(event.request.url);
+      if (u.search) {
+        u.search = "";
+        normalizedReq = u.toString();
+      }
+    } catch {}
     event.respondWith(
-      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+      caches.match(normalizedReq, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
         return fetch(event.request).then((response) => {
           if (!response || response.status !== 200 || response.type !== "basic") {
@@ -273,7 +278,7 @@ self.addEventListener("fetch", (event) => {
               ? MEDIA_CACHE_NAME
               : CACHE_NAME;
           const copy = response.clone();
-          caches.open(targetCache).then((cache) => cache.put(event.request, copy));
+          caches.open(targetCache).then((cache) => cache.put(normalizedReq, copy));
           return response;
         });
       })

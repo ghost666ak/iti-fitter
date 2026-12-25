@@ -6,12 +6,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.1",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the angle marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित एंगल का नाम क्या है?",
+    "q": "What is the name of the angle marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित एंगल का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q1.png",
     "options": [
       "Rake angle रेक एंगल",
-      "Chisel angle िीज़ल एंगल",
-      "Lip clearance angle चलप क्लीयरेंस एंगल",
+      "Chisel angle चीज़ल एंगल",
+      "Lip clearance angle लिप क्लीयरेंस एंगल",
       "Point angle पॉइंट एंगल"
     ],
     "optionImgs": null,
@@ -31,13 +31,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.2",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q2.png",
     "options": [
       "Handle हैंडल",
-      "Mixing chamber चमक्संग िेम्बर",
-      "Acetylene control valve एचसदटलीन कंटरोल वाल्व",
-      "Oxygen control valve ऑसीजन कंटरोल वाल्व"
+      "Mixing chamber मिक्सिंग चेम्बर",
+      "Acetylene control valve एसिटिलीन कंट्रोल वाल्व",
+      "Oxygen control valve ऑक्सीजन कंट्रोल वाल्व"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -56,11 +56,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.3",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which caliper has one leg with an adjustable divider point and the other leg bent?\nदकस कैलीपर में एक लेग में एडजस्टेबल दडवाइडर पॉइंट होता है और िूसरा लेग मुडा हुआ होता है?",
+    "q": "Which caliper has one leg with an adjustable divider point and the other leg bent?\nकिस कैलीपर में एक लेग में एडजस्टेबल डिवाइडर पॉइंट होता है और दूसरा लेग मुड़ा हुआ होता है?",
     "img": null,
     "options": [
       "Jenny caliper जेनी कैलीपर",
-      "Spring joint caliper क्रंग जॉइंट कैलीपर",
+      "Spring joint caliper स्प्रिंग जॉइंट कैलीपर",
       "Outside caliper आउटसाइड कैलीपर",
       "Inside caliper इनसाइड कैलीपर"
     ],
@@ -81,13 +81,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Grinding",
     "examTag": "CBT PYQ Archive • TT Q.4",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which indicates the strength of the bond in the grinding wheel?\nजो ग्राइंदडंग व्हील में बंधन की ताकत को इंदगत करता है?",
+    "q": "Which indicates the strength of the bond in the grinding wheel?\nग्राइंडिंग व्हील में बंधन की ताकत को कौन इंगित करता है?",
     "img": null,
     "options": [
       "Grade ग्रेड",
       "Grain size ग्रेन का आकार",
-      "Grid दग्रड",
-      "Structure संरिना"
+      "Grid ग्रिड",
+      "Structure संरचना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -106,7 +106,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.5",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is used for locating the holes in the assembly shown in the figure?\nचित्र में िर्ााए गए संयोजन में चिद्ों का पता लगाने के चलए दकसका उपयोग दकया जाता है?",
+    "q": "Which is used for locating the holes in the assembly shown in the figure?\nचित्र में दर्शाए गए संयोजन में छिद्रों की स्थिति निर्धारित करने के लिए किसका उपयोग किया जाता है?",
     "img": "images/pyq/pyq_tt_q5.png",
     "options": [
       "Nut नट",
@@ -131,12 +131,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.6",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which welding hand tool is used to hold and manipulate the electrode?\nइलेक्ट्रोड को पकडने और हेरफेर करने के चलए दकस वेक्डंग हैंड टूल का उपयोग दकया जाता है?",
+    "q": "Which welding hand tool is used to hold and manipulate the electrode?\nइलेक्ट्रोड को पकड़ने और चलाने के लिए किस वेल्डिंग हैंड टूल का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Earth clamp पृथ्वी क्लैंप",
-      "Electrode holder इलेक्ट्रोड होडर",
-      "Spring loaded clamp क्रंग लोडेड क्लैंप",
+      "Earth clamp अर्थ क्लैंप",
+      "Electrode holder इलेक्ट्रोड होल्डर",
+      "Spring loaded clamp स्प्रिंग लोडेड क्लैंप",
       "Tongs टोंग्स"
     ],
     "optionImgs": null,
@@ -156,13 +156,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.7",
     "examYear": "PYQ • Trade Theory",
-    "q": "Why acid tanks are made of lead sheets?\nएचसड टैंक लेड र्ीट से क्यों बनाए जाते हैं?",
+    "q": "Why acid tanks are made of lead sheets?\nएसिड टैंक लेड शीट से क्यों बनाए जाते हैं?",
     "img": null,
     "options": [
-      "To avoid leakage ररसाव से बिने के चलए",
-      "Highly resistant to abrasion घर्ाण के प्रदत अत्यचधक प्रदतरोधी",
-      "To protect against oxidation ऑसीकरण से बिने के चलए",
-      "To protect against corrosive संक्षारक से बिाने के चलए"
+      "To avoid leakage रिसाव से बचने के लिए",
+      "Highly resistant to abrasion घर्षण के प्रति अत्यधिक प्रतिरोधी",
+      "To protect against oxidation ऑक्सीकरण से बचने के लिए",
+      "To protect against corrosive संक्षारण से बचाने के लिए"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -181,7 +181,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.8",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which letter specifies the largest diameter of the letter drill?\nकौन सा अक्षर लेटर दडरल के सबसे बडे व्यास को दनरिाष्ट करता है?",
+    "q": "Which letter specifies the largest diameter of the letter drill?\nकौन सा अक्षर लेटर ड्रिल के सबसे बड़े व्यास को निर्दिष्ट करता है?",
     "img": null,
     "options": [
       "M",
@@ -206,7 +206,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.9",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the availability percentage, if the machine is available to run 20 hours but has only run for 15 hours?\nयदि मर्ीन 20 घंटे िलने के चलए उपलब्ध है, लेदकन केवल 15 घंटे ही िली है, तो उपलब्धता प्रदतर्त क्या है?",
+    "q": "What is the availability percentage, if the machine is available to run 20 hours but has only run for 15 hours?\nयदि मशीन 20 घंटे चलने के लिए उपलब्ध है, लेकिन केवल 15 घंटे ही चली है, तो उपलब्धता प्रतिशत क्या है?",
     "img": null,
     "options": [
       "50%",
@@ -231,13 +231,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.10",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q10.png",
     "options": [
-      "Drill chuck दडरल िक",
+      "Drill chuck ड्रिल चक",
       "Depth gauge and stop डेप्थ गेज और स्टॉप",
       "Feed handle फीड हैंडल",
-      "Driving motor डराइदवंग मोटर"
+      "Driving motor ड्राइविंग मोटर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -256,7 +256,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.11",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\n'X' चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\n'X' चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q11.png",
     "options": [
       "Crown wheel क्राउन व्हील",
@@ -281,13 +281,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.12",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which spelter is used for brazing of gold ornaments?\nसोने के आभूर्णों को तरार्ने के चलए दकस स्पेल्टर का उपयोग दकया जाता है?",
+    "q": "Which spelter is used for brazing of gold ornaments?\nसोने के आभूषणों की ब्रेज़िंग के लिए किस स्पेल्टर का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Silver solder चसल्वर सोडर",
-      "Tin lead solder दटन लेड सोडर",
-      "Copper solder कॉपर सोडर",
-      "Lead solder लेड सोडर"
+      "Silver solder सिल्वर सोल्डर",
+      "Tin lead solder टिन लेड सोल्डर",
+      "Copper solder कॉपर सोल्डर",
+      "Lead solder लेड सोल्डर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -306,7 +306,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.13",
     "examYear": "PYQ • Trade Theory",
-    "q": "How many types of bed ways are in the centre lathe machine?\nसेंटर लेथ मर्ीन में दकतने प्रकार के बेड वे होते हैं?",
+    "q": "How many types of bed ways are in the centre lathe machine?\nसेंटर लेथ मशीन में कितने प्रकार के बेड वे होते हैं?",
     "img": null,
     "options": [
       "3",
@@ -331,7 +331,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.14",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the reading of vernier micrometer shown in the figure?\nचित्र में दिखाए गए वदनायर माइक्रोमीटर का पाठयांक क्या है?",
+    "q": "What is the reading of vernier micrometer shown in the figure?\nचित्र में दिखाए गए वर्नियर माइक्रोमीटर का पाठ्यांक क्या है?",
     "img": "images/pyq/pyq_tt_q14.png",
     "options": [
       "9.923 mm",
@@ -356,13 +356,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.15",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the function of AC welding transformer?\nएसी वेक्डंग टरांसफामार का काया क्या है?",
+    "q": "What is the function of AC welding transformer?\nएसी वेल्डिंग ट्रांसफार्मर का कार्य क्या है?",
     "img": null,
     "options": [
-      "It changes to high voltage and high current ampere यह उच्च वोल्टेज और उच्च धारा एम्पीयर में बिल जाता है",
-      "It changes to low voltage and high current ampere यह कम वोल्टेज और उच्च धारा एम्पीयर में बिल जाता है",
-      "It changes to high voltage and low current ampere यह उच्च वोल्टेज और कम धारा एम्पीयर में बिल जाता है",
-      "It changes to low voltage and low current ampere यह कम वोल्टेज और कम धारा एम्पीयर में बिल जाता है"
+      "It changes to high voltage and high current ampere यह उच्च वोल्टेज और उच्च धारा एम्पीयर में बदल जाता है",
+      "It changes to low voltage and high current ampere यह कम वोल्टेज और उच्च धारा एम्पीयर में बदल जाता है",
+      "It changes to high voltage and low current ampere यह उच्च वोल्टेज और कम धारा एम्पीयर में बदल जाता है",
+      "It changes to low voltage and low current ampere यह कम वोल्टेज और कम धारा एम्पीयर में बदल जाता है"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -406,13 +406,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.17",
     "examYear": "PYQ • Trade Theory",
-    "q": "How can a wide range of depth be measured using a depth micrometer?\nडेप्थ माइक्रोमीटर का उपयोग करके गहराई की दवस्तृत श्ृंखला को कैसे मापा जा सकता है?",
+    "q": "How can a wide range of depth be measured using a depth micrometer?\nडेप्थ माइक्रोमीटर का उपयोग करके गहराई की विस्तृत श्रृंखला को कैसे मापा जा सकता है?",
     "img": null,
     "options": [
       "Lengthy sleeve लंबी स्लीव के द्वारा",
-      "Lengthy spindle लंबी क्स्पंडल के द्वारा",
+      "Lengthy spindle लंबी स्पिंडल के द्वारा",
       "Adjustable base समायोज्य बेस के द्वारा",
-      "Use of extension rods एसटेंर्न रॉड्स का उपयोग करके"
+      "Use of extension rods एक्सटेंशन रॉड्स का उपयोग करके"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -431,7 +431,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.18",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the least count of the metric vernier micrometer?\nमैदटरक वदनायर माइक्रोमीटर का अल्पतमांक क्या है?",
+    "q": "What is the least count of the metric vernier micrometer?\nमीट्रिक वर्नियर माइक्रोमीटर का अल्पतमांक क्या है?",
     "img": null,
     "options": [
       "0.01 mm",
@@ -459,10 +459,10 @@ window.ITI_PYQ_BANK = [
     "q": "What is the main advantage of adjustable parallel block?\nएडजस्टेबल समानांतर ब्लॉक का मुख्य लाभ क्या है?",
     "img": null,
     "options": [
-      "To set different depth दवचभन्न गहराई दनधााररत करने के चलए",
-      "To set different angle दवचभन्न कोण दनधााररत करने के चलए",
-      "To set different height दवचभन्न ऊंिाई दनधााररत करने के चलए",
-      "To set different length दवचभन्न लंबाई दनधााररत करने के चलए"
+      "To set different depth विभिन्न गहराई निर्धारित करने के लिए",
+      "To set different angle विभिन्न कोण निर्धारित करने के लिए",
+      "To set different height विभिन्न ऊँचाई निर्धारित करने के लिए",
+      "To set different length विभिन्न लंबाई निर्धारित करने के लिए"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -481,13 +481,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.20",
     "examYear": "PYQ • Trade Theory",
-    "q": "Why are ribs provided in the angle plate?\nएंगल प्लेट में ररब्स क्यों िी जाती है?",
+    "q": "Why are ribs provided in the angle plate?\nएंगल प्लेट में रिब्स क्यों दी जाती हैं?",
     "img": null,
     "options": [
-      "Supports the machined surface मर्ीनीकृत सतह का सपोटा करता है",
-      "Provides squareness िौकोरता प्रिान करता है",
-      "Prevents distortion दवरूपण को रोकता है",
-      "Provides flatness समरूपता प्रिान करता है"
+      "Supports the machined surface मशीनीकृत सतह का सपोर्ट करता है",
+      "Provides squareness चौकोरता प्रदान करता है",
+      "Prevents distortion विरूपण को रोकता है",
+      "Provides flatness समतलता प्रदान करता है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -506,7 +506,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.21",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the formula for the gear ratio for thread cutting on a lathe?\nलेथ में थ्रेड कदटंग के चलए दगयर अनुपात का सूत्र क्या है?",
+    "q": "What is the formula for the gear ratio for thread cutting on a lathe?\nलेथ में थ्रेड कटिंग के लिए गियर अनुपात का सूत्र क्या है?",
     "img": null,
     "options": [
       "DR/DN = TPI on lead screw / TPI to be cut",
@@ -531,13 +531,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.22",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which operation enlarges the hole for a given depth?\nकौन सा ऑपरेर्न दकसी िी गई गहराई के चलए होल को बडा करता है?",
+    "q": "Which operation enlarges the hole for a given depth?\nकौन सा ऑपरेशन किसी दी गई गहराई के लिए होल को बड़ा करता है?",
     "img": null,
     "options": [
-      "Reaming रीचमंग",
-      "Spot facing स्पॉट फेचसंग",
-      "Counter boring काउंटर बोररंग",
-      "Counter sinkingकाउंटर चसंदकंग"
+      "Reaming रीमिंग",
+      "Spot facing स्पॉट फेसिंग",
+      "Counter boring काउंटर बोरिंग",
+      "Counter sinking काउंटर सिंकिंग"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -556,13 +556,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.23",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which ore extracts zinc?\nकौन सा अयस्क जस्ता दनकालता है?",
+    "q": "Which ore extracts zinc?\nकिस अयस्क से जस्ता निकाला जाता है?",
     "img": null,
     "options": [
-      "Cassiterite कैचसटेराइट",
+      "Cassiterite कैसिटेराइट",
       "Calamine कैलेमाइन",
       "Galena गैलेना",
-      "Bauxite बॉसाइट"
+      "Bauxite बॉक्साइट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -581,7 +581,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.24",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the portion between root and crest of the thread?\nथ्रेड की रूट और क्रेस्ट के बीि के दहस्से का नाम क्या है?",
+    "q": "What is the name of the portion between root and crest of the thread?\nथ्रेड की रूट और क्रेस्ट के बीच के हिस्से का नाम क्या है?",
     "img": null,
     "options": [
       "Thread angle थ्रेड एंगल",
@@ -606,13 +606,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.25",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of thread ring gauge?\nथ्रेड ररंग गेज का उपयोग क्या है?",
+    "q": "What is the use of thread ring gauge?\nथ्रेड रिंग गेज का उपयोग क्या है?",
     "img": null,
     "options": [
-      "To check the internal thread आंतररक धागे की जांि करने के चलए",
-      "To check the external thread बाहरी धागे की जांि करने के चलए",
-      "To check the external taper बाहरी टेपर की जांि करने के चलए",
-      "To check the internal taper आंतररक टेपर की जांि करने के चलए"
+      "To check the internal thread आंतरिक थ्रेड की जाँच करने के लिए",
+      "To check the external thread बाहरी थ्रेड की जाँच करने के लिए",
+      "To check the external taper बाहरी टेपर की जाँच करने के लिए",
+      "To check the internal taper आंतरिक टेपर की जाँच करने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -631,13 +631,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.26",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is the purest form of an iron?\nलोहे का सबसे र्ुद्ध रूप कौन सा है?",
+    "q": "Which is the purest form of an iron?\nलोहे का सबसे शुद्ध रूप कौन सा है?",
     "img": null,
     "options": [
       "Grey cast iron ग्रे कच्चा लोहा",
-      "Wrought iron दपटवााँ लोहा",
+      "Wrought iron पिटवाँ लोहा",
       "Cast iron कच्चा लोहा",
-      "Pig iron दपग आयरन"
+      "Pig iron पिग आयरन"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -660,8 +660,8 @@ window.ITI_PYQ_BANK = [
     "img": "images/pyq/pyq_tt_q27.png",
     "options": [
       "Feeler gauge फीलर गेज",
-      "Radius gauge दत्रज्या गेज",
-      "Screw pitch gauge स्क्रू दपि गेज",
+      "Radius gauge त्रिज्या गेज",
+      "Screw pitch gauge स्क्रू पिच गेज",
       "Standard wire gauge मानक तार गेज"
     ],
     "optionImgs": null,
@@ -681,10 +681,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.28",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of the combination set is used for marking and measuring angles within an accuracy of 1°?\nसंयोजन सेट का कौन सा भाग 1° की सटीकता के भीतर कोणों को चिदित करने और मापने के चलए उपयोग दकया जाता है?",
+    "q": "Which part of the combination set is used for marking and measuring angles within an accuracy of 1°?\nसंयोजन सेट का कौन सा भाग 1° की सटीकता के भीतर कोणों को चिह्नित करने और मापने के लिए उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Protractor head प्रोटरैक्ट्र हेड",
+      "Protractor head प्रोट्रैक्टर हेड",
       "Square head स्क्वायर हेड",
       "Centre head सेंटर हेड",
       "Rule रूल"
@@ -706,7 +706,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.29",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the reading accuracy of the steel rule?\nस्टील रूल की रीदडंग सटीकता क्या है?",
+    "q": "What is the reading accuracy of the steel rule?\nस्टील रूल की रीडिंग सटीकता क्या है?",
     "img": null,
     "options": [
       "0.5mm",
@@ -731,13 +731,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.30",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the advantage of cutting fluid in turning operation?\nटदनिंग ऑपरेर्न में कदटंग फ्लूइड का क्या फायिा है?",
+    "q": "What is the advantage of cutting fluid in turning operation?\nटर्निंग ऑपरेशन में कटिंग फ्लूइड का क्या फायदा है?",
     "img": null,
     "options": [
-      "Cools the tool and workpiece टूल और वकापीस को ठंडा करता है",
-      "Will give poor surface finish खराब सतह दफदनर् िेगा",
-      "Increases the tool wear टूल के चघसाव को बढाएगा",
-      "Increases the corrosion rate संक्षारण िर बढाएगा"
+      "Cools the tool and workpiece टूल और वर्कपीस को ठंडा करता है",
+      "Will give poor surface finish खराब सतह फिनिश देगा",
+      "Increases the tool wear टूल के घिसाव को बढ़ाएगा",
+      "Increases the corrosion rate संक्षारण दर बढ़ाएगा"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -756,13 +756,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.31",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the meaning of 'Seiri' in 5S techniques?\n5S तकनीक में 'Seiri' का क्या अथा है?",
+    "q": "What is the meaning of 'Seiri' in 5S techniques?\n5S तकनीक में 'Seiri' का क्या अर्थ है?",
     "img": null,
     "options": [
-      "Identifies storage भंडारण को पहिान करता है",
-      "Operating procedures संिालन प्रदक्रयाएाँ",
+      "Identifies storage भंडारण की पहचान करता है",
+      "Operating procedures संचालन प्रक्रियाएँ",
       "Removes unnecessary items अनावश्यक वस्तुओं को हटाता है",
-      "Cleans and inspects सफाई करता है और दनरीक्षण करता है"
+      "Cleans and inspects सफाई करता है और निरीक्षण करता है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -781,12 +781,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.32",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the difference between the maximum limit of size and the minimum limit of size?\nआकार की अचधकतम सीमा और आकार की न्यूनतम सीमा के बीि अंतर क्या है?",
+    "q": "What is the difference between the maximum limit of size and the minimum limit of size?\nआकार की अधिकतम सीमा और आकार की न्यूनतम सीमा के बीच अंतर क्या है?",
     "img": null,
     "options": [
-      "Upper deviation अपर दविलन",
+      "Upper deviation अपर विचलन",
       "Basic size मूल आकार",
-      "Limits of size आकार की चलचमट",
+      "Limits of size आकार की लिमिट",
       "Tolerance टॉलरेंस"
     ],
     "optionImgs": null,
@@ -806,11 +806,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.33",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of the bevel protractor comes in contact with the inclined surface while measuring?\nमापते समय बेवल प्रोटरैक्ट्र का कौन सा भाग झुकी हुई सतह के संपका में आता है?",
+    "q": "Which part of the bevel protractor comes in contact with the inclined surface while measuring?\nमापते समय बेवल प्रोट्रैक्टर का कौन सा भाग झुकी हुई सतह के संपर्क में आता है?",
     "img": null,
     "options": [
       "Stock स्टॉक",
-      "Disc दडस्क",
+      "Disc डिस्क",
       "Dial डायल",
       "Blade ब्लेड"
     ],
@@ -831,7 +831,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.34",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the specific gravity for aluminium?\nएल्यूमीदनयम के चलए दवचर्ष्ट गुरुत्व क्या है?",
+    "q": "What is the specific gravity for aluminium?\nएल्यूमीनियम के लिए विशिष्ट गुरुत्व क्या है?",
     "img": null,
     "options": [
       "2.8 kg/cm³",
@@ -856,10 +856,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.35",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' in vernier caliper shown in the figure?\nचित्र में दिखाए गए वदनायर कैचलपर में 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' in vernier caliper shown in the figure?\nचित्र में दिखाए गए वर्नियर कैलिपर में 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q35.png",
     "options": [
-      "Fixed jaw दफक्स्ड जॉ",
+      "Fixed jaw फिक्स्ड जॉ",
       "Thumb lever थंब लीवर",
       "Depth bar डेप्थ बार",
       "Beam बीम"
@@ -881,13 +881,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.36",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of file is used to make the job closer to the finishing size?\nजॉब को दफदनचर्ंग साइज के करीब लाने के चलए दकस प्रकार की फाइल का उपयोग दकया जाता है?",
+    "q": "Which type of file is used to make the job closer to the finishing size?\nजॉब को फिनिशिंग साइज के करीब लाने के लिए किस प्रकार की फाइल का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Second cut file सेकेंड कट फाइल",
       "Double cut file डबल कट फाइल",
-      "Curved cut file कर्वडा कट फाइल",
-      "Single cut file चसंगल कट फाइल"
+      "Curved cut file कर्व्ड कट फाइल",
+      "Single cut file सिंगल कट फाइल"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -906,13 +906,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.37",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए ‘X’ से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए ‘X’ से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q37.png",
     "options": [
-      "Caulking tool कॉलदकंग टूल",
+      "Caulking tool कॉकिंग टूल",
       "Dolly डॉली",
-      "Fullering tool फुचलंग टूल",
-      "Rivet set ररवेट सेट"
+      "Fullering tool फुलरिंग टूल",
+      "Rivet set रिवेट सेट"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -931,13 +931,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.38",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the shape of the knuckle thread?\nनकल थ्रेड का आकृदत क्या है?",
+    "q": "What is the shape of the knuckle thread?\nनकल थ्रेड की आकृति क्या है?",
     "img": null,
     "options": [
-      "Trapezoid टरेपोज़ॉइड",
+      "Trapezoid ट्रेपेज़ॉइड",
       "Round गोल",
       "Saw tooth सॉ टूथ",
-      "Square वगा"
+      "Square वर्ग"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -956,11 +956,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.39",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which alloy is used for coating on steel sheets of food containers?\nखाद्य कंटेनरों की स्टील र्ीट पर कोदटंग के चलए दकस चमश् धातु का उपयोग दकया जाता है?",
+    "q": "Which alloy is used for coating on steel sheets of food containers?\nखाद्य कंटेनरों की स्टील शीट पर कोटिंग के लिए किस मिश्र धातु का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Tin दटन",
-      "Bronze पीतल",
+      "Tin टिन",
+      "Bronze कांसा",
       "Lead लेड",
       "Copper तांबा"
     ],
@@ -981,13 +981,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.40",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the vice shown in the figure?\nचित्र में दिखाये गए वाइस का नाम क्या है?",
+    "q": "What is the name of the vice shown in the figure?\nचित्र में दिखाए गए वाइस का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q40.png",
     "options": [
-      "Pin vice दपन वाइस",
+      "Pin vice पिन वाइस",
       "Pipe vice पाइप वाइस",
       "Hand vice हैंड वाइस",
-      "Quick releasing vice क्वक ररलीदवंग वाइस"
+      "Quick releasing vice क्विक रिलीजिंग वाइस"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1006,13 +1006,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.41",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the tool that is used to make fluid tight joint in riveting?\nउस उपकरण का नाम क्या है चजसका उपयोग ररवेदटंग में फ्लूइड टाइट जॉइन्ट बनाने के चलए दकया जाता है?",
+    "q": "What is the name of the tool that is used to make fluid tight joint in riveting?\nउस उपकरण का नाम क्या है जिसका उपयोग रिवेटिंग में फ्लूइड टाइट जॉइन्ट बनाने के लिए किया जाता है?",
     "img": null,
     "options": [
-      "Fullering tool फुलररंग टूल",
-      "Rivet snap ररवेट स्नैप",
-      "Drift दडरफ्ट",
-      "Caulking tool कौक्कंग टूल"
+      "Fullering tool फुलरिंग टूल",
+      "Rivet snap रिवेट स्नैप",
+      "Drift ड्रिफ्ट",
+      "Caulking tool कॉकिंग टूल"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1031,13 +1031,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.42",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which tool is used to rotate the die nut during the reconditioning of damaged threads?\nक्षदतग्रस्त थ्रेड की मरम्मत के िौरान डाई नट को घुमाने के चलए दकस उपकरण का उपयोग दकया जाता है?",
+    "q": "Which tool is used to rotate the die nut during the reconditioning of damaged threads?\nक्षतिग्रस्त थ्रेड की मरम्मत के दौरान डाई नट को घुमाने के लिए किस उपकरण का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Spanner स्पैनर",
-      "Die holder डाई होडर",
+      "Die holder डाई होल्डर",
       "Allen key एलन की",
-      "Tap wrench टैप ररंि"
+      "Tap wrench टैप रिंच"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1056,13 +1056,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.43",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which mechanical property of metal extends in all directions without rupturing during hammering?\nधातु का कौन सा यांदत्रक गुण हथौडा मारने के िौरान दबना टूटे सभी दिर्ाओं में फैलता है?",
+    "q": "Which mechanical property of metal extends in all directions without rupturing during hammering?\nधातु का कौन सा यांत्रिक गुण हथौड़ा मारने के दौरान बिना टूटे सभी दिशाओं में फैलता है?",
     "img": null,
     "options": [
       "Elasticity प्रत्यास्थता",
-      "Fusibility गलदनयता",
+      "Fusibility गलनीयता",
       "Ductility तन्यता",
-      "Malleability आघातवधानीयता"
+      "Malleability आघातवर्धनीयता"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1081,12 +1081,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.44",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which arc welding machine provides better heat distribution in the electrode and the job?\nकौन सी आका वेक्डंग मर्ीन इलेक्ट्रोड और जॉब में बेहतर ताप दवतरण प्रिान करती है?",
+    "q": "Which arc welding machine provides better heat distribution in the electrode and the job?\nकौन सी आर्क वेल्डिंग मशीन इलेक्ट्रोड और जॉब में बेहतर ताप वितरण प्रदान करती है?",
     "img": null,
     "options": [
       "Motor generator set मोटर जनरेटर सेट",
-      "Rectifier set रेक्क्ट्फायर सेट",
-      "Welding transformer वेक्डंग टरांसफामार",
+      "Rectifier set रेक्टिफायर सेट",
+      "Welding transformer वेल्डिंग ट्रांसफार्मर",
       "Engine generator set इंजन जनरेटर सेट"
     ],
     "optionImgs": null,
@@ -1106,13 +1106,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Grinding",
     "examTag": "CBT PYQ Archive • TT Q.45",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which bond is used in the grinding wheel of grinding mill rolls?\nग्राइंदडंग चमल रोल के ग्राइंदडंग व्हील में दकस बॉन्ड का उपयोग दकया जाता है?",
+    "q": "Which bond is used in the grinding wheel of grinding mill rolls?\nग्राइंडिंग मिल रोल के ग्राइंडिंग व्हील में किस बॉन्ड का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Vitrified bond दवदटरफाइड बॉन्ड",
-      "Shellac bond र्ेलैक बॉन्ड",
-      "Resinoid bond रेचसनोइड बॉन्ड",
-      "Silicate bond चसचलकेट बॉन्ड"
+      "Vitrified bond विट्रिफाइड बॉन्ड",
+      "Shellac bond शैलैक बॉन्ड",
+      "Resinoid bond रेसिनॉइड बॉन्ड",
+      "Silicate bond सिलिकेट बॉन्ड"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1131,12 +1131,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.46",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of material is used to make solder?\nसोडर बनाने के चलए दकस प्रकार की सामग्री का उपयोग दकया जाता है?",
+    "q": "Which type of material is used to make solder?\nसोल्डर बनाने के लिए किस प्रकार की सामग्री का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Welding rod वेक्डंग रॉड",
-      "Pure metal or alloy र्ुद्ध धातु या चमश् धातु",
-      "Synthetic element चसंथेदटक तत्व",
+      "Welding rod वेल्डिंग रॉड",
+      "Pure metal or alloy शुद्ध धातु या मिश्र धातु",
+      "Synthetic element सिंथेटिक तत्व",
       "Non metallic element गैर धातु तत्व"
     ],
     "optionImgs": null,
@@ -1156,13 +1156,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.47",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which shearing machine is used to cut sheet metal to a thickness of 3 mm?\nकौन सी चर्यररंग मर्ीन का उपयोग र्ीट मेटल को 3 चममी की मोटाई तक काटने के चलए दकया जाता है?",
+    "q": "Which shearing machine is used to cut sheet metal to a thickness of 3 mm?\nकौन सी शियरिंग मशीन का उपयोग शीट मेटल को 3 मिमी की मोटाई तक काटने के लिए किया जाता है?",
     "img": null,
     "options": [
-      "Squaring shear स्क्वायररंग चर्यर",
-      "Bench shear बेंि चर्यर",
-      "Hand lever shear हैंड लीवर चर्यर",
-      "Guillotine shear दगलोदटन चर्यर"
+      "Squaring shear स्क्वायरिंग शियर",
+      "Bench shear बेंच शियर",
+      "Hand lever shear हैंड लीवर शियर",
+      "Guillotine shear गिलोटिन शियर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1181,11 +1181,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.48",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of an universal surface gauge is used to set scriber exactly at the required position?\nयूदनवसाल सरफेस गेज के दकस दहस्से का उपयोग स्क्राइबर को दबलकुल आवश्यक क्स्थदत में सेट करने के चलए दकया जाता है?",
+    "q": "Which part of an universal surface gauge is used to set scriber exactly at the required position?\nयूनिवर्सल सरफेस गेज के किस हिस्से का उपयोग स्क्राइबर को बिल्कुल आवश्यक स्थिति में सेट करने के लिए किया जाता है?",
     "img": null,
     "options": [
-      "Guide pin गाइड दपन",
-      "Rocker arm रॉकर आमा",
+      "Guide pin गाइड पिन",
+      "Rocker arm रॉकर आर्म",
       "Snug स्नग",
       "Fine adjustment screw फाइन एडजस्टमेंट स्क्रू"
     ],
@@ -1206,13 +1206,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Maintenance & Fasteners",
     "examTag": "CBT PYQ Archive • TT Q.49",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of maintenance provides less down time in production?\nदकस प्रकार का रखरखाव उत्पािन में कम समय प्रिान करता है?",
+    "q": "Which type of maintenance provides less down time in production?\nकिस प्रकार का रखरखाव उत्पादन में कम डाउनटाइम प्रदान करता है?",
     "img": null,
     "options": [
-      "Routine maintenance दनयचमत रखरखाव",
+      "Routine maintenance नियमित रखरखाव",
       "Breakdown maintenance ब्रेकडाउन रखरखाव",
-      "Preventive maintenance दनवारक रखरखाव",
-      "Reactive maintenance प्रदतदक्रयार्ील रखरखाव"
+      "Preventive maintenance निवारक रखरखाव",
+      "Reactive maintenance प्रतिक्रियाशील रखरखाव"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1231,12 +1231,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.50",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which process does a comprehensive examination and restoration of a system?\nकौन सी प्रदक्रया दकसी प्रणाली की व्यापक जांि और पुनस्थाापना करती है?",
+    "q": "Which process does a comprehensive examination and restoration of a system?\nकौन सी प्रक्रिया किसी प्रणाली की व्यापक जाँच और पुनर्स्थापना करती है?",
     "img": null,
     "options": [
-      "Overhauling ओवरहॉचलंग",
+      "Overhauling ओवरहॉलिंग",
       "Testing परीक्षण",
-      "Reasserts पुनः िावा",
+      "Reasserts पुनः दावा",
       "Repair मरम्मत"
     ],
     "optionImgs": null,
@@ -1256,13 +1256,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.51",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which decides the point angle of the drill?\nदडरल के पॉइंट एंगल को कौन तय करता है?",
+    "q": "Which decides the point angle of the drill?\nड्रिल के पॉइंट एंगल को कौन तय करता है?",
     "img": null,
     "options": [
-      "Job material जॉब मटेररयल",
-      "Size of the drill दडरल का साइज़",
-      "Drill material दडरल मटेररयल",
-      "Cutting speed कदटंग स्पीड"
+      "Job material जॉब मटेरियल",
+      "Size of the drill ड्रिल का साइज़",
+      "Drill material ड्रिल मटेरियल",
+      "Cutting speed कटिंग स्पीड"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1281,13 +1281,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.52",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal property can with stand shock or impact?\nकौन सा धातु गुण झटके या आघात को झेल सकता है?",
+    "q": "Which metal property can withstand shock or impact?\nकौन सा धातु गुण झटके या आघात को झेल सकता है?",
     "img": null,
     "options": [
-      "Tenacity टेंचसटी",
+      "Tenacity टेनासिटी",
       "Brittleness भंगुरता",
       "Toughness टफनेस",
-      "Hardness हाडानेस"
+      "Hardness हार्डनेस"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1306,13 +1306,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.53",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of operation is carried out shown in the figure?\nचित्र में दिखाए गए दकस प्रकार का ऑपरेर्न दकया जाता है?",
+    "q": "Which type of operation is carried out shown in the figure?\nचित्र में दिखाए गए अनुसार किस प्रकार का ऑपरेशन किया जाता है?",
     "img": "images/pyq/pyq_tt_q53.png",
     "options": [
       "Vee groove वी ग्रूव",
-      "Square groove िौकोर ग्रूव",
+      "Square groove चौकोर ग्रूव",
       "Round groove गोल ग्रूव",
-      "Straight groove सीधी ग्रूव"
+      "Straight groove सीधा ग्रूव"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1331,7 +1331,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.54",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the maximum swivelling angle of the compound rest in the lathe machine?\nखराि मर्ीन में कम्पाउंड रेस्ट का अचधकतम क्िवेचलंग एंगल क्या है?",
+    "q": "What is the maximum swivelling angle of the compound rest in the lathe machine?\nखराद मशीन में कम्पाउंड रेस्ट का अधिकतम स्विवेलिंग एंगल क्या है?",
     "img": null,
     "options": [
       "220°",
@@ -1356,12 +1356,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.55",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which flux is used for soldering steel?\nसोडररंग स्टील के चलए दकस फ्लस का उपयोग दकया जाता है?",
+    "q": "Which flux is used for soldering steel?\nस्टील की सोल्डरिंग के लिए किस फ्लक्स का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Resin रेचजन",
-      "Zinc chloride चजंक क्लोराइड",
-      "Ammonium chloride (अमोदनयम क्लोराइड)",
+      "Resin रेजिन",
+      "Zinc chloride जिंक क्लोराइड",
+      "Ammonium chloride अमोनियम क्लोराइड",
       "Paste पेस्ट"
     ],
     "optionImgs": null,
@@ -1381,13 +1381,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.56",
     "examYear": "PYQ • Trade Theory",
-    "q": "Identify the type of drilling machine whose spindle head is moved towards or away from the column.\nदडरचलंग मर्ीन के प्रकार की पहिान करें चजसका क्स्पंडल हेड कॉलम की ओर या उससे िूर ले जाया जाता है।",
+    "q": "Identify the type of drilling machine whose spindle head is moved towards or away from the column.\nड्रिलिंग मशीन के प्रकार की पहचान करें जिसका स्पिंडल हेड कॉलम की ओर या उससे दूर ले जाया जाता है।",
     "img": null,
     "options": [
-      "Sensitive bench drilling machineसेंचसदटव बेंि दडरचलंग मर्ीन",
-      "Gang drilling machine गैंग दडरचलंग मर्ीन",
-      "Pillar drilling machine दपलर दडरचलंग मर्ीन",
-      "Radial drilling machine रेदडयल दडरचलंग मर्ीन"
+      "Sensitive bench drilling machine सेंसिटिव बेंच ड्रिलिंग मशीन",
+      "Gang drilling machine गैंग ड्रिलिंग मशीन",
+      "Pillar drilling machine पिलर ड्रिलिंग मशीन",
+      "Radial drilling machine रेडियल ड्रिलिंग मशीन"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1410,9 +1410,9 @@ window.ITI_PYQ_BANK = [
     "img": null,
     "options": [
       "Compress the seam सीवन को कम्प्रैस करना",
-      "Releasing of seam सीवन को ररलीज़ करना",
-      "Closing and locking of seam सीवन को क्लोचजंग और लॉक करना",
-      "Stress relieving during seam operation सीवन ऑपरेर्न के िौरान स्टरेस से राहत"
+      "Releasing of seam सीवन को रिलीज़ करना",
+      "Closing and locking of seam सीवन को क्लोजिंग और लॉक करना",
+      "Stress relieving during seam operation सीवन ऑपरेशन के दौरान स्ट्रेस से राहत"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1431,7 +1431,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.58",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the bin colour code for waste paper segregation?\nअपचर्ष्ट कागज पृथक्करण के चलए दबन (दडब्बे) का रंग कोड क्या है?",
+    "q": "What is the bin colour code for waste paper segregation?\nअपशिष्ट कागज पृथक्करण के लिए बिन (डिब्बे) का रंग कोड क्या है?",
     "img": null,
     "options": [
       "Red लाल",
@@ -1456,13 +1456,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.59",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is an immediate life-saving procedure?\nकौन सी प्रदक्रया तत्काल जीवन रक्षक है?",
+    "q": "Which is an immediate life-saving procedure?\nकौन सी प्रक्रिया तत्काल जीवन रक्षक है?",
     "img": null,
     "options": [
-      "Call a doctor डॉक्ट्र को बुलाना",
+      "Call a doctor डॉक्टर को बुलाना",
       "Call an ambulance एम्बुलेंस को बुलाना",
-      "Medical treatment चिदकत्सा उपिार",
-      "First Aid प्राथचमक चिदकत्सा"
+      "Medical treatment चिकित्सा उपचार",
+      "First Aid प्राथमिक चिकित्सा"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1481,13 +1481,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.60",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of \"GO\" gauge in progressive plug gauge?\nप्रोग्रेचसव प्लग गेज में \"GO\" गेज का उपयोग क्या है?",
+    "q": "What is the use of \"GO\" gauge in progressive plug gauge?\nप्रोग्रेसिव प्लग गेज में \"GO\" गेज का उपयोग क्या है?",
     "img": null,
     "options": [
-      "To check the basic limit of shaft र्ाफ्ट की मूल सीमा की जांि करने के चलए",
-      "To check the upper limit of hole होल की ऊपरी सीमा को िेक करने के चलए",
-      "To check the lower limit of hole होल की दनिली सीमा को िेक करने के चलए",
-      "To check the upper limit of shaft र्ाफ्ट की ऊपरी सीमा की जााँि करने के चलए"
+      "To check the basic limit of shaft शाफ्ट की मूल सीमा की जाँच करने के लिए",
+      "To check the upper limit of hole होल की ऊपरी सीमा को चेक करने के लिए",
+      "To check the lower limit of hole होल की निचली सीमा को चेक करने के लिए",
+      "To check the upper limit of shaft शाफ्ट की ऊपरी सीमा की जाँच करने के लिए"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1506,7 +1506,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.61",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the maximum limit of size, if the basic size of the hole is 25 mm and the deviation is ± 0.2mm?\nयदि िेि का बेचसक साइज 25 mm और दविलन ± 0.2 mm है तो आकार की अचधकतम चलचमट क्या है?",
+    "q": "What is the maximum limit of size, if the basic size of the hole is 25 mm and the deviation is ± 0.2 mm?\nयदि छेद का बेसिक साइज 25 mm और विचलन ± 0.2 mm है तो आकार की अधिकतम लिमिट क्या है?",
     "img": null,
     "options": [
       "25.02 mm",
@@ -1531,13 +1531,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.62",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the advantage of waste disposal?\nअवचर्ष्ट दनपटान का लाभ क्या है?",
+    "q": "What is the advantage of waste disposal?\nअपशिष्ट निपटान का लाभ क्या है?",
     "img": null,
     "options": [
-      "Uses lot of energy and resources बहुत अचधक ऊजाा और संसाधनों का उपयोग करता है",
-      "Increases adverse impact on environment पयाावरण पर प्रदतकूल प्रभाव बढाता है",
-      "Ensures workshop is neat and tidy यह सुदनचित करता है दक कायार्ाला साफ-सुथरी हो",
-      "Reduces economic efficiency आचथाक िक्षता कम हो जाती है"
+      "Uses lot of energy and resources बहुत अधिक ऊर्जा और संसाधनों का उपयोग करता है",
+      "Increases adverse impact on environment पर्यावरण पर प्रतिकूल प्रभाव बढ़ाता है",
+      "Ensures workshop is neat and tidy यह सुनिश्चित करता है कि कार्यशाला साफ-सुथरी हो",
+      "Reduces economic efficiency आर्थिक दक्षता कम हो जाती है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1556,13 +1556,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.63",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which method is suitable to remove the broken stud that is very near to the surface?\nसतह के बहुत करीब टूटे हुए स्टड को हटाने के चलए कौन सी दवचध उपयुक्त है?",
+    "q": "Which method is suitable to remove the broken stud that is very near to the surface?\nसतह के बहुत करीब टूटे हुए स्टड को हटाने के लिए कौन सी विधि उपयुक्त है?",
     "img": null,
     "options": [
-      "Using square taper punch स्क्वायर टेपर पंि का उपयोग",
-      "Making drill hole दडरल होल बनाना",
-      "Prick punch method दप्रक पंि दवचध",
-      "Ezy out method इजी आउट दवचध"
+      "Using square taper punch स्क्वायर टेपर पंच का उपयोग",
+      "Making drill hole ड्रिल होल बनाना",
+      "Prick punch method प्रिक पंच विधि",
+      "Ezy out method इजी आउट विधि"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1581,13 +1581,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.64",
     "examYear": "PYQ • Trade Theory",
-    "q": "When is a vernier micrometer is preferred over ordinary micrometer for taking measurement?\nमाप लेने के चलए साधारण माइक्रोमीटर की तुलना में वदनायर माइक्रोमीटर को कब प्राथचमकता िी जाती है?",
+    "q": "When is a vernier micrometer preferred over ordinary micrometer for taking measurement?\nमाप लेने के लिए साधारण माइक्रोमीटर की तुलना में वर्नियर माइक्रोमीटर को कब प्राथमिकता दी जाती है?",
     "img": null,
     "options": [
-      "Need an accuracy of 0.01 mm 0.01 चममी की सटीकता की आवश्यकता है",
-      "Need an accuracy of 0.0001 mm 0.0001 चममी की सटीकता की आवश्यकता है",
-      "Need an accuracy of 0.001 mm 0.001 चममी की सटीकता की आवश्यकता है",
-      "Need an accuracy of 0.02 mm 0.02 चममी की सटीकता की आवश्यकता है"
+      "Need an accuracy of 0.01 mm 0.01 मिमी की सटीकता की आवश्यकता है",
+      "Need an accuracy of 0.0001 mm 0.0001 मिमी की सटीकता की आवश्यकता है",
+      "Need an accuracy of 0.001 mm 0.001 मिमी की सटीकता की आवश्यकता है",
+      "Need an accuracy of 0.02 mm 0.02 मिमी की सटीकता की आवश्यकता है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1609,10 +1609,10 @@ window.ITI_PYQ_BANK = [
     "q": "What is the use of screw thread micrometer?\nस्क्रू थ्रेड माइक्रोमीटर का उपयोग क्या है?",
     "img": null,
     "options": [
-      "To measure outside diameter बाहरी व्यास को मापने के चलए",
-      "To measure root diameter रूट व्यास को मापने के चलए",
-      "To measure minor diameter मामूली व्यास को मापने के चलए",
-      "To measure effective diameter प्रभावी व्यास को मापने के चलए"
+      "To measure outside diameter बाहरी व्यास को मापने के लिए",
+      "To measure root diameter रूट व्यास को मापने के लिए",
+      "To measure minor diameter माइनर व्यास को मापने के लिए",
+      "To measure effective diameter प्रभावी व्यास को मापने के लिए"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1631,13 +1631,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.66",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of wing compass in sheet metal works?\nर्ीट मेटल कायों में दवंग कपास का उपयोग क्या है?",
+    "q": "What is the use of wing compass in sheet metal works?\nशीट मेटल कार्यों में विंग कम्पास का उपयोग क्या है?",
     "img": null,
     "options": [
-      "To draw angular lines कोणीय रेखाएाँ खींिना",
-      "To draw parallel line समानांतर रेखा खींिना",
-      "To draw perpendicular line लंबवत रेखा खींिना",
-      "Stepping off distances िूररयााँ कम करना"
+      "To draw angular lines कोणीय रेखाएँ खींचना",
+      "To draw parallel line समानांतर रेखा खींचना",
+      "To draw perpendicular line लंबवत रेखा खींचना",
+      "Stepping off distances दूरियाँ चिह्नित करना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1656,13 +1656,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.67",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which hand tool is used to handle the hot metal in welding?\nवेक्डंग में गमा धातु को संभालने के चलए दकस हस्त उपकरण का उपयोग दकया जाता है?",
+    "q": "Which hand tool is used to handle the hot metal in welding?\nवेल्डिंग में गर्म धातु को संभालने के लिए किस हस्त उपकरण का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Snips चस्नप्स",
+      "Snips स्निप्स",
       "Poker पोकर",
       "Tongs टोंग्स",
-      "Shawel र्ावेल"
+      "Shovel शॉवेल"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1681,13 +1681,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.68",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which rod is used in stainless steel gas welding?\nस्टेनलेस स्टील गैस वेक्डंग में दकस रॉड का उपयोग दकया जाता है?",
+    "q": "Which rod is used in stainless steel gas welding?\nस्टेनलेस स्टील गैस वेल्डिंग में किस रॉड का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Columbium stainless steel कोलंदबयम स्टेनलेस स्टील",
-      "Copper coated mild steel कॉपर लेदपत माइड स्टील",
-      "Copper silver alloy कॉपर चसल्वर चमश् धातु",
-      "Pure aluminium र्ुद्ध एल्यूमीदनयम"
+      "Columbium stainless steel कोलंबियम स्टेनलेस स्टील",
+      "Copper coated mild steel कॉपर लेपित माइल्ड स्टील",
+      "Copper silver alloy कॉपर सिल्वर मिश्र धातु",
+      "Pure aluminium शुद्ध एल्यूमीनियम"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1706,13 +1706,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.69",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which sheet metal has better appearance than other metals?\nकौन सी र्ीट धातु अन्य धातुओं की तुलना में बेहतर दिखती है?",
+    "q": "Which sheet metal has better appearance than other metals?\nकौन सी शीट धातु अन्य धातुओं की तुलना में बेहतर दिखती है?",
     "img": null,
     "options": [
-      "Black iron sheet ब्लैक आयरन र्ीट",
-      "Aluminium sheet एल्युमीदनयम र्ीट",
-      "Lead sheet लेड र्ीट",
-      "Copper sheet कॉपर र्ीट"
+      "Black iron sheet ब्लैक आयरन शीट",
+      "Aluminium sheet एल्युमीनियम शीट",
+      "Lead sheet लेड शीट",
+      "Copper sheet कॉपर शीट"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1731,13 +1731,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.70",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which material is used to make the jaws of three jaw chuck?\nथ्री जॉ वाले िक के जॉ बनाने के चलए दकस सामग्री का उपयोग दकया जाता है?",
+    "q": "Which material is used to make the jaws of three jaw chuck?\nथ्री जॉ वाले चक के जॉ बनाने के लिए किस सामग्री का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Tool steel उपकरण स्टील",
-      "Medium carbon steel मध्यम काबान स्टील",
-      "High carbon steel उच्च काबान स्टील",
-      "Low carbon steel कम काबान स्टील"
+      "Medium carbon steel मध्यम कार्बन स्टील",
+      "High carbon steel उच्च कार्बन स्टील",
+      "Low carbon steel कम कार्बन स्टील"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1756,13 +1756,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.71",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which steel is used for making cold chisels?\nकोड िीजल बनाने के चलए दकस स्टील का उपयोग दकया जाता है?",
+    "q": "Which steel is used for making cold chisels?\nकोल्ड चिज़ल बनाने के लिए किस स्टील का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "High carbon steel उच्च काबान स्टील",
-      "Dead mild steel डेड माइड स्टील",
-      "Mild steel हका स्टील",
-      "Mdium carbon steel मध्यम काबान स्टील"
+      "High carbon steel उच्च कार्बन स्टील",
+      "Dead mild steel डेड माइल्ड स्टील",
+      "Mild steel हल्का स्टील",
+      "Medium carbon steel मध्यम कार्बन स्टील"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1784,10 +1784,10 @@ window.ITI_PYQ_BANK = [
     "q": "What is the name of the hand tool shown in the figure?\nचित्र में दिखाए गए हाथ के उपकरण का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q72.png",
     "options": [
-      "Ball-pein hammer बॉल - पीन हैमर",
-      "Straight pein hammer सीधे पीन हैमर",
-      "Chipping hammer चिदपंग हैमर",
-      "Cross-pein hammer क्रॉस - पीन हैमर"
+      "Ball-pein hammer बॉल-पीन हैमर",
+      "Straight pein hammer स्ट्रेट पीन हैमर",
+      "Chipping hammer चिपिंग हैमर",
+      "Cross-pein hammer क्रॉस-पीन हैमर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1806,12 +1806,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.73",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is used as vibration isolation material?\nकंपन पृथक्करण सामग्री के रूप में दकसका प्रयोग दकया जाता है?",
+    "q": "Which is used as vibration isolation material?\nकंपन पृथक्करण सामग्री के रूप में किसका प्रयोग किया जाता है?",
     "img": null,
     "options": [
       "Brass पीतल",
-      "Rubber रबड",
-      "Plastic प्लाक्स्टक",
+      "Rubber रबड़",
+      "Plastic प्लास्टिक",
       "Nylon नायलॉन"
     ],
     "optionImgs": null,
@@ -1831,7 +1831,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.74",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which colour is painted on the acetylene gas cylinders?\nएचसदटलीन गैस चसलेंडर पर कौन सा रंग पेंट दकया जाता है?",
+    "q": "Which colour is painted on the acetylene gas cylinders?\nएसिटिलीन गैस सिलेंडर पर कौन सा रंग पेंट किया जाता है?",
     "img": null,
     "options": [
       "Blue नीला",
@@ -1856,13 +1856,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.75",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of oil is used for extreme cutting conditions of modern tools?\nआधुदनक उपकरणों की अत्यचधक कटाई की क्स्थदत के चलए दकस प्रकार के तेल का उपयोग दकया जाता है?",
+    "q": "Which type of oil is used for extreme cutting conditions of modern tools?\nआधुनिक उपकरणों की अत्यधिक कटाई की स्थिति के लिए किस प्रकार के तेल का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Sulphurized oil सल्फरयुक्त तेल",
-      "Straight mineral oil सीधा खदनज तेल",
-      "Soluble mineral oil घुलनर्ील खदनज तेल",
-      "Lard oil िबी का तेल"
+      "Straight mineral oil सीधा खनिज तेल",
+      "Soluble mineral oil घुलनशील खनिज तेल",
+      "Lard oil चर्बी का तेल"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1881,7 +1881,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.76",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the accuracy of a metric outside micrometer?\nमीदटरक आउटसाइड माइक्रोमीटर की सटीकता क्या है?",
+    "q": "What is the accuracy of a metric outside micrometer?\nमीट्रिक आउटसाइड माइक्रोमीटर की सटीकता क्या है?",
     "img": null,
     "options": [
       "0.002 mm",
@@ -1906,13 +1906,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.77",
     "examYear": "PYQ • Trade Theory",
-    "q": "Why cylinder keys are not removed from the cylinder while welding?\nवेक्डंग करते समय चसलेंडर की िादबयां चसलेंडर से क्यों नहीं दनकाली जाती है?",
+    "q": "Why cylinder keys are not removed from the cylinder while welding?\nवेल्डिंग करते समय सिलेंडर की चाबियाँ सिलेंडर से क्यों नहीं निकाली जाती हैं?",
     "img": null,
     "options": [
-      "To prevent gas leak गैस ररसाव को रोकने के चलए",
-      "To close quickly in case of fire आग के मामले में जल्दी से बंि करने के चलए",
-      "To open and close frequently बार-बार खोलना और बंि करने के चलए",
-      "To adjust the gas supply गैस आपूदता को समायोचजत करने के चलए"
+      "To prevent gas leak गैस रिसाव को रोकने के लिए",
+      "To close quickly in case of fire आग के मामले में जल्दी से बंद करने के लिए",
+      "To open and close frequently बार-बार खोलने और बंद करने के लिए",
+      "To adjust the gas supply गैस आपूर्ति को समायोजित करने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1931,13 +1931,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.78",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which ensures personal safety?\nकौन-सा व्यक्क्तगत सुरक्षा सुदनचित करता है?",
+    "q": "Which ensures personal safety?\nकौन-सा व्यक्तिगत सुरक्षा सुनिश्चित करता है?",
     "img": null,
     "options": [
-      "Concentrating on your work अपने काम पर ध्यान केंदद्त करना",
-      "Keeping the machine clean मर्ीन को साफ रखना",
+      "Concentrating on your work अपने काम पर ध्यान केंद्रित करना",
+      "Keeping the machine clean मशीन को साफ रखना",
       "Keeping the tools at their proper place टूल्स को उनके उचित स्थान पर रखना",
-      "Keeping the gang way and floor clean गैंगवे और फर्ा को साफ रखना"
+      "Keeping the gang way and floor clean गैंगवे और फर्श को साफ रखना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1956,13 +1956,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.79",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the file shown in the figure?\nचित्र में दिखाए गए फाइल का नाम क्या है?",
+    "q": "What is the name of the file shown in the figure?\nचित्र में दिखाई गई फाइल का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q79.png",
     "options": [
-      "Mill saw file चमल सॉ फाइल",
-      "Crossing file क्रॉचसंग फाइल",
-      "Barrot file बरॉट फाइल",
-      "Riffler file ररफ़्लर फाइल"
+      "Mill saw file मिल सॉ फाइल",
+      "Crossing file क्रॉसिंग फाइल",
+      "Barrette file बैरेट फाइल",
+      "Riffler file रिफ़्लर फाइल"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1981,13 +1981,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Maintenance & Fasteners",
     "examTag": "CBT PYQ Archive • TT Q.80",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is the advantage of Total Productive Maintenance?\nटोटल प्रोडक्क्ट्व मेंटेनेंस का कौन सा लाभ है?",
+    "q": "Which is the advantage of Total Productive Maintenance?\nटोटल प्रोडक्टिव मेंटेनेंस का कौन सा लाभ है?",
     "img": null,
     "options": [
-      "Supply defective goods to the customers ग्राहकों को िोर्पूणा सामानों की सप्लाई करना",
-      "Unscheduled maintenance अदनचित रखरखाव",
-      "Reduces maintenance cost रखरखाव लागत कम कर िेता है",
-      "Produces goods without increasing product quality उत्पाि की गुणवत्ता को दबना बढाये वस्तुओं का उत्पािन करना"
+      "Supply defective goods to the customers ग्राहकों को दोषपूर्ण सामानों की सप्लाई करना",
+      "Unscheduled maintenance अनिश्चित रखरखाव",
+      "Reduces maintenance cost रखरखाव लागत कम कर देता है",
+      "Produces goods without increasing product quality उत्पाद की गुणवत्ता को बिना बढ़ाए वस्तुओं का उत्पादन करना"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2006,13 +2006,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.81",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of the universal surface gauge holds the scriber?\nयूदनवसाल सरफेस गेज का कौन सा दहस्सा स्क्राइबर को पकडता है?",
+    "q": "Which part of the universal surface gauge holds the scriber?\nयूनिवर्सल सरफेस गेज का कौन सा हिस्सा स्क्राइबर को पकड़ता है?",
     "img": null,
     "options": [
       "Snug स्नग",
       "Fine adjustment screw फाइन एडजस्टमेंट स्क्रू",
-      "Rocker arm रॉकर आमा",
-      "Guide pin गाइड दपन"
+      "Rocker arm रॉकर आर्म",
+      "Guide pin गाइड पिन"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2031,12 +2031,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.82",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q82.png",
     "options": [
       "Leg लेग",
       "Peg पेग",
-      "Washer वार्र",
+      "Washer वॉशर",
       "Fulcrum फलक्रम"
     ],
     "optionImgs": null,
@@ -2056,12 +2056,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.83",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of the vernier micrometer is marked with vernier scale graduation?\nवदनायर माइक्रोमीटर का कौन सा भाग वदनायर स्केल ग्रेजुएर्न से चिदित होता है?",
+    "q": "Which part of the vernier micrometer is marked with vernier scale graduation?\nवर्नियर माइक्रोमीटर का कौन सा भाग वर्नियर स्केल ग्रेजुएशन से चिह्नित होता है?",
     "img": null,
     "options": [
       "Frame फ्रेम",
-      "Thimble चथम्वल",
-      "Anvil एनदवल",
+      "Thimble थिम्बल",
+      "Anvil एनविल",
       "Barrel बैरल"
     ],
     "optionImgs": null,
@@ -2081,13 +2081,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.84",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal property can resist the effect of tensile forces without any rupture?\nकौन सा धातु गुण दबना दकसी टूट-फुट के तन्यता बलों के प्रभाव का प्रदतरोध कर सकता है?",
+    "q": "Which metal property can resist the effect of tensile forces without any rupture?\nकौन सा धातु गुण बिना किसी टूट-फुट के तन्यता बलों के प्रभाव का प्रतिरोध कर सकता है?",
     "img": null,
     "options": [
-      "Malleability मैलीअदबचलटी",
-      "Tenacity टेनाचसटी",
-      "Elasticity इलेक्स्टचसटी",
-      "Ductility डक्क्ट्चलटी"
+      "Malleability मैलीएबिलिटी",
+      "Tenacity टेनासिटी",
+      "Elasticity इलास्टिसिटी",
+      "Ductility डक्टिलिटी"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2106,7 +2106,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.85",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the reading of the outside micrometer 50mm to 75mm shown in the figure?\nचित्र में दिखाए गए बाहरी माइक्रोमीटर 50 चममी से 75 चममी की रीदडंग क्या है?",
+    "q": "What is the reading of the outside micrometer 50 mm to 75 mm shown in the figure?\nचित्र में दिखाए गए बाहरी माइक्रोमीटर 50 मिमी से 75 मिमी की रीडिंग क्या है?",
     "img": "images/pyq/pyq_tt_q85.png",
     "options": [
       "63.00 mm",
@@ -2131,13 +2131,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.86",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal is used to make radius gauge?\nरेदडयस गेज बनाने के चलए दकस धातु का उपयोग दकया जाता है?",
+    "q": "Which metal is used to make radius gauge?\nरेडियस गेज बनाने के लिए किस धातु का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Aluminium sheet एल्युमीदनयम र्ीट",
-      "Hardened sheet metal कठोर र्ीट मेटल",
-      "Mild steel sheet माइड स्टील र्ीट",
-      "Copper sheet कॉपर र्ीट"
+      "Aluminium sheet एल्युमीनियम शीट",
+      "Hardened sheet metal कठोर शीट मेटल",
+      "Mild steel sheet माइल्ड स्टील शीट",
+      "Copper sheet कॉपर शीट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2156,12 +2156,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.87",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the warning sign shown in the figure?\nचित्र में दिखाए गए िेतावनी चिन्ह का नाम क्या है?",
+    "q": "What is the name of the warning sign shown in the figure?\nचित्र में दिखाए गए चेतावनी चिह्न का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q87.png",
     "options": [
-      "Risk of ionizing radiation आयनीकृत दवदकरण का खतरा",
-      "Risk of electric shock दबजली के झटके का खतरा",
-      "Risk of explosion दवस्फोट का खतरा",
+      "Risk of ionizing radiation आयनीकृत विकिरण का खतरा",
+      "Risk of electric shock बिजली के झटके का खतरा",
+      "Risk of explosion विस्फोट का खतरा",
       "Risk of fire आग लगने का खतरा"
     ],
     "optionImgs": null,
@@ -2181,11 +2181,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.88",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which stake is used to form an arc of a circle bevelled along one side?\nएक पक्ष के साथ एक सकाल के िाप को बनाने के चलए दकस स्टेक का उपयोग दकया जाता है?",
+    "q": "Which stake is used to form an arc of a circle bevelled along one side?\nएक तरफ से बेवेल्ड वृत्त के चाप को बनाने के लिए किस स्टेक का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Half moon stake हाफ मून स्टेक",
-      "Hatchet stake हैटिेट स्टेक",
+      "Hatchet stake हैटचेट स्टेक",
       "Beak iron बीक या बीक आयरन",
       "Funnel stake फनल स्टेक"
     ],
@@ -2206,7 +2206,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.89",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q89.png",
     "options": [
       "Cross slide क्रॉस स्लाइड",
@@ -2231,13 +2231,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.90",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which angle is determined by the helix angle in the drill bit?\nदडरल दबट में हेचलस एंगल द्वारा कौन सा एंगल दनधााररत दकया जाता है?",
+    "q": "Which angle is determined by the helix angle in the drill bit?\nड्रिल बिट में हेलिक्स एंगल द्वारा कौन सा एंगल निर्धारित किया जाता है?",
     "img": null,
     "options": [
       "Rake angle रेक एंगल",
-      "Chisel angle िीजल एंगल",
+      "Chisel angle चिज़ल एंगल",
       "Point angle पॉइंट एंगल",
-      "Clearance angle क्क्लयरेंस एंगल"
+      "Clearance angle क्लियरेंस एंगल"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2256,13 +2256,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.91",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which chisel is used for cutting oil grooves?\nआयल ग्रुर्वस को काटने के चलए दकस िेनी का उपयोग दकया जाता है?",
+    "q": "Which chisel is used for cutting oil grooves?\nऑयल ग्रूव्स को काटने के लिए किस छेनी का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Diamond point chisel डायमंड पॉइंट िेनी",
-      "Flat chisel फ्लैट िेनी",
-      "Half round nose chisel हाफ राउंड नोज िेनी",
-      "Web chisel वेब िेनी"
+      "Diamond point chisel डायमंड पॉइंट छेनी",
+      "Flat chisel फ्लैट छेनी",
+      "Half round nose chisel हाफ राउंड नोज छेनी",
+      "Web chisel वेब छेनी"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2281,13 +2281,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.92",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which marking media is poisonous?\nकौन सा मादकिंग मीदडया जहरीला है?",
+    "q": "Which marking media is poisonous?\nकौन सा मार्किंग मीडिया जहरीला है?",
     "img": null,
     "options": [
-      "Cellulose lacquer सेल्यूलोज लेकर",
-      "White wash व्हाइट वार्",
+      "Cellulose lacquer सेल्यूलोज लैकर",
+      "White wash व्हाइट वॉश",
       "Copper sulphate कॉपर सल्फेट",
-      "Prussian blue प्रचर्यन ब्लू"
+      "Prussian blue प्रशियन ब्लू"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2306,13 +2306,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.93",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q93.png",
     "options": [
-      "Spindle lock क्स्पंडल लॉक",
+      "Spindle lock स्पिंडल लॉक",
       "Sleeve स्लीव",
-      "Spindle क्स्पंडल",
-      "Thimble चथम्वल"
+      "Spindle स्पिंडल",
+      "Thimble थिम्बल"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -2331,13 +2331,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.94",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which process refers to the finishing of drilled hole?\nकौन सी प्रदक्रया दडरल दकए गए होल की दफदनचर्ंग को संिचभात करती है?",
+    "q": "Which process refers to the finishing of drilled hole?\nकौन सी प्रक्रिया ड्रिल किए गए होल की फिनिशिंग को संदर्भित करती है?",
     "img": null,
     "options": [
-      "Spot facing स्पॉट फेचसंग",
-      "Reaming रीचमंग",
-      "Counter sinking काउंटर चसंदकंग",
-      "Counter boring काउंटर बोररंग"
+      "Spot facing स्पॉट फेसिंग",
+      "Reaming रीमिंग",
+      "Counter sinking काउंटर सिंकिंग",
+      "Counter boring काउंटर बोरिंग"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2356,12 +2356,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.95",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the die shown in the figure?\nचित्र में दिखाए गए डाई का नाम क्या है?",
+    "q": "What is the name of the die shown in the figure?\nचित्र में दिखाई गई डाई का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q95.png",
     "options": [
       "Adjustable screw plate die एडजस्टेबल स्क्रू प्लेट डाई",
       "Half die हाफ डाई",
-      "Circular split die गोलाकार दस्क्प्लट डाई",
+      "Circular split die गोलाकार स्प्लिट डाई",
       "Die nut डाई नट"
     ],
     "optionImgs": null,
@@ -2381,12 +2381,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.96",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which mechanism is used in the lever type dial test indicator?\nलीवर टाइप डायल टेस्ट इंदडकेटर में दकस तंत्र का उपयोग दकया जाता है?",
+    "q": "Which mechanism is used in the lever type dial test indicator?\nलीवर टाइप डायल टेस्ट इंडिकेटर में किस तंत्र का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Pawl and ratchet पॉवल और रैिेट",
-      "Worm and worm wheel वॉमा और वॉमा व्हील",
-      "Rack and pinion रैक और दपदनयन",
+      "Pawl and ratchet पॉवल और रैचेट",
+      "Worm and worm wheel वॉर्म और वॉर्म व्हील",
+      "Rack and pinion रैक और पिनियन",
       "Lever and scroll लीवर और स्क्रॉल"
     ],
     "optionImgs": null,
@@ -2406,13 +2406,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.97",
     "examYear": "PYQ • Trade Theory",
-    "q": "Where is the sweat soldering process applied?\nिीट सोडररंग प्रदक्रया कहााँ लागू दकया जाती है?",
+    "q": "Where is the sweat soldering process applied?\nस्वेट सोल्डरिंग प्रक्रिया कहाँ लागू की जाती है?",
     "img": null,
     "options": [
-      "Electrical soldering work दवद्युत सोडररंग काया",
-      "Body repairing workshops बॉडी की मरम्मत कायार्ालाएं",
-      "Reworking of ornaments आभूर्णों का पुन: काया",
-      "Joining of tool bits टूल और टूल दबट्स को जोडना"
+      "Electrical soldering work विद्युत सोल्डरिंग कार्य",
+      "Body repairing workshops बॉडी की मरम्मत कार्यशालाएं",
+      "Reworking of ornaments आभूषणों का पुन: कार्य",
+      "Joining of tool bits टूल और टूल बिट्स को जोड़ना"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2431,13 +2431,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.98",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of stakes in sheet metal work?\nर्ीट मेटल वका में स्टेक का क्या उपयोग है?",
+    "q": "What is the use of stakes in sheet metal work?\nशीट मेटल वर्क में स्टेक का क्या उपयोग है?",
     "img": null,
     "options": [
-      "For folding shapes आकृदतयों को फोड के चलए",
+      "For folding shapes आकृतियों को फोल्ड करने के लिए",
       "Rest of work बाकी काम",
-      "For sharpening धार तेज करने के चलए",
-      "Supporting piece सपोरटिंग पीस"
+      "For sharpening धार तेज करने के लिए",
+      "Supporting piece सपोर्टिंग पीस"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -2456,12 +2456,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.99",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of rake angle makes a slope from the front of the tool towards the back?\nदकस प्रकार का रेक एंगल टूल के सामने से पीिे की ओर ढलान बनाता है?",
+    "q": "Which type of rake angle makes a slope from the front of the tool towards the back?\nकिस प्रकार का रेक एंगल टूल के सामने से पीछे की ओर ढलान बनाता है?",
     "img": null,
     "options": [
       "Side rake angle साइड रेक एंगल",
-      "Negative rake angle नेगेदटव रेक एंगल",
-      "Positive top rake angle पॉचजदटव टॉप रेक एंगल",
+      "Negative rake angle नेगेटिव रेक एंगल",
+      "Positive top rake angle पॉजिटिव टॉप रेक एंगल",
       "End rake angle एंड रेक एंगल"
     ],
     "optionImgs": null,
@@ -2481,13 +2481,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.100",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the purpose of back gear unit in the lathe machine?\nलेथ मर्ीन में बैक दगयर यूदनट का उद्देश्य क्या है?",
+    "q": "What is the purpose of back gear unit in the lathe machine?\nलेथ मशीन में बैक गियर यूनिट का उद्देश्य क्या है?",
     "img": null,
     "options": [
-      "To reduce the spindle speed क्स्पंडल की स्पीड कम करे",
-      "To increase the spindle speed क्स्पंडल स्पीड बढाए",
-      "To quickly change spindle speed क्स्पंडल स्पीड को जल्दी बिलना",
-      "To avoid abnormal impact on spindle क्स्पंडल पर असामान्य प्रभाव से बिने के चलए"
+      "To reduce the spindle speed स्पिंडल की स्पीड कम करना",
+      "To increase the spindle speed स्पिंडल स्पीड बढ़ाना",
+      "To quickly change spindle speed स्पिंडल स्पीड को जल्दी बदलना",
+      "To avoid abnormal impact on spindle स्पिंडल पर असामान्य प्रभाव से बचने के लिए"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2506,7 +2506,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.101",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which diameter is measured using three wire method?\nतीन तार दवचध का उपयोग करके कौन सा व्यास मापा जाता है?",
+    "q": "Which diameter is measured using three wire method?\nतीन तार विधि का उपयोग करके कौन सा व्यास मापा जाता है?",
     "img": null,
     "options": [
       "Root diameter रूट व्यास",
@@ -2531,13 +2531,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.102",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the fit shown in the figure?\nचित्र में दिखाए गए दफट का नाम क्या है?",
+    "q": "What is the name of the fit shown in the figure?\nचित्र में दिखाए गए फिट का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q102.png",
     "options": [
-      "Clearance fit क्लीयरेंस दफट",
-      "Shrinkage fit चश्ंकेज दफट",
-      "Transition fit टरांजीर्न दफट",
-      "Interference fit इंटरफेरेंस दफट"
+      "Clearance fit क्लीयरेंस फिट",
+      "Shrinkage fit श्रिंकेज फिट",
+      "Transition fit ट्रांज़िशन फिट",
+      "Interference fit इंटरफेरेंस फिट"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2556,13 +2556,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.103",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of diamond dresses?\nडायमंड डरेसेस का क्या उपयोग है?",
+    "q": "What is the use of diamond dresser?\nडायमंड ड्रेसर का क्या उपयोग है?",
     "img": null,
     "options": [
-      "Holding the grinding wheel ग्राइंदडंग व्हील को पकडना",
-      "Dressing and truing of grinding wheel ग्राइंदडंग व्हील की डरेचसंग और टूइंग",
-      "Guarding the grinding wheel ग्राइंदडंग व्हील की सुरक्षा करना",
-      "Balancing the grinding wheel ग्राइंदडंग व्हील को संतुचलत करना"
+      "Holding the grinding wheel ग्राइंडिंग व्हील को पकड़ना",
+      "Dressing and truing of grinding wheel ग्राइंडिंग व्हील की ड्रेसिंग और ट्रूइंग",
+      "Guarding the grinding wheel ग्राइंडिंग व्हील की सुरक्षा करना",
+      "Balancing the grinding wheel ग्राइंडिंग व्हील को संतुलित करना"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2581,7 +2581,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.104",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the spindle movement of one division of thimble with spindle thread of 0.5mm pitch? 0.5\nचममी दपि के क्स्पंडल थ्रेड के साथ चथम्बल के एक दडवीजन की क्स्पंडल मूवमेंट क्या है?",
+    "q": "What is the spindle movement of one division of thimble with spindle thread of 0.5 mm pitch?\n0.5 मिमी पिच के स्पिंडल थ्रेड के साथ थिम्बल के एक डिवीजन की स्पिंडल मूवमेंट क्या है?",
     "img": null,
     "options": [
       "0.5 mm",
@@ -2606,13 +2606,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.105",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q105.png",
     "options": [
-      "Acetylene valve एचसदटलीन वाल्व",
-      "Oxygen level ऑसीजन का स्तर",
-      "Oxygen pipe ऑसीजन पाइप",
-      "Oxygen valve ऑसीजन वाल्व"
+      "Acetylene valve एसिटिलीन वाल्व",
+      "Oxygen level ऑक्सीजन का स्तर",
+      "Oxygen pipe ऑक्सीजन पाइप",
+      "Oxygen valve ऑक्सीजन वाल्व"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2631,13 +2631,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.106",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the operation shown in the figure?\nचित्र में दिखाए गए ऑपरेर्न का नाम क्या है?",
+    "q": "What is the name of the operation shown in the figure?\nचित्र में दिखाए गए ऑपरेशन का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q106.png",
     "options": [
-      "Bevelled shoulder बेवेड र्ोडर",
-      "Filleted shoulder दफलेटेड र्ोडर",
-      "Square shoulder स्क्वायर र्ोडर",
-      "Undercut shoulder अंडरकट र्ोडर"
+      "Bevelled shoulder बेवेल्ड शोल्डर",
+      "Filleted shoulder फिलेटेड शोल्डर",
+      "Square shoulder स्क्वायर शोल्डर",
+      "Undercut shoulder अंडरकट शोल्डर"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -2659,10 +2659,10 @@ window.ITI_PYQ_BANK = [
     "q": "What is the name of the PPE shown in the figure?\nचित्र में दिखाए गए PPE का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q107.png",
     "options": [
-      "Chipping goggles चिदपंग गॉगल्स",
-      "Welding helmet screen वेक्डंग हेलमेट स्क्रीन",
-      "Welding hand screen वेक्डंग हैंड स्क्रीन",
-      "Portable screen पोटेबल स्क्रीन"
+      "Chipping goggles चिपिंग गॉगल्स",
+      "Welding helmet screen वेल्डिंग हेलमेट स्क्रीन",
+      "Welding hand screen वेल्डिंग हैंड स्क्रीन",
+      "Portable screen पोर्टेबल स्क्रीन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2681,13 +2681,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.108",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is a soft skill?\nकौन-सा सॉफ्ट क्स्कल है?",
+    "q": "Which is a soft skill?\nकौन-सा सॉफ्ट स्किल है?",
     "img": null,
     "options": [
-      "Marketing माकेदटंग",
-      "Planning प्लादनंग",
-      "Teamwork टीम वका",
-      "Copywriting कॉपीराइदटंग"
+      "Marketing मार्केटिंग",
+      "Planning प्लानिंग",
+      "Teamwork टीम वर्क",
+      "Copywriting कॉपीराइटिंग"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2706,7 +2706,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.109",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the reading of vernier caliper with inch graduations shown in the figure?\nचित्र में दिखाए गए इंि ग्रेजुएर्न के साथ वदनायर कैचलपर की रीदडंग क्या है?",
+    "q": "What is the reading of vernier caliper with inch graduations shown in the figure?\nचित्र में दिखाए गए इंच ग्रेजुएशन के साथ वर्नियर कैलिपर की रीडिंग क्या है?",
     "img": "images/pyq/pyq_tt_q109.png",
     "options": [
       "1.459\"",
@@ -2731,13 +2731,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.110",
     "examYear": "PYQ • Trade Theory",
-    "q": "Why lime stone is added as flux to the ore in the blast furnace?\nब्लास्ट फनेस में अयस्क में फ्लस के रूप में िुना पत्थर क्यों चमलाया जाता है?",
+    "q": "Why lime stone is added as flux to the ore in the blast furnace?\nब्लास्ट फर्नेस में अयस्क में फ्लक्स के रूप में चूना पत्थर क्यों मिलाया जाता है?",
     "img": null,
     "options": [
-      "To supply oxygen ऑसीजन की आपूदता के चलए",
-      "To form molten slag मोल्टर स्लैग बनाने के चलए",
-      "To increase the melting point of ore अयस्क का गलनांक बढाने के चलए",
-      "To burn the carbon in coke कोक में काबान को जलाने के चलए"
+      "To supply oxygen ऑक्सीजन की आपूर्ति के लिए",
+      "To form molten slag मोल्टन स्लैग बनाने के लिए",
+      "To increase the melting point of ore अयस्क का गलनांक बढ़ाने के लिए",
+      "To burn the carbon in coke कोक में कार्बन को जलाने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2759,10 +2759,10 @@ window.ITI_PYQ_BANK = [
     "q": "Why slots are provided in the slotted angle plate?\nस्लॉटेड एंगल प्लेट में स्लॉट क्यों दिए जाते हैं?",
     "img": null,
     "options": [
-      "For reducing the weight वजन कम करने के चलए",
-      "For job clamping जॉब क्लैंदपंग के चलए",
-      "For easy handling आसान हैंडचलंग के चलए",
-      "For better appearance बेहतर दिखावट के चलए"
+      "For reducing the weight वजन कम करने के लिए",
+      "For job clamping जॉब क्लैम्पिंग के लिए",
+      "For easy handling आसान हैंडलिंग के लिए",
+      "For better appearance बेहतर दिखावट के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2781,13 +2781,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.112",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which process breaks down the materials into organic compounds that are used as manure?\nकौन से प्रदक्रया सामग्री को काबादनक यौदगकों में तोड िेती है चजनका उपयोग खाि के रूप में दकया जाता है?",
+    "q": "Which process breaks down the materials into organic compounds that are used as manure?\nकौन सी प्रक्रिया सामग्री को कार्बनिक यौगिकों में तोड़ देती है जिनका उपयोग खाद के रूप में किया जाता है?",
     "img": null,
     "options": [
-      "Composting कम्पोक्स्टंग",
-      "Land fills लैंड दफल्स",
-      "Recycling रीसाइक्क्लंग",
-      "Burning waste material अपचर्ष्ट पिाथा जलाना"
+      "Composting कम्पोस्टिंग",
+      "Land fills लैंड फिल्स",
+      "Recycling रीसाइक्लिंग",
+      "Burning waste material अपशिष्ट पदार्थ जलाना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2831,13 +2831,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.114",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which sheet metal is easier to joint using soldering?\nसोडररंग का उपयोग करके दकस र्ीट धातु को जोडना आसान है?",
+    "q": "Which sheet metal is easier to join using soldering?\nसोल्डरिंग का उपयोग करके किस शीट धातु को जोड़ना आसान है?",
     "img": null,
     "options": [
-      "Galvanised iron sheet गैल्वेनाइज्ड आयरन र्ीट",
-      "Tinned plate दटन्ड प्लेट",
-      "Lead sheet लेड र्ीट",
-      "Stainless steel sheet स्टेनलेस स्टील र्ीट"
+      "Galvanised iron sheet गैल्वेनाइज्ड आयरन शीट",
+      "Tinned plate टिन्ड प्लेट",
+      "Lead sheet लेड शीट",
+      "Stainless steel sheet स्टेनलेस स्टील शीट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2856,13 +2856,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.115",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which mechanical property of metal has the ability to withstand wear and abrasion?\nधातु के दकस यांदत्रक गुण में चघसाव और घर्ाण को झेलने की क्षमता होती है?",
+    "q": "Which mechanical property of metal has the ability to withstand wear and abrasion?\nधातु के किस यांत्रिक गुण में घिसाव और घर्षण को झेलने की क्षमता होती है?",
     "img": null,
     "options": [
       "Hardness कठोरता",
       "Brittleness भंगुरता",
       "Toughness टफनेस",
-      "Malleability आघातवधानीयता"
+      "Malleability आघातवर्धनीयता"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2884,10 +2884,10 @@ window.ITI_PYQ_BANK = [
     "q": "What is the purpose of tail stock in lathe?\nलेथ में टेल स्टॉक का उद्देश्य क्या है?",
     "img": null,
     "options": [
-      "To hold the carrier वाहक को पकडने के चलए",
-      "To hold the job जॉब को होड करने के चलए",
-      "To support the lengthy work लंबे काम का समथान करने के चलए",
-      "To accommodate the tool post टूल पोस्ट को समायोचजत करने के चलए"
+      "To hold the carrier वाहक को पकड़ने के लिए",
+      "To hold the job जॉब को होल्ड करने के लिए",
+      "To support the lengthy work लंबे काम का समर्थन करने के लिए",
+      "To accommodate the tool post टूल पोस्ट को समायोजित करने के लिए"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2906,13 +2906,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Maintenance & Fasteners",
     "examTag": "CBT PYQ Archive • TT Q.117",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the first step of the autonomous maintenance?\nिायत्त रखरखाव का पहला िरण क्या है?",
+    "q": "What is the first step of the autonomous maintenance?\nस्वायत्त रखरखाव का पहला चरण क्या है?",
     "img": null,
     "options": [
-      "Increase operator knowledge ऑपरेटर का ज्ञान बढाना",
-      "Autonomous management िायत्त प्रबंधन",
-      "Autonomous inspection िायत्त दनरीक्षण",
-      "General inspection सामान्य दनरीक्षण"
+      "Increase operator knowledge ऑपरेटर का ज्ञान बढ़ाना",
+      "Autonomous management स्वायत्त प्रबंधन",
+      "Autonomous inspection स्वायत्त निरीक्षण",
+      "General inspection सामान्य निरीक्षण"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2931,7 +2931,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.118",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the accuracy of protractor head in combination set?\nसंयोजन सेट (कॉक्म्बनेर्न सेट) में प्रोटेक्ट्र हेड की पररर्ुद्धता (एक्यूरेसी) क्या है?",
+    "q": "What is the accuracy of protractor head in combination set?\nसंयोजन सेट (कॉम्बिनेशन सेट) में प्रोट्रैक्टर हेड की परिशुद्धता (एक्यूरेसी) क्या है?",
     "img": null,
     "options": [
       "5°",
@@ -2956,12 +2956,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.119",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित दहस्से का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित हिस्से का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q119.png",
     "options": [
-      "Lower blade दनिला ब्लेड",
+      "Lower blade निचला ब्लेड",
       "Clamp क्लैंप",
-      "Lever arm चलवर आमा",
+      "Lever arm लिवर आर्म",
       "Upper blade ऊपरी ब्लेड"
     ],
     "optionImgs": null,
@@ -2981,13 +2981,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.120",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of groove provided on the either side of a vee-block?\nवी-ब्लॉक के िोनों ओर दिए गए ग्रूव का क्या उपयोग है?",
+    "q": "What is the use of groove provided on the either side of a vee-block?\nवी-ब्लॉक के दोनों ओर दिए गए ग्रूव का क्या उपयोग है?",
     "img": null,
     "options": [
-      "For appearance दिखावट के चलए",
-      "For reducing the weight वजन कम करने के चलए",
-      "Holding clamps होक्डंग क्लैम्प",
-      "To reduce bearing surface बेयररंग सतह को कम करने के चलए"
+      "For appearance दिखावट के लिए",
+      "For reducing the weight वजन कम करने के लिए",
+      "Holding clamps होल्डिंग क्लैम्प",
+      "To reduce bearing surface बेयरिंग सतह को कम करने के लिए"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3006,7 +3006,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.121",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the melting point range for silver alloys that is used as spelter in brazing?\nब्रेचजंग में स्पेल्टर के रूप में उपयोग की जाने वाली िांिी चमश् धातुओं के चलए गलनांक की सीमा क्या है?",
+    "q": "What is the melting point range for silver alloys that is used as spelter in brazing?\nब्रेज़िंग में स्पेल्टर के रूप में उपयोग की जाने वाली चाँदी मिश्र धातुओं के लिए गलनांक की सीमा क्या है?",
     "img": null,
     "options": [
       "100°C - 200°C",
@@ -3031,20 +3031,20 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.122",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nलीवर टाइप डायल टेस्ट इंदडकेटर के भाग 'X' का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nलीवर टाइप डायल टेस्ट इंडिकेटर के भाग 'X' का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q122.png",
     "options": [
       "Stylus स्टाइलस",
       "Scroll स्क्रॉल",
       "Lever लीवर",
-      "Pivot दपवट"
+      "Pivot पिवट"
     ],
     "optionImgs": null,
     "ans": 0,
     "hint": "डायल टेस्ट इंडिकेटर का वह संवेदनशील सिरा जो सीधे जॉब की सतह को छूकर विचलन (Deviation) महसूस करता है।",
     "exp": "लीवर टाइप डायल टेस्ट इंडिकेटर में 'X' से चिह्नित भाग स्टाइलस (Stylus) है, जो जॉब की सतह के संपर्क में रहकर सतह के उतार-चढ़ाव को लीवर तंत्र तक पहुँचाता है।",
     "wrongReasons": [
-      "सही: स्टाइलस वह संपर्क छड़ (Contact point) है जो जॉब की सतह पर चलकर सूक्ष्म अंतर को मापती है।",
+      "सही: स्टाइलस वह संपर्क छड़ (Contact point) है जो जॉब की सतह को छूकर सूक्ष्म अंतर को मापती है।",
       "स्क्रॉल (Scroll) डायल इंडिकेटर के अंदरूनी गियर या रिवर्सिंग मैकेनिज्म से जुड़ा भाग होता है, बाहरी संपर्क नोक नहीं।",
       "लीवर अंदरूनी मैकेनिज्म में गति को बढ़ाने और ट्रांसमिट करने वाला आर्म होता है।",
       "पिवट (Pivot) वह धुरी/सपोर्ट बिंदु है जिसके चारों ओर स्टाइलस या लीवर घूमता है।"
@@ -3056,12 +3056,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.123",
     "examYear": "PYQ • Trade Theory",
-    "q": "How many basic categories of safety signs are available?\nसुरक्षा चिन्हों की दकतनी बुदनयािी श्ेचणयााँ उपलब्ध है?",
+    "q": "How many basic categories of safety signs are available?\nसुरक्षा चिन्हों की कितनी बुनियादी श्रेणियाँ उपलब्ध हैं?",
     "img": null,
     "options": [
-      "Four िार",
-      "Five पांि",
-      "Two िो",
+      "Four चार",
+      "Five पाँच",
+      "Two दो",
       "Three तीन"
     ],
     "optionImgs": null,
@@ -3081,12 +3081,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.124",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the gauge marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित गेज का नाम क्या है?",
+    "q": "What is the name of the gauge marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित गेज का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q124.png",
     "options": [
-      "Standard wire gauge स्टैंडडा वायर गेज",
+      "Standard wire gauge स्टैंडर्ड वायर गेज",
       "Feeler gauge फीलर गेज",
-      "Screw pitch gauge स्क्रू दपि गेज",
+      "Screw pitch gauge स्क्रू पिच गेज",
       "Centre gauge सेंटर गेज"
     ],
     "optionImgs": null,
@@ -3106,7 +3106,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.125",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the lower limit of size, if dimension is stated as-\nआकार की दनिली सीमा क्या है, यदि आयाम इस प्रकार बताया गया है-",
+    "q": "What is the lower limit of size, if dimension is stated as-\nआकार की निचली सीमा क्या है, यदि आयाम इस प्रकार बताया गया है-",
     "img": "images/pyq/pyq_tt_q125.png",
     "options": [
       "24.75 mm",
@@ -3131,13 +3131,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.126",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the tool used in the sheet metal work is shown in the figure?\nचित्र में दिखाए गए र्ीट मेटल काया में उपयोग दकए जाने वाले उपकरण का नाम क्या है?",
+    "q": "What is the name of the tool used in the sheet metal work is shown in the figure?\nचित्र में दिखाए गए शीट मेटल कार्य में उपयोग किए जाने वाले उपकरण का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q126.png",
     "options": [
-      "Wing compass दवंग कम्पास",
+      "Wing compass विंग कम्पास",
       "Jenny caliper जेनी कैलीपर",
-      "Trammel टरामेल",
-      "Divider दडवाइडर"
+      "Trammel ट्रामेल",
+      "Divider डिवाइडर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3156,13 +3156,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.127",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of pin is shown in the figure.\nचित्र में दकस प्रकार का दपन दिखाया गया है",
+    "q": "Which type of pin is shown in the figure?\nचित्र में किस प्रकार का पिन दिखाया गया है?",
     "img": "images/pyq/pyq_tt_q127.png",
     "options": [
-      "Taper pin टेपर दपन",
-      "Split pin दस्क्प्लट दपन",
-      "Cotter pin कॉटर दपन",
-      "Spring pin क्रंग दपन"
+      "Taper pin टेपर पिन",
+      "Split pin स्प्लिट पिन",
+      "Cotter pin कॉटर पिन",
+      "Spring pin स्प्रिंग पिन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3181,13 +3181,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.128",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q128.png",
     "options": [
-      "Thimble चथम्बल",
+      "Thimble थिम्बल",
       "Datum line डेटम लाइन",
       "Barrel बैरल",
-      "Vernier division वदनायर दडवीज़न"
+      "Vernier division वर्नियर डिवीज़न"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -3206,13 +3206,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.129",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the thread shown in the figure?\nचित्र में दिखाए गए धागे का नाम क्या है?",
+    "q": "What is the name of the thread shown in the figure?\nचित्र में दिखाए गए थ्रेड का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q129.png",
     "options": [
-      "Worm thread वॉमा थ्रेड",
-      "Buttress thread बट्ट्रेस थ्रेड",
-      "Square thread वगााकार थ्रेड",
-      "knuckle thread नक्कल थ्रेड"
+      "Worm thread वॉर्म थ्रेड",
+      "Buttress thread बट्रेस थ्रेड",
+      "Square thread वर्गाकार थ्रेड",
+      "Knuckle thread नकल थ्रेड"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -3231,7 +3231,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.130",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the storing capacity of an oxygen cylinder?\nऑसीजन चसलेंडर की भण्डारण क्षमता दकतनी है?",
+    "q": "What is the storing capacity of an oxygen cylinder?\nऑक्सीजन सिलेंडर की भण्डारण क्षमता कितनी है?",
     "img": null,
     "options": [
       "10 m³",
@@ -3256,13 +3256,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.131",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the purpose of clearance angle in twist drill?\nदिस्ट दडरल में क्लीयरेंस एंगल का उद्देश्य क्या है?",
+    "q": "What is the purpose of clearance angle in twist drill?\nट्विस्ट ड्रिल में क्लीयरेंस एंगल का उद्देश्य क्या है?",
     "img": null,
     "options": [
-      "To prevent drill friction behind the cutting edges कदटंग एज के पीिे घर्ाण को रोकने के चलए",
-      "To prevent rough holes खुरिरे होल्स को रोकने के चलए",
-      "To prevent over sized holes बडे आकार के होल्स को रोकने के चलए",
-      "To prevent unequal angle of cutting edges कदटंग एज के असमान एंगल को रोकने के चलए"
+      "To prevent drill friction behind the cutting edges कटिंग एज के पीछे घर्षण को रोकने के लिए",
+      "To prevent rough holes खुरदरे होल्स को रोकने के लिए",
+      "To prevent over sized holes बड़े आकार के होल्स को रोकने के लिए",
+      "To prevent unequal angle of cutting edges कटिंग एज के असमान एंगल को रोकने के लिए"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -3281,13 +3281,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.132",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which vice is used to hold hollow cylindrical jobs?\nखोखले बेलनाकार जॉब को पकडने के चलए दकस वाइस का उपयोग दकया जाता है?",
+    "q": "Which vice is used to hold hollow cylindrical jobs?\nखोखले बेलनाकार जॉब को पकड़ने के लिए किस वाइस का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Pin vice दपन वाइस",
+      "Pin vice पिन वाइस",
       "Hand vice हैंड वाइस",
       "Pipe vice पाइप वाइस",
-      "Bench vice बेंि वाइस"
+      "Bench vice बेंच वाइस"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3306,13 +3306,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.133",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which safety step is necessary to be followed while working on lathe?\nलेथ पर काम करते समय कौन से सुरक्षा किम का पालन करना आवश्यक है?",
+    "q": "Which safety step is necessary to be followed while working on lathe?\nलेथ पर काम करते समय किस सुरक्षा नियम का पालन करना आवश्यक है?",
     "img": null,
     "options": [
-      "Switch off the coolant कूलेंट को बंि कर िें",
-      "Remove chips by bare hands चिप्स को नंगे हाथों से दनकाले",
+      "Switch off the coolant कूलेंट को बंद कर दें",
+      "Remove chips by bare hands चिप्स को नंगे हाथों से निकालें",
       "Do not make any adjustment during working काम करते समय कोई भी समायोजन न करें",
-      "Job must be clamped properly जॉब को ठीक से क्लैंप दकया जाना िादहए"
+      "Job must be clamped properly जॉब को ठीक से क्लैंप किया जाना चाहिए"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3331,7 +3331,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.134",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which class of fire is caused by fire wood, paper or cloth?\nदकस क्लास की आग लकडी, कागज या कपडे से लगती है?",
+    "q": "Which class of fire is caused by fire wood, paper or cloth?\nकिस क्लास की आग लकड़ी, कागज या कपड़े से लगती है?",
     "img": null,
     "options": [
       "Class 'D' fire क्लास 'D' की आग",
@@ -3356,13 +3356,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.135",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the dresser shown in the figure?\nचित्र में दिखाए गए डरेसर का नाम क्या है?",
+    "q": "What is the name of the dresser shown in the figure?\nचित्र में दिखाए गए ड्रेसर का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q135.png",
     "options": [
-      "Stone dresser स्टोन डरेसर",
-      "Diamond dresser डायमंड डरेसर",
-      "Star wheels dresser स्टार व्हील्स डरेसर",
-      "Abrasive stick dresser एब्रेचसव क्स्टक डरेसर"
+      "Stone dresser स्टोन ड्रेसर",
+      "Diamond dresser डायमंड ड्रेसर",
+      "Star wheels dresser स्टार व्हील्स ड्रेसर",
+      "Abrasive stick dresser एब्रेसिव स्टिक ड्रेसर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3381,12 +3381,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.136",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the other name of zinc coated iron?\nचजंक लेदपत लोहे का िूसरा नाम क्या है?",
+    "q": "What is the other name of zinc coated iron?\nजिंक लेपित लोहे का दूसरा नाम क्या है?",
     "img": null,
     "options": [
       "Stainless steel स्टेनलेस स्टील",
-      "Tinned iron दटन्ड आयरन",
-      "Galvanised iron जस्ता िढा हुआ लोहा (गैल्वनाइज्ड आयरन)",
+      "Tinned iron टिन्ड आयरन",
+      "Galvanised iron जस्ता चढ़ा हुआ लोहा (गैल्वनाइज्ड आयरन)",
       "Black iron काला लोहा"
     ],
     "optionImgs": null,
@@ -3406,12 +3406,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.137",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which marking media is applied in rough forgings and castings?\nरफ फोचजिंग और काक्स्टंग में कौन सा मादकिंग मीदडया लगाया जाता है?",
+    "q": "Which marking media is applied in rough forgings and castings?\nरफ फोर्जिंग और कास्टिंग में कौन सा मार्किंग मीडिया लगाया जाता है?",
     "img": null,
     "options": [
-      "Cellulose lacquer सेल्युलोज लेकर",
-      "Prussian blue प्रचर्यन ब्लू",
-      "White wash वाइट वार्",
+      "Cellulose lacquer सेल्युलोज लैकर",
+      "Prussian blue प्रशियन ब्लू",
+      "White wash व्हाइट वॉश",
       "Copper sulphate कॉपर सल्फेट"
     ],
     "optionImgs": null,
@@ -3431,7 +3431,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.138",
     "examYear": "PYQ • Trade Theory",
-    "q": "Calculate spindle speed for a turning dia 40 mm cast iron rod, if the cutting speed is 15 m/min.\n40 चममी व्यास वाले कच्चे लोहे की िड के चलए क्स्पंडल स्पीड की गणना करें, यदि कदटंग स्पीड 15 मीटर/चमनट है।",
+    "q": "Calculate spindle speed for a turning dia 40 mm cast iron rod, if the cutting speed is 15 m/min.\n40 मिमी व्यास वाले कास्ट आयरन की छड़ की टर्निंग के लिए स्पिंडल स्पीड की गणना करें, यदि कटिंग स्पीड 15 मीटर/मिनट है।",
     "img": null,
     "options": [
       "100.3 rpm",
@@ -3456,13 +3456,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.139",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the melting temperature for soft soldering?\nनरम सोडररंग के चलए दपघलने का तापमान क्या है?",
+    "q": "What is the melting temperature for soft soldering?\nसॉफ्ट सोल्डरिंग के लिए पिघलने का तापमान क्या है?",
     "img": null,
     "options": [
       "600°C",
       "500°C",
       "Above 600°C / 600°C से ऊपर",
-      "Below 420°C / 420°C से नीिे"
+      "Below 420°C / 420°C से नीचे"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -3481,13 +3481,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.140",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal cutting saw is used to cut large cross section area?\nदकस मेटल कदटंग सॉ का उपयोग बडे क्रॉस सेक्शन क्षेत्र को काटने के चलए दकया जाता है?",
+    "q": "Which metal cutting saw is used to cut large cross section area?\nकिस मेटल कटिंग सॉ का उपयोग बड़े क्रॉस सेक्शन क्षेत्र को काटने के लिए किया जाता है?",
     "img": null,
     "options": [
-      "Circular saw सकुालर सॉ",
+      "Circular saw सर्कुलर सॉ",
       "Power saw पॉवर सॉ",
       "Contour saw कंटूर सॉ",
-      "Horizontal band saw होररजॉन्टल बैंड सॉ"
+      "Horizontal band saw हॉरिजॉन्टल बैंड सॉ"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -3506,20 +3506,20 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.141",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which tool is used to remove high spots on all flat and curved surfaces?\nसभी सपाट और घुमाविार सतहों पर ऊंिे धब्बों को हटाने के चलए दकस उपकरण का उपयोग दकया जाता है?",
+    "q": "Which tool is used to remove high spots on all flat and curved surfaces?\nसभी सपाट और घुमावदार सतहों पर ऊँचे धब्बों को हटाने के लिए किस उपकरण का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Hacksaw हैसॉ",
+      "Hacksaw हैकसॉ",
       "Scraper स्क्रैपर",
       "File रेती",
-      "Chisel िीज़ल"
+      "Chisel चीज़ल"
     ],
     "optionImgs": null,
     "ans": 1,
     "hint": "प्रशियन ब्लू लगाकर सपाट या बेयरिंग की घुमावदार सतहों के ऊंचे बिंदुओं (High spots) को खुरचकर समतल करने वाला टूल।",
     "exp": "स्क्रैपर (Scraper) का उपयोग सपाट और घुमावदार सतहों (जैसे मशीन बेड या बेयरिंग सतह) पर मौजूद सूक्ष्म ऊंचे धब्बों (High spots) को हटाकर सतह को अत्यंत सटीक व समतल बनाने के लिए किया जाता है।",
     "wrongReasons": [
-      "हेकसॉ का उपयोग धातु को दो भागों में काटने (Sawing) के लिए होता है, सतह के हाई स्पॉट हटाने के लिए नहीं।",
+      "हैकसॉ का उपयोग धातु को दो भागों में काटने (Sawing) के लिए होता है, सतह के हाई स्पॉट हटाने के लिए नहीं।",
       "सही: स्क्रैपर सूक्ष्म मात्रा में धातु खुरचकर सपाट व वक्राकार बेयरिंग सतहों के हाई स्पॉट्स को हटाता है।",
       "रेती (File) से अधिक मात्रा में धातु हटाई जाती है, जबकि सूक्ष्म हाई स्पॉट्स केवल स्क्रैपर से हटते हैं।",
       "चीज़ल (छैनी) का प्रयोग चिपिंग द्वारा मोटी धातु हटाने या काटने के लिए किया जाता है।"
@@ -3531,13 +3531,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.142",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which factor determines the current setting during welding?\nवेक्डंग के िौरान करंट सेदटंग कौन सा कारक दनधााररत करता है?",
+    "q": "Which factor determines the current setting during welding?\nवेल्डिंग के दौरान करंट सेटिंग कौन सा कारक निर्धारित करता है?",
     "img": null,
     "options": [
-      "Position of the weld वेड की क्स्थदत",
+      "Position of the weld वेल्ड की स्थिति",
       "Length of an electrode इलेक्ट्रोड की लंबाई",
       "Diameter of an electrode इलेक्ट्रोड का व्यास",
-      "Types of joint जोड के प्रकार"
+      "Types of joint जोड़ के प्रकार"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3556,13 +3556,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.143",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which inorganic flux is used in soldering stainless steel metal?\nस्टेनलेस स्टील धातु को टांका लगाने में दकस अकाबादनक फ्लस का उपयोग दकया जाता है?",
+    "q": "Which inorganic flux is used in soldering stainless steel metal?\nस्टेनलेस स्टील धातु को टांका लगाने में किस अकार्बनिक फ्लक्स का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Sal – ammoniac साल - अमोदनयाक",
-      "Killed spirits दकड क्स्पररट्स",
-      "Muriatic acid म्यूररएदटक एचसड",
-      "Phosphoric acid फॉस्फोररक एचसड"
+      "Sal – ammoniac साल - अमोनियाक",
+      "Killed spirits किल्ड स्पिरिट्स",
+      "Muriatic acid म्यूरिएटिक एसिड",
+      "Phosphoric acid फॉस्फोरिक एसिड"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -3581,13 +3581,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.144",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which factor determines the selection of wire in screw thread micrometer?\nस्क्रू थ्रेड माइक्रोमीटर का कौन-सा वायर ियन का िरूप दनचित करता है?",
+    "q": "Which factor determines the selection of wire in screw thread micrometer?\nस्क्रू थ्रेड माइक्रोमीटर में वायर के चयन को कौन-सा कारक निर्धारित करता है?",
     "img": null,
     "options": [
       "Root and crest रूट और क्रस्ट",
       "Thread angle थ्रेड एंगल",
       "Major diameter प्रमुख व्यास",
-      "Pitch of the thread थ्रेड की दपि"
+      "Pitch of the thread थ्रेड की पिच"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -3631,13 +3631,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.146",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the die shown in the figure?\nचित्र में दिखाएं गए डाई का नाम क्या है?",
+    "q": "What is the name of the die shown in the figure?\nचित्र में दिखाए गए डाई का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q146.png",
     "options": [
       "Half die हाफ डाई",
-      "Split die दस्क्प्लट डाई",
+      "Split die स्प्लिट डाई",
       "Adjustable screw plate die एडजस्टेबल स्क्रू प्लेट डाई",
-      "Solid die सॉचलड डाई"
+      "Solid die सॉलिड डाई"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -3656,13 +3656,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.147",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which semi-permanent fasteners firmly holds the plate and steel sections?\nकौन सा अधा-स्थायी फास्टनर प्लेट और स्टील सेक्शन को मजबूती से पकडता है?",
+    "q": "Which semi-permanent fasteners firmly holds the plate and steel sections?\nकौन सा अर्ध-स्थायी फास्टनर प्लेट और स्टील सेक्शन को मजबूती से पकड़ता है?",
     "img": null,
     "options": [
       "Bolt and nut बोल्ट और नट",
-      "Soldering सोडररंग",
-      "Rivet ररवेट",
-      "Welding वेक्डंग"
+      "Soldering सोल्डरिंग",
+      "Rivet रिवेट",
+      "Welding वेल्डिंग"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3681,13 +3681,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.148",
     "examYear": "PYQ • Trade Theory",
-    "q": "What type of operation is carried out in a gang drilling machine?\nगैंग दडरचलंग मर्ीन में दकस प्रकार का ऑपरेर्न दकया जाता है?",
+    "q": "What type of operation is carried out in a gang drilling machine?\nगैंग ड्रिलिंग मशीन में किस प्रकार का ऑपरेशन किया जाता है?",
     "img": null,
     "options": [
-      "Continuous milling operation दनरंतर चमचलंग ऑपरेर्न",
-      "Successive operation of drilling दडरचलंग का क्रचमक संिालन",
-      "Idle operation दनक्िय संिालन",
-      "Repeated operation of drilling दडरचलंग का बार-बार संिालन"
+      "Continuous milling operation निरंतर मिलिंग ऑपरेशन",
+      "Successive operation of drilling ड्रिलिंग का क्रमिक संचालन",
+      "Idle operation निष्क्रिय संचालन",
+      "Repeated operation of drilling ड्रिलिंग का बार-बार संचालन"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -3706,13 +3706,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.149",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the chisel shown in the figure?\nचित्र में दिखाए गए िेनी का नाम क्या है?",
+    "q": "What is the name of the chisel shown in the figure?\nचित्र में दिखाई गई छेनी का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q149.png",
     "options": [
-      "Diamond point chisel डायमंड पॉइंट िेनी",
-      "Flat chisel सपाट िेनी (फ्लैट िेनी)",
-      "Web chisel वेब िेनी",
-      "Cross cut chisel क्रॉस कट िेनी"
+      "Diamond point chisel डायमंड पॉइंट छेनी",
+      "Flat chisel सपाट छेनी (फ्लैट छेनी)",
+      "Web chisel वेब छेनी",
+      "Cross cut chisel क्रॉस कट छेनी"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3731,7 +3731,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.150",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of thread is used in the screw jack?\nस्क्रू जैक में दकस प्रकार के थ्रेड का उपयोग दकया जाता है?",
+    "q": "Which type of thread is used in the screw jack?\nस्क्रू जैक में किस प्रकार के थ्रेड का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Acme thread एक्मे थ्रेड",
@@ -3756,13 +3756,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.151",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which shearing machine is advantageous for single or continuous cutting action?\nकौन सी चर्यररंग मर्ीन एकल या दनरंतर काटने की दक्रया के चलए फायिेमंि है?",
+    "q": "Which shearing machine is advantageous for single or continuous cutting action?\nकौन सी शियरिंग मशीन एकल या निरंतर काटने की क्रिया के लिए फायदेमंद है?",
     "img": null,
     "options": [
-      "Squaring shear स्क्वायर चर्यर",
-      "Guillotine shears दगलोदटन चर्यर",
-      "Bench shear बेंि चर्यर",
-      "Hand lever shear हैंड लीवर चर्यर"
+      "Squaring shear स्क्वायर शियर",
+      "Guillotine shears गिलोटिन शियर",
+      "Bench shear बेंच शियर",
+      "Hand lever shear हैंड लीवर शियर"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -3781,13 +3781,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.152",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the advantage of mass production?\nबडे पैमाने पर उत्पािन का फायिा क्या है?",
+    "q": "What is the advantage of mass production?\nबड़े पैमाने पर उत्पादन का फायदा क्या है?",
     "img": null,
     "options": [
-      "Spare parts can be quickly made available स्पेयर पाट्ास र्ीघ्रता से उपलब्ध कराए जा सकते हैं",
-      "Initial expenditure is high र्ुरुआती खिा अचधक है",
-      "Jig and fixtures चजग और दफक्सस्क्िर",
-      "Gauges are used गेज का प्रयोग दकया जाता है"
+      "Spare parts can be quickly made available स्पेयर पार्ट्स शीघ्रता से उपलब्ध कराए जा सकते हैं",
+      "Initial expenditure is high शुरुआती खर्च अधिक है",
+      "Jig and fixtures जिग और फिक्सचर",
+      "Gauges are used गेज का प्रयोग किया जाता है"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -3810,7 +3810,7 @@ window.ITI_PYQ_BANK = [
     "img": "images/pyq/pyq_tt_q153.png",
     "options": [
       "Funnel stake फनल स्टेक",
-      "Hatchet stake हैिेट स्टेक",
+      "Hatchet stake हैचेट स्टेक",
       "Half moon stake हाफ मून स्टेक",
       "Round bottom stake राउंड बॉटम स्टेक"
     ],
@@ -3831,11 +3831,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.154",
     "examYear": "PYQ • Trade Theory",
-    "q": "What does \"A\" denote in the ABC of the first aid?\nप्राथचमक चिदकत्सा के ABC में \"A\" क्या िर्ााता है?",
+    "q": "What does \"A\" denote in the ABC of the first aid?\nप्राथमिक चिकित्सा के ABC में \"A\" क्या दर्शाता है?",
     "img": null,
     "options": [
-      "Attention अटेंर्न",
-      "Arresting अरेक्स्टंग",
+      "Attention अटेंशन",
+      "Arresting अरेस्टिंग",
       "Air way एयर वे",
       "Atmosphere एटमॉस्फीयर"
     ],
@@ -3856,13 +3856,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.155",
     "examYear": "PYQ • Trade Theory",
-    "q": "Why surface plates are made of up of stress-relieved, good quality cast iron?\nसरफेस प्लेट तनाव-मुक्त, अच्छी गुणवत्ता वाले कास्ट आयरन से क्यों बनाई जाती है?",
+    "q": "Why surface plates are made up of stress-relieved, good quality cast iron?\nसरफेस प्लेट तनाव-मुक्त, अच्छी गुणवत्ता वाले कास्ट आयरन से क्यों बनाई जाती है?",
     "img": null,
     "options": [
-      "To prevent breaking टूटने से रोकने के चलए",
-      "To prevent thermal expansion थमाल दवस्तार को रोकने के चलए",
-      "To prevent distortion दवकृदत को रोकने के चलए",
-      "To prevent corrosion क्षरण को रोकने के चलए"
+      "To prevent breaking टूटने से रोकने के लिए",
+      "To prevent thermal expansion थर्मल विस्तार को रोकने के लिए",
+      "To prevent distortion विकृति को रोकने के लिए",
+      "To prevent corrosion क्षरण को रोकने के लिए"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3881,13 +3881,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.156",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which punch is used for witness marks?\nदनर्ान दिखाने के चलए दकस पंि का उपयोग दकया जाता है?",
+    "q": "Which punch is used for witness marks?\nविटनेस मार्क्स (Witness marks) के लिए किस पंच का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Pin punch दपन पंि",
-      "Dot punch डॉट पंि",
-      "Centre punch सेंटर पंि",
-      "Bell punch बेल पंि"
+      "Pin punch पिन पंच",
+      "Dot punch डॉट पंच",
+      "Centre punch सेंटर पंच",
+      "Bell punch बेल पंच"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -3906,11 +3906,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Grinding",
     "examTag": "CBT PYQ Archive • TT Q.157",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which machine uses star wheel dressers for dressing the grinding wheel?\nकौन सी मर्ीन ग्राइंदडंग व्हील को तैयार करने के चलए स्टार व्हील डरेसर का उपयोग करती है?",
+    "q": "Which machine uses star wheel dressers for dressing the grinding wheel?\nकौन सी मशीन ग्राइंडिंग व्हील की ड्रेसिंग करने के लिए स्टार व्हील ड्रेसर का उपयोग करती है?",
     "img": null,
     "options": [
       "Surface grinder सरफेस ग्राइंडर",
-      "Centreless grinder केन्द्रीय ग्राइंडर",
+      "Centreless grinder सेंटरलेस ग्राइंडर",
       "Cylindrical grinder बेलनाकार ग्राइंडर",
       "Pedestal grinder पेडस्टल ग्राइंडर"
     ],
@@ -3931,13 +3931,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.158",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which term refers to the metal deposited during one pass of an electrode?\nएक पास में जमा होने वाली धातु को क्या कहते है?",
+    "q": "Which term refers to the metal deposited during one pass of an electrode?\nइलेक्ट्रोड के एक पास में जमा होने वाली धातु को क्या कहते हैं?",
     "img": null,
     "options": [
       "Run रन",
       "Root run रूट रन",
-      "Backing run बैदकंग रन",
-      "Sealing run सीचलंग रन"
+      "Backing run बैकिंग रन",
+      "Sealing run सीलिंग रन"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -3956,13 +3956,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.159",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the fit shown in the figure?\nचित्र में दिखाए गए दफट का नाम क्या है?",
+    "q": "What is the name of the fit shown in the figure?\nचित्र में दिखाए गए फिट का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q159.png",
     "options": [
-      "Transition fit टरांजीर्न दफट",
-      "Shrinkage fit चश्ंकेज दफट",
-      "Clearance fit क्लीयरेंस दफट",
-      "Interference fit इंटरफेरेंस दफट"
+      "Transition fit ट्रांज़िशन फिट",
+      "Shrinkage fit श्रिंकेज फिट",
+      "Clearance fit क्लीयरेंस फिट",
+      "Interference fit इंटरफेरेंस फिट"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -3981,13 +3981,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.160",
     "examYear": "PYQ • Trade Theory",
-    "q": "Why cast iron is used to manufacture lathe bed?\nकास्ट आयरन से लेथ बेड का दनमााण करने के पीिे का कारण क्या है?",
+    "q": "Why cast iron is used to manufacture lathe bed?\nकास्ट आयरन से लेथ बेड का निर्माण करने के पीछे का कारण क्या है?",
     "img": null,
     "options": [
       "Less weight कम वजन",
-      "More ductile अचधक लिीला",
-      "Absorbs vibration कंपन को अवर्ोदर्त करता है",
-      "Resist corrosion संक्षारण का प्रदतरोध करता है"
+      "More ductile अधिक लचीला",
+      "Absorbs vibration कंपन को अवशोषित करता है",
+      "Resist corrosion संक्षारण का प्रतिरोध करता है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4006,7 +4006,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.161",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the size of the Letter 'A' drill?\nअक्षर 'A' दडरल का आकार क्या है?",
+    "q": "What is the size of the Letter 'A' drill?\nअक्षर 'A' ड्रिल का आकार क्या है?",
     "img": null,
     "options": [
       "6.248 mm",
@@ -4031,13 +4031,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Maintenance & Fasteners",
     "examTag": "CBT PYQ Archive • TT Q.162",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which activity prevents breakdown of machinery in basic maintenance?\nकौन सी गदतदवचध बुदनयािी रखरखाव में मर्ीनरी के टूटने को रोकती है?",
+    "q": "Which activity prevents breakdown of machinery in basic maintenance?\nकौन सी गतिविधि बुनियादी रखरखाव में मशीनरी के टूटने को रोकती है?",
     "img": null,
     "options": [
-      "Routine maintenance दनयचमत रखरखाव",
-      "Preventive maintenance दनवारक रखरखाव",
-      "Reactive maintenance प्रदतदक्रयार्ील रखरखाव",
-      "Autonomous maintenance िायत्त रखरखाव"
+      "Routine maintenance नियमित रखरखाव",
+      "Preventive maintenance निवारक रखरखाव",
+      "Reactive maintenance प्रतिक्रियाशील रखरखाव",
+      "Autonomous maintenance स्वायत्त रखरखाव"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4056,13 +4056,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.163",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of Tinman's 'L' square in sheet metal?\nर्ीट मेटल में दटनमन के 'L' स्क्वायर का उपयोग क्या है?",
+    "q": "What is the use of Tinman's 'L' square in sheet metal?\nशीट मेटल में टिनमैन के 'L' स्क्वायर का उपयोग क्या है?",
     "img": null,
     "options": [
-      "To check concentricity सेकन्द्रता जााँिने के चलए",
-      "To check angularity कोणीयता जााँिने के चलए",
-      "To check cylindricity बेलनाकाररता जााँिने के चलए",
-      "To check perpendicularity लंबवतता जााँिने के चलए"
+      "To check concentricity संकेंद्रता जाँचने के लिए",
+      "To check angularity कोणीयता जाँचने के लिए",
+      "To check cylindricity बेलनाकारता जाँचने के लिए",
+      "To check perpendicularity लंबवतता जाँचने के लिए"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4081,7 +4081,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.164",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the reading of the vernier bevel protractor shown in the figure?\nचित्र में िर्ााए गए वदनायर बेवल प्रोटरैक्ट्र का पाठ्ांक क्या है?",
+    "q": "What is the reading of the vernier bevel protractor shown in the figure?\nचित्र में दर्शाए गए वर्नियर बेवल प्रोट्रैक्टर का पाठ्यांक क्या है?",
     "img": "images/pyq/pyq_tt_q164.png",
     "options": [
       "41° 50'",
@@ -4106,13 +4106,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.165",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which drilling defect is shown in the figure?\nचित्र में कौन सा दडरचलंग िोर् दिखाया गया है?",
+    "q": "Which drilling defect is shown in the figure?\nचित्र में कौन सा ड्रिलिंग दोष दिखाया गया है?",
     "img": "images/pyq/pyq_tt_q165.png",
     "options": [
-      "Unequal point thinning असमान दबंिु पतला होना",
+      "Unequal point thinning असमान बिंदु पतला होना",
       "Unequal flow of chips चिप्स का असमान प्रवाह",
-      "Drill point not in the centre दडरल पॉइंट केंद् में नहीं है",
-      "Unequal lip length असमान चलप की लंबाई"
+      "Drill point not in the centre ड्रिल पॉइंट केंद्र में नहीं है",
+      "Unequal lip length असमान लिप की लंबाई"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4131,13 +4131,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.166",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal property can be drawn into the wire without any rupture?\nदकस धातु के गुण को दबना दकसी टूट-फूट के तार में खींिा जा सकता है?",
+    "q": "Which metal property can be drawn into the wire without any rupture?\nधातु के किस गुण के कारण उसे बिना किसी टूट-फूट के तार के रूप में खींचा जा सकता है?",
     "img": null,
     "options": [
-      "Malleability मैचलएदबचलटी",
-      "Tenacity टेनेचसटी",
-      "Ductility डक्क्ट्चलटी",
-      "Elasticity इलाक्स्टचसटी"
+      "Malleability मैलीएबिलिटी",
+      "Tenacity टेनासिटी",
+      "Ductility डक्टिलिटी",
+      "Elasticity इलास्टिसिटी"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4156,10 +4156,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.167",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the vertical distance of the element of screw thread from crest to the root?\nक्रेस्ट से रूट तक स्क्रू थ्रेड के तत्व की ऊर्ध्ााधर िूरी क्या है?",
+    "q": "What is the vertical distance of the element of screw thread from crest to the root?\nक्रेस्ट से रूट तक स्क्रू थ्रेड के तत्व की ऊर्ध्वाधर दूरी क्या है?",
     "img": null,
     "options": [
-      "Pitch दपि",
+      "Pitch पिच",
       "Lead लीड",
       "Depth गहराई",
       "Flank फ्लैंक"
@@ -4181,13 +4181,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.168",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which material is used to manufacture Grade 'A' V blocks?\nग्रेड 'A' V ब्लॉक बनाने के चलए दकस सामग्री का उपयोग दकया जाता है?",
+    "q": "Which material is used to manufacture Grade 'A' V blocks?\nग्रेड 'A' V ब्लॉक बनाने के लिए किस सामग्री का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Tool steel टूल स्टील",
       "High quality steel उच्च गुणवत्ता वाला स्टील",
-      "Closely grained cast iron बारीक िानेिार वाला कास्ट आयरन",
-      "Carbon steel काबान स्टील"
+      "Closely grained cast iron बारीक दानेदार कास्ट आयरन",
+      "Carbon steel कार्बन स्टील"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4206,7 +4206,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.169",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which micrometer has the provision of interchangeable anvils?\nकौन-से माइक्रोमीटर में दनहाई (anvils) का आन्तररकरूप से बिलने का प्रावधान होता है?",
+    "q": "Which micrometer has the provision of interchangeable anvils?\nकिस माइक्रोमीटर में निहाई (anvils) को आपस में बदलने (interchangeable) का प्रावधान होता है?",
     "img": null,
     "options": [
       "Outside micrometer आउटसाइड माइक्रोमीटर",
@@ -4231,13 +4231,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Maintenance & Fasteners",
     "examTag": "CBT PYQ Archive • TT Q.170",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of maintenance records analysis?\nरखरखाव ररकॉडा दवश्लेर्ण का क्या उपयोग है?",
+    "q": "What is the use of maintenance records analysis?\nरखरखाव रिकॉर्ड विश्लेषण का क्या उपयोग है?",
     "img": null,
     "options": [
-      "To monitor tool life टूल लाइफ पर नज़र रखने के चलए",
-      "For operator efficiency ऑपरेटर की िक्षता के चलए",
-      "To set up time समय दनधााररत करने के चलए",
-      "To minimise the frequent break downs बार-बार होने वाले ब्रेक डाउन को कम करने के चलए"
+      "To monitor tool life टूल लाइफ पर नज़र रखने के लिए",
+      "For operator efficiency ऑपरेटर की दक्षता के लिए",
+      "To set up time समय निर्धारित करने के लिए",
+      "To minimise the frequent break downs बार-बार होने वाले ब्रेक डाउन को कम करने के लिए"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4256,13 +4256,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.171",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the purpose of top slide in lathe?\nलेथ मे टॉप स्लाइड का उद्देश्य क्या है?",
+    "q": "What is the purpose of top slide in lathe?\nलेथ में टॉप स्लाइड का उद्देश्य क्या है?",
     "img": null,
     "options": [
-      "Provides cross movement for the tool उपकरण के चलए क्रॉस मूवमेंट प्रिान करता है",
-      "To support the lengthy works लंबे कायों का समथान करने के चलए",
-      "To hold drill दडरल होड करने के चलए",
-      "Supports tool post with cutting tool कदटंग टूल के साथ टूल पोस्ट को सपोटा करता है"
+      "Provides cross movement for the tool उपकरण के लिए क्रॉस मूवमेंट प्रदान करता है",
+      "To support the lengthy works लंबे कार्यों का समर्थन करने के लिए",
+      "To hold drill ड्रिल होल्ड करने के लिए",
+      "Supports tool post with cutting tool कटिंग टूल के साथ टूल पोस्ट को सपोर्ट करता है"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4281,10 +4281,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.172",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nसरफेस गेज में 'X' के रूप में चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nसरफेस गेज में 'X' के रूप में चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q172.png",
     "options": [
-      "Spindle क्स्पंडल",
+      "Spindle स्पिंडल",
       "Snug स्नग",
       "Nut नट",
       "Scriber स्क्राइबर"
@@ -4306,13 +4306,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.173",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which is an integral part of the stock in vernier bevel protractor?\nवदनायर बेवेल प्रोटेक्ट्र में स्टॉक का एक अचभन्न दहस्सा कौन सा है?",
+    "q": "Which is an integral part of the stock in vernier bevel protractor?\nवर्नियर बेवेल प्रोटेक्टर में स्टॉक का एक अभिन्न हिस्सा कौन सा है?",
     "img": null,
     "options": [
       "Dial डायल",
       "Blade ब्लेड",
       "Main scale मुख्य पैमाना",
-      "Disc दडस्क"
+      "Disc डिस्क"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4331,13 +4331,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.174",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which tool is used to form the final shape of the rivet head?\nररवेट हेड का अंदतम आकार बनाने के चलए दकस उपकरण का उपयोग दकया जाता है?",
+    "q": "Which tool is used to form the final shape of the rivet head?\nरिवेट हेड का अंतिम आकार बनाने के लिए किस उपकरण का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Rivet set ररवेट सेट",
+      "Rivet set रिवेट सेट",
       "Dolly डॉली",
-      "Rivet snap ररवेट स्नैप",
-      "Drift दडरफ्ट"
+      "Rivet snap रिवेट स्नैप",
+      "Drift ड्रिफ्ट"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4356,11 +4356,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.175",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which angle of the tool prevents while parting jammed in the groove and causes breakage?\nटूल का कौन सा भाग जो ग्रूव में फसने से रोकता है और टूटने का कारण बनता है?",
+    "q": "Which angle of the tool prevents while parting jammed in the groove and causes breakage?\nटूल का कौन सा कोण पार्टिंग के समय उसे ग्रूव में फँसने और टूटने से रोकता है?",
     "img": null,
     "options": [
       "Side clearance angle साइड क्लीयरेंस कोण",
-      "Side relief angle साइड ररलीफ कोण",
+      "Side relief angle साइड रिलीफ कोण",
       "Front clearance angle फ्रंट क्लीयरेंस कोण",
       "Side rake angle साइड रेक कोण"
     ],
@@ -4381,10 +4381,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.176",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the die shown in the figure?\nचित्र में दिखाए गए डाई का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q176.png",
     "options": [
-      "Ferrule फेरूले",
+      "Ferrule फेरूल",
       "File length फाइल की लंबाई",
       "Heel हील",
       "Tang टैंग"
@@ -4392,7 +4392,7 @@ window.ITI_PYQ_BANK = [
     "optionImgs": null,
     "ans": 3,
     "hint": "रेती का वह नुकीला और पतला पिछला भाग पहचानें जो लकड़ी के हैंडल में जाता है।",
-    "exp": "चित्र में रेती (File) के चिह्नित भाग का नाम 'Tang' है (प्रश्न में त्रुटिवश 'die' लिखा गया है)। Tang रेती का संकीर्ण और टेपर्ड हिस्सा होता है जिसे लकड़ी के हैंडल के अंदर फिट किया जाता है।",
+    "exp": "चित्र में रेती (File) के 'X' से चिह्नित भाग का नाम 'Tang' (टैंग) है। Tang रेती का संकीर्ण और टेपर्ड हिस्सा होता है जिसे लकड़ी के हैंडल के अंदर फिट किया जाता है।",
     "wrongReasons": [
       "Ferrule हैंडल के अगले सिरे पर लगा पीतल या स्टील का छल्ला होता है जो हैंडल को फटने से बचाता है।",
       "File length रेती के पॉइंट से लेकर हील (heel) तक की लंबाई होती है, इसमें टैंग नहीं गिना जाता।",
@@ -4406,13 +4406,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.177",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of try square shown in the figure?\nचित्र में दिखाए गए टराई स्क्वायर का क्या उपयोग है?",
+    "q": "What is the use of try square shown in the figure?\nचित्र में दिखाए गए ट्राई स्क्वायर का क्या उपयोग है?",
     "img": "images/pyq/pyq_tt_q177.png",
     "options": [
-      "To check the squareness िौकोरपन की जााँि करना",
-      "To mark lines at 90° रेखाओं को 90° पर अंदकत करना",
-      "To set the workpiece at right angle वकापीस को सम कोण पर सेट करने के चलए",
-      "To check the flatness समतलता की जााँि करना"
+      "To check the squareness चौकोरपन की जाँच करना",
+      "To mark lines at 90° रेखाओं को 90° पर अंकित करना",
+      "To set the workpiece at right angle वर्कपीस को समकोण पर सेट करने के लिए",
+      "To check the flatness समतलता की जाँच करना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4431,13 +4431,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.178",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which term refers to the relationship that exists between two mating parts?\nिो मेदटंग भागों के बीि में संबंध के चलए प्रयुक्त र्ब्द क्या है?",
+    "q": "Which term refers to the relationship that exists between two mating parts?\nदो मेटिंग भागों के बीच में संबंध के लिए प्रयुक्त शब्द क्या है?",
     "img": null,
     "options": [
-      "Limit चलचमट",
+      "Limit लिमिट",
       "Allowance अलाउंस",
       "Tolerance टॉलरेंस",
-      "Fit दफट"
+      "Fit फिट"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4456,13 +4456,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.179",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which rivet is used in heavy structural work?\nभारी संरिनात्मक काया में दकस ररवेट का उपयोग दकया जाता है?",
+    "q": "Which rivet is used in heavy structural work?\nभारी संरचनात्मक कार्य में किस रिवेट का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Counter sunk rivet",
-      "Pan head rivet पैन हेड ररवेट",
-      "Snap head rivet स्नैप हेड ररवेट",
-      "Conical head rivet कॉदनकल हेड ररवेट"
+      "Counter sunk rivet काउंटरसंक रिवेट",
+      "Pan head rivet पैन हेड रिवेट",
+      "Snap head rivet स्नैप हेड रिवेट",
+      "Conical head rivet कोनिकल हेड रिवेट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4481,13 +4481,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.180",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of tool is used to check the squareness of a surface?\nसतह की िौकोरता की जााँि करने के चलए दकस प्रकार के उपकरण का उपयोग दकया जाता है?",
+    "q": "Which type of tool is used to check the squareness of a surface?\nसतह की चौकोरता की जाँच करने के लिए किस प्रकार के उपकरण का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Standard wire gauge मानक तार गेज",
       "Steel rule स्टील रूल",
-      "Radius gauge दत्रज्या गेज",
-      "Try square टराई स्क्वायर"
+      "Radius gauge त्रिज्या गेज",
+      "Try square ट्राई स्क्वायर"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4506,13 +4506,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.181",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the disadvantage of AC welding transformer?\nAC वेक्डंग टरांसफामार का नुकसान क्या है?",
+    "q": "What is the disadvantage of AC welding transformer?\nAC वेल्डिंग ट्रांसफार्मर का नुकसान क्या है?",
     "img": null,
     "options": [
-      "More initial cost अचधक प्रारंचभक लागत",
-      "Not suitable for welding of non-ferrous metal अलौह धातु की वेक्डंग के चलए उपयुक्त नहीं",
-      "More maintenance cost अचधक रखरखाव लागत",
-      "Not free from an arc blow आका ब्लो से मुक्त नहीं"
+      "More initial cost अधिक प्रारंभिक लागत",
+      "Not suitable for welding of non-ferrous metal अलौह धातु की वेल्डिंग के लिए उपयुक्त नहीं",
+      "More maintenance cost अधिक रखरखाव लागत",
+      "Not free from an arc blow आर्क ब्लो से मुक्त नहीं"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4531,13 +4531,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.182",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the purpose of dial test indicator attached to a vernier height gauge?\nवदनायर हाइट गेज से जुडे डायल टेस्ट इंदडकेटर का उद्देश्य क्या है?",
+    "q": "What is the purpose of dial test indicator attached to a vernier height gauge?\nवर्नियर हाइट गेज से जुड़े डायल टेस्ट इंडिकेटर का उद्देश्य क्या है?",
     "img": null,
     "options": [
-      "To check angular measurement कोणीय माप को जााँिने के चलए",
-      "To check the parallelism समानंतरता को जााँिने के चलए",
-      "To check perpendicular लंबवता को जााँिने के चलए",
-      "To check the width of slots स्लॉट्स की िौडाई जााँिने के चलए"
+      "To check angular measurement कोणीय माप को जाँचने के लिए",
+      "To check the parallelism समानांतरता को जाँचने के लिए",
+      "To check perpendicular लंबवतता को जाँचने के लिए",
+      "To check the width of slots स्लॉट्स की चौड़ाई जाँचने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4556,13 +4556,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.183",
     "examYear": "PYQ • Trade Theory",
-    "q": "What safety precaution should be followed before starting the lathe machine?\nलेथ मर्ीन र्ुरू करने से पहले क्या सुरक्षा सावधानी बरतनी िादहए?",
+    "q": "What safety precaution should be followed before starting the lathe machine?\nलेथ मशीन शुरू करने से पहले क्या सुरक्षा सावधानी बरतनी चाहिए?",
     "img": null,
     "options": [
-      "Never stop the rotating chuck with hand घूमते हुए िक को कभी भी हाथ से न रोकें",
-      "Power feeds in neutral position न्यूटरल पोजीर्न में दबजली की आपूदता",
-      "Engage the brake ब्रेक लगाओ",
-      "Do not leave the chuck key in the chuck िक की की िक में न िोडें"
+      "Never stop the rotating chuck with hand घूमते हुए चक को कभी भी हाथ से न रोकें",
+      "Power feeds in neutral position पावर फीड न्यूट्रल पोजीशन में",
+      "Engage the brake ब्रेक लगाएँ",
+      "Do not leave the chuck key in the chuck चक-की को चक में न छोड़ें"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4581,13 +4581,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.184",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the metal-cutting saws shown in the figure?\nचित्र में दिखाए गए धातु काटने वाले आरे का नाम क्या है?",
+    "q": "What is the name of the metal-cutting saw shown in the figure?\nचित्र में दिखाए गए धातु काटने वाले आरे का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q184.png",
     "options": [
-      "Circular saw सकुालर सॉ",
-      "Contour saw केंटूर सॉ",
+      "Circular saw सर्कुलर सॉ",
+      "Contour saw कंटूर सॉ",
       "Power saw पॉवर सॉ",
-      "Horizontal band – saw हॉररजोनटल बैंड - सॉ"
+      "Horizontal band-saw हॉरिजॉन्टल बैंड-सॉ"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4606,7 +4606,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.185",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the reading of the vernier caliper shown in the figure?\nचित्र में दिखाए गए वदनायर कैलीपर का पाठ्ांक क्या है?",
+    "q": "What is the reading of the vernier caliper shown in the figure?\nचित्र में दिखाए गए वर्नियर कैलीपर का पाठ्यांक क्या है?",
     "img": "images/pyq/pyq_tt_q185.png",
     "options": [
       "35.1 mm",
@@ -4634,9 +4634,9 @@ window.ITI_PYQ_BANK = [
     "q": "What is the name of the angular measuring instrument shown in the figure?\nचित्र में दिखाए गए कोणीय मापक यंत्र का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q186.png",
     "options": [
-      "Universal surface gauge यूदनवसाल सरफेस गेज",
-      "Universal bevel gauge यूदनवसाल बेवल गेज",
-      "Bevel protractor बेवल प्रोटरैक्ट्र",
+      "Universal surface gauge यूनिवर्सल सरफेस गेज",
+      "Universal bevel gauge यूनिवर्सल बेवल गेज",
+      "Bevel protractor बेवल प्रोट्रैक्टर",
       "Bevel gauge बेवल गेज"
     ],
     "optionImgs": null,
@@ -4656,7 +4656,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.187",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is placed between the chucks and the lathe bed to prevent damage while mounting and dismounting of chucks?\nिक को िढाते और उतारते समय क्षदत को रोकने के चलए िक और लेथ बेड के बीि में क्या रखा जाता है?",
+    "q": "What is placed between the chucks and the lathe bed to prevent damage while mounting and dismounting of chucks?\nचक को चढ़ाते और उतारते समय क्षति को रोकने के लिए चक और लेथ बेड के बीच में क्या रखा जाता है?",
     "img": null,
     "options": [
       "Steel plate स्टील प्लेट",
@@ -4681,12 +4681,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.188",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal is very soft and heavy in sheet metal work?\nर्ीट मेटल के काम में कौन सी धातु बहुत नरम और भारी होती है?",
+    "q": "Which metal is very soft and heavy in sheet metal work?\nशीट मेटल के काम में कौन सी धातु बहुत नरम और भारी होती है?",
     "img": null,
     "options": [
-      "Lead लीड",
-      "Copper sheet तांबा की र्ीट",
-      "Aluminium एल्युमीदनयम",
+      "Lead लेड",
+      "Copper sheet तांबे की शीट",
+      "Aluminium एल्युमीनियम",
       "Black iron काला लोहा"
     ],
     "optionImgs": null,
@@ -4706,12 +4706,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.189",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the die that has a slot cut to permit slight variation in size?\nउस डाई का नाम क्या है चजसमें आकार में मामूली बिलाव की अनुमदत िेने के चलए एक स्लॉट काटा गया है?",
+    "q": "What is the name of the die that has a slot cut to permit slight variation in size?\nउस डाई का नाम क्या है जिसमें आकार में मामूली बदलाव की अनुमति देने के लिए एक स्लॉट काटा गया है?",
     "img": null,
     "options": [
-      "Adjustable screw plate die एडजेस्टेबल स्क्रू प्लेट डाई",
+      "Adjustable screw plate die एडजस्टेबल स्क्रू प्लेट डाई",
       "Half die हाफ डाई",
-      "Circular split die सकुालर दस्क्प्लट डाई",
+      "Circular split die सर्कुलर स्प्लिट डाई",
       "Die nut डाई नट"
     ],
     "optionImgs": null,
@@ -4731,13 +4731,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Lathe & Turning",
     "examTag": "CBT PYQ Archive • TT Q.190",
     "examYear": "PYQ • Trade Theory",
-    "q": "What operation is performed if the tailstock centre is offsetted from the head stock while working between centres?\nयदि केन्द्रों के बीि काम करते समय टेलस्टॉक केन्द्र को हेड स्टॉक से ऑफसेट दकया जाता है तो क्या ऑपरेर्न दकया जाता है?",
+    "q": "What operation is performed if the tailstock centre is offset from the head stock while working between centres?\nयदि केन्द्रों के बीच काम करते समय टेलस्टॉक केन्द्र को हेड स्टॉक से ऑफसेट किया जाता है तो क्या ऑपरेशन किया जाता है?",
     "img": null,
     "options": [
-      "Step turning operation स्टेप टदनिंग ऑपरेर्न",
-      "Parallel turning operation समानांतर टदनिंग ऑपरेर्न",
-      "Taper turning operation टेपर टदनिंग ऑपरेर्न",
-      "Threading operation थ्रेदडंग ऑपरेर्न"
+      "Step turning operation स्टेप टर्निंग ऑपरेशन",
+      "Parallel turning operation समानांतर टर्निंग ऑपरेशन",
+      "Taper turning operation टेपर टर्निंग ऑपरेशन",
+      "Threading operation थ्रेडिंग ऑपरेशन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4746,7 +4746,7 @@ window.ITI_PYQ_BANK = [
     "wrongReasons": [
       "Step turning में जॉब के अक्ष को सीधा रखकर अलग-अलग व्यास के समानांतर स्टेप्स बनाए जाते हैं।",
       "Parallel turning के लिए हेडस्टॉक और टेलस्टॉक सेंटर का बिल्कुल एक ही सीध (aligned) में होना जरूरी है।",
-      "सही: टेलस्टॉक सेंटर ऑफसेट करने से जॉब तिरछा घूमता है और पूरे लंबाई में एकसमान Taper turning होती है।",
+      "सही: टेलस्टॉक सेंटर ऑफसेट करने से जॉब तिरछा घूमता है और पूरी लंबाई में एकसमान Taper turning होती है।",
       "Threading में लीड स्क्रू और हाफ-नट द्वारा पिच के अनुसार थ्रेड काटी जाती है, टेलस्टॉक ऑफसेट से नहीं।"
     ]
   },
@@ -4756,13 +4756,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.191",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which safety apparel is worn while handling thin sheets?\nपतली र्ीट को संभालते समय कौन सा सुरक्षा पररधान पहना जाता है?",
+    "q": "Which safety apparel is worn while handling thin sheets?\nपतली शीट को संभालते समय कौन सा सुरक्षा परिधान पहना जाता है?",
     "img": null,
     "options": [
       "Apron एप्रन",
       "Leg guards पैर रक्षक",
       "Cap with sleeves आस्तीन के साथ टोपी",
-      "Hand gloves हाथ के िस्ताने"
+      "Hand gloves हाथ के दस्ताने"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4781,7 +4781,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.192",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which hand tool is used to finish the resharpened divider point?\nदकस हाथ के औजार का उपयोग पुनः तीक्ष्ण दकए गए दडवाइडर पॉइंट को समाप्त करने के चलए दकया जाता है?",
+    "q": "Which hand tool is used to finish the resharpened divider point?\nकिस हाथ के औजार का उपयोग पुनः तीक्ष्ण किए गए डिवाइडर पॉइंट को फिनिश करने के लिए किया जाता है?",
     "img": null,
     "options": [
       "Oil stone ऑयल स्टोन",
@@ -4806,12 +4806,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.193",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which process makes joints by fastening two edges of the sheet metal together?\nकौन सी प्रदक्रया र्ीट मेटल के िो दकनारों को एक साथ जोडकर जोड बनाती है?",
+    "q": "Which process makes joints by fastening two edges of the sheet metal together?\nकौन सी प्रक्रिया शीट मेटल के दो किनारों को एक साथ जोड़कर जोड़ बनाती है?",
     "img": null,
     "options": [
-      "Seaming सीचमंग",
-      "Hemming हेक्म्मंग",
-      "Grooving ग्रूदवंग",
+      "Seaming सीमिंग",
+      "Hemming हेमिंग",
+      "Grooving ग्रूविंग",
       "Notching नॉचिंग"
     ],
     "optionImgs": null,
@@ -4831,13 +4831,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.194",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal property is beneficial for melting?\nदपघलने के चलए कौन सा धातु गुण फायिेमंि है?",
+    "q": "Which metal property is beneficial for melting?\nपिघलने के लिए कौन सा धातु गुण फायदेमंद है?",
     "img": null,
     "options": [
-      "Structure दनमााण",
-      "Conductivity िालकता",
-      "Fusibility फ्यूचसदबचलटी",
-      "Specific gravity दवचर्ष्ट गुरुत्वाकर्ाण"
+      "Structure संरचना",
+      "Conductivity चालकता",
+      "Fusibility फ्यूजिबिलिटी",
+      "Specific gravity विशिष्ट गुरुत्व"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4856,10 +4856,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.195",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q195.png",
     "options": [
-      "Anvil एनदवल",
+      "Anvil एनविल",
       "Stem स्टेम",
       "Pointer पॉइंटर",
       "Plunger प्लंजर"
@@ -4881,13 +4881,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.196",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the advantage of gauging of components?\nघटकों के गेचजंग का क्या लाभ है?",
+    "q": "What is the advantage of gauging of components?\nघटकों के गेजिंग का क्या लाभ है?",
     "img": null,
     "options": [
-      "Faster checking of the product उत्पाि की तेज़ जांि",
-      "Slower checking धीमी जांि",
+      "Faster checking of the product उत्पाद की तेज़ जाँच",
+      "Slower checking धीमी जाँच",
       "Expensive महंगा",
-      "Skilled operator is required कुर्ल ऑपरेटर की आवश्यकता है"
+      "Skilled operator is required कुशल ऑपरेटर की आवश्यकता है"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4906,13 +4906,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.197",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the algebraic difference between the actual size and its corresponding basic size?\nवास्तदवक आकार और इसके संबंचधत बेचसक साइज़ के बीि बीजीय अंतर क्या है?",
+    "q": "What is the algebraic difference between the actual size and its corresponding basic size?\nवास्तविक आकार और इसके संबंधित बेसिक साइज़ के बीच बीजीय अंतर क्या है?",
     "img": null,
     "options": [
-      "Upper deviation अचधक दविलन",
-      "Deviation दविलन",
-      "Actual deviation वास्तदवक दविलन",
-      "Tolerance सहनर्ीलता"
+      "Upper deviation ऊपरी विचलन",
+      "Deviation विचलन",
+      "Actual deviation वास्तविक विचलन",
+      "Tolerance सहनशीलता"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4931,13 +4931,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.198",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal cutting saw is used for cutting different profiles?\nअलग-अलग प्रोफाइल को काटने के चलए दकस मेटल कदटंग सॉ का उपयोग दकया जाता है?",
+    "q": "Which metal cutting saw is used for cutting different profiles?\nअलग-अलग प्रोफाइल को काटने के लिए किस मेटल कटिंग सॉ का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Contour band saw केंद्क बैंड सॉ",
-      "Circular saw सकुालर सॉ",
+      "Contour band saw कंटूर बैंड सॉ",
+      "Circular saw सर्कुलर सॉ",
       "Power saw पॉवर सॉ",
-      "Horizontal band saw हॉररज़ॉन्टल बैंड सॉ"
+      "Horizontal band saw हॉरिजॉन्टल बैंड सॉ"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4956,13 +4956,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.199",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the specification marked as 'X' shown in the figure?\nचित्र में िर्ााए गए 'X' से चिदित दवदनिेर् का नाम क्या है?",
+    "q": "What is the name of the specification marked as 'X' shown in the figure?\nचित्र में दर्शाए गए 'X' से चिह्नित विनिर्देश का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q199.png",
     "options": [
-      "Centre height of lathe खराि की सेंटर हाइट",
-      "Swing diameter क्िंग व्यास",
+      "Centre height of lathe खराद की सेंटर हाइट",
+      "Swing diameter स्विंग व्यास",
       "Length of the bed बेड की लंबाई",
-      "Length between centre केंद् के बीि की लंबाई"
+      "Length between centres केंद्रों के बीच की लंबाई"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -4981,13 +4981,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.200",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the final step in overhauling process?\nओवरहॉचलंग प्रदक्रया का अंदतम िरण क्या है?",
+    "q": "What is the final step in overhauling process?\nओवरहॉलिंग प्रक्रिया का अंतिम चरण क्या है?",
     "img": null,
     "options": [
-      "Inspection दनरीक्षण",
+      "Inspection निरीक्षण",
       "Testing परीक्षण",
       "Repair मरम्मत",
-      "Dismantle दडसमेंटल"
+      "Dismantle डिसमेंटल"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5006,13 +5006,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.201",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which period is referred to as the 'golden hours' for an injured person?\nदकस अवचध को घायल व्यक्क्त के चलए 'गोडन आवसा' कहा जाता है?",
+    "q": "Which period is referred to as the 'golden hours' for an injured person?\nकिस अवधि को घायल व्यक्ति के लिए 'गोल्डन आवर्स' कहा जाता है?",
     "img": null,
     "options": [
-      "First 30 minutes after incident घटना के बाि के पहले 30 चमनट",
-      "First 45 minutes of admission भती के पहले 45 चमनट",
-      "First 60 minutes after treatment उपिार के बाि के पहले 60 चमनट",
-      "First 30 minutes पहले 30 चमनट"
+      "First 30 minutes after incident घटना के बाद के पहले 30 मिनट",
+      "First 45 minutes of admission भर्ती के पहले 45 मिनट",
+      "First 60 minutes after treatment उपचार के बाद के पहले 60 मिनट",
+      "First 30 minutes पहले 30 मिनट"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -5031,7 +5031,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.202",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the least count of Vernier height gauge if 49 main scale divisions is equally divided into 50 vernier scale division and 1msd=1mm?\nयदि 49 मुख्य स्केल दडवीजनों को 50 वदनायर स्केल दडवीजन और 1msd=1mm में समान रूप से दवभाचजत दकया जाता है, तो वदनायर ऊंिाई गेज की न्यूनतम गणना क्या है?",
+    "q": "What is the least count of Vernier height gauge if 49 main scale divisions are equally divided into 50 vernier scale divisions and 1 MSD = 1 mm?\nयदि 49 मुख्य स्केल डिवीजनों को 50 वर्नियर स्केल डिवीजन और 1 MSD = 1 mm में समान रूप से विभाजित किया जाता है, तो वर्नियर ऊँचाई गेज की न्यूनतम गणना क्या है?",
     "img": null,
     "options": [
       "0.001 mm",
@@ -5056,13 +5056,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.203",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which welding machine is designed to supply both A.C and D.C current for welding ferrous and non-ferrous metals using all types of electrode?\nकौन सी वेक्डंग मर्ीन सभी प्रकार के इलेक्ट्रोड का उपयोग करके लौह और अलौह धातुओं की वेक्डंग के चलए A.C और",
+    "q": "Which welding machine is designed to supply both A.C and D.C current for welding ferrous and non-ferrous metals using all types of electrode?\nकौन सी वेल्डिंग मशीन सभी प्रकार के इलेक्ट्रोड का उपयोग करके लौह और अलौह धातुओं की वेल्डिंग के लिए A.C और D.C दोनों धाराओं की आपूर्ति करने के लिए डिज़ाइन की गई है?",
     "img": null,
     "options": [
       "Motor generator set मोटर जनरेटर सेट",
-      "Rectifier set रेक्क्ट्फायर सेट",
+      "Rectifier set रेक्टिफायर सेट",
       "Engine generator set इंजन जनरेटर सेट",
-      "C िोनों धाराओं की आपूदता करने के चलए दडज़ाइन की गई है? Transformer set टरांसफामार सेट"
+      "Transformer set ट्रांसफार्मर सेट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5081,18 +5081,18 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.204",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q204.png",
     "options": [
       "Molten iron मोल्टन आयरन",
-      "Tapping hole टैदपंग होल",
+      "Tapping hole टैपिंग होल",
       "Molten slag मोल्टन स्लैग",
-      "Tuyeres ट्यसा"
+      "Tuyeres टियर्स"
     ],
     "optionImgs": null,
     "ans": 3,
     "hint": "भट्टी के निचले भाग में हवा का झोंका (air blast) अंदर भेजने वाले नोज़ल को पहचानें।",
-    "exp": "ब्लास्ट/क्यूपोला फर्नेस के चित्र में 'X' से दर्शाए गए नोज़ल Tuyeres (ट्यर्स) हैं, जिनके माध्यम से भट्टी के दहन क्षेत्र में उच्च दाब पर गर्म हवा (air blast) प्रवेश कराई जाती है।",
+    "exp": "ब्लास्ट/क्यूपोला फर्नेस के चित्र में 'X' से दर्शाए गए नोज़ल Tuyeres (टियर्स) हैं, जिनके माध्यम से भट्टी के दहन क्षेत्र में उच्च दाब पर गर्म हवा (air blast) प्रवेश कराई जाती है।",
     "wrongReasons": [
       "Molten iron भट्टी के सबसे निचले तल (hearth) में एकत्रित पिघले हुए लोहे की परत होती है।",
       "Tapping hole भट्टी के आधार पर बना निकास छिद्र है जहाँ से पिघला लोहा बाहर निकाला जाता है।",
@@ -5106,11 +5106,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.205",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the angle marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित एंगल का नाम क्या है?",
+    "q": "What is the name of the angle marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित एंगल का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q205.png",
     "options": [
-      "Helix angle हेचलस एंगल",
-      "Tapper lead angle टेपर लेड एंगल",
+      "Helix angle हेलिक्स एंगल",
+      "Taper lead angle टेपर लीड एंगल",
       "Bevel angle बेवेल एंगल",
       "Clearance angle क्लीयरेंस एंगल"
     ],
@@ -5120,7 +5120,7 @@ window.ITI_PYQ_BANK = [
     "exp": "ट्विस्ट ड्रिल के चित्र में 'X' द्वारा Helix angle (हेलिक्स एंगल) दर्शाया गया है, जो ड्रिल की केंद्रीय अक्ष और स्पाइरल फ्लूट के किनारे के बीच बनता है तथा चिप्स को बाहर निकालने व कटिंग एक्शन में सहायता करता है।",
     "wrongReasons": [
       "सही: Helix angle ड्रिल की अक्ष और फ्लूट के घुमाव के बीच का कोण है जो चिप निकासी व रेक तय करता है।",
-      "Tapper lead angle टैप के शुरुआती सिरे पर थ्रेड शुरू करने के लिए बना टेपर चैंफर कोण होता है।",
+      "Taper lead angle टैप के शुरुआती सिरे पर थ्रेड शुरू करने के लिए बना टेपर चैंफर कोण होता है।",
       "Bevel angle दो सतहों के बीच बने तिरछे किनारे (चैंफर) का कोण होता है, ड्रिल फ्लूट का घुमाव नहीं।",
       "Clearance angle कटिंग लिप के पीछे बना कोण है जो ड्रिल को जॉब से रगड़ खाने से बचाता है।"
     ]
@@ -5131,12 +5131,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Hand & Marking Tools",
     "examTag": "CBT PYQ Archive • TT Q.206",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which angle is represented by the symbol \"γ\" on the cutting chisel shown in the figure?\nचित्र में दिखाए गए कदटंग िीजल पर प्रतीक \"γ\" द्वारा कौन सा कोण िर्ााया गया है? Question No. 14",
+    "q": "Which angle is represented by the symbol \"γ\" on the cutting chisel shown in the figure?\nचित्र में दिखाए गए कटिंग चिज़ल पर प्रतीक \"γ\" द्वारा कौन सा कोण दर्शाया गया है?",
     "img": "images/pyq/pyq_tt_q206.png",
     "options": [
       "Rake angle रेक कोण",
       "Clearance angle क्लीयरेंस कोण",
-      "Cutting angle कदटंग कोण",
+      "Cutting angle कटिंग कोण",
       "Wedge angle वेज कोण"
     ],
     "optionImgs": null,
@@ -5156,13 +5156,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.207",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which hammer is suitable for riveting?\nकौन सा हथौडा ररवेदटंग के चलए उपयुक्त है?",
+    "q": "Which hammer is suitable for riveting?\nकौन सा हथौड़ा रिवेटिंग के लिए उपयुक्त है?",
     "img": null,
     "options": [
-      "Plastic hammer प्लाक्स्टक का हथौडा",
-      "Cross pein hammer क्रॉस दपन हथौडा",
-      "Ball pein hammer बॉल पीन हथौडा",
-      "Straight pein hammer स्टरेट दपन हथौडा"
+      "Plastic hammer प्लास्टिक का हथौड़ा",
+      "Cross pein hammer क्रॉस पीन हथौड़ा",
+      "Ball pein hammer बॉल पीन हथौड़ा",
+      "Straight pein hammer स्ट्रेट पीन हथौड़ा"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -5181,7 +5181,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.208",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' के रूप में चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' के रूप में चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q208.png",
     "options": [
       "Head हेड",
@@ -5206,13 +5206,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.209",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q209.png",
     "options": [
-      "Barrel बैरैल",
-      "Thimble चथमबल",
-      "Anvil एनदवल",
-      "Ratchet stop रैिट स्टॉप"
+      "Barrel बैरल",
+      "Thimble थिम्बल",
+      "Anvil एनविल",
+      "Ratchet stop रैचट स्टॉप"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5231,13 +5231,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.210",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which welding hand tool is used to open the gas cylinder valve?\nगैस चसलेंडर वाल्व खोलने के चलए दकस वेक्डंग हैंड टूल का उपयोग दकया जाता है?",
+    "q": "Which welding hand tool is used to open the gas cylinder valve?\nगैस सिलेंडर वाल्व खोलने के लिए किस वेल्डिंग हैंड टूल का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Adjustable spanner एडजस्टेबल स्पैनर",
-      "Wrench ररंि",
-      "Cylinder key चसलेंडर कुंजी",
-      "Cutting player कदटंग प्लेयर"
+      "Wrench रिंच",
+      "Cylinder key सिलेंडर कुंजी",
+      "Cutting plier कटिंग प्लायर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -5256,13 +5256,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.211",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which equipment protects the body from the flying spark during gas cutting?\nगैस कदटंग के िौरान कौन सा उपकरण उडती हुई चिंगारी से र्रीर की रक्षा करता है?",
+    "q": "Which equipment protects the body from the flying spark during gas cutting?\nगैस कटिंग के दौरान कौन सा उपकरण उड़ती हुई चिंगारी से शरीर की रक्षा करता है?",
     "img": null,
     "options": [
-      "Leather cap िमडे की टोपी",
-      "Cutting goggles कदटंग गॉगल्स",
-      "Leather shoes िमडे के जूते",
-      "Leather apron िमडे का एप्रन"
+      "Leather cap चमड़े की टोपी",
+      "Cutting goggles कटिंग गॉगल्स",
+      "Leather shoes चमड़े के जूते",
+      "Leather apron चमड़े का एप्रन"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5284,10 +5284,10 @@ window.ITI_PYQ_BANK = [
     "q": "Which is the grade of tolerance?\nटॉलरेंस का ग्रेड कौन सा है?",
     "img": null,
     "options": [
-      "Unilateral tolerance यूदनलेटरल टॉलरेंस",
+      "Unilateral tolerance यूनिलेटरल टॉलरेंस",
       "Fundamental tolerance फंडामेंटल टॉलरेंस",
       "Bilateral tolerance बायलैटरल टॉलरेंस",
-      "Fundamental deviation मौचलक दविलन"
+      "Fundamental deviation मौलिक विचलन"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5306,12 +5306,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.213",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which method of removing broken stud is shown in the figure?\nचित्र में टूटे हुए स्टड को हटाने की कौन सी दवचध दिखाई गई है?",
+    "q": "Which method of removing broken stud is shown in the figure?\nचित्र में टूटे हुए स्टड को हटाने की कौन सी विधि दिखाई गई है?",
     "img": null,
     "options": [
-      "Making drill hole दडरल िेि बनाना",
-      "Prick punch दप्रक पंि",
-      "Using square taper punch स्क्वायर टेपर पंि का उपयोग करना",
+      "Making drill hole ड्रिल छेद बनाना",
+      "Prick punch प्रिक पंच",
+      "Using square taper punch स्क्वायर टेपर पंच का उपयोग करना",
       "Ezy-out एज़ी-आउट"
     ],
     "optionImgs": null,
@@ -5331,13 +5331,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheet Metal & Heat Treatment",
     "examTag": "CBT PYQ Archive • TT Q.214",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of bent snips?\nबेंट चस्नप्स का उपयोग क्या है?",
+    "q": "What is the use of bent snips?\nबेंट स्निप्स का उपयोग क्या है?",
     "img": null,
     "options": [
-      "Groove cut ग्रूव काटने के चलए",
-      "Circular cut सकुालर कट के चलए",
-      "Zigzag cut चजग-जैग काटने के चलए",
-      "Straight cut सीधा काटने के चलए"
+      "Groove cut ग्रूव काटने के लिए",
+      "Circular cut सर्कुलर कट के लिए",
+      "Zigzag cut जिग-जैग काटने के लिए",
+      "Straight cut सीधा काटने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5356,13 +5356,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.215",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which powdered flux is used for soldering?\nसोडररंग के चलए दकस पाउडर फ्लस का उपयोग दकया जाता है?",
+    "q": "Which powdered flux is used for soldering?\nसोल्डरिंग के लिए किस पाउडर फ्लक्स का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Hydrochloric acid हाइडरोक्लोररक एचसड",
-      "Resin रेचसन",
-      "Zinc chloride चजंक क्लोराइड",
-      "Ammonium chloride अमोदनयम क्लोराइड"
+      "Hydrochloric acid हाइड्रोक्लोरिक एसिड",
+      "Resin रेसिन",
+      "Zinc chloride जिंक क्लोराइड",
+      "Ammonium chloride अमोनियम क्लोराइड"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5385,9 +5385,9 @@ window.ITI_PYQ_BANK = [
     "img": "images/pyq/pyq_tt_q216.png",
     "options": [
       "Pipe vice पाइप वाइस",
-      "Machine vice मर्ीन वाइस",
+      "Machine vice मशीन वाइस",
       "Hand vice हैण्ड वाइस",
-      "Pin vice दपन वाइस"
+      "Pin vice पिन वाइस"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5410,9 +5410,9 @@ window.ITI_PYQ_BANK = [
     "img": "images/pyq/pyq_tt_q217.png",
     "options": [
       "Feeler gauge फीलर गेज",
-      "Pitch gauge दपि गेज",
+      "Pitch gauge पिच गेज",
       "Angle gauge एंगल गेज",
-      "Radius gauge दत्रज्या गेज"
+      "Radius gauge त्रिज्या गेज"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5431,7 +5431,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.218",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the colour of oxygen cylinder?\nऑसीजन चसलेंडर का रंग क्या है?",
+    "q": "What is the colour of oxygen cylinder?\nऑक्सीजन सिलेंडर का रंग क्या है?",
     "img": null,
     "options": [
       "Maroon मैरून",
@@ -5456,13 +5456,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.219",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of bolt shown in the figure?\nचित्र में दकस प्रकार का बोल्ट दिखाया गया है?",
+    "q": "Which type of bolt is shown in the figure?\nचित्र में किस प्रकार का बोल्ट दिखाया गया है?",
     "img": "images/pyq/pyq_tt_q219.png",
     "options": [
       "Anti-fatigue bolt एंटी फटीग बोल्ट",
       "Bolt with clearance hole क्लीयरेंस होल के साथ बोल्ट",
-      "T' bolt 'T' बोल्ट",
-      "Body fit bolt बॉडी दफट बोल्ट"
+      "'T' bolt 'T' बोल्ट",
+      "Body fit bolt बॉडी फिट बोल्ट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5471,7 +5471,7 @@ window.ITI_PYQ_BANK = [
     "wrongReasons": [
       "Anti-fatigue bolt में झटके व कंपन सहने के लिए शैंक का बीच वाला व्यास थोड़ा पतला (reduced shank) रखा जाता है।",
       "सही: चित्र में होल और बोल्ट शैंक के बीच अंतर है, जो Bolt with clearance hole को दर्शाता है।",
-      "T' bolt का हेड 'T' आकार का होता है जिसे मशीन टेबल के T-स्लॉट में फँसाकर क्लैंपिंग की जाती है।",
+      "'T' bolt का हेड 'T' आकार का होता है जिसे मशीन टेबल के T-स्लॉट में फँसाकर क्लैंपिंग की जाती है।",
       "Body fit bolt बिना किसी क्लीयरेंस के प्रिसिशन रीम्ड होल में टाइट फिट बैठता है ताकि शीयर लोड सँभाले।"
     ]
   },
@@ -5481,13 +5481,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.220",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the safety operation carried out in welding plant shown in the figure?\nचित्र में दिखाए गए वेक्डंग संयंत्र में दकए गए सुरक्षा ऑपरेर्न का नाम क्या है?",
+    "q": "What is the name of the safety operation carried out in welding plant shown in the figure?\nचित्र में दिखाए गए वेल्डिंग संयंत्र में किए गए सुरक्षा ऑपरेशन का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q220.png",
     "options": [
-      "Water forced to clean the surface सतह को साफ करने के चलए पानी को बाहर दनकालना",
-      "Exhaust duct capture fumes and gases एग्जॉस्ट डक्ट् फ्यूम और गैसों को पकडती है",
-      "Cooling the surface to clear gases गैसों को साफ करने के चलए सतह को ठंडा करना",
-      "Compressor used to force out fuses फ्यूज को बाहर दनकालने के चलए कंप्रेसर का उपयोग दकया जाता है"
+      "Water forced to clean the surface सतह को साफ करने के लिए दबाव से पानी डालना",
+      "Exhaust duct captures fumes and gases एग्जॉस्ट डक्ट फ्यूम और गैसों को पकड़ती है",
+      "Cooling the surface to clear gases गैसों को साफ करने के लिए सतह को ठंडा करना",
+      "Compressor used to force out fuses फ्यूज को बाहर निकालने के लिए कंप्रेसर का उपयोग किया जाता है"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5511,8 +5511,8 @@ window.ITI_PYQ_BANK = [
     "options": [
       "Snap gauge स्नैप गेज",
       "Template टेम्पलेट",
-      "Standard wire gauge स्टैंडडा वायर गेज",
-      "Drill angle gauge दडरल एंगल गेज"
+      "Standard wire gauge स्टैंडर्ड वायर गेज",
+      "Drill angle gauge ड्रिल एंगल गेज"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5531,13 +5531,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.222",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q222.png",
     "options": [
       "Back plate बैक प्लेट",
       "Jaw जॉ",
       "Body बॉडी",
-      "Crown wheel"
+      "Crown wheel क्राउन व्हील"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5556,12 +5556,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.223",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which limit gauge is used to check the outside diameter of workpieces?\nवकापीस के बाहरी व्यास की जााँि करने के चलए दकस सीमा गेज का उपयोग दकया जाता है?",
+    "q": "Which limit gauge is used to check the outside diameter of workpieces?\nवर्कपीस के बाहरी व्यास की जाँच करने के लिए किस सीमा गेज का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Plain ring gauge सािा ररंग गेज",
+      "Plain ring gauge सादा रिंग गेज",
       "Taper plug gauge टेपर प्लग गेज",
-      "Progressive plug gauge प्रोग्रेचसव प्लग गेज",
+      "Progressive plug gauge प्रोग्रेसिव प्लग गेज",
       "Plug gauge प्लग गेज"
     ],
     "optionImgs": null,
@@ -5584,10 +5584,10 @@ window.ITI_PYQ_BANK = [
     "q": "What is the name of the stake shown in the figure?\nचित्र में दिखाए गए स्टेक का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q224.png",
     "options": [
-      "Creasing iron क्रीचसंग आयरन",
+      "Creasing iron क्रीसिंग आयरन",
       "Funnel stake फनल स्टेक",
-      "Horse हॉसा",
-      "Bick iron दबक आयरन"
+      "Horse हॉर्स",
+      "Bick iron बिक आयरन"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5606,13 +5606,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.225",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिदित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/pyq/pyq_tt_q225.png",
     "options": [
-      "Thimble चथमल",
-      "Anvil एनदवल",
-      "Spindle क्स्पंडल",
-      "Spindle lock क्स्पंडल लॉक"
+      "Thimble थिम्बल",
+      "Anvil एनविल",
+      "Spindle स्पिंडल",
+      "Spindle lock स्पिंडल लॉक"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5635,9 +5635,9 @@ window.ITI_PYQ_BANK = [
     "img": "images/pyq/pyq_tt_q226.png",
     "options": [
       "Pane down joint पेन डाउन जॉइंट",
-      "Double grooved seam/joint डबल ग्रूब्ड सीम/जॉइंट",
-      "Knocked up joint नॉक्सड अप जॉइंट",
-      "Grooved joint ग्रूवेड जॉइंट"
+      "Double grooved seam/joint डबल ग्रूव्ड सीम/जॉइंट",
+      "Knocked up joint नॉक्ड अप जॉइंट",
+      "Grooved joint ग्रूव्ड जॉइंट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5656,13 +5656,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.227",
     "examYear": "PYQ • Trade Theory",
-    "q": "How much speed is obtained from a three stepped cone pulley head stock of the lathe with backgear arrangement?\nबैक दगयर व्यवस्था के साथ लेथ के 3 स्टेप वाले कोन पुली हेड स्टॉक से दकतनी स्पीड प्राप्त होगी?",
+    "q": "How much speed is obtained from a three stepped cone pulley head stock of the lathe with backgear arrangement?\nबैक गियर व्यवस्था के साथ लेथ के 3 स्टेप वाले कोन पुली हेड स्टॉक से कितनी स्पीड प्राप्त होगी?",
     "img": null,
     "options": [
-      "Obtain four speeds िार स्पीड प्राप्त करें",
-      "Obtain three speeds तीन स्पीड प्राप्त करें",
-      "Obtain two speeds िो स्पीड प्राप्त करें",
-      "Obtain six speeds िह स्पीड प्राप्त करें"
+      "Obtain four speeds चार स्पीड प्राप्त होती हैं",
+      "Obtain three speeds तीन स्पीड प्राप्त होती हैं",
+      "Obtain two speeds दो स्पीड प्राप्त होती हैं",
+      "Obtain six speeds छह स्पीड प्राप्त होती हैं"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5681,12 +5681,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.228",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of the combination set is used for marking and measuring angles within an accuracy of 1°?\nसंयोजन सेट का कौन सा भाग 1° की सटीकता के भीतर कोणों को चिदित करने और मापने के चलए उपयोग दकया जाता है?",
+    "q": "Which part of the combination set is used for marking and measuring angles within an accuracy of 1°?\nसंयोजन सेट का कौन सा भाग 1° की सटीकता के भीतर कोणों को चिह्नित करने और मापने के लिए उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Square head स्क्वायर हेड",
       "Rule रूल",
-      "Protractor head प्रोटरैक्ट्र हेड",
+      "Protractor head प्रोट्रैक्टर हेड",
       "Centre head सेंटर हेड"
     ],
     "optionImgs": null,
@@ -5706,13 +5706,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.229",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which type of \"V\" block is shown in the figure?\nचित्र में दकस प्रकार का \"V\" ब्लॉक दिखाया गया है?",
+    "q": "Which type of \"V\" block is shown in the figure?\nचित्र में किस प्रकार का \"V\" ब्लॉक दिखाया गया है?",
     "img": "images/pyq/pyq_tt_q229.png",
     "options": [
       "Double level double groove डबल लेवल डबल ग्रूव",
-      "Double level single groove डबल लेवल चसंगल ग्रूव",
-      "Single level single groove चसंगल लेवल चसंगल ग्रूव",
-      "Single level double groove चसंगल लेवल डबल ग्रूव"
+      "Double level single groove डबल लेवल सिंगल ग्रूव",
+      "Single level single groove सिंगल लेवल सिंगल ग्रूव",
+      "Single level double groove सिंगल लेवल डबल ग्रूव"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5731,13 +5731,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Safety",
     "examTag": "CBT PYQ Archive • TT Q.230",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the first step to avoid accident at work place?\nकायास्थल पर िुघाटना से बिने के चलए पहला किम क्या है?",
+    "q": "What is the first step to avoid accident at work place?\nकार्यस्थल पर दुर्घटना से बचने के लिए पहला कदम क्या है?",
     "img": null,
     "options": [
       "Wearing safety equipment सुरक्षा उपकरण पहनना",
-      "Doing things in one's own way िीजों को अपने तरीके से करना",
-      "Doing things with a highly skilled working practice अत्यचधक कुर्ल काम करने के अभ्यास के साथ िीजें करना",
-      "Observing safety precautions सुरक्षा सावधादनयों का पालन करना"
+      "Doing things in one's own way चीजों को अपने तरीके से करना",
+      "Doing things with a highly skilled working practice अत्यधिक कुशल काम करने के अभ्यास के साथ चीजें करना",
+      "Observing safety precautions सुरक्षा सावधानियों का पालन करना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5756,13 +5756,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.231",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal is a good conductor of heat and electricity?\nकौन सी धातु ऊष्मा और दबजली की अच्छी संवाहक है?",
+    "q": "Which metal is a good conductor of heat and electricity?\nकौन सी धातु ऊष्मा और बिजली की अच्छी संवाहक है?",
     "img": null,
     "options": [
-      "Wrought iron दपटवा लोहा",
-      "Copper तााँबा",
+      "Wrought iron पिटवाँ लोहा",
+      "Copper ताँबा",
       "Cast iron ढलवा लोहा",
-      "Mild steel मृिु इस्पात"
+      "Mild steel मृदु इस्पात"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5781,7 +5781,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.232",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which change gear is required to cut 3 mm pitch on a workpiece in a lathe having a lead screw of 6 mm pitch?\n6 चममी दपि के लीड स्क्रू वाले लेथ में वकापीस पर 3 चममी दपि को काटने के चलए आवश्यक िेंज दगयर क्या है?",
+    "q": "Which change gear is required to cut 3 mm pitch on a workpiece in a lathe having a lead screw of 6 mm pitch?\n6 मिमी पिच के लीड स्क्रू वाले लेथ में वर्कपीस पर 3 मिमी पिच को काटने के लिए आवश्यक चेंज गियर क्या है?",
     "img": null,
     "options": [
       "Driver - 60 teeth, Driven - 120 teeth",
@@ -5806,13 +5806,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Welding & Brazing",
     "examTag": "CBT PYQ Archive • TT Q.233",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which metal is welded using medium coated mild steel electrode?\nमीदडयम कोटेड माइड स्टील इलेक्ट्रोड का उपयोग करके दकस धातु को वेड दकया जाता है?",
+    "q": "Which metal is welded using medium coated mild steel electrode?\nमीडियम कोटेड माइल्ड स्टील इलेक्ट्रोड का उपयोग करके किस धातु को वेल्ड किया जाता है?",
     "img": null,
     "options": [
       "Stainless steel स्टेनलेस स्टील",
-      "Medium carbon steel मीदडयम काबान स्टील",
+      "Medium carbon steel मीडियम कार्बन स्टील",
       "Copper कॉपर",
-      "Mild steel माइड स्टील"
+      "Mild steel माइल्ड स्टील"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5831,12 +5831,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Precision Measuring",
     "examTag": "CBT PYQ Archive • TT Q.234",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the accuracy of Vernier bevel protractor?\nवदनायर बेवेल प्रोटेक्ट्र की सटीकता क्या है?",
+    "q": "What is the accuracy of Vernier bevel protractor?\nवर्नियर बेवेल प्रोट्रैक्टर की सटीकता क्या है?",
     "img": null,
     "options": [
-      "5’",
-      "5⁰",
-      "1⁰",
+      "5'",
+      "5°",
+      "1°",
       "5\""
     ],
     "optionImgs": null,
@@ -5856,13 +5856,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.235",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which instrument has the magnification of the small movement of the plunger converted into a rotary motion of the pointer on a circular scale?\nकौन सा यंत्र प्लंजर की िोटी गदत के आवधान को वृत्ताकार पैमाने पर सूिक की घूणी गदत में पररवदतात करता है?",
+    "q": "Which instrument has the magnification of the small movement of the plunger converted into a rotary motion of the pointer on a circular scale?\nकौन सा यंत्र प्लंजर की छोटी गति के आवर्धन को वृत्ताकार पैमाने पर सूचक की घूर्णी गति में परिवर्तित करता है?",
     "img": null,
     "options": [
       "Flange micrometer फ्लैंज माइक्रोमीटर",
       "Screw thread micrometer स्क्रू थ्रेड माइक्रोमीटर",
       "Inside micrometer इनसाइड माइक्रोमीटर",
-      "Dial test indicator डायल टेस्ट इंदडकेटर"
+      "Dial test indicator डायल टेस्ट इंडिकेटर"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5881,13 +5881,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.236",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which tool materials are manufactured by powder metallurgy technique?\nपाउडर मेटलजी तकनीक द्वारा कौन से टूल सामग्री का दनमााण दकया जाता है?",
+    "q": "Which tool materials are manufactured by powder metallurgy technique?\nपाउडर मेटलर्जी तकनीक द्वारा कौन सी टूल सामग्री का निर्माण किया जाता है?",
     "img": null,
     "options": [
       "High speed steel हाई स्पीड स्टील",
-      "High carbon steel उच्च काबान स्टील",
-      "Medium carbon steel मध्यम काबान स्टील",
-      "Carbides काबााइड"
+      "High carbon steel उच्च कार्बन स्टील",
+      "Medium carbon steel मध्यम कार्बन स्टील",
+      "Carbides कार्बाइड"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5906,12 +5906,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Drilling & Reaming",
     "examTag": "CBT PYQ Archive • TT Q.237",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which part of the drilling machine is used to achieve set a different speed?\nदडरचलंग मर्ीन के दकस भाग का उपयोग अलग गदत दनधााररत करने के चलए दकया जाता है?",
+    "q": "Which part of the drilling machine is used to achieve different speeds?\nड्रिलिंग मशीन के किस भाग का उपयोग अलग गति निर्धारित करने के लिए किया जाता है?",
     "img": null,
     "options": [
       "Flat pulley फ्लैट पुल्ली",
       "Fast and loose pulley फास्ट एंड लूज पुल्ली",
-      "Stepped pulley स्टेप पुल्ली",
+      "Stepped pulley स्टेप्ड पुल्ली",
       "Jockey pulley जॉकी पुल्ली"
     ],
     "optionImgs": null,
@@ -5931,18 +5931,18 @@ window.ITI_PYQ_BANK = [
     "topic": "Basic Fitting & Metallurgy",
     "examTag": "CBT PYQ Archive • TT Q.238",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the use of diamond dresses?\nडायमंड डरेसेस का क्या उपयोग है?",
+    "q": "What is the use of diamond dresser?\nडायमंड ड्रेसर का क्या उपयोग है?",
     "img": null,
     "options": [
-      "Holding the grinding wheel ग्राइंदडंग व्हील को पकडना",
-      "Dressing and truing of grinding wheel ग्राइंदडंग व्हील की डरेचसंग और टूइंग",
-      "Guarding the grinding wheel ग्राइंदडंग व्हील की सुरक्षा करना",
-      "Balancing the grinding wheel ग्राइंदडंग व्हील को संतुचलत करना"
+      "Holding the grinding wheel ग्राइंडिंग व्हील को पकड़ना",
+      "Dressing and truing of grinding wheel ग्राइंडिंग व्हील की ड्रेसिंग और ट्रूइंग",
+      "Guarding the grinding wheel ग्राइंडिंग व्हील की सुरक्षा करना",
+      "Balancing the grinding wheel ग्राइंडिंग व्हील को संतुलित करना"
     ],
     "optionImgs": null,
     "ans": 1,
     "hint": "लोडेड या ग्लेज़्ड हो चुके ग्राइंडिंग व्हील की सतह को फिर से तेज और गोल करने वाले टूल का कार्य सोचें।",
-    "exp": "Diamond dresser (प्रश्न में 'diamond dresses') का उपयोग ग्राइंडिंग व्हील के कुंद/लोडेड कणों को हटाकर नया कटिंग किनारा लाने (Dressing) और व्हील को बिल्कुल गोल व समकेंद्रीय बनाने (Truing) में किया जाता है।",
+    "exp": "Diamond dresser का उपयोग ग्राइंडिंग व्हील के कुंद/लोडेड कणों को हटाकर नया कटिंग किनारा लाने (Dressing) और व्हील को बिल्कुल गोल व समकेंद्रीय बनाने (Truing) में किया जाता है।",
     "wrongReasons": [
       "ग्राइंडिंग व्हील को स्पिंडल पर पकड़ने के लिए Flanges और Nut का उपयोग किया जाता है।",
       "सही: Diamond dresser द्वारा ग्राइंडिंग व्हील की Dressing (कटिंग क्षमता लौटाना) और Truing (सही गोल आकार देना) की जाती है।",
@@ -5956,7 +5956,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Threading & Taps",
     "examTag": "CBT PYQ Archive • TT Q.239",
     "examYear": "PYQ • Trade Theory",
-    "q": "What is the name of the portion between root and crest of the thread?\nथ्रेड की रूट और क्रेस्ट के बीि के दहस्से का नाम क्या है?",
+    "q": "What is the name of the portion between root and crest of the thread?\nथ्रेड की रूट और क्रेस्ट के बीच के हिस्से का नाम क्या है?",
     "img": null,
     "options": [
       "Thread angle थ्रेड एंगल",
@@ -5981,13 +5981,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Grinding",
     "examTag": "CBT PYQ Archive • TT Q.240",
     "examYear": "PYQ • Trade Theory",
-    "q": "Which indicates the strength of the bond in the grinding wheel?\nजो ग्राइंदडंग व्हील में बंधन की ताकत को इंदगत करता है?",
+    "q": "Which indicates the strength of the bond in the grinding wheel?\nग्राइंडिंग व्हील में बॉन्ड (बंधन) की ताकत को क्या इंगित करता है?",
     "img": null,
     "options": [
       "Grade ग्रेड",
       "Grain size ग्रेन का आकार",
-      "Grid दग्रड",
-      "Structure संरिना"
+      "Grid ग्रिड",
+      "Structure संरचना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -6431,7 +6431,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Simple Machines & Metals",
     "examTag": "CBT PYQ Archive • WCS Q.18",
     "examYear": "PYQ • WCS",
-    "q": "What is known for the temperature at which any solid melts into liquid?\nकिस तापमान पर कोई ठोस, द्रव में पिघलता है?",
+    "q": "What is known for the temperature at which any solid melts into liquid?\nउस तापमान को क्या कहते हैं जिस पर कोई ठोस, द्रव में पिघलता है?",
     "img": null,
     "options": [
       "Boiling point (क्वथनांक)",
@@ -6456,7 +6456,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Mensuration & Trig",
     "examTag": "CBT PYQ Archive • WCS Q.19",
     "examYear": "PYQ • WCS",
-    "q": "Which is equal to sinθ?\nSinθ दकसके के बराबर होता है?",
+    "q": "Which is equal to sinθ?\nsinθ किसके बराबर होता है?",
     "img": null,
     "options": [
       "Opposite side / Hypotenuse",
@@ -6481,11 +6481,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Simple Machines & Metals",
     "examTag": "CBT PYQ Archive • WCS Q.20",
     "examYear": "PYQ • WCS",
-    "q": "Which is example for second order lever?\nदद्वतीय ऑडार लीवर का कौन-सा उिाहरण है?",
+    "q": "Which is example for second order lever?\nद्वितीय ऑर्डर लीवर का कौन-सा उदाहरण है?",
     "img": null,
     "options": [
-      "A pair of scissors चसजसा का एक पेयर",
-      "Human forearm ह्यूमन फोरआमा",
+      "A pair of scissors कैंची का एक जोड़ा",
+      "Human forearm ह्यूमन फोरआर्म",
       "Bottle opener बोतल ओपनर",
       "Common balance कॉमन बैलेंस"
     ],
@@ -6506,7 +6506,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Units & Fractions",
     "examTag": "CBT PYQ Archive • WCS Q.21",
     "examYear": "PYQ • WCS",
-    "q": "What is the square of 0.01? 0.01\nका वगा क्या है?",
+    "q": "What is the square of 0.01?\n0.01 का वर्ग क्या है?",
     "img": null,
     "options": [
       "0.0001",
@@ -6531,12 +6531,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Simple Machines & Metals",
     "examTag": "CBT PYQ Archive • WCS Q.22",
     "examYear": "PYQ • WCS",
-    "q": "Which metal contains iron as a major content?\nइनमें से दकस धातु में प्रमुख सामग्री के रूप में लोहा होता है?",
+    "q": "Which metal contains iron as a major content?\nइनमें से किस धातु में प्रमुख सामग्री के रूप में लोहा होता है?",
     "img": null,
     "options": [
-      "Ferrous metal लोह धातु",
+      "Ferrous metal लौह धातु",
       "Bronze metal ब्रोंज धातु",
-      "Zinc चजंक",
+      "Zinc जिंक",
       "Brass metal पीतल धातु"
     ],
     "optionImgs": null,
@@ -6556,7 +6556,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Units & Fractions",
     "examTag": "CBT PYQ Archive • WCS Q.23",
     "examYear": "PYQ • WCS",
-    "q": "What denotes letter 'M' in MKS system?\nMKS प्रणाली में 'M' अक्षर क्या िर्ााता है?",
+    "q": "What denotes letter 'M' in MKS system?\nMKS प्रणाली में 'M' अक्षर क्या दर्शाता है?",
     "img": null,
     "options": [
       "Mile",
@@ -6581,13 +6581,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Simple Machines & Metals",
     "examTag": "CBT PYQ Archive • WCS Q.24",
     "examYear": "PYQ • WCS",
-    "q": "What is termed as the quantity of matter contained in a body?\nवस्तु में दनदहत पिाथा की मात्रा को क्या कहा जाता है?",
+    "q": "What is termed as the quantity of matter contained in a body?\nवस्तु में निहित पदार्थ की मात्रा को क्या कहा जाता है?",
     "img": null,
     "options": [
       "Density घनत्व",
       "Volume आयतन",
-      "Specific gravity दवचर्ष्ट गुरुत्व",
-      "Mass द्व्यमान"
+      "Specific gravity विशिष्ट गुरुत्व",
+      "Mass द्रव्यमान"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -6631,12 +6631,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Heat & Electricity",
     "examTag": "CBT PYQ Archive • WCS Q.26",
     "examYear": "PYQ • WCS",
-    "q": "What is the flow of electrons in any conductor?\nदकसी कंडक्ट्र में इलेक्ट्रॉन का प्रवाह क्या होता है?",
+    "q": "What is the flow of electrons in any conductor?\nकिसी कंडक्टर में इलेक्ट्रॉन का प्रवाह क्या होता है?",
     "img": null,
     "options": [
-      "Resistance प्रदतरोध",
+      "Resistance प्रतिरोध",
       "Voltage वोल्टेज",
-      "Power र्क्क्त",
+      "Power शक्ति",
       "Current धारा"
     ],
     "optionImgs": null,
@@ -6656,7 +6656,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Mensuration & Trig",
     "examTag": "CBT PYQ Archive • WCS Q.27",
     "examYear": "PYQ • WCS",
-    "q": "What is the area of a rectangle, whose length and breadth are 10cm and 8cm respectively?\nएक आयत का क्षेत्रफल क्या होगा, चजसकी लम्बाई एवं िौडाई क्रमर्: 10 से.मी. एवं 8 से.मी. है?",
+    "q": "What is the area of a rectangle, whose length and breadth are 10 cm and 8 cm respectively?\nएक आयत का क्षेत्रफल क्या होगा, जिसकी लम्बाई एवं चौड़ाई क्रमशः 10 से.मी. एवं 8 से.मी. है?",
     "img": null,
     "options": [
       "90 cm²",
@@ -6686,7 +6686,7 @@ window.ITI_PYQ_BANK = [
     "options": [
       "Ohm ओम",
       "Watt वाट",
-      "Ampere एक्म्पयर",
+      "Ampere एम्पियर",
       "Volt वोल्ट"
     ],
     "optionImgs": null,
@@ -6706,13 +6706,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Simple Machines & Metals",
     "examTag": "CBT PYQ Archive • WCS Q.29",
     "examYear": "PYQ • WCS",
-    "q": "What is the ratio of mechanical advantage to the velocity ratio of a simple machine?\nएक साधारण मर्ीन के वेग अनुपात में यांदत्रक लाभ का अनुपात क्या है?",
+    "q": "What is the ratio of mechanical advantage to the velocity ratio of a simple machine?\nएक साधारण मशीन के यांत्रिक लाभ और वेग अनुपात का अनुपात क्या होता है?",
     "img": null,
     "options": [
-      "Efficiency एदफचर्एंसी",
+      "Efficiency एफिशिएंसी",
       "Load लोड",
       "Power पावर",
-      "Effort एफटा"
+      "Effort एफर्ट"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -6731,7 +6731,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Mensuration & Trig",
     "examTag": "CBT PYQ Archive • WCS Q.30",
     "examYear": "PYQ • WCS",
-    "q": "What is the area of a rectangle, whose length and breadth are 10cm and 8cm respectively?\nएक आयत का पररमाप क्या होगा, चजसकी लम्बाई एवं िौडाई क्रमर्ः 10 से.मी. एवं 8 से.मी. है?",
+    "q": "What is the perimeter of a rectangle, whose length and breadth are 10 cm and 8 cm respectively?\nएक आयत का परिमाप क्या होगा, जिसकी लम्बाई एवं चौड़ाई क्रमशः 10 से.मी. एवं 8 से.मी. है?",
     "img": null,
     "options": [
       "85 cm",
@@ -6741,8 +6741,8 @@ window.ITI_PYQ_BANK = [
     ],
     "optionImgs": null,
     "ans": 1,
-    "hint": "विकल्प सेमी (cm) में हैं, इसलिए हिंदी प्रश्न के अनुसार आयत का परिमाप 2 × (लंबाई + चौड़ाई) सूत्र से निकालें।",
-    "exp": "हिंदी प्रश्न व cm में दिए विकल्पों के अनुसार यहाँ आयत का परिमाप (Perimeter) पूछा गया है। आयत का परिमाप = 2 × (लंबाई + चौड़ाई) = 2 × (10 + 8) = 2 × 18 = 36 cm होगा।",
+    "hint": "आयत का परिमाप (Perimeter) = 2 × (लंबाई + चौड़ाई) सूत्र का उपयोग करें।",
+    "exp": "आयत का परिमाप (Perimeter) = 2 × (लंबाई + चौड़ाई) = 2 × (10 + 8) = 2 × 18 = 36 cm होगा।",
     "wrongReasons": [
       "85 cm आयत के परिमाप 2 × (10 + 8) की गणना से प्राप्त नहीं होता।",
       "सही: आयत का परिमाप = 2 × (10 + 8) = 36 cm होता है।",
@@ -6756,7 +6756,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Simple Machines & Metals",
     "examTag": "CBT PYQ Archive • WCS Q.31",
     "examYear": "PYQ • WCS",
-    "q": "Which one is non-metal?\nइनमे से अधातु कौन सी है?",
+    "q": "Which one is non-metal?\nइनमें से अधातु कौन-सी है?",
     "img": null,
     "options": [
       "Iron लोहा",
@@ -6781,7 +6781,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Heat & Electricity",
     "examTag": "CBT PYQ Archive • WCS Q.32",
     "examYear": "PYQ • WCS",
-    "q": "Which is very good conductor?\nकौन-सा बहुत अच्छा कंडक्ट्र है?",
+    "q": "Which is very good conductor?\nकौन-सा बहुत अच्छा कंडक्टर है?",
     "img": null,
     "options": [
       "Cast iron कास्ट आयरन",
@@ -6806,7 +6806,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Units & Fractions",
     "examTag": "CBT PYQ Archive • WCS Q.33",
     "examYear": "PYQ • WCS",
-    "q": "Which is the unit electrical power?\nइलेक्क्ट्रक पावर की यूदनट क्या है?",
+    "q": "Which is the unit of electrical power?\nइलेक्ट्रिक पावर की यूनिट क्या है?",
     "img": null,
     "options": [
       "Volts",
@@ -6831,13 +6831,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Heat & Electricity",
     "examTag": "CBT PYQ Archive • WCS Q.34",
     "examYear": "PYQ • WCS",
-    "q": "Which is mineral insulator?\nकौन-सा खदनज इन्सुलेटर है?",
+    "q": "Which is mineral insulator?\nकौन-सा खनिज इन्सुलेटर है?",
     "img": null,
     "options": [
-      "Porcelain पोसालीन",
-      "Quartz वाट्ाज",
+      "Porcelain पोर्सिलेन",
+      "Quartz क्वार्ट्ज",
       "Mica माईका",
-      "Glass कााँि"
+      "Glass काँच"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -6856,7 +6856,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.1",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Which title block position is correct as standard practice?\nएक मानक अभ्यास के रूप में कौन सी र्ीर्ाक ब्लॉक क्स्थदत सही है?",
+    "q": "Which title block position is correct as standard practice?\nएक मानक अभ्यास के रूप में कौन सी शीर्षक ब्लॉक स्थिति सही है?",
     "img": null,
     "options": [
       "Option A",
@@ -6886,7 +6886,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.2",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Which dimension correctly marked in the circle as per standard?\nमानक के अनुसार सकाल में कौन सा आयाम सही ढंग से चिदित है?",
+    "q": "Which dimension is correctly marked in the circle as per standard?\nमानक के अनुसार सर्कल में कौन सा आयाम सही ढंग से चिह्नित है?",
     "img": null,
     "options": [
       "Option A",
@@ -6916,7 +6916,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.3",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Which arrow head is correct as per standard?\nमानक के अनुसार कौन सा तीर र्ीर्ा सही है?",
+    "q": "Which arrow head is correct as per standard?\nमानक के अनुसार कौन सा तीर शीर्ष सही है?",
     "img": null,
     "options": [
       "Option A",
@@ -6946,7 +6946,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.4",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Which drawing dimension is correct as per standard drawing practice?\nडराइंग अभ्यास के अनुसार कौन सा डराइंग आयाम सही है?",
+    "q": "Which drawing dimension is correct as per standard drawing practice?\nड्राइंग अभ्यास के अनुसार कौन सा ड्राइंग आयाम सही है?",
     "img": null,
     "options": [
       "Option A",
@@ -6976,7 +6976,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.5",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of set square?\nसेट स्क्वायर का नाम खोजें?",
+    "q": "Identify the name of set square?\nसेट स्क्वायर का नाम पहचानें?",
     "img": "images/pyq/pyq_ed_q5.png",
     "options": [
       "15° set square (15° सेट स्क्वायर)",
@@ -7001,7 +7001,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.6",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of tool?\nउपकरण का नाम पहिानें?",
+    "q": "Identify the name of tool?\nउपकरण का नाम पहचानें?",
     "img": "images/pyq/pyq_ed_q6.png",
     "options": [
       "Combination spanner संयोजन स्पैनर",
@@ -7026,13 +7026,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Projections & Geometry",
     "examTag": "CBT PYQ Archive • ED Q.7",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of prism?\nचित्र में दिखाए गए दप्रज्म का नाम क्या है?",
+    "q": "Identify the name of prism?\nचित्र में दिखाए गए प्रिज्म का नाम क्या है?",
     "img": "images/pyq/pyq_ed_q7.png",
     "options": [
-      "Square prism स्क्वायर दप्रज्म",
-      "Pentagonal prism पंिकोणीय दप्रज्म",
-      "Hexagonal prism हेसागोनल दप्रज्म",
-      "Triangular prism दत्रकोणीय दप्रज्म"
+      "Square prism स्क्वायर प्रिज्म",
+      "Pentagonal prism पंचकोणीय प्रिज्म",
+      "Hexagonal prism हेक्सागोनल प्रिज्म",
+      "Triangular prism त्रिकोणीय प्रिज्म"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -7051,7 +7051,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Projections & Geometry",
     "examTag": "CBT PYQ Archive • ED Q.8",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Which single stroke inclined letter 'A' is correct as per IS standard?\nIS मानक के अनुसार कौन सा चसंगल स्टरोक वरटाकल लेटर 'A' सही है?",
+    "q": "Which single stroke inclined letter 'A' is correct as per IS standard?\nIS मानक के अनुसार कौन सा सिंगल स्ट्रोक इंक्लाइंड लेटर 'A' सही है?",
     "img": null,
     "options": [
       "Option A",
@@ -7081,13 +7081,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.9",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपररक प्रतीक को पहिानें?",
+    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपरिक प्रतीक को पहचानें?",
     "img": "images/pyq/pyq_ed_q9.png",
     "options": [
-      "Glass कांि",
-      "Concrete ठोस",
+      "Glass कांच",
+      "Concrete कंक्रीट",
       "Steel इस्पात",
-      "Wood लकडी"
+      "Wood लकड़ी"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -7106,7 +7106,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.10",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "What is the trimmed size of A4 sheet?\nA4 र्ीट का दटरम दकया हुआ आकार क्या है?",
+    "q": "What is the trimmed size of A4 sheet?\nA4 शीट का ट्रिम किया हुआ आकार क्या है?",
     "img": null,
     "options": [
       "594 X 841",
@@ -7131,13 +7131,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.11",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the conventional symbol of material?\nचित्र में दिखाए गए सामग्री के पारंपररक प्रतीक का पता लगाएं?",
+    "q": "Identify the conventional symbol of material?\nचित्र में दिखाए गए सामग्री के पारंपरिक प्रतीक का पता लगाएं?",
     "img": "images/pyq/pyq_ed_q11.png",
     "options": [
-      "Glass कांि",
+      "Glass कांच",
       "Water पानी",
-      "Asbestos ऐस्बेटस",
-      "Concrete ठोस"
+      "Asbestos ऐस्बेस्टस",
+      "Concrete कंक्रीट"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -7156,12 +7156,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.12",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपररक प्रतीक को पहिानें?",
+    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपरिक प्रतीक को पहचानें?",
     "img": "images/pyq/pyq_ed_q12.png",
     "options": [
-      "Glass कांि",
-      "Concrete ठोस",
-      "Wood लकडी",
+      "Glass कांच",
+      "Concrete कंक्रीट",
+      "Wood लकड़ी",
       "Steel इस्पात"
     ],
     "optionImgs": null,
@@ -7170,7 +7170,7 @@ window.ITI_PYQ_BANK = [
     "exp": "BIS मानक के अनुसार कांच (Glass) के पारंपरिक प्रतीक को छोटे-छोटे समूहों में खींची गई तिरछी समानांतर रेखाओं (छोटी विकर्ण रेखाओं) से दर्शाया जाता है।",
     "wrongReasons": [
       "सही: तिरछी समानांतर छोटी रेखाओं के समूह वाला पारंपरिक प्रतीक Glass (कांच) को दर्शाता है।",
-      "Concrete (ठोस) के प्रतीक में छोटे त्रिभुज (गिट्टी) और बिंदु बनाए जाते हैं।",
+      "Concrete (कंक्रीट) के प्रतीक में छोटे त्रिभुज (गिट्टी) और बिंदु बनाए जाते हैं।",
       "Wood (लकड़ी) के प्रतीक में लकड़ी के रेशे (Wood grains) या वार्षिक वलय (Rings) दिखाए जाते हैं।",
       "Steel (इस्पात) के सेक्शन प्रतीक में समान अंतराल पर 45° की निरंतर हैचिंग रेखाएँ होती हैं।"
     ]
@@ -7181,13 +7181,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.13",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of tool?\nउपकरण का नाम पहिानें?",
+    "q": "Identify the name of tool?\nउपकरण का नाम पहचानें?",
     "img": "images/pyq/pyq_ed_q13.png",
     "options": [
-      "Staright pein hammer स्टरेट पीन हैमर",
+      "Straight pein hammer स्ट्रेट पीन हैमर",
       "Cross pein hammer क्रॉस पीन हैमर",
       "Ball pein hammer बॉल पीन हैमर",
-      "Mallet लकडी का हथौडा"
+      "Mallet लकड़ी का हथौड़ा"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -7206,13 +7206,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Projections & Geometry",
     "examTag": "CBT PYQ Archive • ED Q.14",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the line 'b'?\nलाइन 'b' को पहिानें?",
+    "q": "Identify the line 'b'?\nलाइन 'b' को पहचानें?",
     "img": "images/pyq/pyq_ed_q14.png",
     "options": [
       "Leader line लीडर लाइन",
-      "Extension line दवस्ताररत लाइन",
+      "Extension line विस्तारित लाइन",
       "Dimension line आयाम रेखा",
-      "Termination of dimension line आयाम रेखा की समाक्प्त"
+      "Termination of dimension line आयाम रेखा की समाप्ति"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -7231,13 +7231,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Projections & Geometry",
     "examTag": "CBT PYQ Archive • ED Q.15",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of instrument?\nचित्र में दिखाए गए उपकरणों के नाम की पहिान करें?",
+    "q": "Identify the name of instrument?\nचित्र में दिखाए गए उपकरण के नाम की पहचान करें?",
     "img": "images/pyq/pyq_ed_q15.png",
     "options": [
-      "Set square गुदनया",
-      "French curve फ़्ांसीसी वक्र",
-      "' T ' square स्क्वायर",
-      "Protractor िांिा"
+      "Set square गुनिया",
+      "French curve फ़्रांसीसी वक्र",
+      "'T' square 'T' स्क्वायर",
+      "Protractor चाँदा"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -7256,13 +7256,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.16",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of tool?\nउपकरण का नाम पहिानें?",
+    "q": "Identify the name of tool?\nउपकरण का नाम पहचानें?",
     "img": "images/pyq/pyq_ed_q16.png",
     "options": [
       "Double cutting shear डबल काटने कतरनी",
       "Aviation shear उड्डयन कतरनी",
       "Cutting plier काटने वाला सरौता",
-      "Hawk-billed shear हॉक-दबल र्ीयर"
+      "Hawk-billed shear हॉक-बिल शियर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -7281,13 +7281,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.17",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the conventional symbol of material?\nचित्र में दिखाए गए सामग्री के पारंपररक प्रतीक का पता लगाएं?",
+    "q": "Identify the conventional symbol of material?\nचित्र में दिखाए गए सामग्री के पारंपरिक प्रतीक का पता लगाएं?",
     "img": "images/pyq/pyq_ed_q17.png",
     "options": [
       "Lead लेड",
-      "Wood लकडी",
+      "Wood लकड़ी",
       "Paper कागज़",
-      "Glass कांि"
+      "Glass कांच"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -7306,13 +7306,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.18",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Compass used to draw for___.\nकम्पास का उपयोग ___ को डरा करने के चलए दकया जाता है.",
+    "q": "Compass is used to draw ___.\nकम्पास का उपयोग ___ को ड्रॉ करने के लिए किया जाता है।",
     "img": null,
     "options": [
       "circle वृत्त",
-      "triangle दत्रकोण",
+      "triangle त्रिकोण",
       "rectangle आयत",
-      "square वगा"
+      "square वर्ग"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -7331,13 +7331,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.19",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपररक प्रतीक को पहिानें?",
+    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपरिक प्रतीक को पहचानें?",
     "img": "images/pyq/pyq_ed_q19.png",
     "options": [
-      "Porcelain िीनी चमटटी",
+      "Porcelain चीनी मिट्टी",
       "Lead लेड",
       "Steel इस्पात",
-      "Glass कांि"
+      "Glass कांच"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -7356,7 +7356,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.20",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the correct aligned system dimension?\nसही संरेक्खत चसस्टम आयाम की पहिान करें?",
+    "q": "Identify the correct aligned system dimension?\nसही संरेखित सिस्टम आयाम की पहचान करें?",
     "img": null,
     "options": [
       "Option A",
@@ -7386,11 +7386,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.21",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of tool?\nउपकरण का नाम पहिानें?",
+    "q": "Identify the name of tool?\nउपकरण का नाम पहचानें?",
     "img": "images/pyq/pyq_ed_q21.png",
     "options": [
       "Sledge hammer स्लेज हैमर",
-      "Straight pein hammer सीधे पीन हथौडा",
+      "Straight pein hammer सीधा पीन हथौड़ा",
       "Cross pein hammer क्रॉस पीन हैमर",
       "Ball pein hammer बॉल पीन हैमर"
     ],
@@ -7411,13 +7411,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Projections & Geometry",
     "examTag": "CBT PYQ Archive • ED Q.22",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of prism?\nचित्र में दिखाए गए दप्रज्म का नाम क्या है?",
+    "q": "Identify the name of prism?\nचित्र में दिखाए गए प्रिज्म का नाम क्या है?",
     "img": "images/pyq/pyq_ed_q22.png",
     "options": [
-      "Triangular prism दत्रकोणीय दप्रज्म",
-      "Hexagonal prism हेसागोनल दप्रज्म",
-      "Square prism स्क्वायर दप्रज्म",
-      "Rectangle prism आयत दप्रज्म"
+      "Triangular prism त्रिकोणीय प्रिज्म",
+      "Hexagonal prism हेक्सागोनल प्रिज्म",
+      "Square prism स्क्वायर प्रिज्म",
+      "Rectangle prism आयत प्रिज्म"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -7436,7 +7436,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Sheets & Dimensioning",
     "examTag": "CBT PYQ Archive • ED Q.23",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Which drawing dimension is correct as per IS standard?\nIS मानक के अनुसार कौन सा डराइंग आयाम सही है?",
+    "q": "Which drawing dimension is correct as per IS standard?\nIS मानक के अनुसार कौन सा ड्राइंग आयाम सही है?",
     "img": null,
     "options": [
       "Option A",
@@ -7466,11 +7466,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Symbols & Instruments",
     "examTag": "CBT PYQ Archive • ED Q.24",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of tool?\nउपकरण का नाम पहिानें?",
+    "q": "Identify the name of tool?\nउपकरण का नाम पहचानें?",
     "img": "images/pyq/pyq_ed_q24.png",
     "options": [
       "Feeler gauge फीलर गेज",
-      "Try square बढई की गुदनया",
+      "Try square बढ़ई की गुनिया",
       "Steel rule स्टील रूल",
       "Surface gauge सतह नापने का यंत्र"
     ],
@@ -7491,13 +7491,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Projections & Geometry",
     "examTag": "CBT PYQ Archive • ED Q.25",
     "examYear": "PYQ • Engg. Drawing",
-    "q": "Identify the name of the triangle?\nदत्रभुज का नाम चलक्खए?",
+    "q": "Identify the name of the triangle?\nत्रिभुज का नाम लिखिए?",
     "img": "images/pyq/pyq_ed_q25.png",
     "options": [
-      "Scalene triangle दवर्मबाहु दत्रकोण",
-      "Right angle triangle समकोण दत्रभुज",
-      "Equilateral triangle समभुज दत्रकोण",
-      "Isosceles triangle समदद्वबाहु दत्रकोण"
+      "Scalene triangle विषमबाहु त्रिकोण",
+      "Right angle triangle समकोण त्रिभुज",
+      "Equilateral triangle समभुज त्रिकोण",
+      "Isosceles triangle समद्विबाहु त्रिकोण"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -7516,7 +7516,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.1",
     "examYear": "PYQ • Employability Skills",
-    "q": "Expansions of SMS is _______\nहै",
+    "q": "Expansion of SMS is _______\nSMS का विस्तार _______ है।",
     "img": null,
     "options": [
       "Simple Message Service",
@@ -7541,13 +7541,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.2",
     "examYear": "PYQ • Employability Skills",
-    "q": "Values are _______\nमान है .......... ।",
+    "q": "Values are _______\nमूल्य _______ होते हैं।",
     "img": null,
     "options": [
       "very costly बहुत कीमती",
-      "not punctual समयदनष्ठ नहीं",
+      "not punctual समयनिष्ठ नहीं",
       "all have same value सभी का मूल्य समान है",
-      "Motivates our attitude and action हमारे दृदष्टकोण और कारावाई को प्रेररत करता है"
+      "Motivates our attitude and action हमारे दृष्टिकोण और कार्रवाई को प्रेरित करता है"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -7566,12 +7566,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.3",
     "examYear": "PYQ • Employability Skills",
-    "q": "A wireless technology that connects a laptop to the internet is called _______\nएक वायरलेस तकनीक जो लैपटॉप को इंटरनेट से जोडती है _______ कहलाती है।",
+    "q": "A wireless technology that connects a laptop to the internet is called _______\nएक वायरलेस तकनीक जो लैपटॉप को इंटरनेट से जोड़ती है _______ कहलाती है।",
     "img": null,
     "options": [
       "Desktop डेस्कटॉप",
       "Bluetooth ब्लूटूथ",
-      "Source Network स्रोत नेटवका",
+      "Source Network स्रोत नेटवर्क",
       "WiFi वाई-फाई"
     ],
     "optionImgs": null,
@@ -7591,13 +7591,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.4",
     "examYear": "PYQ • Employability Skills",
-    "q": "Dedication to a particular work is called _______\nदकसी दवर्य काया के चलए समपाण को _______ कहा जाता है",
+    "q": "Dedication to a particular work is called _______\nकिसी विशेष कार्य के लिए समर्पण को _______ कहा जाता है।",
     "img": null,
     "options": [
       "integrity अखंडता",
-      "commitment कचमटमेंट",
-      "intelligence बुचद्ध",
-      "confidence आत्मदवश्वास"
+      "commitment कमिटमेंट",
+      "intelligence बुद्धि",
+      "confidence आत्मविश्वास"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -7616,13 +7616,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.5",
     "examYear": "PYQ • Employability Skills",
-    "q": "In MS Excel, collection of work sheet is known as _______\nएम एस एसेल में, वका र्ीट के संग्रह को _______ के रूप में जाना जाता है।",
+    "q": "In MS Excel, collection of worksheets is known as _______\nएमएस एक्सेल में, वर्कशीट के संग्रह को _______ के रूप में जाना जाता है।",
     "img": null,
     "options": [
-      "Excel book एसेल बुक",
-      "worksheet वकार्ीट",
-      "sheet work र्ीट वका",
-      "workbook वकाबुक"
+      "Excel book एक्सेल बुक",
+      "worksheet वर्कशीट",
+      "sheet work शीट वर्क",
+      "workbook वर्कबुक"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -7641,13 +7641,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.6",
     "examYear": "PYQ • Employability Skills",
-    "q": "In which orientation, the text is printed width wise\nदकस ओररएंटेर्न (अचभदवन्यास) में, टेक्स्ट (पाठ) िौडाई वार दप्रंट (मुदद्त) होता है?",
+    "q": "In which orientation, the text is printed width wise?\nकिस ओरिएंटेशन (अभिविन्यास) में, टेक्स्ट (पाठ) चौड़ाई वार प्रिंट (मुद्रित) होता है?",
     "img": null,
     "options": [
-      "Portrait पोटरेट",
-      "Margin माचजान",
+      "Portrait पोर्ट्रेट",
+      "Margin मार्जिन",
       "Landscape लैंडस्केप",
-      "Width िौडाई"
+      "Width चौड़ाई"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -7666,7 +7666,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.7",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with suitable place preposition. \"My house is _______ the third floor\"\nउपयुक्त स्थान पूवासगा के साथ ररक्त स्थान भरें। \"My house is _______ the third floor\"",
+    "q": "Fill in the blank with suitable place preposition. \"My house is _______ the third floor.\"\nउपयुक्त स्थान पूर्वसर्ग के साथ रिक्त स्थान भरें। \"My house is _______ the third floor.\"",
     "img": null,
     "options": [
       "in",
@@ -7691,13 +7691,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.8",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT a benefit of the role playing?\nभूचमका दनभाने का कौन सा लाभ नहीं है?",
+    "q": "Which one is NOT a benefit of the role playing?\nभूमिका निभाने का कौन सा लाभ नहीं है?",
     "img": null,
     "options": [
-      "Develops creative problem-solving skill रिनात्मक समस्या-समाधान कौर्ल दवकचसत करता है",
-      "Develops listening skill सुनने का कौर्ल दवकचसत करता है",
-      "Builds confidence आत्मदवश्वास पैिा करता है",
-      "Develops boredom बोररयत पैिा करता है"
+      "Develops creative problem-solving skill रचनात्मक समस्या-समाधान कौशल विकसित करता है",
+      "Develops listening skill सुनने का कौशल विकसित करता है",
+      "Builds confidence आत्मविश्वास पैदा करता है",
+      "Develops boredom बोरियत पैदा करता है"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -7716,12 +7716,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.9",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a search engine?\nकौन एक सिा इंजन है?",
+    "q": "Which one is a search engine?\nकौन एक सर्च इंजन है?",
     "img": null,
     "options": [
-      "Face book फेसबुक",
+      "Facebook फेसबुक",
       "Hotmail हॉटमेल",
-      "Flicker दफ्लकर",
+      "Flickr फ्लिकर",
       "Google गूगल"
     ],
     "optionImgs": null,
@@ -7741,7 +7741,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.10",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is in passive voice?\nदनक्िय आवाज में कौन सा है?",
+    "q": "Which one is in passive voice?\nकर्मवाच्य (Passive voice) में कौन सा है?",
     "img": null,
     "options": [
       "Her birthday was celebrated by us.",
@@ -7766,7 +7766,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.11",
     "examYear": "PYQ • Employability Skills",
-    "q": "In MS Paint, which extension is not supported _______\nएमएस पेंट में, कौन सा एसटेंर्न सपोटा (समथान) नहीं करता?",
+    "q": "In MS Paint, which extension is not supported?\nएमएस पेंट में, कौन सा एक्सटेंशन सपोर्ट (समर्थन) नहीं होता है?",
     "img": null,
     "options": [
       ".doc",
@@ -7791,13 +7791,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.12",
     "examYear": "PYQ • Employability Skills",
-    "q": "When is capital letter used?\nबडे अक्षर का प्रयोग कब दकया जाता है?",
+    "q": "When is capital letter used?\nबड़े अक्षर का प्रयोग कब किया जाता है?",
     "img": null,
     "options": [
-      "Beginning of a sentence एक वाक्य की र्ुरूआत",
-      "Names of persons व्यक्क्तयों के नाम",
+      "Beginning of a sentence एक वाक्य की शुरुआत",
+      "Names of persons व्यक्तियों के नाम",
       "Names of places स्थानों के नाम",
-      "All the above सब से ऊपर"
+      "All the above उपरोक्त सभी"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -7816,13 +7816,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.13",
     "examYear": "PYQ • Employability Skills",
-    "q": "An activity that stops or reduces stress is called a stress buster. Which of the following according to you is not a stress buster?\nएक गदतदवचध जो तनाव को रोकती है या कम करती है उसे स्टरेस बस्टर कहा जाता है। आपके अनुसार दनम्नचलक्खत में से कौन एक स्टरेस बस्टर नहीं है?",
+    "q": "An activity that stops or reduces stress is called a stress buster. Which of the following according to you is not a stress buster?\nएक गतिविधि जो तनाव को रोकती है या कम करती है उसे स्ट्रेस बस्टर कहा जाता है। आपके अनुसार निम्नलिखित में से कौन एक स्ट्रेस बस्टर नहीं है?",
     "img": null,
     "options": [
-      "Spending long hours thinking about the problem लंबे समय तक समस्या के बारे में सोिते रहना।",
+      "Spending long hours thinking about the problem लंबे समय तक समस्या के बारे में सोचते रहना",
       "Gardening बागवानी",
       "Listening to music संगीत सुनना",
-      "Going to bed on time. समय पर दबस्तर जाना"
+      "Going to bed on time समय पर सोने जाना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -7832,7 +7832,7 @@ window.ITI_PYQ_BANK = [
       "सही: समस्या के बारे में लगातार सोचते रहने से तनाव बढ़ता है, इसलिए यह Stress buster नहीं है।",
       "Gardening (बागवानी) प्रकृति के करीब रहने वाली सकारात्मक गतिविधि है जो तनाव कम करती है।",
       "Listening to music मन को शांत करता है और तनाव घटाने का प्रभावी माध्यम है।",
-      "समय पर बिस्तर जाना (पर्याप्त नींद) शरीर और मस्तिष्क को विश्राम देकर तनाव कम करता है।"
+      "समय पर सोने जाना (पर्याप्त नींद) शरीर और मस्तिष्क को विश्राम देकर तनाव कम करता है।"
     ]
   },
   {
@@ -7841,7 +7841,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.14",
     "examYear": "PYQ • Employability Skills",
-    "q": "Spread sheets are saved with extension _______\nरेड र्ीट को ............. एसटेंर्न के साथ सेव दकया (सहेजा) जाता है।",
+    "q": "Spreadsheets are saved with extension _______\nस्प्रेडशीट को _______ एक्सटेंशन के साथ सेव किया (सहेजा) जाता है।",
     "img": null,
     "options": [
       ".doc",
@@ -7866,7 +7866,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.15",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose the odd word.\nodd ( दवर्म) र्ब्द िुनें।",
+    "q": "Choose the odd word.\nविषम (Odd) शब्द चुनें।",
     "img": null,
     "options": [
       "thanks",
@@ -7891,12 +7891,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.16",
     "examYear": "PYQ • Employability Skills",
-    "q": "Information like date of birth, permanent address form a part of one's _______ in the resume.\nजन्म दतचथ, स्थायी पता जैसी जानकारी ररज्यूमे में दकसी के _______ का दहस्सा होती है।",
+    "q": "Information like date of birth, permanent address forms a part of one's _______ in the resume.\nजन्म तिथि, स्थायी पता जैसी जानकारी रिज्यूमे में किसी के _______ का हिस्सा होती है।",
     "img": null,
     "options": [
-      "Personal details व्यक्क्तगत दववरण",
-      "Achievements उपलक्ब्धयााँ",
-      "Career objectives कररयर के उद्देश्य",
+      "Personal details व्यक्तिगत विवरण",
+      "Achievements उपलब्धियाँ",
+      "Career objectives करियर के उद्देश्य",
       "Qualifications योग्यता"
     ],
     "optionImgs": null,
@@ -7916,7 +7916,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.17",
     "examYear": "PYQ • Employability Skills",
-    "q": "PIN stands for _______ PIN\nहै ....... ।",
+    "q": "PIN stands for _______\nPIN का पूर्ण रूप _______ है।",
     "img": null,
     "options": [
       "Personal Identification Number",
@@ -7941,7 +7941,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.18",
     "examYear": "PYQ • Employability Skills",
-    "q": "A good way to respond to the question 'Shall we start the discussion?' is _______\nप्रश्न का उत्तर िेने का एक अच्छा तरीका 'Shall we start the discussion?' is _______",
+    "q": "A good way to respond to the question 'Shall we start the discussion?' is _______\n'Shall we start the discussion?' प्रश्न का उत्तर देने का एक अच्छा तरीका _______ है।",
     "img": null,
     "options": [
       "To conclude",
@@ -7966,12 +7966,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.19",
     "examYear": "PYQ • Employability Skills",
-    "q": "It is also important to pay attention to customer's _______ when probing.\nजांि करते समय ग्राहक के _______ पर ध्यान िेना भी महत्वपूणा है।",
+    "q": "It is also important to pay attention to customer's _______ when probing.\nजाँच करते समय ग्राहक के _______ पर ध्यान देना भी महत्वपूर्ण है।",
     "img": null,
     "options": [
-      "Personal needs व्यक्क्तगत जरूरतें",
-      "Friends चमत्र",
-      "Body language र्रीर की भार्ा",
+      "Personal needs व्यक्तिगत जरूरतें",
+      "Friends मित्र",
+      "Body language शरीर की भाषा",
       "Dreams सपने"
     ],
     "optionImgs": null,
@@ -7991,7 +7991,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.20",
     "examYear": "PYQ • Employability Skills",
-    "q": "What does 'A' in SMART stand for?\nSMART में 'A' का क्या अथा है?",
+    "q": "What does 'A' in SMART stand for?\nSMART में 'A' का क्या अर्थ है?",
     "img": null,
     "options": [
       "Awareness",
@@ -8016,11 +8016,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.21",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of these is not an online job search platform?\nइनमें से कौन एक ऑनलाइन जॉब सिा प्लेटफॉमा नहीं है?",
+    "q": "Which of these is not an online job search platform?\nइनमें से कौन एक ऑनलाइन जॉब सर्च प्लेटफॉर्म नहीं है?",
     "img": null,
     "options": [
-      "LinkedIn चलंक्सडइन",
-      "Snapchat स्नैपिैट",
+      "LinkedIn लिंक्डइन",
+      "Snapchat स्नैपचैट",
       "Glassdoor ग्लासडोर",
       "Indeed इंडीड"
     ],
@@ -8041,13 +8041,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.22",
     "examYear": "PYQ • Employability Skills",
-    "q": "To be in a job or work is _______\nनौकरी या काम में होना है .......",
+    "q": "To be in a job or work is _______\nनौकरी या काम में होना _______ है।",
     "img": null,
     "options": [
       "Employ रोजगार",
       "Knowledge ज्ञान",
       "Aptitude योग्यता",
-      "Skill कौर्ल"
+      "Skill कौशल"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8066,13 +8066,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.23",
     "examYear": "PYQ • Employability Skills",
-    "q": "Time management is _______\nसमय प्रबंधन ....... ।",
+    "q": "Time management is _______\nसमय प्रबंधन _______ है।",
     "img": null,
     "options": [
-      "Managing time प्रबंधन समय",
-      "hard skill हाडा कौर्ल",
+      "Managing time समय का प्रबंधन",
+      "hard skill हार्ड कौशल",
       "problem solving समस्या को सुलझाना",
-      "complete your task on time अपना काया समय पर पूरा करें"
+      "complete your task on time अपना कार्य समय पर पूरा करना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8091,13 +8091,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.24",
     "examYear": "PYQ • Employability Skills",
-    "q": "Money invested in purchasing of raw materials, payment of wages and salaries, rental, electricity etc comes under _______\nकच्चे माल की खरीि, मजिूरी और वेतन, दकराये, दबजली आदि के भुगतान में दनवेर् दकया गया पैसा आता है।",
+    "q": "Money invested in purchasing of raw materials, payment of wages and salaries, rental, electricity etc comes under _______\nकच्चे माल की खरीद, मजदूरी और वेतन, किराए, बिजली आदि के भुगतान में निवेश किया गया पैसा _______ के अंतर्गत आता है।",
     "img": null,
     "options": [
       "capital income पूंजीगत आय",
-      "working capital कायार्ील पूंजी",
-      "long term capital िीघाकाचलक पूंजी",
-      "fixed capital अिल पूंजी"
+      "working capital कार्यशील पूंजी",
+      "long term capital दीर्घकालिक पूंजी",
+      "fixed capital अचल पूंजी"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -8116,13 +8116,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.25",
     "examYear": "PYQ • Employability Skills",
-    "q": "Someone is treated differently on their skin colour, income _______\nदकसी की त्विाके रंग, आय को लेकर अलग तरह से व्यवहार दकया जाता है.... ।",
+    "q": "Someone is treated differently on their skin colour, income _______\nकिसी के साथ उसकी त्वचा के रंग, आय के आधार पर अलग तरह से व्यवहार किया जाना _______ कहलाता है।",
     "img": null,
     "options": [
-      "nature प्रकृदत",
+      "nature प्रकृति",
       "unity एकता",
       "correct सही",
-      "discrimination दवभेि"
+      "discrimination विभेद"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8141,13 +8141,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.26",
     "examYear": "PYQ • Employability Skills",
-    "q": "You withdraw Rs.500/- from an ATM. The ATM machine gives out Rs.5000/-. Which of the following would be ethically correct?\nआप एटीएम से रु 500 /- दनकालते हैं। एटीएम मर्ीन रु 5000 /- िेती है। दनम्नचलक्खत में से कौन सा नैदतक रूप से सही होगा?",
+    "q": "You withdraw Rs.500/- from an ATM. The ATM machine gives out Rs.5000/-. Which of the following would be ethically correct?\nआप एटीएम से रु. 500/- निकालते हैं। एटीएम मशीन रु. 5000/- देती है। निम्नलिखित में से कौन सा नैतिक रूप से सही होगा?",
     "img": null,
     "options": [
       "Take the money रुपये ले लेना",
-      "Drop the money near ATM एटीएम के पास पैसे दगरा िेना",
-      "Give the money to the poor गरीबों को पैसा िे िेना",
-      "Make a complaint चर्कायत िजा करना"
+      "Drop the money near ATM एटीएम के पास पैसे गिरा देना",
+      "Give the money to the poor गरीबों को पैसा दे देना",
+      "Make a complaint शिकायत दर्ज करना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8166,13 +8166,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.27",
     "examYear": "PYQ • Employability Skills",
-    "q": "The way money is saved, spent and invested\nचजस तरह से पैसा बिाया जाता है, खिा दकया जाता है और दनवेर् दकया जाता है.....",
+    "q": "The way money is saved, spent and invested\nजिस तरह से पैसा बचाया जाता है, खर्च किया जाता है और निवेश किया जाता है, उसे _______ कहते हैं।",
     "img": null,
     "options": [
-      "banking बैंदकंग",
+      "banking बैंकिंग",
       "salary वेतन",
       "income आय",
-      "financial literacy दवत्तीय साक्षरता"
+      "financial literacy वित्तीय साक्षरता"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8191,13 +8191,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.28",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a 'Do's' for interview etiquette?\nइंटरव्यू एदटकेट में \"Do's\" क्या है?",
+    "q": "Which one is a 'Do's' for interview etiquette?\nइंटरव्यू एटिकेट में \"Do's\" क्या है?",
     "img": null,
     "options": [
-      "Nervousness नवासनेस",
-      "Informal dress इनफॉमाल डरेस",
-      "Excessive gesture एसेचसव जेस्क्िर",
-      "Calm approach र्ांत अप्रोि"
+      "Nervousness नर्वसनेस",
+      "Informal dress इनफॉर्मल ड्रेस",
+      "Excessive gesture एक्सेसिव जेस्चर",
+      "Calm approach शांत अप्रोच"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8216,13 +8216,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.29",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a social networking site?\nकौन एक सोर्ल नेटवदकिंग साइट है?",
+    "q": "Which one is a social networking site?\nकौन एक सोशल नेटवर्किंग साइट है?",
     "img": null,
     "options": [
       "Facebook फेसबुक",
       "Lotus notes लोटस नोट्स",
-      "Outlook express आउटलुक एसप्रेस",
-      "Mozilla मोचज़ला"
+      "Outlook express आउटलुक एक्सप्रेस",
+      "Mozilla मोज़िला"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8244,10 +8244,10 @@ window.ITI_PYQ_BANK = [
     "q": "Which one is a cyber crime?\nकौन एक साइबर अपराध है?",
     "img": null,
     "options": [
-      "Online gambling ऑनलाइन गैम्बचलंग (जुआ)",
-      "Chatting with friends चमत्रों से िैदटंग (गपर्प)",
+      "Online gambling ऑनलाइन गैम्बलिंग (जुआ)",
+      "Chatting with friends मित्रों से चैटिंग (गपशप)",
       "Sending email ईमेल भेजना",
-      "Online purchasing ऑनलाइन परिेचसंग (खरीि)"
+      "Online purchasing ऑनलाइन परचेसिंग (खरीद)"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8266,7 +8266,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.31",
     "examYear": "PYQ • Employability Skills",
-    "q": "Jobs that have become outdated in the past 5 years ______.\nनोकररया जो दपिले 5 वर्ा में पुरानी हो गई है!",
+    "q": "Jobs that have become outdated in the past 5 years ______.\nनौकरियाँ जो पिछले 5 वर्षों में पुरानी हो गई हैं _______।",
     "img": null,
     "options": [
       "swiggy",
@@ -8291,13 +8291,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.32",
     "examYear": "PYQ • Employability Skills",
-    "q": "Motivation is categories into __________.\nमोदटवेर्न को वगीकृत दकया गया है",
+    "q": "Motivation is categorised into __________.\nमोटिवेशन को _______ में वर्गीकृत किया गया है।",
     "img": null,
     "options": [
       "high and low हाई और लो",
       "good and bad अच्छा और बुरा",
       "inner and outer इनर और आउटर",
-      "intrinsic and extrinsic आंतररक और बाह्य"
+      "intrinsic and extrinsic आंतरिक और बाह्य"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8316,7 +8316,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.33",
     "examYear": "PYQ • Employability Skills",
-    "q": "What does \"ASAP\" stand for, in SMS language?\nएसएमएस भार्ा में \"ASAP\" का अथा है?",
+    "q": "What does \"ASAP\" stand for, in SMS language?\nएसएमएस भाषा में \"ASAP\" का क्या अर्थ है?",
     "img": null,
     "options": [
       "As Soon As Probable",
@@ -8341,11 +8341,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.34",
     "examYear": "PYQ • Employability Skills",
-    "q": "A ______ person is someone who works for a person/organization and gets paid for that work.\nएक ______ व्यक्क्त वह है जो दकसी व्यक्क्त/संगठन के चलए काम करता है और उस काम के चलए भुगतान करता है",
+    "q": "A ______ person is someone who works for a person/organization and gets paid for that work.\nएक ______ व्यक्ति वह है जो किसी व्यक्ति/संगठन के लिए काम करता है और उस काम के लिए भुगतान पाता है।",
     "img": null,
     "options": [
-      "Self Employed ि-दनयोचजत",
-      "Wage employed दनयोचजत मज़िूरी",
+      "Self Employed स्व-नियोजित",
+      "Wage employed नियोजित मज़दूरी",
       "Entrepreneur उद्यमी",
       "None of the above इनमें से कोई भी नहीं"
     ],
@@ -8366,7 +8366,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.35",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with proper pronoun. \"She made this cake ______.\"\nररक्त स्थान में उचित सवानाम के साथ भरें। \"She made this cake ______.\"",
+    "q": "Fill in the blank with proper pronoun. \"She made this cake ______.\"\nरिक्त स्थान को उचित सर्वनाम से भरें। \"She made this cake ______.\"",
     "img": null,
     "options": [
       "itself",
@@ -8391,7 +8391,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.36",
     "examYear": "PYQ • Employability Skills",
-    "q": "A written description of duties and responsibilities to be carried out in a job is called ______.\nदकसी काया में दकए जाने वाले कताव्यों और चजम्मेिाररयों का चलक्खत दववरण ______ कहा जाता है",
+    "q": "A written description of duties and responsibilities to be carried out in a job is called ______.\nकिसी कार्य में किए जाने वाले कर्तव्यों और जिम्मेदारियों के लिखित विवरण को ______ कहा जाता है।",
     "img": null,
     "options": [
       "job description",
@@ -8416,13 +8416,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.37",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of the following is true about stress?\nतनाव के बारे में सही दनम्नचलक्खत में से कौन सी है?",
+    "q": "Which of the following is true about stress?\nतनाव के बारे में निम्नलिखित में से कौन सा कथन सत्य है?",
     "img": null,
     "options": [
-      "Stress can be managed तनाव को प्रबंचधत दकया जा सकता है",
-      "Stress cannot be controlled तनाव को दनयंदत्रत नहीं दकया जा सकता",
-      "Stress can not be decreased तनाव कम नहीं हो सकता",
-      "All of the above ऊपर के सभी"
+      "Stress can be managed तनाव को प्रबंधित किया जा सकता है",
+      "Stress cannot be controlled तनाव को नियंत्रित नहीं किया जा सकता",
+      "Stress cannot be decreased तनाव कम नहीं हो सकता",
+      "All of the above उपरोक्त सभी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8441,13 +8441,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.38",
     "examYear": "PYQ • Employability Skills",
-    "q": "I am a welder. I work with ______.\nमैं एक वेडर हाँ। मैं ______ साथ काया करता हाँ।",
+    "q": "I am a welder. I work with ______.\nमैं एक वेल्डर हूँ। मैं ______ के साथ कार्य करता हूँ।",
     "img": null,
     "options": [
-      "welding tools वेक्डंग उपकरण",
+      "welding tools वेल्डिंग उपकरण",
       "laptops लैपटॉप",
       "robots रोबोटों",
-      "nail polish नेल पॉचलर्"
+      "nail polish नेल पॉलिश"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8466,12 +8466,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.39",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose the correct response for the given question.\nदिए गए प्रश्न के चलए सही उत्तर िुदनए। \"How have you been?\"",
+    "q": "Choose the correct response for the given question.\nदिए गए प्रश्न के लिए सही उत्तर चुनिए। \"How have you been?\"",
     "img": null,
     "options": [
       "Same to you",
-      "Thank you_ And you?",
-      "On vacation_ And you?",
+      "Thank you, And you?",
+      "On vacation, And you?",
       "Very well, And you?"
     ],
     "optionImgs": null,
@@ -8491,13 +8491,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.40",
     "examYear": "PYQ • Employability Skills",
-    "q": "You have greeted the customer. Choose which of the following statements you should use to complete the greeting.\nआपने ग्राहक को बधाई िी है। ग्रीदटंग को पूरा करने के चलए आपको दनम्नचलक्खत में से दकस कथन का उपयोग करना िादहए िुनें।",
+    "q": "You have greeted the customer. Choose which of the following statements you should use to complete the greeting.\nआपने ग्राहक का अभिवादन किया है। ग्रीटिंग को पूरा करने के लिए आपको निम्नलिखित में से किस कथन का उपयोग करना चाहिए, चुनें।",
     "img": null,
     "options": [
-      "How may I help you? मैं आपकी मिि कैसे कर सकता हं?",
-      "What do you want? आप क्या िाहते हैं?",
-      "Can you come later क्या आप बाि में आ सकते है",
-      "Why have you come? आप क्यों आये है?"
+      "How may I help you? मैं आपकी मदद कैसे कर सकता हूँ?",
+      "What do you want? आप क्या चाहते हैं?",
+      "Can you come later? क्या आप बाद में आ सकते हैं?",
+      "Why have you come? आप क्यों आये हैं?"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8516,13 +8516,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.41",
     "examYear": "PYQ • Employability Skills",
-    "q": "Same situation people should be treated in the same way ______\nएक जैसी क्स्थदत वाले लोगों के साथ एक जैसा व्यवहार जाना िादहए... ।",
+    "q": "Same situation people should be treated in the same way ______\nएक जैसी स्थिति वाले लोगों के साथ एक जैसा व्यवहार किया जाना _______ कहलाता है।",
     "img": null,
     "options": [
       "society समाज",
       "equality समानता",
       "unity एकता",
-      "status हैचसयत"
+      "status हैसियत"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -8541,12 +8541,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.42",
     "examYear": "PYQ • Employability Skills",
-    "q": "In SWOT analysis which pair is helpful?\nSWOT दवश्लेर्ण में कौन सी जोडी सहायक है?",
+    "q": "In SWOT analysis which pair is helpful?\nSWOT विश्लेषण में कौन सी जोड़ी सहायक है?",
     "img": null,
     "options": [
       "Threats, Weakness धमकी, कमजोरी",
-      "Strengths, Opportunities सामर्थ्ा, अवसर",
-      "Strengths, Weakness ताकत, कमजोरी (Chosen Option)",
+      "Strengths, Opportunities सामर्थ्य, अवसर",
+      "Strengths, Weakness ताकत, कमजोरी",
       "Threats, Opportunities धमकी, अवसर"
     ],
     "optionImgs": null,
@@ -8566,13 +8566,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.43",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a \"Do's\" of discussion etiquettes?\nििाा के चर्ष्टािारों में से कौन सा \"Do's\" है?",
+    "q": "Which one is a \"Do's\" of discussion etiquettes?\nचर्चा के शिष्टाचारों में से कौन सा \"Do's\" है?",
     "img": null,
     "options": [
-      "Talk about irrelevant details अप्रासंदगक दववरण के बारे में बात करे",
-      "Listen to others िूसरों की सुनें",
-      "Loose your temper अपना आपा खोएाँ",
-      "Use impolite or rude language अभद् या अचर्ष्ट भार्ा का उपयोग करें"
+      "Talk about irrelevant details अप्रासंगिक विवरण के बारे में बात करें",
+      "Listen to others दूसरों की सुनें",
+      "Lose your temper अपना आपा खोएँ",
+      "Use impolite or rude language अभद्र या अशिष्ट भाषा का उपयोग करें"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -8591,13 +8591,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.44",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a barrier to speaking?\nबोलने में बाधा क्या कहलाता है?",
+    "q": "Which one is a barrier to speaking?\nबोलने में बाधा क्या है?",
     "img": null,
     "options": [
-      "Poor listening ठीक से सुनाई न िेना",
+      "Poor listening ठीक से सुनाई न देना",
       "Lack of time समय की कमी",
       "Nervousness घबराहट",
-      "Reluctant to read पढने में अदनच्छुक"
+      "Reluctant to read पढ़ने में अनिच्छुक"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -8616,12 +8616,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.45",
     "examYear": "PYQ • Employability Skills",
-    "q": "Intrinsic motivation is ______\nआंतररक प्रेरणा है ______",
+    "q": "Intrinsic motivation is ______\nआंतरिक प्रेरणा ______ होती है।",
     "img": null,
     "options": [
-      "to gain social acceptance सामाचजक िीकृदत प्राप्त करने के चलए",
-      "for money or reward पैसे या इनाम के चलए",
-      "long lasting ज्यािा िेर तक दटके",
+      "to gain social acceptance सामाजिक स्वीकृति प्राप्त करने के लिए",
+      "for money or reward पैसे या इनाम के लिए",
+      "long lasting लंबे समय तक टिकने वाली",
       "short lived अल्पायु"
     ],
     "optionImgs": null,
@@ -8641,7 +8641,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.46",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of these following websites are not popular for finding jobs?\nदनम्नचलक्खत में से कौन सी वेबसाइट नौकरी खोजने के चलए लोकदप्रय नहीं है?",
+    "q": "Which of these following websites are not popular for finding jobs?\nनिम्नलिखित में से कौन सी वेबसाइट नौकरी खोजने के लिए लोकप्रिय नहीं है?",
     "img": null,
     "options": [
       "Twitter.com",
@@ -8666,13 +8666,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.47",
     "examYear": "PYQ • Employability Skills",
-    "q": "Identify the improper term.\nअनुचित पि को पहिादनए।",
+    "q": "Identify the improper term.\nअनुचित पद को पहचानिए।",
     "img": null,
     "options": [
-      "sound pollution र्ध्दन प्रिूर्ण",
-      "green pollution हररत प्रिूर्ण",
-      "water pollution जल प्रिूर्ण",
-      "air pollution वायु प्रिूर्ण"
+      "sound pollution ध्वनि प्रदूषण",
+      "green pollution हरित प्रदूषण",
+      "water pollution जल प्रदूषण",
+      "air pollution वायु प्रदूषण"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -8694,10 +8694,10 @@ window.ITI_PYQ_BANK = [
     "q": "A computer system consists of ______\nकंप्यूटर प्रणाली में ______ होते हैं।",
     "img": null,
     "options": [
-      "hardware and software हाडावेयर तथा सॉफ्टवेयर",
+      "hardware and software हार्डवेयर तथा सॉफ्टवेयर",
       "software and program सॉफ्टवेयर और प्रोग्राम",
-      "circuit diagram सदकाट डायग्राम (आरेख)",
-      "mouse and keyboard माउस तथा कीबोडा"
+      "circuit diagram सर्किट डायग्राम (आरेख)",
+      "mouse and keyboard माउस तथा कीबोर्ड"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8716,13 +8716,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.49",
     "examYear": "PYQ • Employability Skills",
-    "q": "CPU consists of _______.",
+    "q": "CPU consists of _______.\nCPU में _______ शामिल होते हैं।",
     "img": null,
     "options": [
-      "Input and output devices इनपुट और आउटपुट दडवाइस",
-      "Storage device and ALU स्टोरेज दडवाइस और ए.एल.यू.",
-      "Control unit and ALU कंटरोल यूदनट (दनयंत्रण इकाई) और ए.एल.यू.",
-      "Input device and control unit इनपुट दडवाइस और कंटरोल यूदनट (दनयंत्रण इकाई)"
+      "Input and output devices इनपुट और आउटपुट डिवाइस",
+      "Storage device and ALU स्टोरेज डिवाइस और ए.एल.यू.",
+      "Control unit and ALU कंट्रोल यूनिट (नियंत्रण इकाई) और ए.एल.यू.",
+      "Input device and control unit इनपुट डिवाइस और कंट्रोल यूनिट (नियंत्रण इकाई)"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -8741,13 +8741,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.50",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is considered to be a good communication?\nकौन सा एक अच्छा संिार माना जाता है?",
+    "q": "Which one is considered to be a good communication?\nकौन सा एक अच्छा संचार माना जाता है?",
     "img": null,
     "options": [
-      "Sender is positive towards receiver ररसीवर के प्रदत प्रेर्क सकारात्मक है",
-      "Receiver doesn't listen to sender प्राप्तकताा प्रेर्क की नहीं सुनता",
-      "Message is ambiguous संिेर् अस्पष्ट है",
-      "Sender attacks receiver प्रेर्क का ररसीवर पर हमला करना"
+      "Sender is positive towards receiver रिसीवर के प्रति प्रेषक सकारात्मक है",
+      "Receiver doesn't listen to sender प्राप्तकर्ता प्रेषक की नहीं सुनता",
+      "Message is ambiguous संदेश अस्पष्ट है",
+      "Sender attacks receiver प्रेषक का रिसीवर पर हमला करना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8766,13 +8766,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.51",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of these should be considered while making decisions?\nदनणाय लेते समय इनमें से दकस पर दविार दकया जाना िादहए?",
+    "q": "Which of these should be considered while making decisions?\nनिर्णय लेते समय इनमें से किस पर विचार किया जाना चाहिए?",
     "img": null,
     "options": [
-      "The choices of your friends आपके िोस्तों की पसंि",
-      "Your personal priorities. आपकी व्यक्क्तगत प्राथचमकताएं।",
-      "The rules of your community आपके समुिाय के दनयम",
-      "Your mood तुम्हारा चमजाज"
+      "The choices of your friends आपके दोस्तों की पसंद",
+      "Your personal priorities आपकी व्यक्तिगत प्राथमिकताएं",
+      "The rules of your community आपके समुदाय के नियम",
+      "Your mood आपका मिजाज"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -8791,10 +8791,10 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.52",
     "examYear": "PYQ • Employability Skills",
-    "q": "A software application used to enable computer users to locate and access web page is called _______.\nकंप्यूटर उपयोगकतााओं को वेब पेज खोजने और एसेस करने में सक्षम करने के चलए उपयोग दकया जाने वाला एक सॉफ्टवेयर एक्प्लकेर्न ______ कहलाता है।",
+    "q": "A software application used to enable computer users to locate and access web page is called _______.\nकंप्यूटर उपयोगकर्ताओं को वेब पेज खोजने और एक्सेस करने में सक्षम करने के लिए उपयोग किया जाने वाला एक सॉफ्टवेयर एप्लिकेशन ______ कहलाता है।",
     "img": null,
     "options": [
-      "web server वेब सवार",
+      "web server वेब सर्वर",
       "web browser वेब ब्राउज़र",
       "email ईमेल",
       "website वेबसाइट"
@@ -8816,7 +8816,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.53",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT an element of 3P's of public speaking?\nदनम्न में से कौन पक्ब्लक स्पीदकंग के 3 P का तत्व नहीं है?",
+    "q": "Which one is NOT an element of 3P's of public speaking?\nनिम्न में से कौन पब्लिक स्पीकिंग के 3 P का तत्व नहीं है?",
     "img": null,
     "options": [
       "Practice",
@@ -8841,13 +8841,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.54",
     "examYear": "PYQ • Employability Skills",
-    "q": "Word that is pronounced the same as another word but differs in meaning is called _______.\nवह र्ब्द जो दकसी िूसरे र्ब्द के समान होता है, लेदकन अथा में चभन्न होता है, चजसे ______ कहा जाता है",
+    "q": "Word that is pronounced the same as another word but differs in meaning is called _______.\nवह शब्द जो उच्चारण में किसी दूसरे शब्द के समान होता है, लेकिन अर्थ में भिन्न होता है, उसे ______ कहा जाता है।",
     "img": null,
     "options": [
       "homophone होमोफोन",
-      "diphthong संयुक्त िर",
-      "syllable र्ब्दांर्",
-      "homograph होमो ग्राफ"
+      "diphthong संयुक्त स्वर",
+      "syllable शब्दांश",
+      "homograph होमोग्राफ"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8866,13 +8866,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.55",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which device is used to connect telephone line to a PC?\nकौन सी दडवाइस का उपयोग टेलीफोन लाइन को पीसी से कनेक्ट् करने के चलए दकया जाता है?",
+    "q": "Which device is used to connect telephone line to a PC?\nकिस डिवाइस का उपयोग टेलीफोन लाइन को पीसी से कनेक्ट करने के लिए किया जाता है?",
     "img": null,
     "options": [
       "Modem मोडेम",
-      "Hard disk हाडा दडस्क",
-      "Monitor मॉदनटर",
-      "Printer दप्रंटर"
+      "Hard disk हार्ड डिस्क",
+      "Monitor मॉनिटर",
+      "Printer प्रिंटर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8891,7 +8891,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.56",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which punctuation mark should be used in the following sentence?\nदनम्नचलक्खत वाक्य में दकस दवराम चिि का प्रयोग दकया जाना िादहए? “Is there any site engineer here”",
+    "q": "Which punctuation mark should be used in the following sentence?\nनिम्नलिखित वाक्य में किस विराम चिह्न का प्रयोग किया जाना चाहिए? “Is there any site engineer here”",
     "img": null,
     "options": [
       "! (exclamation)",
@@ -8916,13 +8916,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.57",
     "examYear": "PYQ • Employability Skills",
-    "q": "Feedback helps to __________.\nफीडबैक __________ में मिि करता है।",
+    "q": "Feedback helps to __________.\nफीडबैक __________ में मदद करता है।",
     "img": null,
     "options": [
-      "Improve the service सेवा में सुधार करें",
-      "Modify the process or system प्रदक्रया या प्रणाली को संर्ोचधत करें",
-      "Meet customer satisfaction better ग्राहकों की संतुदष्ट को बेहतर तरीके से पूरा करें",
-      "All of the above ऊपर के सभी"
+      "Improve the service सेवा में सुधार करने",
+      "Modify the process or system प्रक्रिया या प्रणाली को संशोधित करने",
+      "Meet customer satisfaction better ग्राहकों की संतुष्टि को बेहतर तरीके से पूरा करने",
+      "All of the above उपरोक्त सभी"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8941,13 +8941,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.58",
     "examYear": "PYQ • Employability Skills",
-    "q": "Ethics means _______\nनैदतकता का अथा है...!",
+    "q": "Ethics means _______.\nनैतिकता का अर्थ _______ है।",
     "img": null,
     "options": [
-      "employability skills रोजगार कौर्ल",
-      "name of a city एक र्हर का नाम",
-      "not relevant to society समाज से संबंचधत नहीं है",
-      "decide what is right and wrong for a human conduct तय करें दक मानव आिरण के चलए क्या सही है और क्या गलत"
+      "employability skills रोजगार कौशल",
+      "name of a city एक शहर का नाम",
+      "not relevant to society समाज से संबंधित नहीं है",
+      "decide what is right and wrong for a human conduct यह तय करना कि मानव आचरण के लिए क्या सही है और क्या गलत"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -8966,13 +8966,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.59",
     "examYear": "PYQ • Employability Skills",
-    "q": "Best way to identify customers needs is _________\nग्राहकों की जरूरतों को पहिान करने का सबसे अच्छा तरीका __________ है",
+    "q": "Best way to identify customers' needs is _________.\nग्राहकों की जरूरतों की पहचान करने का सबसे अच्छा तरीका __________ है।",
     "img": null,
     "options": [
-      "By talking to them and survey उनसे बात करके और सवे करके",
-      "By advertising on newspaper अखबार पर दवज्ञापन िेकर",
-      "Through 3rd person तीसरे व्यक्क्त के माध्यम से",
-      "By observation and Message अवलोकन और संिेर् द्वारा"
+      "By talking to them and survey उनसे बात करके और सर्वे करके",
+      "By advertising on newspaper अखबार में विज्ञापन देकर",
+      "Through 3rd person तीसरे व्यक्ति के माध्यम से",
+      "By observation and message अवलोकन और संदेश द्वारा"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -8991,13 +8991,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.60",
     "examYear": "PYQ • Employability Skills",
-    "q": "Low level language is also called _________\nदनम्न स्तर की भार्ा को _________ भी कहा जाता है",
+    "q": "Low level language is also called _________.\nनिम्न स्तरीय भाषा को _________ भी कहा जाता है।",
     "img": null,
     "options": [
-      "assembly language असेंबली भार्ा",
-      "machine language मर्ीन भार्ा",
-      "source code सोसा कोड",
-      "middle ware चमडलवेयर"
+      "assembly language असेंबली भाषा",
+      "machine language मशीन भाषा",
+      "source code सोर्स कोड",
+      "middle ware मिडलवेयर"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -9016,13 +9016,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.61",
     "examYear": "PYQ • Employability Skills",
-    "q": "Communication that involves exchanging information without use of words is called _______.\nकम्युदनकेर्न चजसमें र्ब्दों का उपयोग दकए दबना सूिना का आिान-प्रिान र्ाचमल है, __________ कहलाता है।",
+    "q": "Communication that involves exchanging information without use of words is called _______.\nवह कम्युनिकेशन जिसमें शब्दों का उपयोग किए बिना सूचना का आदान-प्रदान होता है, __________ कहलाता है।",
     "img": null,
     "options": [
-      "pictorial communication दपक्ट्ोररयल कम्युदनकेर्न",
-      "verbal communication वबाल कम्युदनकेर्न",
-      "written communication ररटेन कम्युदनकेर्न",
-      "non verbal communication नॉन वबाल कम्युदनकेर्न"
+      "pictorial communication पिक्टोरियल कम्युनिकेशन",
+      "verbal communication वर्बल कम्युनिकेशन",
+      "written communication रिटन कम्युनिकेशन",
+      "non verbal communication नॉन वर्बल कम्युनिकेशन"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9041,7 +9041,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.62",
     "examYear": "PYQ • Employability Skills",
-    "q": "When you greet higher official's such as Teacher, Instructor or Supervisor, you should use _______.\nजब आप चर्क्षक, प्रचर्क्षक या पयावेक्षक जैसे उच्च अचधकाररयों का अचभवािन करते हैं, तो आपको __________ का उपयोग करना िादहए",
+    "q": "When you greet higher officials such as Teacher, Instructor or Supervisor, you should use _______.\nजब आप शिक्षक, प्रशिक्षक या पर्यवेक्षक जैसे उच्च अधिकारियों का अभिवादन करते हैं, तो आपको __________ का उपयोग करना चाहिए।",
     "img": null,
     "options": [
       "Good morning",
@@ -9066,13 +9066,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.63",
     "examYear": "PYQ • Employability Skills",
-    "q": "Gender stereotypes can be _________.\nचलंग रूदढवादिता हो सकती है............ ।",
+    "q": "Gender stereotypes can be _________.\nलिंग रूढ़िवादिता _________ हो सकती है।",
     "img": null,
     "options": [
-      "personality development व्यक्क्तगत दवकास",
-      "cheerful खुर्",
-      "playful िंिल",
-      "harmful and hurtful हादनकारक और िुखिायी"
+      "personality development व्यक्तित्व विकास",
+      "cheerful खुश",
+      "playful चंचल",
+      "harmful and hurtful हानिकारक और दुखदायी"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9091,13 +9091,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.64",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT a storage device?\nकौन एक स्टोरेज दडवाइस नहीं है?",
+    "q": "Which one is NOT a storage device?\nइनमें से कौन-सा एक स्टोरेज डिवाइस नहीं है?",
     "img": null,
     "options": [
-      "USB flash drive यूएसबी फ्लैर् डराइव",
-      "Memory card मेमोरी काडा",
-      "Printer दप्रंटर",
-      "Video tape वीदडयो टेप"
+      "USB flash drive यूएसबी फ्लैश ड्राइव",
+      "Memory card मेमोरी कार्ड",
+      "Printer प्रिंटर",
+      "Video tape वीडियो टेप"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -9116,13 +9116,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.65",
     "examYear": "PYQ • Employability Skills",
-    "q": "Pronunciation refers to ___________.\nउच्चारण ___________ को संिचभात करता है।",
+    "q": "Pronunciation refers to ___________.\nउच्चारण ___________ को संदर्भित करता है।",
     "img": null,
     "options": [
-      "production of sound र्ध्दन का उत्पािन",
+      "production of sound ध्वनि का उत्पादन",
       "consonant व्यंजन",
-      "punctuation दवराम चिि",
-      "diphthong संयुक्त िर"
+      "punctuation विराम चिह्न",
+      "diphthong संयुक्त स्वर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -9141,7 +9141,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.66",
     "examYear": "PYQ • Employability Skills",
-    "q": "CPU stands for ________.\n\"CPU\" से तात्पया है -",
+    "q": "CPU stands for ________.\n\"CPU\" से तात्पर्य ________ है।",
     "img": null,
     "options": [
       "Central Processing Unit",
@@ -9166,7 +9166,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.67",
     "examYear": "PYQ • Employability Skills",
-    "q": "Debit card will have how many digit numbers ________.\nडेदबट काडा में दकतने अंको की संख्या होगी....... ।",
+    "q": "Debit card will have how many digit numbers?\nडेबिट कार्ड में कितने अंकों की संख्या होती है?",
     "img": null,
     "options": [
       "16",
@@ -9191,7 +9191,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.68",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with correct future tense of verb.\nदक्रया के सही भदवष्य काल के साथ ररक्त स्थान भरें। \"We ________ to the zoo after Breakfast \"",
+    "q": "Fill in the blank with correct future tense of verb.\nक्रिया के सही भविष्य काल के साथ रिक्त स्थान भरें। \"We ________ to the zoo after breakfast.\"",
     "img": null,
     "options": [
       "are going",
@@ -9216,23 +9216,23 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.69",
     "examYear": "PYQ • Employability Skills",
-    "q": "The ability to do is ________.\n____ करने की क्षमता है।",
+    "q": "The ability to do is ________.\nकिसी कार्य को करने की क्षमता ________ है।",
     "img": null,
     "options": [
       "Job काम",
       "Experience अनुभव",
       "Knowledge ज्ञान",
-      "Skill कौर्ल"
+      "Skill कौशल"
     ],
     "optionImgs": null,
-    "ans": 0,
-    "hint": "कार्यस्थल पर अपनी क्षमता से नियमित रूप से किए जाने वाले रोजगार या कर्तव्य को पहचानें।",
-    "exp": "कार्यस्थल पर अपनी कार्यक्षमता (ability to do) का उपयोग करके नियमित रूप से किया जाने वाला उत्तरदायित्व या रोजगार 'Job' (काम) कहलाता है।",
+    "ans": 3,
+    "hint": "किसी कार्य को दक्षता और कुशलता से करने की क्षमता (ability to do) क्या कहलाती है?",
+    "exp": "किसी कार्य को करने की क्षमता और दक्षता (The ability to do a task well) 'Skill' (कौशल) कहलाती है।",
     "wrongReasons": [
-      "सही: Job (काम/रोजगार) वह पद या कार्य है जिसमें व्यक्ति अपनी कार्यक्षमता का उपयोग करके सेवा या उत्पादन देता है।",
-      "Experience (अनुभव) किसी कार्य को लंबे समय तक करने से प्राप्त व्यावहारिक परिपक्वता को कहते हैं।",
-      "Knowledge (ज्ञान) अध्ययन और जानकारी से प्राप्त सैद्धांतिक समझ है।",
-      "Skill (कौशल) किसी विशेष कार्य को दक्षता और निपुणता के साथ करने की तकनीकी क्षमता है।"
+      "Job (काम/रोजगार) वह पद या नियमित दायित्व है जिसे व्यक्ति वेतन के बदले करता है, केवल करने की क्षमता नहीं।",
+      "Experience (अनुभव) किसी कार्य को लंबे समय तक करने से प्राप्त व्यावहारिक समझ और परिपक्वता को कहते हैं।",
+      "Knowledge (ज्ञान) अध्ययन और जानकारी से प्राप्त सैद्धांतिक समझ है, व्यावहारिक कार्यक्षमता (Skill) से अलग है।",
+      "सही: Skill (कौशल) का अर्थ ही किसी कार्य को करने की क्षमता व दक्षता (ability to do) होता है।"
     ]
   },
   {
@@ -9241,13 +9241,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.70",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one of these phrases is not related to a telephone call?\nइनमें से कौन-सा वाक्यांर् एक टेलीफोन कॉल से संबंचधत नहीं है?",
+    "q": "Which one of these phrases is not related to a telephone call?\nइनमें से कौन-सा वाक्यांश एक टेलीफोन कॉल से संबंधित नहीं है?",
     "img": null,
     "options": [
       "Call back कॉल बैक",
       "Make up मेकअप",
-      "Pick up दपक अप",
-      "Hold on होड ऑन"
+      "Pick up पिक अप",
+      "Hold on होल्ड ऑन"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -9266,12 +9266,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.71",
     "examYear": "PYQ • Employability Skills",
-    "q": "It is best to ask ________ questions when asking questions.\nप्रश्न पूिते समय ________ प्रश्न पूिना सबसे अच्छा है।",
+    "q": "It is best to ask ________ questions when asking questions.\nप्रश्न पूछते समय ________ प्रश्न पूछना सबसे अच्छा है।",
     "img": null,
     "options": [
-      "Sensitive संवेिनर्ील",
-      "Rudeअभद्",
-      "Personal वैयक्क्तक",
+      "Sensitive संवेदनशील",
+      "Rude अभद्र",
+      "Personal वैयक्तिक",
       "Open and close ended ओपन एंड क्लोज एंडेड"
     ],
     "optionImgs": null,
@@ -9291,13 +9291,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.72",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a web browser?\nकौन एक वेब ब्राउज़र है?",
+    "q": "Which one is a web browser?\nइनमें से कौन-सा एक वेब ब्राउज़र है?",
     "img": null,
     "options": [
-      "Outlook express आउटलुक एसप्रेस",
-      "Internet Explorer इंटरनेट एसप्लोरर",
-      "Hot mail हॉटमेल",
-      "Face book फेसबुक"
+      "Outlook express आउटलुक एक्सप्रेस",
+      "Internet Explorer इंटरनेट एक्सप्लोरर",
+      "Hotmail हॉटमेल",
+      "Facebook फेसबुक"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -9316,13 +9316,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.73",
     "examYear": "PYQ • Employability Skills",
-    "q": "As compared to small scale business, large scale business require ________.\nलघु उद्योग की तुलना में, बडे पैमाने पर व्यवसाय को आवश्यकता है ________.",
+    "q": "As compared to small scale business, large scale business requires ________.\nलघु उद्योग की तुलना में, बड़े पैमाने के व्यवसाय को ________ आवश्यकता होती है।",
     "img": null,
     "options": [
-      "small machines and tools िोटी मर्ीनें और उपकरण",
+      "small machines and tools छोटी मशीनें और उपकरण",
       "less no. of capital कम पूंजी की",
-      "less no. of persons कम व्यक्क्तयों की",
-      "more no. of person अचधक व्यक्क्तयों की"
+      "less no. of persons कम व्यक्तियों की",
+      "more no. of persons अधिक व्यक्तियों की"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9341,7 +9341,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.74",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with proper interrogative adjective. ________ are you going?\nउचित इंटरोगेदटव दवर्ेर्ण के साथ ररक्त स्थान भरें। ________ are you going?",
+    "q": "Fill in the blank with proper interrogative adjective. ________ are you going?\nउचित इंटरोगेटिव विशेषण के साथ रिक्त स्थान भरें। ________ are you going?",
     "img": null,
     "options": [
       "Who",
@@ -9366,7 +9366,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.75",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose the correct context of the given expression in group discussion. \"Excuse me, I would ________.\nग्रुप दडस्कर्न में दिए गए अचभव्यक्क्त का सही संिभा िुनें। \"Excuse me, I would ________.",
+    "q": "Choose the correct context of the given expression in group discussion. \"Excuse me, I would ________.\"\nग्रुप डिस्कशन में दी गई अभिव्यक्ति का सही संदर्भ चुनें। \"Excuse me, I would ________.\"",
     "img": null,
     "options": [
       "Emphasizing a Point",
@@ -9391,7 +9391,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.76",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is the expansion of \"FYI\" SMS?\n\"FYI\" एसएमएस का दवस्तार क्या है?",
+    "q": "What is the expansion of \"FYI\" SMS?\n\"FYI\" एसएमएस का विस्तार क्या है?",
     "img": null,
     "options": [
       "For Your Innocence",
@@ -9416,13 +9416,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.77",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is considered to be a poor communication?\nदकसको पुअर कम्युदनकेर्न माना जाता है?",
+    "q": "Which one is considered to be a poor communication?\nकिसको पुअर कम्युनिकेशन माना जाता है?",
     "img": null,
     "options": [
-      "Message is ambiguous संिेर् अस्पष्ट होना",
-      "Sender is positive towards receiver ररसीवर के प्रदत प्रेर्क सकारात्मक है",
-      "Receiver is open to listen ररसीवर सुनने के चलए तैयार है",
-      "Message is clear and direct संिेर् साफ और स्पष्ट होना"
+      "Message is ambiguous संदेश अस्पष्ट होना",
+      "Sender is positive towards receiver रिसीवर के प्रति प्रेषक सकारात्मक है",
+      "Receiver is open to listen रिसीवर सुनने के लिए तैयार है",
+      "Message is clear and direct संदेश साफ और स्पष्ट होना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -9441,7 +9441,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.78",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is a shortcut key for \"select all\" command?\n\" सेलेक्ट् आल\" कमांड के चलए एक र्ोटाकट की (कुंजी) क्या है?",
+    "q": "What is a shortcut key for \"select all\" command?\n\"सेलेक्ट ऑल\" कमांड के लिए एक शॉर्टकट की (कुंजी) क्या है?",
     "img": null,
     "options": [
       "Ctrl + V",
@@ -9466,7 +9466,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.79",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which function key allows you to rename a file?\nकौन सी फंक्शन कुंजी आपको दकसी फाइल का नाम बिलने की अनुमदत िेती है?",
+    "q": "Which function key allows you to rename a file?\nकौन-सी फंक्शन कुंजी आपको किसी फाइल का नाम बदलने की अनुमति देती है?",
     "img": null,
     "options": [
       "F4",
@@ -9491,11 +9491,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.80",
     "examYear": "PYQ • Employability Skills",
-    "q": "Having a clear idea of our personality including strengths, weaknesses, thoughts, beliefs, motivation, values etc is called ________.\nहमारे व्यक्क्तत्व का स्पष्ट दविार रखने की ताकत, कमजोररयों, दविारों, दवश्वासों, प्रेरणा, मूल्यों आदि सदहत को ________ कहा जाता है।",
+    "q": "Having a clear idea of our personality including strengths, weaknesses, thoughts, beliefs, motivation, values etc is called ________.\nताकत, कमजोरियों, विचारों, विश्वासों, प्रेरणा, मूल्यों आदि सहित अपने व्यक्तित्व की स्पष्ट समझ रखने को ________ कहा जाता है।",
     "img": null,
     "options": [
-      "Belief दवश्वास",
-      "Myth चमथ",
+      "Belief विश्वास",
+      "Myth मिथ",
       "Self Awareness आत्म जागरूकता",
       "Threat धमकी"
     ],
@@ -9516,13 +9516,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.81",
     "examYear": "PYQ • Employability Skills",
-    "q": "A person with a growth mindset is always willing to ____________.\nएक दवकास मानचसकता वाला व्यक्क्त हमेर्ा ______ तैयार रहता है।",
+    "q": "A person with a growth mindset is always willing to ____________.\nएक विकास मानसिकता वाला व्यक्ति हमेशा ______ के लिए तैयार रहता है।",
     "img": null,
     "options": [
-      "keep quiet िुप रहने में",
+      "keep quiet चुप रहने",
       "become rich अमीर बनने",
-      "relax आराम करने में",
-      "grow, change, learn बढो, बिलती, सीखो"
+      "relax आराम करने",
+      "grow, change, learn बढ़ने, बदलने, सीखने"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9541,13 +9541,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.82",
     "examYear": "PYQ • Employability Skills",
-    "q": "Where all deleted files will be stored?\nसभी दडलीट की गई फाइलें कहााँ स्टोर (संग्रहीत) की जाएगी?",
+    "q": "Where all deleted files will be stored?\nसभी डिलीट की गई फाइलें कहाँ स्टोर (संग्रहीत) की जाएंगी?",
     "img": null,
     "options": [
-      "Personal folder पसानल (व्यक्क्तगत) फोडर",
-      "Official folder ऑदफचर्यल (आचधकाररक) फोडर",
+      "Personal folder पर्सनल (व्यक्तिगत) फोल्डर",
+      "Official folder ऑफिशियल (आधिकारिक) फोल्डर",
       "CD सीडी",
-      "Recycle bin रीसायकल दबन"
+      "Recycle bin रीसायकल बिन"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9566,13 +9566,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.83",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one of the following is a good office etiquette?\nदनम्नचलक्खत में से कौन सा एक अच्छा कायाालय चर्ष्टािार है?",
+    "q": "Which one of the following is a good office etiquette?\nनिम्नलिखित में से कौन सा एक अच्छा कार्यालय शिष्टाचार है?",
     "img": null,
     "options": [
-      "One should dress formally एक को औपिाररक रूप से पोर्ाक पहननी िादहए",
-      "One should litter one's work place व्यक्क्त को अपने काम के स्थान पर कूडा डालना िादहए",
-      "One should have fancy mobile ring tone एक के पास फैंसी मोबाइल ररंग टोन होना िादहए",
-      "One should not be punctual to work काम के चलए समय का पाबंि नहीं होना िादहए"
+      "One should dress formally व्यक्ति को औपचारिक रूप से पोशाक पहननी चाहिए",
+      "One should litter one's work place व्यक्ति को अपने काम के स्थान पर कूड़ा डालना चाहिए",
+      "One should have fancy mobile ring tone व्यक्ति के पास फैंसी मोबाइल रिंग टोन होना चाहिए",
+      "One should not be punctual to work काम के लिए समय का पाबंद नहीं होना चाहिए"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -9591,12 +9591,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.84",
     "examYear": "PYQ • Employability Skills",
-    "q": "Gesture \"Brusk and erect walking\" shows __________ \"\nतेज और सीधा िलना\" वाला हाव- भाव__________ िर्ााता है-",
+    "q": "Gesture \"Brisk and erect walking\" shows __________.\n\"तेज और सीधा चलना\" वाला हाव-भाव __________ दर्शाता है।",
     "img": null,
     "options": [
-      "insecurity इनचसक्योररटी",
-      "confidence आत्मदवश्वास",
-      "defensiveness दडफेंचसवनेस",
+      "insecurity इनसिक्योरिटी",
+      "confidence आत्मविश्वास",
+      "defensiveness डिफेंसिवनेस",
       "boredom बोरडम"
     ],
     "optionImgs": null,
@@ -9616,7 +9616,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.85",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is an exclamatory sentence?\nकौन सा दवस्मयादिबोधक वाक्य है?",
+    "q": "Which one is an exclamatory sentence?\nकौन सा विस्मयादिबोधक वाक्य है?",
     "img": null,
     "options": [
       "What a beautiful house it is!",
@@ -9641,13 +9641,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.86",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is the latest and effective means of modern communication?\nआधुदनक संिार का नवीनतम और प्रभावी साधन कौन सा है?",
+    "q": "Which one is the latest and effective means of modern communication?\nआधुनिक संचार का नवीनतम और प्रभावी साधन कौन सा है?",
     "img": null,
     "options": [
       "Postal mail डाक मेल",
-      "Electronic mail इलेक्ट्रॉदनक मेल",
-      "Fax फैस",
-      "Message through TV टीवी के माध्यम से संिेर्"
+      "Electronic mail इलेक्ट्रॉनिक मेल",
+      "Fax फैक्स",
+      "Message through TV टीवी के माध्यम से संदेश"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -9656,7 +9656,7 @@ window.ITI_PYQ_BANK = [
     "wrongReasons": [
       "Postal mail (डाक सेवा) भौतिक पत्र भेजने का पारंपरिक तरीका है जिसमें कई दिन लगते हैं।",
       "सही: Electronic mail (E-mail) तेज़, कम खर्चीला और रिकॉर्ड रखने योग्य आधुनिक व्यावसायिक व व्यक्तिगत संचार का माध्यम है।",
-      "Fax कागज़ी दस्तावेज़ भेजने की पुरानी टेलीफोन-आधारित तकनीक है, जो अब लगभग चलन से बाहर है।",
+      "Fax कागज़ी दस्तावेज़ भेजने की पुरानी टेलीफोन-आधारित तकनीक है, जो अब लगभग प्रचलन से बाहर है।",
       "टीवी एकतरफा जनसंचार (Mass communication) का माध्यम है, व्यक्तिगत त्वरित संदेश भेजने का नहीं।"
     ]
   },
@@ -9666,13 +9666,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.87",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is the default name of newly created folder in windows?\nदवंडोज में बनाए गए नए फोडर का दडफॉल्ट नाम क्या होता है?",
+    "q": "What is the default name of newly created folder in windows?\nविंडोज में बनाए गए नए फोल्डर का डिफ़ॉल्ट नाम क्या होता है?",
     "img": null,
     "options": [
-      "New folder न्यू फोडर",
+      "New folder न्यू फोल्डर",
       "New न्यू",
       "Blank ब्लैंक",
-      "Folder फोडर"
+      "Folder फोल्डर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -9691,7 +9691,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.88",
     "examYear": "PYQ • Employability Skills",
-    "q": "NAPS Stands for _______.\nNAPS का मतलब _______ ।",
+    "q": "NAPS stands for _______.\nNAPS का पूर्ण रूप _______ है।",
     "img": null,
     "options": [
       "National Appointment Promoting Scheme",
@@ -9716,12 +9716,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.89",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a 'Don't' of information security?\nसूिना सुरक्षा में कौन 'नहीं' आता?",
+    "q": "Which one is a 'Don't' of information security?\nसूचना सुरक्षा में क्या 'नहीं' करना चाहिए (Don't)?",
     "img": null,
     "options": [
-      "Disclose password to anyone दकसी को भी पासवडा बताना",
-      "Use hard to guess passwords पासवडा का अनुमान लगाने के चलए कदठन प्रयोग करना",
-      "Encrypt laptop hard drive and mobile devices लैपटॉप, हाडा डराइव तथा मोबाइल उपकरणों को एदरक्रप्ट करना",
+      "Disclose password to anyone किसी को भी पासवर्ड बताना",
+      "Use hard to guess passwords अनुमान लगाने में कठिन पासवर्ड का प्रयोग करना",
+      "Encrypt laptop hard drive and mobile devices लैपटॉप की हार्ड ड्राइव तथा मोबाइल उपकरणों को एन्क्रिप्ट करना",
       "Take backup data of your PC periodically समय-समय पर अपने पीसी का बैकअप डेटा लेना"
     ],
     "optionImgs": null,
@@ -9741,13 +9741,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.90",
     "examYear": "PYQ • Employability Skills",
-    "q": "1st industrial revolution started in ______.\nपहली औद्योदगक क्रांदत की र्ुरुआत __________ ।",
+    "q": "1st industrial revolution started in ______.\nपहली औद्योगिक क्रांति की शुरुआत __________ में हुई थी।",
     "img": null,
     "options": [
-      "21st century 21 वीं सिी",
-      "20th century 20 वीं सिी",
-      "19th century 19 वीं सिी",
-      "18th century 18 वीं सिी"
+      "21st century 21वीं सदी",
+      "20th century 20वीं सदी",
+      "19th century 19वीं सदी",
+      "18th century 18वीं सदी"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9769,10 +9769,10 @@ window.ITI_PYQ_BANK = [
     "q": "Which of the following is not true?\nइनमें से कौन सा सही नहीं है?",
     "img": null,
     "options": [
-      "Ask each customer the same set of questions. प्रत्येक ग्राहक से समान प्रश्न पूिें।",
-      "Establish trust by focusing on customer needs and not on your product. ग्राहकों की जरूरतों पर ध्यान केंदद्त करके दवश्वास स्थादपत करें न दक अपने उत्पाि पर।",
-      "Only ask relevant questions केवल प्रासंदगक प्रश्न पूिें",
-      "Ask the questions with a genuine focus on understanding your customer in order to meet their needs. अपने ग्राहकों की जरूरतों को पूरा करने के चलए उन्हें समझने पर वास्तदवक ज्ञान के साथ प्रश्न पूिें"
+      "Ask each customer the same set of questions. प्रत्येक ग्राहक से समान प्रश्न पूछें।",
+      "Establish trust by focusing on customer needs and not on your product. ग्राहकों की जरूरतों पर ध्यान केंद्रित करके विश्वास स्थापित करें न कि अपने उत्पाद पर।",
+      "Only ask relevant questions केवल प्रासंगिक प्रश्न पूछें",
+      "Ask the questions with a genuine focus on understanding your customer in order to meet their needs. अपने ग्राहकों की जरूरतों को पूरा करने के लिए उन्हें समझने पर वास्तविक ध्यान के साथ प्रश्न पूछें।"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -9791,7 +9791,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.92",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is a shortcut key for \"Copy\" command?\n\" कॉपी\" कमांड के चलए र्ॉटाकट की (कुंजी) क्या है?",
+    "q": "What is a shortcut key for \"Copy\" command?\n\"कॉपी\" कमांड के लिए शॉर्टकट की (कुंजी) क्या है?",
     "img": null,
     "options": [
       "Ctrl + A",
@@ -9816,7 +9816,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.93",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with comparative adjective.\nतुलनात्मक दवर्ेर्ण के साथ ररक्त स्थान भरें। \"Your pencil is __________ than mine\"",
+    "q": "Fill in the blank with comparative adjective.\nतुलनात्मक विशेषण के साथ रिक्त स्थान भरें। \"Your pencil is __________ than mine.\"",
     "img": null,
     "options": [
       "sharper",
@@ -9841,12 +9841,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.94",
     "examYear": "PYQ • Employability Skills",
-    "q": "This intention to move out of one's place to another for better jobs is called ______________.\nबेहतर नौकररयों के चलए एक स्थान से िूसरे स्थान पर जाने के इस इरािे को __________ कहा जाता है।",
+    "q": "This intention to move out of one's place to another for better jobs is called ______________.\nबेहतर नौकरियों के लिए एक स्थान से दूसरे स्थान पर जाने के इस इरादे को __________ कहा जाता है।",
     "img": null,
     "options": [
-      "Mitigation र्मन",
-      "Litigation अचधदनगम",
-      "Irrigation चसंिाई",
+      "Mitigation शमन",
+      "Litigation मुकदमेबाजी",
+      "Irrigation सिंचाई",
       "Migration प्रवास"
     ],
     "optionImgs": null,
@@ -9866,7 +9866,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.95",
     "examYear": "PYQ • Employability Skills",
-    "q": "A program that infects other program by modifying them is called _____________.\nएक प्रोग्राम, जो अन्य प्रोग्राम को संर्ोचधत करके उन्हें संक्रचमत करता है, उसे __________ कहा जाता है।",
+    "q": "A program that infects other programs by modifying them is called _____________.\nएक प्रोग्राम, जो अन्य प्रोग्राम को संशोधित करके उन्हें संक्रमित करता है, उसे __________ कहा जाता है।",
     "img": null,
     "options": [
       "note pad नोट पैड",
@@ -9891,12 +9891,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.96",
     "examYear": "PYQ • Employability Skills",
-    "q": "What approach is used to gain access to foreign markets and quickly promote an organization's interest?\nदविेर्ी बाजारों तक पहुंि प्राप्त करने और संगठनों के दहत को जल्दी बढावा िेने के चलए दकस दृदष्टकोण का उपयोग दकया जाता है?",
+    "q": "What approach is used to gain access to foreign markets and quickly promote an organization's interest?\nविदेशी बाजारों तक पहुँच प्राप्त करने और संगठन के हित को जल्दी बढ़ावा देने के लिए किस दृष्टिकोण का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Technology transfer तकनीकी हस्तांतरण",
       "Joint venture संयुक्त उद्यम",
-      "Licensing लाइसेंचसंग",
+      "Licensing लाइसेंसिंग",
       "Collaboration सहयोग"
     ],
     "optionImgs": null,
@@ -9916,13 +9916,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.97",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a \"don't\" in interview etiquette?\nइंटरव्यू एदटकेट में \"don't\" क्या है?",
+    "q": "Which one is a \"don't\" in interview etiquette?\nइंटरव्यू एटिकेट में \"don't\" क्या है?",
     "img": null,
     "options": [
-      "Proper eye contact प्रोपर आई कांटेक्ट्",
-      "Be confident आत्मदवश्वास रखो",
-      "Lie about your abilities to get job नौकरी पाने के चलए अपनी क्षमताओं के बारे में झूठ बोलें",
-      "Dress appropriately ठीक ढंग से कपडे पहनें"
+      "Proper eye contact प्रॉपर आई कॉन्टैक्ट",
+      "Be confident आत्मविश्वास रखो",
+      "Lie about your abilities to get job नौकरी पाने के लिए अपनी क्षमताओं के बारे में झूठ बोलना",
+      "Dress appropriately ठीक ढंग से कपड़े पहनें"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -9941,13 +9941,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.98",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is an input device?\nकौन एक इनपुट दडवाइस है?",
+    "q": "Which one is an input device?\nकौन-सा एक इनपुट डिवाइस है?",
     "img": null,
     "options": [
       "Speaker स्पीकर",
-      "Printer दप्रंटर",
-      "Monitor मॉदनटर",
-      "Joystick जॉयक्स्टक"
+      "Printer प्रिंटर",
+      "Monitor मॉनिटर",
+      "Joystick जॉयस्टिक"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -9966,13 +9966,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.99",
     "examYear": "PYQ • Employability Skills",
-    "q": "__________ contains one or more worksheets.\n__________ में एक या अचधक कायापत्रक होते है।",
+    "q": "__________ contains one or more worksheets.\n__________ में एक या अधिक कार्यपत्रक होते हैं।",
     "img": null,
     "options": [
-      "Workbook वकाबुक",
-      "Workfile वकाफाइल",
-      "Document डाक्यूमेंट",
-      "Address bar पता पट्ट्ी"
+      "Workbook वर्कबुक",
+      "Workfile वर्कफ़ाइल",
+      "Document डॉक्यूमेंट",
+      "Address bar पता पट्टी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -9991,7 +9991,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.100",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT an article?\nदनम्न में से कौन एक आरटाकल नहीं है?",
+    "q": "Which one is NOT an article?\nनिम्न में से कौन एक आर्टिकल नहीं है?",
     "img": null,
     "options": [
       "the",
@@ -10016,7 +10016,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.101",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose suitable 'wh' word for the given sentence.\nदिए गए वाक्य के चलए उपयुक्त र्ब्द िुनें। \"__________ animal do you like?\"",
+    "q": "Choose suitable 'wh' word for the given sentence.\nदिए गए वाक्य के लिए उपयुक्त 'wh' शब्द चुनें। \"__________ animal do you like?\"",
     "img": null,
     "options": [
       "Why",
@@ -10041,7 +10041,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.102",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which is a silent letter in the word \"ANSWER\"?\n\"ANSWER\" र्ब्द में कौन सा मूक अक्षर है?",
+    "q": "Which is a silent letter in the word \"ANSWER\"?\n\"ANSWER\" शब्द में कौन सा मूक अक्षर है?",
     "img": null,
     "options": [
       "R",
@@ -10066,13 +10066,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.103",
     "examYear": "PYQ • Employability Skills",
-    "q": "Women are soft-spoken and forgiving __________.\nमदहलाएं मृिुभार्ी और क्षमार्ील होती हैं......... ।",
+    "q": "Women are soft-spoken and forgiving __________.\nमहिलाएं मृदुभाषी और क्षमाशील होती हैं — यह _________ है।",
     "img": null,
     "options": [
-      "always true हमेर्ा सि",
-      "always false हमेर्ा झूठा",
+      "always true हमेशा सच",
+      "always false हमेशा झूठ",
       "sometimes कभी-कभी",
-      "gender stereotype चलंग रूदढवादिता"
+      "gender stereotype लिंग रूढ़िवादिता"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -10091,13 +10091,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.104",
     "examYear": "PYQ • Employability Skills",
-    "q": "Based on the information that you get through probing, you will be in a better position to make __________.\nजांि के िौरान आपको जो जानकारी चमलती है, उसके आधार पर आप __________ बनाने की बेहतर क्स्थदत में होंगे।",
+    "q": "Based on the information that you get through probing, you will be in a better position to make __________.\nजांच के दौरान आपको जो जानकारी मिलती है, उसके आधार पर आप __________ की बेहतर स्थिति में होंगे।",
     "img": null,
     "options": [
       "effective problem solving प्रभावी समस्या समाधान",
-      "No Progress कोई प्रगदत नहीं",
-      "Build friendshipिोस्ती बनाएं",
-      "Proper product suggestions उचित उत्पाि सुझाव"
+      "No Progress कोई प्रगति नहीं",
+      "Build friendship दोस्ती बनाएं",
+      "Proper product suggestions उचित उत्पाद सुझाव"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -10116,13 +10116,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.105",
     "examYear": "PYQ • Employability Skills",
-    "q": "The word 'when' denotes __________.\nर्ब्द 'when' (कब) __________ को िर्ााता है",
+    "q": "The word 'when' denotes __________.\nशब्द 'when' (कब) __________ को दर्शाता है।",
     "img": null,
     "options": [
       "place स्थान",
-      "person व्यक्क्त",
+      "person व्यक्ति",
       "time समय",
-      "thing िीज़"
+      "thing चीज़"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10141,13 +10141,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.106",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT an essential characteristic to achieve success?\nसफलता प्राप्त करने के चलए कौन सा आवश्यक लक्षण नहीं है?",
+    "q": "Which one is NOT an essential characteristic to achieve success?\nसफलता प्राप्त करने के लिए कौन सा आवश्यक लक्षण नहीं है?",
     "img": null,
     "options": [
-      "Unethical work अनैचथकल वका",
-      "Integrity इंटीदग्रटी",
-      "Confidence आत्मदवश्वास",
-      "Commitment कचमटमेंट"
+      "Unethical work अनएथिकल वर्क",
+      "Integrity इंटीग्रिटी",
+      "Confidence आत्मविश्वास",
+      "Commitment कमिटमेंट"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -10191,23 +10191,23 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.108",
     "examYear": "PYQ • Employability Skills",
-    "q": "An illegal activity committed on the internet is called __________.\nइंटरनेट पर की गई एक अवैध गदतदवचध को ......... कहा जाता है।",
+    "q": "An illegal activity committed on the internet is called __________.\nइंटरनेट पर की गई एक अवैध गतिविधि को __________ कहा जाता है।",
     "img": null,
     "options": [
       "cyber crime साइबर क्राइम (अपराध)",
-      "social networking सोर्ल नेटवदकिंग",
+      "social networking सोशल नेटवर्किंग",
       "virus वायरस",
-      "search engine सिा इंजन"
+      "search engine सर्च इंजन"
     ],
     "optionImgs": null,
-    "ans": 3,
-    "hint": "इंटरनेट से जुड़े अपराधों और वेब पर जानकारी खोजने वाले टूल्स के वास्तविक अर्थ पर ध्यान दें।",
-    "exp": "इंटरनेट पर की जाने वाली अवैध गतिविधि (जैसे हैकिंग या ऑनलाइन धोखाधड़ी) को तकनीकी रूप से Cyber Crime कहा जाता है; वहीं Search Engine (जैसे Google) वेब पर जानकारी खोजने का टूल है (दिए गए प्रश्न डेटा में यही विकल्प उत्तर के रूप में चिह्नित है)।",
+    "ans": 0,
+    "hint": "इंटरनेट के माध्यम से की जाने वाली गैर-कानूनी गतिविधियों (जैसे हैकिंग, ऑनलाइन ठगी) के लिए प्रयुक्त शब्द पहचानें।",
+    "exp": "इंटरनेट पर की जाने वाली अवैध गतिविधि (जैसे हैकिंग, फिशिंग या ऑनलाइन धोखाधड़ी) को Cyber Crime (साइबर अपराध) कहा जाता है।",
     "wrongReasons": [
-      "Cyber Crime इंटरनेट पर की जाने वाली अवैध गतिविधि (जैसे हैकिंग, फिशिंग) को कहते हैं; तकनीकी रूप से यही सही परिभाषा है।",
+      "सही: Cyber Crime (साइबर अपराध) इंटरनेट पर की जाने वाली अवैध गतिविधि (जैसे हैकिंग, फिशिंग या डेटा चोरी) को कहते हैं।",
       "Social Networking ऑनलाइन संवाद और लोगों से जुड़ने का माध्यम है (जैसे Facebook), यह कोई अवैध गतिविधि नहीं है।",
       "Virus एक हानिकारक कंप्यूटर प्रोग्राम (Malware) है जो सिस्टम को नुकसान पहुँचाता है, सभी इंटरनेट अपराधों का सामान्य नाम नहीं।",
-      "सही: प्रश्न डेटा में Search Engine विकल्प चिह्नित है; हालांकि वास्तविक अवधारणा में Search Engine वेब पर जानकारी खोजने का टूल है और इंटरनेट पर अवैध कार्य Cyber Crime कहलाता है।"
+      "Search Engine (जैसे Google) वेब पर जानकारी खोजने का टूल है, कोई अवैध गतिविधि नहीं।"
     ]
   },
   {
@@ -10216,12 +10216,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.109",
     "examYear": "PYQ • Employability Skills",
-    "q": "To grow yourself you must __________.\nअपने आप को दवकचसत करने के चलए आपको िादहए ...... ।",
+    "q": "To grow yourself you must __________.\nअपने आप को विकसित करने के लिए आपको __________ चाहिए।",
     "img": null,
     "options": [
-      "know your country अपने िेर् को जानें",
-      "know your office अपने कायाालय को जानें",
-      "know yourself खुि को जानें",
+      "know your country अपने देश को जानें",
+      "know your office अपने कार्यालय को जानें",
+      "know yourself खुद को जानें",
       "know your institute अपने संस्थान को जानें"
     ],
     "optionImgs": null,
@@ -10241,7 +10241,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.110",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose the correct tense of the verb.\nदक्रया का सही काल िुनें। \"I __________ music when I was child\"",
+    "q": "Choose the correct tense of the verb.\nक्रिया का सही काल चुनें। \"I __________ music when I was child\"",
     "img": null,
     "options": [
       "am learning",
@@ -10266,7 +10266,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.111",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a correct channel through which marketers can reach customers?\nकौन सा एक सही िैनल है चजसके माध्यम से बाजार ग्राहकों तक पहुंि सकता है?",
+    "q": "Which one is a correct channel through which marketers can reach customers?\nकौन सा एक सही चैनल है जिसके माध्यम से बाजार ग्राहकों तक पहुँच सकता है?",
     "img": null,
     "options": [
       "Manufacturer → Retailer → Customer → Wholesaler",
@@ -10291,13 +10291,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.112",
     "examYear": "PYQ • Employability Skills",
-    "q": "Gesture \"biting nails\" shows ___________.\n\" नाखून काटना\" वाला हाव-भाव __________ ।",
+    "q": "Gesture \"biting nails\" shows ___________.\n\"नाखून काटना\" वाला हाव-भाव __________ दर्शाता है।",
     "img": null,
     "options": [
-      "boredom बोररयत",
+      "boredom बोरियत",
       "obsessiveness जुनूनीपन",
       "insecurity असुरक्षा",
-      "confidence आत्मदवश्वास"
+      "confidence आत्मविश्वास"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10316,13 +10316,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.113",
     "examYear": "PYQ • Employability Skills",
-    "q": "In which orientation, the text is printed length wise?\nदकस ओररएंटेर्न (अचभदवन्यास) में, टेक्स्ट (पाठ) लंबाई वार दप्रंट (मुदद्त) होता है?",
+    "q": "In which orientation, the text is printed length wise?\nकिस ओरिएंटेशन (अभिविन्यास) में, टेक्स्ट (पाठ) लंबाई के अनुसार प्रिंट (मुद्रित) होता है?",
     "img": null,
     "options": [
-      "Margin माचजान",
+      "Margin मार्जिन",
       "Landscape लैंडस्केप",
-      "Portrait पोटरेट",
-      "Width िौडाई"
+      "Portrait पोर्ट्रेट",
+      "Width चौड़ाई"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10344,10 +10344,10 @@ window.ITI_PYQ_BANK = [
     "q": "Curriculum vitae is also known as ___________.\nCurriculum vitae को __________ के रूप में भी जाना जाता है।",
     "img": null,
     "options": [
-      "leave application िुट्ट्ी का आवेिन",
+      "leave application छुट्टी का आवेदन",
       "resume बायोडाटा",
-      "circular पररपत्र",
-      "job application form नौकरी के चलए आवेिन पत्र"
+      "circular परिपत्र",
+      "job application form नौकरी के लिए आवेदन पत्र"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -10366,13 +10366,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.115",
     "examYear": "PYQ • Employability Skills",
-    "q": "After receiving interview call, what is the next step?\nसाक्षात्कार कॉल प्राप्त करने के बाि, अगला किम क्या है?",
+    "q": "After receiving interview call, what is the next step?\nसाक्षात्कार कॉल प्राप्त करने के बाद, अगला कदम क्या है?",
     "img": null,
     "options": [
-      "Prepare the resume ररज्यूम तैयार करें",
-      "Send resume ररज्यूम भेजें",
-      "Send application letter आवेिन पत्र भेजें",
-      "Appear at interview साक्षात्कार में उपक्स्थत हों"
+      "Prepare the resume रिज्यूमे तैयार करें",
+      "Send resume रिज्यूमे भेजें",
+      "Send application letter आवेदन पत्र भेजें",
+      "Appear at interview साक्षात्कार में उपस्थित हों"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -10391,13 +10391,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.116",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of the following should be avoided during probing?\nजांि के िौरान दनम्नचलक्खत में से दकससे बिना िादहए?",
+    "q": "Which of the following should be avoided during probing?\nजांच के दौरान निम्नलिखित में से किससे बचना चाहिए?",
     "img": null,
     "options": [
-      "Repeating िोहराना",
-      "Summarizing सारांर्",
+      "Repeating दोहराना",
+      "Summarizing सारांश",
       "Listening carefully ध्यान से सुनना",
-      "Interrupting the customer ग्राहक को बाचधत करना"
+      "Interrupting the customer ग्राहक को बाधित करना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -10416,7 +10416,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.117",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is shortcut key for \"Paste\" command?\n\" पेस्ट\" कमांड के चलए र्ॉटाकट कुंजी (कुंजी) क्या है?",
+    "q": "What is shortcut key for \"Paste\" command?\n\"पेस्ट\" कमांड के लिए शॉर्टकट कुंजी क्या है?",
     "img": null,
     "options": [
       "Ctrl + X",
@@ -10441,7 +10441,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.118",
     "examYear": "PYQ • Employability Skills",
-    "q": "MSME stands for ___________.\nMSME का अथा है __________ ।",
+    "q": "MSME stands for ___________.\nMSME का अर्थ है __________।",
     "img": null,
     "options": [
       "Macro, Small and Medium Enterprises",
@@ -10466,12 +10466,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.119",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of the following is not an Online payment application?\nदनम्नचलक्खत में से कौन एक ऑनलाइन भुगतान आवेिन नहीं है?",
+    "q": "Which of the following is not an Online payment application?\nनिम्नलिखित में से कौन एक ऑनलाइन भुगतान एप्लिकेशन नहीं है?",
     "img": null,
     "options": [
       "Instagram इंस्टाग्राम",
       "BHIM UPI भीम यूपीआई",
-      "Banking Applications बैंदकंग एप्लीकेर्न",
+      "Banking Applications बैंकिंग एप्लीकेशन",
       "Google Pay गूगल पे"
     ],
     "optionImgs": null,
@@ -10491,13 +10491,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.120",
     "examYear": "PYQ • Employability Skills",
-    "q": "___________ is the brain of the computer.\n___________ कंप्यूटर का मक्स्तष्क है।",
+    "q": "___________ is the brain of the computer.\n___________ कंप्यूटर का मस्तिष्क है।",
     "img": null,
     "options": [
       "Desktop डेस्कटॉप",
-      "Window दवंडो",
-      "Keyboard कीबोडा",
-      "Central Processing Unit (CPU) सेंटरल प्रोसेचसंग यूदनट (CPU)"
+      "Window विंडो",
+      "Keyboard कीबोर्ड",
+      "Central Processing Unit (CPU) सेंट्रल प्रोसेसिंग यूनिट (CPU)"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -10516,13 +10516,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.121",
     "examYear": "PYQ • Employability Skills",
-    "q": "Goals are categorized as ___________.\nलक्ष्ों को __________ के रूप में वगीकृत दकया गया है",
+    "q": "Goals are categorized as ___________.\nलक्ष्यों को __________ के रूप में वर्गीकृत किया गया है।",
     "img": null,
     "options": [
-      "inner and outer आंतररक और बाह्य",
-      "intrinsic and extrinsic आंतररक और बाह्य",
+      "inner and outer आंतरिक और बाह्य",
+      "intrinsic and extrinsic आंतरिक और बाह्य",
       "good and bad अच्छा और बुरा",
-      "short-term and long-term अल्पकाचलक और िीघाकाचलक"
+      "short-term and long-term अल्पकालिक और दीर्घकालिक"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -10541,13 +10541,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.122",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of the following is an example of personal weakness?\nव्यक्क्तगत कमजोरी का उिाहरण दनम्नचलक्खत में से कौन सी है?",
+    "q": "Which of the following is an example of personal weakness?\nव्यक्तिगत कमजोरी का उदाहरण निम्नलिखित में से कौन सा है?",
     "img": null,
     "options": [
-      "Active सदक्रय",
-      "Confidence आत्मदवश्वास",
+      "Active सक्रिय",
+      "Confidence आत्मविश्वास",
       "Being lazy आलसी होना",
-      "Hard working कडी मेहनत करना"
+      "Hard working कड़ी मेहनत करना"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10566,7 +10566,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.123",
     "examYear": "PYQ • Employability Skills",
-    "q": "The expansion of SIDO is ___________.\nSIDO का दवस्तार __________ ।",
+    "q": "The expansion of SIDO is ___________.\nSIDO का विस्तार __________ है।",
     "img": null,
     "options": [
       "Small Income Development Organization",
@@ -10591,7 +10591,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.124",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with proper reflexive pronoun.\nररक्त स्थान में उचित प्रदतवती सवानाम के साथ भरें। \"She has hurt ______ ।\"",
+    "q": "Fill in the blank with proper reflexive pronoun.\nरिक्त स्थान को उचित प्रतिवर्ती सर्वनाम से भरें। \"She has hurt ______.\"",
     "img": null,
     "options": [
       "himself",
@@ -10616,13 +10616,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.125",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a good communication?\nकौन सा एक अच्छा संिार है?",
+    "q": "Which one is a good communication?\nकौन सा एक अच्छा संचार है?",
     "img": null,
     "options": [
-      "Message is ambiguous संिेर् अस्पष्ट है",
-      "Receiver doesn't listen to sender प्राप्तकताा प्रेर्क की बात नहीं सुनता",
-      "Message is clear and direct संिेर् स्पष्ट और सीधा है",
-      "Sender attacks receiver प्रेर्क प्राप्तकताा पर हमला करता है"
+      "Message is ambiguous संदेश अस्पष्ट है",
+      "Receiver doesn't listen to sender प्राप्तकर्ता प्रेषक की बात नहीं सुनता",
+      "Message is clear and direct संदेश स्पष्ट और सीधा है",
+      "Sender attacks receiver प्रेषक प्राप्तकर्ता पर हमला करता है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10641,7 +10641,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.126",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which shortcut key is used to underline the main headings of your resume?\nआपके ररज्यूमे के मुख्य र्ीर्ाकों को रेखांदकत करने के चलए दकस र्ॉटाकट कुंजी का उपयोग दकया जाता है?",
+    "q": "Which shortcut key is used to underline the main headings of your resume?\nआपके रिज्यूमे के मुख्य शीर्षकों को रेखांकित करने के लिए किस शॉर्टकट कुंजी का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Ctrl + B",
@@ -10666,12 +10666,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.127",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose the correct punctuation mark after the word \"Rohan\" in the given sentence.\nदिए गए वाक्य में र्ब्द \"रोहन\" के बाि सही दवराम चिि िुनें। \"Rohan David and Ram are playing hide and seek\"",
+    "q": "Choose the correct punctuation mark after the word \"Rohan\" in the given sentence.\nदिए गए वाक्य में शब्द \"रोहन\" के बाद सही विराम चिह्न चुनें। \"Rohan David and Ram are playing hide and seek\"",
     "img": null,
     "options": [
-      "Slash (/) स्लैर् (/)",
-      "Period (.) अवचध (.)",
-      "Comma (,) अल्पदवराम (,)",
+      "Slash (/) स्लैश (/)",
+      "Period (.) पूर्ण विराम (.)",
+      "Comma (,) अल्पविराम (,)",
       "Hyphen (-) हाइफन (-)"
     ],
     "optionImgs": null,
@@ -10691,7 +10691,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.128",
     "examYear": "PYQ • Employability Skills",
-    "q": "The expansion of LAN is _______.\nLAN का दवस्तार है -",
+    "q": "The expansion of LAN is _______.\nLAN का विस्तार _______ है।",
     "img": null,
     "options": [
       "Local Area Network",
@@ -10716,13 +10716,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.129",
     "examYear": "PYQ • Employability Skills",
-    "q": "Noise, physical discomfort of hotness or coldness comes under _______.\nर्ोर, गमी या ठंडी वाली र्ारीररक असहजता _______ के अंतगात आती है।",
+    "q": "Noise, physical discomfort of hotness or coldness comes under _______.\nशोर, गर्मी या ठंडी वाली शारीरिक असहजता _______ के अंतर्गत आती है।",
     "img": null,
     "options": [
-      "environment barrier पयाावरण बाधा",
-      "culture barrier कल्िर बाधा",
-      "language barrier भार्ा की बाधा",
-      "perception barrier परसेप्र्न बाधा"
+      "environment barrier पर्यावरण बाधा",
+      "culture barrier कल्चर बाधा",
+      "language barrier भाषा की बाधा",
+      "perception barrier परसेप्शन बाधा"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -10741,7 +10741,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.130",
     "examYear": "PYQ • Employability Skills",
-    "q": "What does 'M' stand for in SMART goal?\nSMART लक्ष् में 'M' का क्या अथा है?",
+    "q": "What does 'M' stand for in SMART goal?\nSMART लक्ष्य में 'M' का क्या अर्थ है?",
     "img": null,
     "options": [
       "Manageable",
@@ -10766,12 +10766,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.131",
     "examYear": "PYQ • Employability Skills",
-    "q": "_______ is a brief statement about purpose and principles of the Constitution.\n_______ संदवधान के उद्देश्य और चसद्धांतों के बारे में संचक्षप्त दववरण है।",
+    "q": "_______ is a brief statement about purpose and principles of the Constitution.\n_______ संविधान के उद्देश्य और सिद्धांतों के बारे में संक्षिप्त विवरण है।",
     "img": null,
     "options": [
-      "Module माड्यूल",
+      "Module मॉड्यूल",
       "Unit इकाई",
-      "Syllabus पाठ्क्रम",
+      "Syllabus पाठ्यक्रम",
       "The Preamble प्रस्तावना"
     ],
     "optionImgs": null,
@@ -10791,13 +10791,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.132",
     "examYear": "PYQ • Employability Skills",
-    "q": "When you send your resume through email, you are sending it in the form of _______\nजब आप अपना बायोडाटा ईमेल के माध्यम से भेजते हैं, तो आप उसे _______ के रूप में भेज रहे होते हैं।",
+    "q": "When you send your resume through email, you are sending it in the form of _______.\nजब आप अपना बायोडाटा ईमेल के माध्यम से भेजते हैं, तो आप उसे _______ के रूप में भेज रहे होते हैं।",
     "img": null,
     "options": [
-      "drive डराइव",
-      "marked text चिदित टेक्स्ट",
-      "attachment अटैिमेंट",
-      "cookie advertisement कुकी दवज्ञापन"
+      "drive ड्राइव",
+      "marked text चिह्नित टेक्स्ट",
+      "attachment अटैचमेंट",
+      "cookie advertisement कुकी विज्ञापन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10816,13 +10816,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.133",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a Do's in interview etiquette?\nइंटरव्यू एदटकेट में Do's क्या है?",
+    "q": "Which one is a Do's in interview etiquette?\nइंटरव्यू एटिकेट में Do's क्या है?",
     "img": null,
     "options": [
-      "Too excessive in gesture बहुत ज्यािा इर्ारे करना",
-      "Be confident कॉक्िडेंट रहना",
-      "Lie about abilities to get job नौकरी पाने के चलए क्षमताओं के बारे में झूठ बोलना",
-      "Dress too casually ज्यािा कैजुअल कपडे पहनना"
+      "Too excessive in gesture बहुत ज्यादा इशारे करना",
+      "Be confident कॉन्फिडेंट रहना",
+      "Lie about abilities to get job नौकरी पाने के लिए क्षमताओं के बारे में झूठ बोलना",
+      "Dress too casually ज्यादा कैजुअल कपड़े पहनना"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -10841,7 +10841,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.134",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of these is the full form of SWOT?\nइनमे से कौन SWOT का पूणा रूप है?",
+    "q": "Which of these is the full form of SWOT?\nइनमें से कौन SWOT का पूर्ण रूप है?",
     "img": null,
     "options": [
       "Special Wellness Organization Theme",
@@ -10866,13 +10866,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.135",
     "examYear": "PYQ • Employability Skills",
-    "q": "1 Byte = _______ 1\nबाइट = _______",
+    "q": "1 Byte = _______\n1 बाइट = _______",
     "img": null,
     "options": [
-      "2 bits 2 दबट्स",
-      "16 bits 16 दबट्स",
-      "8 bits 8 दबट्स",
-      "4 bits 4 दबट्स"
+      "2 bits 2 बिट्स",
+      "16 bits 16 बिट्स",
+      "8 bits 8 बिट्स",
+      "4 bits 4 बिट्स"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -10891,7 +10891,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.136",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is in active voice?\nसदक्रय आवाज में कौन सा है?",
+    "q": "Which one is in active voice?\nActive Voice (कर्तृवाच्य) में कौन सा है?",
     "img": null,
     "options": [
       "The book was being read by her.",
@@ -10916,13 +10916,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.137",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which investment is considered for deciding the status of manufacturing enterprises?\nदवदनमााण उद्यमों की क्स्थदत तय करने के चलए दकस दनवेर् पर दविार दकया जाता है?",
+    "q": "Which investment is considered for deciding the status of manufacturing enterprises?\nविनिर्माण उद्यमों की स्थिति तय करने के लिए किस निवेश पर विचार किया जाता है?",
     "img": null,
     "options": [
-      "Working capital कायार्ील पूंजी",
-      "Plant and machinery कायार्ाला एवं यंत्र",
-      "Salary of employees कमािाररयों का वेतन",
-      "Building and land भवन और भूचम"
+      "Working capital कार्यशील पूंजी",
+      "Plant and machinery कार्यशाला एवं यंत्र",
+      "Salary of employees कर्मचारियों का वेतन",
+      "Building and land भवन और भूमि"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -10944,10 +10944,10 @@ window.ITI_PYQ_BANK = [
     "q": "Rahul enjoys _______ with his pet dog.\nराहुल को अपने पालतू कुत्ते के साथ _______ में मज़ा आता है।",
     "img": null,
     "options": [
-      "writing चलखने",
+      "writing लिखने",
       "playing खेलने",
-      "doing करना",
-      "washing धुलाने"
+      "doing करने",
+      "washing धोने"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -10966,7 +10966,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.139",
     "examYear": "PYQ • Employability Skills",
-    "q": "The 4Ps of a good sales pitch are: promise, picture, pitch and ________\nएक अच्छी दबक्री दपि के 4P हैं: promise, picture, pitch और ________",
+    "q": "The 4Ps of a good sales pitch are: promise, picture, pitch and ________.\nएक अच्छी बिक्री पिच के 4P हैं: promise, picture, pitch और ________।",
     "img": null,
     "options": [
       "Product",
@@ -10991,7 +10991,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.140",
     "examYear": "PYQ • Employability Skills",
-    "q": "The expansion of ROM is ________ \"ROM\"\nका दवस्तार है-",
+    "q": "The expansion of ROM is ________.\n\"ROM\" का विस्तार ________ है।",
     "img": null,
     "options": [
       "Read Only Memory",
@@ -11016,7 +11016,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.141",
     "examYear": "PYQ • Employability Skills",
-    "q": "PIN is ________ PIN\nहै ….... ।",
+    "q": "PIN is ________.\nPIN ________ है।",
     "img": null,
     "options": [
       "Personal Income Number",
@@ -11041,13 +11041,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.142",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is the meaning of an entry level job?\nएंटरी लेवल जॉब का क्या मतलब है?",
+    "q": "What is the meaning of an entry level job?\nएंट्री लेवल जॉब का क्या मतलब है?",
     "img": null,
     "options": [
-      "It is a starting or junior level job यह एक र्ुरुआती या जूदनयर स्तर की नौकरी है",
+      "It is a starting or junior level job यह एक शुरुआती या जूनियर स्तर की नौकरी है",
       "Security guard सुरक्षा प्रहरी",
-      "Junior interior designer जूदनयर इंटीररयर दडजाइनर",
-      "O It helps to enter the office यह कायाालय में प्रवेर् करने में मिि करता है"
+      "Junior interior designer जूनियर इंटीरियर डिज़ाइनर",
+      "It helps to enter the office यह कार्यालय में प्रवेश करने में मदद करता है"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -11066,13 +11066,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.143",
     "examYear": "PYQ • Employability Skills",
-    "q": "Listening to Railway or Flight announcement, teacher's lecture comes under ________\nरेलवे या उडान की घोर्णा को सुनना, चर्क्षक का लेक्चर ________ के अंतगात आता है",
+    "q": "Listening to Railway or Flight announcement, teacher's lecture comes under ________.\nरेलवे या उड़ान की घोषणा को सुनना, शिक्षक का लेक्चर ________ के अंतर्गत आता है।",
     "img": null,
     "options": [
-      "appreciative listening प्रर्ंसात्मक चलसदनंग",
-      "therapeutic listening चिदकत्सीय चलसदनंग",
-      "comprehensive listening व्यापक चलसदनंग",
-      "critical listening दक्रदटकल चलसदनंग"
+      "appreciative listening प्रशंसात्मक लिसनिंग",
+      "therapeutic listening चिकित्सीय लिसनिंग",
+      "comprehensive listening व्यापक लिसनिंग",
+      "critical listening क्रिटिकल लिसनिंग"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11091,13 +11091,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.144",
     "examYear": "PYQ • Employability Skills",
-    "q": "Entrepreneurship is also termed as ________\nउद्यचमता को ________ भी कहा जाता है",
+    "q": "Entrepreneurship is also termed as ________.\nउद्यमिता को ________ भी कहा जाता है।",
     "img": null,
     "options": [
-      "employer दनयोक्ता",
-      "employment seeker रोज़गार िाहने वाला",
-      "investor दनवेर्क",
-      "self-employment ि रोजगार"
+      "employer नियोक्ता",
+      "employment seeker रोज़गार चाहने वाला",
+      "investor निवेशक",
+      "self-employment स्व-रोजगार"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -11119,10 +11119,10 @@ window.ITI_PYQ_BANK = [
     "q": "Which of these is a sign of good stress?\nअच्छे तनाव का संकेत इनमें से कौन सा है?",
     "img": null,
     "options": [
-      "Makes you physically ill or causes pain. आपको र्ारीररक रूप से बीमार बनाता है या ििा का कारण बनता है।",
-      "It makes you doubt yourself. यह आपको खुि पर र्क कराता है।",
-      "It prevents you from pursuing your goals. यह आपको अपने लक्ष्ों का पीिा करने से रोकता है।",
-      "Does not lead to long-term tension, loss of sleep. लंबे समय तक तनाव, नींि की कमी नहीं होती है।"
+      "Makes you physically ill or causes pain. आपको शारीरिक रूप से बीमार बनाता है या दर्द का कारण बनता है।",
+      "It makes you doubt yourself. यह आपको खुद पर शक कराता है।",
+      "It prevents you from pursuing your goals. यह आपको अपने लक्ष्यों का पीछा करने से रोकता है।",
+      "Does not lead to long-term tension, loss of sleep. लंबे समय तक तनाव, नींद की कमी नहीं होती है।"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -11141,13 +11141,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.146",
     "examYear": "PYQ • Employability Skills",
-    "q": "The word that expresses a sudden and strong feeling is called ________\nवह र्ब्द जो अिानक और मजबूत भावना व्यक्त करता है उसे ________ कहा जाता है",
+    "q": "The word that expresses a sudden and strong feeling is called ________.\nवह शब्द जो अचानक और तीव्र भावना व्यक्त करता है उसे ________ कहा जाता है।",
     "img": null,
     "options": [
-      "conjunction संयोजन के रूप",
-      "punctuation दवराम चिन्ह",
-      "apostrophe एपोस्टरोफी",
-      "interjection दवस्मयादिबोधक"
+      "conjunction संयोजक",
+      "punctuation विराम चिह्न",
+      "apostrophe एपोस्ट्रोफी",
+      "interjection विस्मयादिबोधक"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -11166,7 +11166,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.147",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT a part of Triple 'A' listening?\nकौन दटरपल 'A' चलसदनंग का दहस्सा नहीं है?",
+    "q": "Which one is NOT a part of Triple 'A' listening?\nकौन ट्रिपल 'A' लिसनिंग का हिस्सा नहीं है?",
     "img": null,
     "options": [
       "Anxiety",
@@ -11191,13 +11191,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.148",
     "examYear": "PYQ • Employability Skills",
-    "q": "Rise and fall of pitch of voice is called ________\nआवाज की दपि का उठना और दगरना ________ कहलाता है",
+    "q": "Rise and fall of pitch of voice is called ________.\nआवाज की पिच का उठना और गिरना ________ कहलाता है।",
     "img": null,
     "options": [
       "pronunciation उच्चारण",
       "consonant व्यंजन",
-      "intonation आवाज का उतार-िढाव",
-      "vowel िर"
+      "intonation आवाज का उतार-चढ़ाव",
+      "vowel स्वर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11216,7 +11216,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.149",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with present progressive tense of the verb.\nदक्रया के वतामान प्रगतीचर्ल काल के साथ ररक्त स्थान भरें। \"The train _______ through the tunnel\"",
+    "q": "Fill in the blank with present progressive tense of the verb.\nक्रिया के वर्तमान प्रगतिशील काल से रिक्त स्थान भरें। \"The train _______ through the tunnel.\"",
     "img": null,
     "options": [
       "is passing",
@@ -11244,10 +11244,10 @@ window.ITI_PYQ_BANK = [
     "q": "Which of these statements is true?\nइनमें से कौन सा कथन सत्य है?",
     "img": null,
     "options": [
-      "Salary in metro cities is always higher than small towns मेटरो र्हरों में वेतन हमेर्ा िोटे र्हरों की तुलना में अचधक होता है",
-      "Some cities have more opportunities than others for certain job roles. कुि र्हरों में कुि नौकररयों के चलए िूसरों की तुलना में अचधक अवसर होते हैं!",
-      "Only a few cities have job opportunities. कुि ही र्हरों में रोजगार के अवसर हैं।",
-      "All jobs are available in all cities. सभी नौकररयां सभी र्हरों में उपलब्ध है।"
+      "Salary in metro cities is always higher than small towns मेट्रो शहरों में वेतन हमेशा छोटे शहरों की तुलना में अधिक होता है",
+      "Some cities have more opportunities than others for certain job roles. कुछ शहरों में कुछ नौकरियों के लिए दूसरों की तुलना में अधिक अवसर होते हैं।",
+      "Only a few cities have job opportunities. कुछ ही शहरों में रोजगार के अवसर हैं।",
+      "All jobs are available in all cities. सभी नौकरियां सभी शहरों में उपलब्ध हैं।"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -11266,7 +11266,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.151",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT a conjunction?\nकौन सा एक संयोजन नहीं है?",
+    "q": "Which one is NOT a conjunction?\nकौन सा एक संयोजक नहीं है?",
     "img": null,
     "options": [
       "Or",
@@ -11291,13 +11291,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.152",
     "examYear": "PYQ • Employability Skills",
-    "q": "The enterprises engaged in the production of goods is known as _______\nमाल के उत्पािन में लगे उद्यमों को _______ के नाम से जाना जाता है।",
+    "q": "The enterprises engaged in the production of goods is known as _______.\nमाल के उत्पादन में लगे उद्यमों को _______ के नाम से जाना जाता है।",
     "img": null,
     "options": [
       "Macro enterprises स्थूल उद्यम",
       "Service enterprises सेवा उद्यम",
-      "micro enterprises अदत लघु उद्योग",
-      "manufacturing enterprise दवदनमााण उद्यम"
+      "micro enterprises अति लघु उद्योग",
+      "manufacturing enterprise विनिर्माण उद्यम"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -11316,7 +11316,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.153",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is a shortcut key for \"cut\" command?\n\" कट\" कमांड के चलए एक र्ॉटाकट की (कुंजी) क्या है?",
+    "q": "What is a shortcut key for \"cut\" command?\n\"कट\" कमांड के लिए एक शॉर्टकट की (कुंजी) क्या है?",
     "img": null,
     "options": [
       "Ctrl + A",
@@ -11341,7 +11341,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.154",
     "examYear": "PYQ • Employability Skills",
-    "q": "In \"SWOT analysis\", \"S\" stands for _______.\n\"SWOT दवश्लेर्ण में, \"S\" का अथा _______ है।",
+    "q": "In \"SWOT analysis\", \"S\" stands for _______.\n\"SWOT विश्लेषण\" में, \"S\" का अर्थ _______ है।",
     "img": null,
     "options": [
       "Success",
@@ -11366,13 +11366,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.155",
     "examYear": "PYQ • Employability Skills",
-    "q": "What actions should be taken after getting to know customer suggestions/problems?\nग्राहक के सुझावों/समस्याओं को जानने के बाि क्या कारावाई की जानी िादहये?",
+    "q": "What actions should be taken after getting to know customer suggestions/problems?\nग्राहक के सुझावों/समस्याओं को जानने के बाद क्या कार्रवाई की जानी चाहिए?",
     "img": null,
     "options": [
-      "Ask, Categorize, Act, Follow up पूिें, वगीकृत करें, अचधदनयम, अनुवती कारावाई",
-      "Ask, Act, Categorize पूिो, अचधदनयम, वगीकृत करें",
-      "Ask, Solve पूिो, हल करो",
-      "Ask, Follow up पूिो, फालोअप"
+      "Ask, Categorize, Act, Follow up पूछें, वर्गीकृत करें, कार्रवाई करें, अनुवर्ती कार्रवाई",
+      "Ask, Act, Categorize पूछो, कार्रवाई करें, वर्गीकृत करें",
+      "Ask, Solve पूछो, हल करो",
+      "Ask, Follow up पूछो, फॉलो-अप"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -11391,13 +11391,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.156",
     "examYear": "PYQ • Employability Skills",
-    "q": "_______ is major changes take place in manufacturing.\n_______ में मुख्य पररवतान होते है।",
+    "q": "_______ is major changes take place in manufacturing.\n_______ से विनिर्माण में मुख्य परिवर्तन होते हैं।",
     "img": null,
     "options": [
-      "Green revolution हररत क्रांदत",
-      "Food revolution खाद्य क्रांदत",
-      "Water revolution जल क्रांदत",
-      "Industry revolution उद्योग क्रांदत"
+      "Green revolution हरित क्रांति",
+      "Food revolution खाद्य क्रांति",
+      "Water revolution जल क्रांति",
+      "Industry revolution उद्योग क्रांति"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -11416,7 +11416,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.157",
     "examYear": "PYQ • Employability Skills",
-    "q": "The expansion of WAN is _______.\n\"WAN\" का दवस्तार है -",
+    "q": "The expansion of WAN is _______.\n\"WAN\" का विस्तार _______ है।",
     "img": null,
     "options": [
       "Wide Area Name",
@@ -11441,13 +11441,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.158",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one of the following options shows the synonyms for a word, we type in MS word?\nदनम्नचलक्खत में से कौन सा दवकल्प एक र्ब्द के पयाायवािी को िर्ााता है, चजसे हम एमएस वडा में टाइप करते हैं?",
+    "q": "Which one of the following options shows the synonyms for a word, we type in MS word?\nनिम्नलिखित में से कौन सा विकल्प एक शब्द के पर्यायवाची को दर्शाता है, जिसे हम एमएस वर्ड में टाइप करते हैं?",
     "img": null,
     "options": [
       "Style स्टाइल",
-      "Hyperlink हाइपरचलंक",
+      "Hyperlink हाइपरलिंक",
       "Thesaurus थेसोरस",
-      "Spell check स्पेल िेक"
+      "Spell check स्पेल चेक"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11466,7 +11466,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.159",
     "examYear": "PYQ • Employability Skills",
-    "q": "Computer network that spans a regional, national or global area is called ______.\nकंप्यूटर नेटवका, जो एक क्षेत्रीय, राष्टरीय या वैचश्वक क्षेत्र तक फैला होता है, उसे ................. कहा जाता है|",
+    "q": "Computer network that spans a regional, national or global area is called ______.\nकंप्यूटर नेटवर्क, जो एक क्षेत्रीय, राष्ट्रीय या वैश्विक क्षेत्र तक फैला होता है, उसे ______ कहा जाता है।",
     "img": null,
     "options": [
       "CAN",
@@ -11491,13 +11491,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.160",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of the following does not constitute your identity?\nआपकी पहिान को गदठत करने में दनम्नचलक्खत में से कौन-सा नहीं है?",
+    "q": "Which of the following does not constitute your identity?\nआपकी पहचान को गठित करने में निम्नलिखित में से कौन-सा शामिल नहीं है?",
     "img": null,
     "options": [
-      "Likes पसंि",
+      "Likes पसंद",
       "Marks scored in an exam एक परीक्षा में प्राप्त अंक",
-      "Opinions अचभमत",
-      "Values मूल्यों"
+      "Opinions अभिमत",
+      "Values मूल्य"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -11516,7 +11516,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.161",
     "examYear": "PYQ • Employability Skills",
-    "q": "The expansion of GDP is...........\nGDP का दवस्तार .............. है।",
+    "q": "The expansion of GDP is ______.\nGDP का विस्तार ______ है।",
     "img": null,
     "options": [
       "Giant Domestic Product",
@@ -11541,13 +11541,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.162",
     "examYear": "PYQ • Employability Skills",
-    "q": "An angry person's body language will be ?\nक्रोधी व्यक्क्त की बॉडी लैंग्वेज होगी ?",
+    "q": "An angry person's body language will be ______?\nक्रोधी व्यक्ति की बॉडी लैंग्वेज कैसी होगी?",
     "img": null,
     "options": [
-      "Friendly िोस्ताना",
-      "Calm र्ांत",
+      "Friendly दोस्ताना",
+      "Calm शांत",
       "Aggressive आक्रामक",
-      "Relaxed and soothing आराम से और सुखिायक"
+      "Relaxed and soothing आरामदायक और सुखदायक"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11566,12 +11566,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.163",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is an output device of the computer?\nकंप्यूटर का आउटपुट दडवाइस कौन सा है?",
+    "q": "Which one is an output device of the computer?\nकंप्यूटर का आउटपुट डिवाइस कौन सा है?",
     "img": null,
     "options": [
-      "Keyboard कीबोडा",
+      "Keyboard कीबोर्ड",
       "MIC माइक",
-      "Printer दप्रंटर",
+      "Printer प्रिंटर",
       "Mouse माउस"
     ],
     "optionImgs": null,
@@ -11591,7 +11591,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.164",
     "examYear": "PYQ • Employability Skills",
-    "q": "In face-to-face communication, \"tone of voice\" accounts for ____\nआमने-सामने के संिार में, \"टोन ऑफ वॉइस\" ____ है",
+    "q": "In face-to-face communication, \"tone of voice\" accounts for ____.\nआमने-सामने के संचार में, \"टोन ऑफ वॉइस\" का हिस्सा ____ होता है।",
     "img": null,
     "options": [
       "7%",
@@ -11616,12 +11616,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.165",
     "examYear": "PYQ • Employability Skills",
-    "q": "_____ can help me learn English.\n___ मुझे अंग्रेजी सीखने में मिि कर सकता है।",
+    "q": "_____ can help me learn English.\n___ मुझे अंग्रेजी सीखने में मदद कर सकता है।",
     "img": null,
     "options": [
-      "dedication दनष्ठा",
+      "dedication निष्ठा",
       "fear डर",
-      "shyness र्मा",
+      "shyness शर्म",
       "anger क्रोध"
     ],
     "optionImgs": null,
@@ -11641,13 +11641,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.166",
     "examYear": "PYQ • Employability Skills",
-    "q": "When you speak to a person, you need to ____\nजब आप दकसी व्यक्क्त से बात करते हैं, तो आप ____",
+    "q": "When you speak to a person, you need to ____.\nजब आप किसी व्यक्ति से बात करते हैं, तो आपको ____।",
     "img": null,
     "options": [
-      "Look at the person in a friendly manner व्यक्क्त को चमत्रतापूणा तरीके से िेखें।",
-      "Look at the floor मंचजल को िेखो",
-      "Look away from the person व्यक्क्त से िूर िेखो",
-      "Stare at the person व्यक्क्त को घूरें"
+      "Look at the person in a friendly manner व्यक्ति को मित्रतापूर्ण तरीके से देखें।",
+      "Look at the floor फर्श की ओर देखें",
+      "Look away from the person व्यक्ति से दूर देखें",
+      "Stare at the person व्यक्ति को घूरें"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -11666,12 +11666,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.167",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one of the following is a describing word?\nदनम्नचलक्खत में से कौन-सा एक वणानात्मक र्ब्द है?",
+    "q": "Which one of the following is a describing word?\nनिम्नलिखित में से कौन-सा एक वर्णनात्मक शब्द है?",
     "img": null,
     "options": [
-      "eat खाना खा लो",
-      "soup र्ोरबा",
-      "repair मरमत",
+      "eat खाना",
+      "soup शोरबा",
+      "repair मरम्मत",
       "hot गरम"
     ],
     "optionImgs": null,
@@ -11691,13 +11691,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.168",
     "examYear": "PYQ • Employability Skills",
-    "q": "In Excel, the intersection of a row and column is called a ________\nएसेल में, दकसी रो (पंक्क्त) और कॉलम (स्तंभ) के इंटरसेक्शन (प्रदतच्छेिन) को ......... कहा जाता है",
+    "q": "In Excel, the intersection of a row and column is called a ________.\nएक्सेल में, किसी रो (पंक्ति) और कॉलम (स्तंभ) के इंटरसेक्शन (प्रतिच्छेदन) को ________ कहा जाता है।",
     "img": null,
     "options": [
-      "worksheet वकार्ीट",
+      "worksheet वर्कशीट",
       "label लेबल",
-      "cell सैल",
-      "square स्कायर"
+      "cell सेल",
+      "square स्क्वायर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11716,13 +11716,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.169",
     "examYear": "PYQ • Employability Skills",
-    "q": "People from all religions or no religions are treated equally means ________\nसभी धमों या दकसी भी धमा के लोगों के साथ समान व्यवहार नहीं दकया जाता है ........सेक्युलर िेर्",
+    "q": "People from all religions or no religions are treated equally means ________.\nसभी धर्मों या किसी भी धर्म को न मानने वाले लोगों के साथ समान व्यवहार किया जाता है, इसका अर्थ ________ है।",
     "img": null,
     "options": [
-      "religious धादमाक",
-      "democratic जनतांदत्रक",
-      "non secular गैर धमादनरपेक्ष",
-      "secular country धमादनरपेक्ष िेर्"
+      "religious धार्मिक",
+      "democratic जनतांत्रिक",
+      "non secular गैर-धर्मनिरपेक्ष",
+      "secular country धर्मनिरपेक्ष देश"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -11741,11 +11741,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.170",
     "examYear": "PYQ • Employability Skills",
-    "q": "The study of right and wrong in human endeavors is called ________\nमानव प्रयासों में सही और गलत के अध्ययन को ________ कहा जाता है",
+    "q": "The study of right and wrong in human endeavors is called ________.\nमानव प्रयासों में सही और गलत के अध्ययन को ________ कहा जाता है।",
     "img": null,
     "options": [
-      "ethics एचथस",
-      "motivation मोदटवेर्न",
+      "ethics एथिक्स",
+      "motivation मोटिवेशन",
       "goal गोल",
       "self awareness सेल्फ अवेयरनेस"
     ],
@@ -11766,7 +11766,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.171",
     "examYear": "PYQ • Employability Skills",
-    "q": "RTI is ________ RTI\nहै..... ।",
+    "q": "RTI is ________.\nRTI ________ है।",
     "img": null,
     "options": [
       "Right Tern Information",
@@ -11794,10 +11794,10 @@ window.ITI_PYQ_BANK = [
     "q": "How do successful people handle failure?\nसफल लोग असफलता को कैसे संभालते हैं?",
     "img": null,
     "options": [
-      "They blame others वे िूसरों को िोर् िेते हैं।",
-      "They give up their ambitions वे अपनी महत्वाकांक्षाओं को त्याग िेते हैं।",
-      "They learn from their mistakes वे अपनी गलदतयों से सीखते हैं।",
-      "They get demotivated वे दडमोदटवेट हो जाते हैं।"
+      "They blame others वे दूसरों को दोष देते हैं।",
+      "They give up their ambitions वे अपनी महत्वाकांक्षाओं को त्याग देते हैं।",
+      "They learn from their mistakes वे अपनी गलतियों से सीखते हैं।",
+      "They get demotivated वे डिमोटिवेट हो जाते हैं।"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11816,7 +11816,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.173",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with correct word.\nररक्त में सही र्ब्द भरें। \"They ________ good friends\"",
+    "q": "Fill in the blank with correct word.\nरिक्त स्थान में सही शब्द भरें। \"They ________ good friends.\"",
     "img": null,
     "options": [
       "was",
@@ -11841,7 +11841,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.174",
     "examYear": "PYQ • Employability Skills",
-    "q": "Re-arrange the following set of words into meaningful sentence.\nर्ब्दों के दनम्नचलक्खत सेट को साथाक वाक्य में दफर से व्यवक्स्थत करें। \"teacher / school / worked / she / a / as\"",
+    "q": "Re-arrange the following set of words into meaningful sentence.\nशब्दों के निम्नलिखित सेट को सार्थक वाक्य में फिर से व्यवस्थित करें। \"teacher / school / worked / she / a / as\"",
     "img": null,
     "options": [
       "School worked as a she teacher",
@@ -11866,13 +11866,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.175",
     "examYear": "PYQ • Employability Skills",
-    "q": "21st century workplace skills help you to get employed.......\n21 वीं सिी के कायास्थल कौर्ल आपको रोजगार पाने में मिि करते हैं....... ।",
+    "q": "21st century workplace skills help you to get employed _______.\n21वीं सदी के कार्यस्थल कौशल आपको रोजगार पाने में मदद करते हैं _______।",
     "img": null,
     "options": [
       "only with higher qualification केवल उच्च योग्यता के साथ",
-      "very difficult बहुत कदठन",
-      "even job market keep changing यहां तक दक जॉब माकेट भी बिलता रहता है",
-      "only when market is growing केवल जब बाजार बढ रहा है"
+      "very difficult बहुत कठिन",
+      "even job market keep changing यहां तक कि जॉब मार्केट भी बदलता रहता है",
+      "only when market is growing केवल जब बाजार बढ़ रहा है"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -11891,7 +11891,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.176",
     "examYear": "PYQ • Employability Skills",
-    "q": "In MS Excel, to insert a formula in cell, we must begin the entry with an operator ______\nएमएस एसेल में, सेल में एक सूत्र इन्सटा (सक्म्मचलत) करने के चलए, हमें प्रदवदष्ट को एक ऑपरेटर के साथ र्ुरू करनी िादहए -",
+    "q": "In MS Excel, to insert a formula in cell, we must begin the entry with an operator ______.\nएमएस एक्सेल में, सेल में एक सूत्र इन्सर्ट (सम्मिलित) करने के लिए, हमें प्रविष्टि को एक ऑपरेटर के साथ शुरू करना चाहिए ______।",
     "img": null,
     "options": [
       "$",
@@ -11916,12 +11916,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.177",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which among these are not good manners while travelling by public transport?\nइनमें से कौन सा सावाजदनक पररवहन से यात्रा करते समय अच्छे चर्ष्टािार नहीं है?",
+    "q": "Which among these are not good manners while travelling by public transport?\nइनमें से कौन-सा सार्वजनिक परिवहन से यात्रा करते समय अच्छा शिष्टाचार नहीं है?",
     "img": null,
     "options": [
-      "Be polite to fellow passengers and staff. साथी यादत्रयों और कमािाररयों के प्रदत दवनम्र रहें।",
-      "Follow the instructions of the cabin manager. केदबन मैनेजर के दनिेर्ों का पालन करें।",
-      "Push back our seat without checking with the person on the back seat दपिली सीट पर बैठे व्यक्क्त से जााँि दकए दबना हमारी सीट को पीिे धकेलें",
+      "Be polite to fellow passengers and staff. साथी यात्रियों और कर्मचारियों के प्रति विनम्र रहें।",
+      "Follow the instructions of the cabin manager. केबिन मैनेजर के निर्देशों का पालन करें।",
+      "Push back our seat without checking with the person on the back seat. पिछली सीट पर बैठे व्यक्ति से जाँच किए बिना अपनी सीट को पीछे धकेलें।",
       "Speak in a low voice. धीमी आवाज में बोलें।"
     ],
     "optionImgs": null,
@@ -11941,13 +11941,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.178",
     "examYear": "PYQ • Employability Skills",
-    "q": "______ are the qualities that are considered negative, and need to be worked on.\n______ ऐसे गुण हैं चजन्हें नकारात्मक माना जाता है और चजन पर काम करने की आवश्यकता है।",
+    "q": "______ are the qualities that are considered negative, and need to be worked on.\n______ ऐसे गुण हैं जिन्हें नकारात्मक माना जाता है और जिन पर काम करने की आवश्यकता है।",
     "img": null,
     "options": [
       "Opportunities मौके",
-      "Personal weaknesses व्यक्क्तगत कमजोररयां",
-      "Personal Strengths व्यक्क्तगत ताकत",
-      "Threats धमकी"
+      "Personal weaknesses व्यक्तिगत कमजोरियां",
+      "Personal Strengths व्यक्तिगत ताकत",
+      "Threats खतरे"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -11966,7 +11966,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.179",
     "examYear": "PYQ • Employability Skills",
-    "q": "How many days does it take to form a habit?\nआित बनने में दकतने दिन लगते है?",
+    "q": "How many days does it take to form a habit?\nआदत बनने में कितने दिन लगते हैं?",
     "img": null,
     "options": [
       "7",
@@ -11991,11 +11991,11 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.180",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which factor helps to motivate people?\nकौन सा कारक लोगों को मोदटवेट करने में मिि करता है?",
+    "q": "Which factor helps to motivate people?\nकौन सा कारक लोगों को मोटिवेट करने में मदद करता है?",
     "img": null,
     "options": [
-      "Lack of direction लेक ऑफ डायरेक्शन",
-      "Lack of confidence आत्मदवश्वास की कमी",
+      "Lack of direction लैक ऑफ डायरेक्शन",
+      "Lack of confidence आत्मविश्वास की कमी",
       "Lack of nervousness घबराहट न होना",
       "Lack of focus ध्यान की कमी"
     ],
@@ -12016,7 +12016,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.181",
     "examYear": "PYQ • Employability Skills",
-    "q": "The process used by a business to verify the identity of their client is.......\nव्यवसाय द्वारा उनके ग्राहक की पहिान को सत्यादपत करने के चलए उपयोग की जाने वाली प्रदक्रया है ......",
+    "q": "The process used by a business to verify the identity of their client is ______.\nव्यवसाय द्वारा अपने ग्राहक की पहचान को सत्यापित करने के लिए उपयोग की जाने वाली प्रक्रिया ______ है।",
     "img": null,
     "options": [
       "KYC",
@@ -12041,13 +12041,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.182",
     "examYear": "PYQ • Employability Skills",
-    "q": "Listening to songs only to derive pleasure comes under ______\nआनंि प्राप्त करने के चलए केवल गाने सुनना ________ के अंतगात आता है",
+    "q": "Listening to songs only to derive pleasure comes under ______.\nआनंद प्राप्त करने के लिए केवल गाने सुनना ________ के अंतर्गत आता है।",
     "img": null,
     "options": [
-      "appreciative listening प्रर्ंसात्मक चलसदनंग",
-      "critical listening दक्रदटकल चलसदनंग",
-      "comprehensive listening काक्म्प्रहेक्न्सव चलसदनंग",
-      "therapeutic listening चिदकत्सीय चलसदनंग"
+      "appreciative listening प्रशंसात्मक लिसनिंग",
+      "critical listening क्रिटिकल लिसनिंग",
+      "comprehensive listening कॉम्प्रिहेंसिव लिसनिंग",
+      "therapeutic listening चिकित्सीय लिसनिंग"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -12066,13 +12066,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.183",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is the meaning of career journey?\nकररयर यात्रा का क्या अथा है?",
+    "q": "What is the meaning of career journey?\nकरियर यात्रा का क्या अर्थ है?",
     "img": null,
     "options": [
-      "It includes multiple jobs इसमें कई काया र्ाचमल हैं",
-      "It is usually short term यह आमतौर पर अल्पकाचलक होता है",
-      "It has a clear starting point and ending point इसका एक स्पष्ट प्रारंचभक दबंिु और समाक्प्त दबंिु है",
-      "It is well defined and has a fixed title and salary यह अच्छी तरह से पररभादर्त है और इसका एक दनचित र्ीर्ाक और वेतन है"
+      "It includes multiple jobs इसमें कई कार्य शामिल हैं",
+      "It is usually short term यह आमतौर पर अल्पकालिक होता है",
+      "It has a clear starting point and ending point इसका एक स्पष्ट प्रारंभिक बिंदु और समाप्ति बिंदु है",
+      "It is well defined and has a fixed title and salary यह अच्छी तरह से परिभाषित है और इसका एक निश्चित शीर्षक और वेतन है"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -12091,13 +12091,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.184",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is the disadvantage of social networking sites?\nसोर्ल नेटवदकिंग साइट्स का नुकसान कौन सा है?",
+    "q": "Which one is the disadvantage of social networking sites?\nसोशल नेटवर्किंग साइट्स का नुकसान कौन सा है?",
     "img": null,
     "options": [
-      "Access to information जानकारी तक पहुंि",
-      "Make addictive लत (बुरी आित) होना",
-      "Online marketing for business व्यापार के चलए ऑनलाइन माकेदटंग (दवपणन)",
-      "Instant communication तुरंत बातिीत"
+      "Access to information जानकारी तक पहुँच",
+      "Make addictive लत (बुरी आदत) होना",
+      "Online marketing for business व्यापार के लिए ऑनलाइन मार्केटिंग (विपणन)",
+      "Instant communication तुरंत बातचीत"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -12116,13 +12116,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.185",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of these expenses are incurred when we move to a new city?\nजब हम दकसी नए र्हर में जाते हैं तो इनमें से कौन सा खिा होता है?",
+    "q": "Which of these expenses are incurred when we move to a new city?\nजब हम किसी नए शहर में जाते हैं तो इनमें से कौन-सा खर्च होता है?",
     "img": null,
     "options": [
-      "Buying new clothes नए कपडे खरीिना",
-      "Rent of an accommodation एक आवास का दकराया",
-      "Buying books दकताबें खरीिना",
-      "Buying shoes जूते खरीिना"
+      "Buying new clothes नए कपड़े खरीदना",
+      "Rent of an accommodation एक आवास का किराया",
+      "Buying books किताबें खरीदना",
+      "Buying shoes जूते खरीदना"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -12141,12 +12141,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.186",
     "examYear": "PYQ • Employability Skills",
-    "q": "When someone says 'Thank you' we should reply and say _____.\nजब कोई 'Thank you (धन्यवाि)' कहता है तो हमें जवाब िेना िादहए और _____ कहना िादहए।",
+    "q": "When someone says 'Thank you' we should reply and say _____.\nजब कोई 'Thank you (धन्यवाद)' कहता है तो हमें जवाब देना चाहिए और _____ कहना चाहिए।",
     "img": null,
     "options": [
-      "Bye-bye बाई-बाई",
-      "Thank you. र्ुदक्रया",
-      "You're welcome. आपका िागत है",
+      "Bye-bye बाय-बाय",
+      "Thank you. शुक्रिया",
+      "You're welcome. आपका स्वागत है",
       "How are you? आप कैसे हैं?"
     ],
     "optionImgs": null,
@@ -12166,7 +12166,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.187",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is in passive voice?\nपैचसव वायस में कौन सा है?",
+    "q": "Which one is in passive voice?\nपैसिव वॉइस में कौन-सा है?",
     "img": null,
     "options": [
       "Mohan is painting a house.",
@@ -12191,7 +12191,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.188",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT a benefit of oral communication?\nमौक्खक संिार (ओरल कम्युदनकेर्न) का कौन सा लाभ नहीं है?",
+    "q": "Which one is NOT a benefit of oral communication?\nमौखिक संचार (ओरल कम्युनिकेशन) का कौन सा लाभ नहीं है?",
     "img": null,
     "options": [
       "It is direct",
@@ -12216,13 +12216,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.189",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is the main green house gas responsible for global warming?\nग्लोबल वादमिंग के चलए मुख्य ग्रीन हाउस गैस कौन सी है?",
+    "q": "Which one is the main green house gas responsible for global warming?\nग्लोबल वार्मिंग के लिए जिम्मेदार मुख्य ग्रीनहाउस गैस कौन-सी है?",
     "img": null,
     "options": [
-      "Carbon dioxide काबान डाइऑसाइड",
-      "Oxygen ऑसीजन",
-      "Nitrogen नाइटरोजन",
-      "Hydrogen हाइडरोजन"
+      "Carbon dioxide कार्बन डाइऑक्साइड",
+      "Oxygen ऑक्सीजन",
+      "Nitrogen नाइट्रोजन",
+      "Hydrogen हाइड्रोजन"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -12241,7 +12241,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.190",
     "examYear": "PYQ • Employability Skills",
-    "q": "Total number of popular quality tools are....\nलोकदप्रय गुणवत्ता उपकरणों की कुल संख्या... हैं।",
+    "q": "Total number of popular quality tools is ______.\nलोकप्रिय गुणवत्ता उपकरणों की कुल संख्या ______ है।",
     "img": null,
     "options": [
       "8",
@@ -12266,7 +12266,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.191",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the correct question word.\nसही प्रश्न भरें। \"_____ is the speaker at the function?\"",
+    "q": "Fill in the correct question word.\nसही प्रश्नवाचक शब्द भरें। \"_____ is the speaker at the function?\"",
     "img": null,
     "options": [
       "Why",
@@ -12291,13 +12291,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.192",
     "examYear": "PYQ • Employability Skills",
-    "q": "In an economic growth, role of entrepreneur is to __________.\nआचथाक दवकास में, उद्यमी की भूचमका ............ ।",
+    "q": "In an economic growth, role of entrepreneur is to __________.\nआर्थिक विकास में, उद्यमी की भूमिका __________ है।",
     "img": null,
     "options": [
-      "generate unemployment बेरोजगारी उत्पन्न करते हैं",
-      "unbalance the regional development क्षेत्रीय दवकास को असंतुचलत करना",
-      "stagnate standard of living जीवन स्तर क्स्थर",
-      "improve per capita income प्रदत व्यक्क्त आय में सुधार"
+      "generate unemployment बेरोजगारी उत्पन्न करना",
+      "unbalance the regional development क्षेत्रीय विकास को असंतुलित करना",
+      "stagnate standard of living जीवन स्तर स्थिर रखना",
+      "improve per capita income प्रति व्यक्ति आय में सुधार करना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -12316,7 +12316,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.193",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT a vowel?\nकौन सा िर नहीं है?",
+    "q": "Which one is NOT a vowel?\nकौन-सा स्वर नहीं है?",
     "img": null,
     "options": [
       "i",
@@ -12341,7 +12341,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.194",
     "examYear": "PYQ • Employability Skills",
-    "q": "Choose the correct response of the given question.\nदिए गए प्रश्न की सही प्रदतदक्रया िुनें। \"When did the accident happen\"?",
+    "q": "Choose the correct response of the given question.\nदिए गए प्रश्न की सही प्रतिक्रिया चुनें। \"When did the accident happen?\"",
     "img": null,
     "options": [
       "in the hotel",
@@ -12366,13 +12366,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.195",
     "examYear": "PYQ • Employability Skills",
-    "q": "Hard Skill __________\nकदठन कौर्ल..... ।",
+    "q": "Hard Skill __________.\nहार्ड स्किल (तकनीकी कौशल) ______ है।",
     "img": null,
     "options": [
-      "60 WPM typing speed 60 WPM टाइदपंग स्पीड",
+      "60 WPM typing speed 60 WPM टाइपिंग स्पीड",
       "time management समय प्रबंधन",
-      "quick learner त्वररत चर्क्षाथी",
-      "spoken English मौक्खक अंग्रेजी"
+      "quick learner त्वरित शिक्षार्थी",
+      "spoken English मौखिक अंग्रेजी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -12391,13 +12391,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.196",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a \"Don't\" of discussion etiquette?\nििाा चर्ष्टािार का \"Don't\" है?",
+    "q": "Which one is a \"Don't\" of discussion etiquette?\nचर्चा शिष्टाचार का \"Don't\" कौन-सा है?",
     "img": null,
     "options": [
-      "Use moderate tone मध्यम िर का प्रयोग करें",
-      "Listen to others िूसरों की सुनें",
-      "Be open minded दिमाग खुला रखना",
-      "Argue unnecessary अनावश्यक बहस करें"
+      "Use moderate tone मध्यम स्वर का प्रयोग करें",
+      "Listen to others दूसरों की सुनें",
+      "Be open minded दिमाग खुला रखें",
+      "Argue unnecessarily अनावश्यक बहस करें"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -12416,7 +12416,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.197",
     "examYear": "PYQ • Employability Skills",
-    "q": "Fill in the blank with suitable adjective for the given sentence.\nदिए गए वाक्य के चलए उपयुक्त दवर्ेर्ण के साथ ररक्त स्थान भरें \"The little girl's...... eyes revealed her mischief\"",
+    "q": "Fill in the blank with suitable adjective for the given sentence.\nदिए गए वाक्य के लिए उपयुक्त विशेषण के साथ रिक्त स्थान भरें। \"The little girl's ______ eyes revealed her mischief.\"",
     "img": null,
     "options": [
       "twinkling",
@@ -12441,7 +12441,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.198",
     "examYear": "PYQ • Employability Skills",
-    "q": "The expansion of RAM is ______ \"RAM\"\nका दवस्तार है -",
+    "q": "The expansion of RAM is ______.\n\"RAM\" का विस्तार ______ है।",
     "img": null,
     "options": [
       "Read Access Memory",
@@ -12466,7 +12466,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.199",
     "examYear": "PYQ • Employability Skills",
-    "q": "What is the cell address of 4th row and 4th column?\nिौथी रो (पंक्क्त) और िौथे कॉलम (स्तंभ) का सेल एडरेस क्या होता है?",
+    "q": "What is the cell address of 4th row and 4th column?\nचौथी रो (पंक्ति) और चौथे कॉलम (स्तंभ) का सेल एड्रेस क्या होता है?",
     "img": null,
     "options": [
       "D4",
@@ -12491,7 +12491,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.200",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which shortcut is used to save a word file in MS-Word?\nMS-Word में दकसी वडा फाइल को सेव करने के चलए दकस र्ॉटाकट का प्रयोग दकया जाता है?",
+    "q": "Which shortcut is used to save a word file in MS-Word?\nMS-Word में किसी वर्ड फाइल को सेव करने के लिए किस शॉर्टकट का प्रयोग किया जाता है?",
     "img": null,
     "options": [
       "Ctrl + N",
@@ -12516,13 +12516,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.201",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is a file management tool that comes with windows?\nकौन एक फाइल मैनेजमेंट टूल (फाइल प्रबंधन उपकरण) है, जो दवंडोज के साथ आता है?",
+    "q": "Which one is a file management tool that comes with Windows?\nकौन-सा एक फाइल मैनेजमेंट टूल (फाइल प्रबंधन उपकरण) है, जो विंडोज के साथ आता है?",
     "img": null,
     "options": [
-      "Window explorer दवंडो एसप्लोरर",
+      "Windows Explorer विंडोज एक्सप्लोरर",
       "Desktop डेस्कटॉप",
       "Notepad नोटपैड",
-      "Control panel कंटरोल पैनल"
+      "Control panel कंट्रोल पैनल"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -12541,7 +12541,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.202",
     "examYear": "PYQ • Employability Skills",
-    "q": "For \"SMART\" Goal, S stands for ______ \"SMART\"\nगोल के चलए, S का मतलब ________ है",
+    "q": "For \"SMART\" Goal, S stands for ______.\n\"SMART\" गोल के लिए, S का मतलब ________ है।",
     "img": null,
     "options": [
       "Specific",
@@ -12566,7 +12566,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.203",
     "examYear": "PYQ • Employability Skills",
-    "q": "For short distance, which network type should be used?\nिोटी िूरी के चलए, दकस नेटवका प्रकार का उपयोग दकया जाना िादहए?",
+    "q": "For short distance, which network type should be used?\nछोटी दूरी के लिए, किस नेटवर्क प्रकार का उपयोग किया जाना चाहिए?",
     "img": null,
     "options": [
       "LAN",
@@ -12591,13 +12591,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.204",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which of the following statements is true?\nदनम्नचलक्खत में से कौन से वक्तव्य दववरण सत्य है?",
+    "q": "Which of the following statements is true?\nनिम्नलिखित में से कौन-सा कथन सत्य है?",
     "img": null,
     "options": [
-      "Only experts can solve any problem दकसी भी समस्या का समाधान केवल दवर्ेर्ज्ञ ही कर सकते है",
-      "We need to pursue a course to even solve a simple problem हमें एक साधारण समस्या को हल करने के चलए भी एक कोसा करने की आवश्यकता है",
-      "It is not important to solve any problem दकसी भी समस्या का समाधान जरूरी नहीं है",
-      "The more problems you solve, the better you will get at problem solving! आप चजतनी अचधक समस्याओं का समाधान करेंगे, समस्या को सुलझाने में आप उतने ही बेहतर होंगे!"
+      "Only experts can solve any problem किसी भी समस्या का समाधान केवल विशेषज्ञ ही कर सकते हैं",
+      "We need to pursue a course to even solve a simple problem हमें एक साधारण समस्या को हल करने के लिए भी एक कोर्स करने की आवश्यकता है",
+      "It is not important to solve any problem किसी भी समस्या का समाधान जरूरी नहीं है",
+      "The more problems you solve, the better you will get at problem solving! आप जितनी अधिक समस्याओं का समाधान करेंगे, समस्या को सुलझाने में आप उतने ही बेहतर होंगे!"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -12616,13 +12616,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.205",
     "examYear": "PYQ • Employability Skills",
-    "q": "Which one is NOT the outcome of positive attitude?\nकौन सा सकारात्मक दृदष्टकोण का पररणाम नहीं है?",
+    "q": "Which one is NOT the outcome of positive attitude?\nकौन सा सकारात्मक दृष्टिकोण का परिणाम नहीं है?",
     "img": null,
     "options": [
-      "Creativity रिनात्मकता",
+      "Creativity रचनात्मकता",
       "Enthusiasm उत्साह",
       "Problem solving attitude समस्या को सुलझाने का रवैया",
-      "Boredom उिासी"
+      "Boredom उदासी"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -12644,7 +12644,7 @@ window.ITI_PYQ_BANK = [
     "q": "Today's weather is going to be _____.\nआज का मौसम ____ होने जा रहा है।",
     "img": null,
     "options": [
-      "Hopeful आर्ापूणा",
+      "Hopeful आशापूर्ण",
       "Warm गरम",
       "Blue नीला",
       "Urgent बहुत ज़रूरी"
@@ -12666,12 +12666,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.207",
     "examYear": "PYQ • Employability Skills",
-    "q": "What should come next after \"selecting the solution\" in problem solving process?\nसमस्या समाधान प्रदक्रया में \"समाधान का ियन\" करने के बाि आगे क्या आना िादहए?",
+    "q": "What should come next after \"selecting the solution\" in problem solving process?\nसमस्या समाधान प्रक्रिया में \"समाधान का चयन\" करने के बाद आगे क्या आना चाहिए?",
     "img": null,
     "options": [
-      "Root cause analysis मूल कारण का दवश्लेर्ण",
-      "Look for alternate दवकल्प के चलए िेखो",
-      "Identify the problem समस्या को पहिानो",
+      "Root cause analysis मूल कारण का विश्लेषण",
+      "Look for alternate अन्य विकल्प खोजें",
+      "Identify the problem समस्या की पहचान करें",
       "Implement the solution समाधान को लागू करें"
     ],
     "optionImgs": null,
@@ -12691,12 +12691,12 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.208",
     "examYear": "PYQ • Employability Skills",
-    "q": "A resume should be ______.\nएक ररज्यूम ____ होना िादहए",
+    "q": "A resume should be ______.\nएक रिज्यूमे ____ होना चाहिए।",
     "img": null,
     "options": [
-      "having long and detailed information लंबी और दवस्तृत जानकारी होना",
-      "having acronyms and abbreviation समानरूप और संचक्षप्त नाम होना",
-      "short and precise िोटा और सटीक",
+      "having long and detailed information लंबी और विस्तृत जानकारी होना",
+      "having acronyms and abbreviation संक्षिप्ताक्षर और संक्षिप्त नाम होना",
+      "short and precise छोटा और सटीक",
       "fancy and colourful फैंसी और रंगीन"
     ],
     "optionImgs": null,
@@ -12716,7 +12716,7 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.209",
     "examYear": "PYQ • Employability Skills",
-    "q": "In an email, where will you add the recipient email address whom you want to send the copy of an email?\nएक ईमेल में, आप प्राप्तकताा का ई-मेल एडरेस (ईमेल का पता) कहां जोडेंगे, चजसे आप ईमेल की कॉपी भेजना िाहते हैं?",
+    "q": "In an email, where will you add the recipient email address whom you want to send the copy of an email?\nएक ईमेल में, आप प्राप्तकर्ता का ई-मेल एड्रेस (ईमेल का पता) कहां जोड़ेंगे, जिसे आप ईमेल की कॉपी भेजना चाहते हैं?",
     "img": null,
     "options": [
       "To",
@@ -12741,13 +12741,13 @@ window.ITI_PYQ_BANK = [
     "topic": "Employability Skills",
     "examTag": "CBT PYQ Archive • ES Q.210",
     "examYear": "PYQ • Employability Skills",
-    "q": "Probing questions helps you _____\nजांि करने वाले प्रश्न आपकी मिि करते हैं...",
+    "q": "Probing questions help you ______.\nजाँच करने वाले प्रश्न आपकी मदद करते हैं ______।",
     "img": null,
     "options": [
-      "Building trust so you can receive honest feedback. दवश्वास का दनमााण करें तादक आप ईमानिार प्रदतदक्रया प्राप्त कर सकें।",
-      "To identify customer's specific needs ग्राहक की दवचर्ष्ट आवश्यकताओं की पहिान करने के चलए",
-      "To learn customer's pain point ग्राहक के ििा दबंिु जानने के चलए",
-      "To introduce yourself well to the customer. ग्राहक को अपना पररिय अच्छे से िेना।"
+      "Building trust so you can receive honest feedback. विश्वास का निर्माण करें ताकि आप ईमानदार प्रतिक्रिया प्राप्त कर सकें।",
+      "To identify customer's specific needs ग्राहक की विशिष्ट आवश्यकताओं की पहचान करने के लिए",
+      "To learn customer's pain point ग्राहक की मुख्य समस्या (pain point) जानने के लिए",
+      "To introduce yourself well to the customer. ग्राहक को अपना परिचय अच्छे से देना।"
     ],
     "optionImgs": null,
     "ans": 1,

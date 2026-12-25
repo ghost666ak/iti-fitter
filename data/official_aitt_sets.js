@@ -44,7 +44,7 @@ window.ITI_OFFICIAL_AITT = [
     "hint": "वर्कशॉप में कचरा पृथक्करण (Waste segregation) के मानक रंग कोड में कागज के लिए निर्धारित रंग सोचें।",
     "exp": "मानक वर्कशॉप वेस्ट कलर कोड के अनुसार बेकार कागज (Waste paper) के पृथक्करण के लिए नीले (Blue) रंग के बिन का उपयोग किया जाता है।",
     "wrongReasons": [
-      "Red (लाल) बिन का उपयोग धातु (Metal) या खतरनाक/प्लास्टिक अपशिष्ट के लिए होता है, कागज के लिए नहीं।",
+      "Red (लाल) बिन का उपयोग धातु (Metal) के अपशिष्ट के लिए होता है, कागज के लिए नहीं।",
       "सही: Blue (नीला) रंग का बिन अपशिष्ट कागज (Waste paper) के पृथक्करण के लिए निर्धारित है।",
       "Black (काला) बिन सामान्यतः खाद्य अपशिष्ट (Food waste) या सामान्य कचरे के लिए उपयोग होता है।",
       "Green (हरा) बिन कांच (Glass) या जैविक कचरे के लिए उपयोग किया जाता है, कागज के लिए नहीं।"
@@ -106,7 +106,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Which chisel is used for squaring materials at the corners and joints?\nकोनों और जोड़ोंों पर सामग्री को वर्गाकार करने के लिए किस छेनी का उपयोग किया जाता है?",
+    "q": "Which chisel is used for squaring materials at the corners and joints?\nकोनों और जोड़ों पर सामग्री को वर्गाकार करने के लिए किस छेनी का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Flat chisel — फ्लैट छेनी",
@@ -131,7 +131,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "What is the name of the part of a hammer marked as ‘X’ shown in the figure?\n\"X\" के रूप में चिह्नित हैमर के भाग का नाम बताए।",
+    "q": "What is the name of the part of a hammer marked as ‘X’ shown in the figure?\n\"X\" के रूप में चिह्नित हैमर के भाग का नाम बताएं।",
     "img": "images/qbank/set1_q6.png",
     "options": [
       "Face — फेस",
@@ -159,7 +159,7 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which file has parallel edges throughout the length?\nकिस फ़ाइल की पूरी लम्बाई में समान्तर किनारे होते हैं?",
     "img": null,
     "options": [
-      "Hand file — हैण्ड लाइफ",
+      "Hand file — हैण्ड फ़ाइल",
       "Bastard file — बास्टर्ड फ़ाइल",
       "Rasp cut file — रास्प कट फाइल",
       "Single cut file — सिंगल कट फाइल"
@@ -170,7 +170,7 @@ window.ITI_OFFICIAL_AITT = [
     "exp": "Hand file की चौड़ाई और किनारे पूरी लंबाई में समानांतर (Parallel) होते हैं, हालांकि मोटाई में आगे थोड़ा टेपर होता है। इसका उपयोग समकोण पर बनी सतहों के पास सुरक्षित फाइलिंग में होता है।",
     "wrongReasons": [
       "सही: Hand file के किनारे पूरी लंबाई में समानांतर होते हैं और इसमें एक Safe edge (बिना दांतों वाला किनारा) होता है।",
-      "Bastard file फ़ाइल का ग्रेड (दंतों का खुरदुरापन) बताती है, किनारों का आकार नहीं।",
+      "Bastard file फ़ाइल का ग्रेड (दांतों का खुरदुरापन) बताती है, किनारों का आकार नहीं।",
       "Rasp cut file दांतों के कट का प्रकार है (उभरे हुए अलग-अलग दांत), जो लकड़ी या चमड़े जैसी नरम सामग्री के लिए होती है।",
       "Single cut file केवल दांतों की एक दिशा में कटाई के पैटर्न को दर्शाती है, किनारों की समानांतरता को नहीं।"
     ]
@@ -231,7 +231,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Which chisel is used for cutting oil grooves?\nआयल ग्रुव्स को काटने के लिए किस छेनी का उपयोग किया जाता है?",
+    "q": "Which chisel is used for cutting oil grooves?\nऑयल ग्रूव्स को काटने के लिए किस छेनी का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Flat chisel — फ्लैट छेनी",
@@ -284,8 +284,8 @@ window.ITI_OFFICIAL_AITT = [
     "q": "What is the accuracy of protractor head in combination set?\nसंयोजन सेट (कॉम्बिनेशन सेट) में प्रोट्रैक्टर हेड की परिशुद्धता (एक्यूरेसी) क्या है?",
     "img": null,
     "options": [
-      "1o",
-      "5o",
+      "1°",
+      "5°",
       "5'",
       "5\""
     ],
@@ -306,7 +306,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Which punch is used for witness marks?\nनिशान दिखने के लिए किस पंच का उपयोग किया जाता है?",
+    "q": "Which punch is used for witness marks?\nनिशान दिखाने के लिए किस पंच का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Dot punch — डॉट पंच",
@@ -331,12 +331,12 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Basic Fitting",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "What is the name of the part marked as ‘X’ shown in the figure?\nसरफेस गेज में ’X’ के रूप में चिह्नित भाग का नाम क्या है?",
+    "q": "What is the name of the part marked as ‘X’ shown in the figure?\nसरफेस गेज में ‘X’ के रूप में चिह्नित भाग का नाम क्या है?",
     "img": "images/qbank/set1_q14.png",
     "options": [
       "Nut — नट",
       "Snug — स्नग",
-      "Spindle — स्पिं — डल",
+      "Spindle — स्पिंडल",
       "Scriber — स्क्राइबर"
     ],
     "optionImgs": null,
@@ -356,7 +356,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Basic Fitting",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Which hand tool is used to finish the resharpened divider point?\nकिस हाथ के औजार का उपयोग पुनः तीक्ष्ण किए गए डिवाइडर पॉइंट को समाप्त करने के लिए किया जाता है?",
+    "q": "Which hand tool is used to finish the resharpened divider point?\nपुनः तेज किए गए डिवाइडर पॉइंट को फिनिश करने के लिए किस हस्त औजार (हैंड टूल) का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "File — फ़ाइल",
@@ -412,7 +412,7 @@ window.ITI_OFFICIAL_AITT = [
       "Rake angle — रेक एंगल",
       "Point angle — पॉइंट एंगल",
       "Clearance angle — क्लीयरेंस एंगल",
-      "Angle of inclination — एंगल ऑफ़ इन्क्लनेशन"
+      "Angle of inclination — एंगल ऑफ इन्क्लिनेशन"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -510,8 +510,8 @@ window.ITI_OFFICIAL_AITT = [
     "img": null,
     "options": [
       "Land fills — लैंड फिल्स",
-      "Recycling — रीसाइक्लिं — ग",
-      "Composting — कम्पोस्टिं — ग",
+      "Recycling — रीसाइक्लिंग",
+      "Composting — कम्पोस्टिंग",
       "Burning waste material — अपशिष्ट पदार्थ जलाना"
     ],
     "optionImgs": null,
@@ -562,7 +562,7 @@ window.ITI_OFFICIAL_AITT = [
       "Pin vice — पिन वाइस",
       "Pipe vice — पाइप वाइस",
       "Hand vice — हैण्ड वाइस",
-      "Quick releasing vice — क्वि — क रिलीजिंग वाइस"
+      "Quick releasing vice — क्विक रिलीजिंग वाइस"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -631,7 +631,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "What is the name of the file shown in the figure?\nचित्र में दिखाए गए फ़ाइल का नाम क्या है?",
+    "q": "What is the name of the file shown in the figure?\nचित्र में दिखाई गई फ़ाइल का नाम क्या है?",
     "img": "images/qbank/set1_q26.png",
     "options": [
       "Barrot file — बर्रोट फाइल",
@@ -660,7 +660,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": null,
     "options": [
       "Face — फेस",
-      "Pein — पिन",
+      "Pein — पीन",
       "Cheek — चीक",
       "Eye hole — आई होल"
     ],
@@ -681,7 +681,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "What is the name of the chisel shown in the figure?\nचित्र में दिखाए गए छेनी का नाम क्या है?",
+    "q": "What is the name of the chisel shown in the figure?\nचित्र में दिखाई गई छेनी का नाम क्या है?",
     "img": "images/qbank/set1_q28.png",
     "options": [
       "Flat chisel — सपाट छेनी (फ्लैट छेनी)",
@@ -709,8 +709,8 @@ window.ITI_OFFICIAL_AITT = [
     "q": "What is the accuracy of Vernier bevel protractor?\nवर्नियर बेवेल प्रोट्रैक्टर की सटीकता क्या है?",
     "img": null,
     "options": [
-      "1o",
-      "5o",
+      "1°",
+      "5°",
       "5'",
       "5\""
     ],
@@ -806,7 +806,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Safety",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "How do you stop bleeding in an injured person?\nआप घायल व्यक्तिमें रक्तस्राव कैसे रोकते हैं?",
+    "q": "How do you stop bleeding in an injured person?\nआप घायल व्यक्ति में रक्तस्राव कैसे रोकते हैं?",
     "img": null,
     "options": [
       "Tie bandage over the wound — घाव पर पट्टी बांधकर",
@@ -831,7 +831,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Safety",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Which period is referred to as the 'golden hours' for an injured person?\nकिस अवधि को घायल व्यक्तिके लिए 'गोल्डन ऑवर्स' कहा जाता है?",
+    "q": "Which period is referred to as the 'golden hours' for an injured person?\nकिस अवधि को घायल व्यक्ति के लिए 'गोल्डन ऑवर्स' कहा जाता है?",
     "img": null,
     "options": [
       "First 30 minutes after incident — घटना के बाद के पहले 30 मिनट",
@@ -912,7 +912,7 @@ window.ITI_OFFICIAL_AITT = [
       "Jenny caliper — जेनी कैलिपर",
       "Inside caliper — इनसाइड कैलीपर",
       "Outside caliper — आउटसाइड कैलीपर",
-      "Spring joint caliper — स्प्रिं — ग ज्वाइंट कैलीपर"
+      "Spring joint caliper — स्प्रिंग ज्वाइंट कैलीपर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -956,7 +956,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Units",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "What are the two classifications of system of units?\nइकाइयों की प्रणाली के दो प्रकार कोनसे हैं?",
+    "q": "What are the two classifications of system of units?\nइकाइयों की प्रणाली के दो प्रकार कौन-से हैं?",
     "img": null,
     "options": [
       "British and Metric — ब्रिटिश और मीट्रिक",
@@ -981,13 +981,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Units",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "What are fundamental units?\nइनमे से मूलभूत इकाइयाँ कोन-कोनसी हैं?",
+    "q": "What are fundamental units?\nइनमें से मूलभूत इकाइयाँ कौन-कौन सी हैं?",
     "img": null,
     "options": [
       "Length, Mass, Volume — लंबाई, द्रव्यमान, आयतन",
       "Length, Mass, Time — लंबाई, द्रव्यमान, समय",
       "Length, Mass, Area — लंबाई, द्रव्यमान, क्षेत्रफल",
-      "Length, Pressure, Volume — लंबाई, दाब , आयतन"
+      "Length, Pressure, Volume — लंबाई, दाब, आयतन"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1110,8 +1110,8 @@ window.ITI_OFFICIAL_AITT = [
     "img": "images/qbank/set1_q45.png",
     "options": [
       "Water — पानी",
-      "Concrete — ठोस",
-      "Asbestos — ऐस्बेटस",
+      "Concrete — कंक्रीट",
+      "Asbestos — ऐस्बेस्टस",
       "Glass — कांच"
     ],
     "optionImgs": null,
@@ -1161,8 +1161,8 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Set square — गुनिया",
       "Protractor — चांदा",
-      "French curve — फ़्रांांसीसी वक्र",
-      "' T ' square — टी स्क्वायर"
+      "French curve — फ़्रांसीसी वक्र",
+      "'T' square — टी स्क्वायर"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1181,13 +1181,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Tools & Geometry",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Identify the name of set square?\nसेट स्क्वायर का नाम खोजें?",
+    "q": "Identify the name of set square?\nसेट स्क्वायर का नाम पहचानें?",
     "img": "images/qbank/set1_q48.png",
     "options": [
-      "15o set square — 15o सेट स्क्वायर",
-      "60o set square — 60o सेट स्क्वायर",
-      "30o set square — 30o सेट स्क्वायर",
-      "45o set square — 45o सेट स्क्वायर"
+      "15° set square — 15° सेट स्क्वायर",
+      "60° set square — 60° सेट स्क्वायर",
+      "30° set square — 30° सेट स्क्वायर",
+      "45° set square — 45° सेट स्क्वायर"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1206,7 +1206,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Tools & Geometry",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Compass used to draw for___.\nकम्पास का उपयोग ___ को ड्रा करने के लिए किया जाता है.",
+    "q": "Compass is used to draw ___.\nकम्पास का उपयोग ___ को ड्रा करने के लिए किया जाता है।",
     "img": null,
     "options": [
       "rectangle — आयत",
@@ -1231,7 +1231,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheets & Dimensioning",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Which title block position is correct as standard practice?\nएक मानक अभ्यास के रूप में कौन सी शीर्षक ब्लॉक स्थिति सही है?",
+    "q": "Which title block position is correct as standard practice?\nमानक पद्धति के अनुसार शीर्षक ब्लॉक की कौन-सी स्थिति सही है?",
     "img": null,
     "options": [
       "Option A",
@@ -1261,7 +1261,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "To be in a job or work is ______\nनौकरी या काम में होना है ……",
+    "q": "To be in a job or work is ______.\nनौकरी या काम में होना ______ कहलाता है।",
     "img": null,
     "options": [
       "Employ — रोजगार",
@@ -1289,10 +1289,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Information like date of birth, permanent address form a part of one’s ______ in the resume.\nजन्म तिथि, स्थायी पता जैसी जानकारी रिज्यूमे में किसी के ______ का हिस्सा होती है।",
     "img": null,
     "options": [
-      "Career objectives — कैरियर के उद्देश्यों",
-      "Personal details — व्यक्ति — गत विवरण",
-      "Achievements — उपलब्धि — यों",
-      "Qualifications — योग्यता"
+      "Career objectives — करियर के उद्देश्य",
+      "Personal details — व्यक्तिगत विवरण",
+      "Achievements — उपलब्धियाँ",
+      "Qualifications — योग्यताएँ"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1311,12 +1311,12 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "A person with a growth mindset is always willing to ______\nएक विकास मानसिकता वाला व्यक्तिहमेशा ...... तैयार रहता है।",
+    "q": "A person with a growth mindset is always willing to ______.\nएक विकास मानसिकता वाला व्यक्ति हमेशा ______ के लिए तैयार रहता है।",
     "img": null,
     "options": [
-      "relax — आराम करने में",
-      "grow, change, learn — बढ़ो, बदलो, सीखो",
-      "keep quiet — चुप रहने में",
+      "relax — आराम करने",
+      "grow, change, learn — बढ़ने, बदलने, सीखने",
+      "keep quiet — चुप रहने",
       "become rich — अमीर बनने"
     ],
     "optionImgs": null,
@@ -1336,13 +1336,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Jobs that have become outdated in the past 5 years _____\n......... नौकरियां जो पिछले 5 वर्षों में पुरानी हो गई हैं।",
+    "q": "Jobs that have become outdated in the past 5 years ______.\nवे नौकरियाँ जो पिछले 5 वर्षों में पुरानी हो गई हैं: ______।",
     "img": null,
     "options": [
       "STD booth — STD बूथ",
-      "ola — ओला",
-      "uber — उबेर",
-      "swiggy — Swiggy"
+      "Ola — ओला",
+      "Uber — उबर",
+      "Swiggy — स्विगी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1361,13 +1361,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Ethics & Etiquette",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Ethics means ______\nनैतिकता का अर्थ है....।",
+    "q": "Ethics means ______.\nनैतिकता का अर्थ ______ है।",
     "img": null,
     "options": [
-      "decide what is right and wrong for a human conduct — तय करें कि मानव आचरण के लिए क्या सही है और क्या गलत",
+      "decide what is right and wrong for a human conduct — यह तय करना कि मानव आचरण के लिए क्या सही है और क्या गलत",
       "name of a city — एक शहर का नाम",
       "employability skills — रोज़गार कौशल",
-      "not relevant to society — समाज से संबंधित नहीं है"
+      "not relevant to society — समाज से संबंधित नहीं"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1386,11 +1386,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Ethics & Etiquette",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Values are ______\nमान हैं ………।",
+    "q": "Values are ______.\nजीवन मूल्य ______ हैं।",
     "img": null,
     "options": [
       "not punctual — समयनिष्ठ नहीं",
-      "Motivates our attitude and action — हमारे दृष्टिकोण और कार्रवाई को प्रेरित करता है",
+      "Motivates our attitude and action — हमारे दृष्टिकोण और कार्यों को प्रेरित करते हैं",
       "very costly — बहुत क़ीमती",
       "all have same value — सभी का मूल्य समान है"
     ],
@@ -1411,11 +1411,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "________ is a brief statement about purpose and principles of the Constitution.\n.....संविधान के उद्देश्य और सिद्धांतों के बारे में संक्षिप्त विवरण है।",
+    "q": "________ is a brief statement about purpose and principles of the Constitution.\n________ संविधान के उद्देश्य और सिद्धांतों के बारे में संक्षिप्त विवरण है।",
     "img": null,
     "options": [
       "Syllabus — पाठ्यक्रम",
-      "Module — मापांक",
+      "Module — मॉड्यूल",
       "The Preamble — प्रस्तावना",
       "Unit — इकाई"
     ],
@@ -1425,7 +1425,7 @@ window.ITI_OFFICIAL_AITT = [
     "exp": "The Preamble (प्रस्तावना/उद्देशिका) किसी संविधान का संक्षिप्त परिचयात्मक कथन होता है जो उसके मूल उद्देश्य, आदर्शों और सिद्धांतों को स्पष्ट करता है।",
     "wrongReasons": [
       "Syllabus (पाठ्यक्रम) किसी शैक्षिक कोर्स में पढ़ाए जाने वाले विषयों की सूची होती है।",
-      "Module (मापांक) किसी प्रशिक्षण या पाठ्यक्रम का एक खंड होता है, संविधान का भाग नहीं।",
+      "Module (मॉड्यूल) किसी प्रशिक्षण या पाठ्यक्रम का एक खंड होता है, संविधान का भाग नहीं।",
       "सही: The Preamble (प्रस्तावना) संविधान के उद्देश्य और सिद्धांतों का संक्षिप्त विवरण है।",
       "Unit (इकाई) किसी विषय के अध्याय या मापन की इकाई को दर्शाता है।"
     ]
@@ -1436,7 +1436,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Identify the improper term ______\nअनुचित पद को पहचानिए …….।",
+    "q": "Identify the improper term ______.\nअनुचित पद को पहचानिए: ______।",
     "img": null,
     "options": [
       "green pollution — हरित प्रदूषण",
@@ -1461,7 +1461,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Career & Resume",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "NAPS Stands for _______\nNAPS का मतलब ________",
+    "q": "NAPS stands for _______.\nNAPS का पूर्ण रूप _______ है।",
     "img": null,
     "options": [
       "National Apprenticeship Promotion Scheme",
@@ -1486,11 +1486,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "_______ is major changes takes place in manufacturing.\n……….. मैन्युफैक्चरिंग में प्रमुख परिवर्तन होते हैं।",
+    "q": "_______ is major changes takes place in manufacturing.\n_______ के कारण विनिर्माण (मैन्युफैक्चरिंग) में प्रमुख परिवर्तन होते हैं।",
     "img": null,
     "options": [
       "Green revolution — हरित क्रांति",
-      "Industry revolution — उद्योग क्रांति",
+      "Industry revolution — औद्योगिक क्रांति",
       "Water revolution — जल क्रांति",
       "Food revolution — खाद्य क्रांति"
     ],
@@ -1511,13 +1511,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "1st industrial revolution started in ______\nपहली औद्योगिक क्रांति की शुरुआत …….।",
+    "q": "1st industrial revolution started in ______.\nपहली औद्योगिक क्रांति की शुरुआत ______ में हुई।",
     "img": null,
     "options": [
-      "18th century — 18 वीं सदी",
-      "19th century — 19 वीं सदी",
-      "20th century — 20 वीं सदी",
-      "21st century — 21 वीं सदी"
+      "18th century — 18वीं सदी",
+      "19th century — 19वीं सदी",
+      "20th century — 20वीं सदी",
+      "21st century — 21वीं सदी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1536,7 +1536,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Career & Resume",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Hard Skill ______\nकठिन कौशल…..।",
+    "q": "Hard Skill ______.\nहार्ड स्किल (Hard Skill) ______ है।",
     "img": null,
     "options": [
       "quick learner — त्वरित शिक्षार्थी",
@@ -1561,13 +1561,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "To grow yourself you must ______\nअपने आप को विकसित करने के लिए आपको चाहिए ……।",
+    "q": "To grow yourself you must ______.\nस्वयं को विकसित करने के लिए आपको ______ चाहिए।",
     "img": null,
     "options": [
       "know your office — अपने कार्यालय को जानें",
       "know yourself — खुद को जानें",
       "know your institute — अपने संस्थान को जानें",
-      "know your country — अपने देश को जानो"
+      "know your country — अपने देश को जानें"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1586,12 +1586,12 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Time management ______\nसमय प्रबंधन………।",
+    "q": "Time management ______.\nसमय प्रबंधन का अर्थ ______ है।",
     "img": null,
     "options": [
-      "complete your task on time — अपना कार्य समय पर पूरा करें",
-      "managing time — प्रबंधन समय",
-      "hard skill — कठिन कौशल",
+      "complete your task on time — अपना कार्य समय पर पूरा करना",
+      "managing time — समय का प्रबंधन करना",
+      "hard skill — हार्ड स्किल",
       "problem solving — समस्या को सुलझाना"
     ],
     "optionImgs": null,
@@ -1611,13 +1611,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Career & Resume",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "A resume should be ___________.\nएक रिज्यूम ___________ होना चाहिए",
+    "q": "A resume should be ___________.\nएक रिज्यूमे ___________ होना चाहिए।",
     "img": null,
     "options": [
-      "short and precise — छोटा और सटीक",
+      "short and precise — संक्षिप्त और सटीक",
       "fancy and colourful — फैंसी और रंगीन",
-      "having long and detailed information — लंबी और विस्तृत जानकारी होना",
-      "having acronyms and abbreviation — समरूप और संक्षिप्त नाम होना"
+      "having long and detailed information — लंबी और विस्तृत जानकारी वाला",
+      "having acronyms and abbreviation — संक्षिप्ताक्षर और संक्षिप्त रूप होना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1636,7 +1636,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "A written description of duties and responsibilities to be carried out in a job is called ___________.\nकिसी कार्य में किए जाने वाले कर्तव्यों और जिम्मेदारियों का लिखित विवरण ___________ कहा जाता है",
+    "q": "A written description of duties and responsibilities to be carried out in a job is called ___________.\nकिसी कार्य में किए जाने वाले कर्तव्यों और जिम्मेदारियों के लिखित विवरण को ___________ कहा जाता है।",
     "img": null,
     "options": [
       "CV",
@@ -1666,8 +1666,8 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Send application letter — आवेदन पत्र भेजें",
       "Prepare the resume — रिज्यूम तैयार करें",
-      "Appear at interview — साक्षात्कार में में जाये",
-      "Send resume — रिज्यूम भेजे"
+      "Appear at interview — साक्षात्कार में जाएँ",
+      "Send resume — रिज्यूम भेजें"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -1711,11 +1711,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Choose the correct punctuation mark after the word “Rohan” in the given sentence. “Rohan David and Ram are playing hide and\nseek” दिए गए वाक्य में शब्द \"रोहन\" के बाद सही विराम चिह्न चुनें।“Rohan David and Ram are playing hide and seek”",
+    "q": "Choose the correct punctuation mark after the word “Rohan” in the given sentence. “Rohan David and Ram are playing hide and seek.”\nदिए गए वाक्य में शब्द \"Rohan\" के बाद सही विराम चिह्न चुनें। “Rohan David and Ram are playing hide and seek.”",
     "img": null,
     "options": [
       "Comma (,) — अल्पविराम (,)",
-      "Period (_) — अवधि (_)",
+      "Period (.) — पूर्ण विराम (.)",
       "Slash (/) — स्लैश (/)",
       "Hyphen (-) — हाइफ़न (-)"
     ],
@@ -1736,13 +1736,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Choose the correct response for the given question. “How have you been”?\nदिए गए प्रश्न के लिए सही उत्तर चुनिए। “How have you been”?",
+    "q": "Choose the correct response for the given question. “How have you been?”\nदिए गए प्रश्न के लिए सही उत्तर चुनिए। “How have you been?”",
     "img": null,
     "options": [
       "Very well, And you?",
-      "Thank you_ And you?",
+      "Thank you, And you?",
       "Same to you",
-      "On vacation_ And you?"
+      "On vacation, And you?"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1761,7 +1761,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Choose the correct response of the given question. “When did the accident happen”?\nदिए गए प्रश्न की सही प्रतिक्रिया चुनें। “When did the accident happen”?",
+    "q": "Choose the correct response of the given question. “When did the accident happen?”\nदिए गए प्रश्न का सही उत्तर चुनें। “When did the accident happen?”",
     "img": null,
     "options": [
       "in the hotel",
@@ -1786,7 +1786,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Choose the correct tense of the verb. “I __________ music when I was child”\nक्रिया का सही काल चुनें। “I __________music when I was child”",
+    "q": "Choose the correct tense of the verb. “I __________ music when I was child.”\nक्रिया का सही काल चुनें। “I __________ music when I was child.”",
     "img": null,
     "options": [
       "learn",
@@ -1811,7 +1811,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Curriculum vitae is also known as ___________ .\nCurriculum vitae को ___________ के रूप में भी जाना जाता है।",
+    "q": "Curriculum vitae is also known as ___________.\nCurriculum vitae को ___________ के रूप में भी जाना जाता है।",
     "img": null,
     "options": [
       "circular — परिपत्र",
@@ -1836,7 +1836,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Fill in the blank with comparative adjective. “Your pencil is __________ than mine”\nतुलनात्मक विशेषण के साथ रिक्त स्थान भरें। “Your pencil is__________ than mine”",
+    "q": "Fill in the blank with comparative adjective. “Your pencil is __________ than mine.”\nतुलनात्मक विशेषण के साथ रिक्त स्थान भरें। “Your pencil is __________ than mine.”",
     "img": null,
     "options": [
       "sharp",
@@ -1861,7 +1861,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-1",
     "examYear": "AITT Set-1",
-    "q": "Fill in the blank with correct future tense of verb. “We ___________ to the zoo after Breakfast “\nक्रिया के सही भविष्य काल के साथ रिक्त स्थान भरें। “We___________to the zoo after Breakfast “",
+    "q": "Fill in the blank with correct future tense of verb. “We ___________ to the zoo after Breakfast.”\nक्रिया के सही भविष्य काल के साथ रिक्त स्थान भरें। “We ___________ to the zoo after Breakfast.”",
     "img": null,
     "options": [
       "went",
@@ -1891,7 +1891,7 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Identifies storage — भंडारण की पहचान करता है",
       "Cleans and inspects — सफाई करता है और निरीक्षण करता है",
-      "Operating procedures — संचालन प्रक्रि — याएं",
+      "Operating procedures — संचालन प्रक्रियाएँ",
       "Removes unnecessary items — अनावश्यक वस्तुओं को हटाता है"
     ],
     "optionImgs": null,
@@ -1916,8 +1916,8 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "To check the flatness — समतलता की जाँच करना",
       "To check the squareness — चौकोरपन की जाँच करना",
-      "To mark lines at 90o — रेखाओं को 90o पर अंकित करना",
-      "To set the workpiece at right angle — वर्कपीस को सम कोण पर सेट करने के लिए"
+      "To mark lines at 90° — रेखाओं को 90° पर अंकित करना",
+      "To set the workpiece at right angle — वर्कपीस को समकोण पर सेट करने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -1942,7 +1942,7 @@ window.ITI_OFFICIAL_AITT = [
       "For appearance — दिखावट के लिए",
       "For reducing the weight — वजन कम करने के लिए",
       "To reduce bearing surface — बेयरिंग सतह को कम करने के लिए",
-      "Holding clamps — होल्डिं — ग क्लैम्प"
+      "Holding clamps — होल्डिंग क्लैम्प"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -1961,13 +1961,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Engineering Materials",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which metal property can be drawn into the wire without any rupture?\nकिस धातु के गुण को बिना किसी टूट-फूट के तार में खींचा जा सकता है?",
+    "q": "Which metal property can be drawn into the wire without any rupture?\nधातु के किस गुण के कारण उसे बिना किसी टूट-फूट के तार में खींचा जा सकता है?",
     "img": null,
     "options": [
-      "Ductility — डक्टि — लटी",
+      "Ductility — डक्टिलिटी",
       "Tenacity — टनैसिटी",
-      "Elasticity — इलैस्टि — सिटी",
-      "Malleability — मैलीएबिलटी"
+      "Elasticity — इलैस्टिसिटी",
+      "Malleability — मैलीएबिलिटी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -1989,7 +1989,7 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Why slots are provided in the slotted angle plate?\nस्लॉटेड एंगल प्लेट में स्लॉट क्यों दिए जाते हैं?",
     "img": null,
     "options": [
-      "For job clamping — जॉब क्लैम्पिं — ग के लिए",
+      "For job clamping — जॉब क्लैम्पिंग के लिए",
       "For easy handling — आसान हैंडलिंग के लिए",
       "For reducing the weight — वजन कम करने के लिए",
       "For better appearance — बेहतर दिखावट के लिए"
@@ -2014,10 +2014,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which metal property can resist the effect of tensile forces without any rupture?\nकौन सा धातु गुण बिना किसी टूट-फूट के तन्यता बलों के प्रभाव का प्रतिरोध कर सकता है?",
     "img": null,
     "options": [
-      "Ductility — डक्टि — लटी",
+      "Ductility — डक्टिलिटी",
       "Tenacity — टनैसिटी",
-      "Elasticity — इलैस्टि — सिटी",
-      "Malleability — मैलीएबिलटी"
+      "Elasticity — इलैस्टिसिटी",
+      "Malleability — मैलीएबिलिटी"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2040,7 +2040,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": "images/qbank/set2_q7.png",
     "options": [
       "Solid parallel block — ठोस समानांतर ब्लॉक (सॉलिड पैरेलल ब्लॉक)",
-      "Tenon parallel block — (टेनन समानांतर ब्लॉक (टेनन पैरेलल ब्लॉक)",
+      "Tenon parallel block — टेनन समानांतर ब्लॉक (टेनन पैरेलल ब्लॉक)",
       "Angular parallel block — कोणीय समानांतर ब्लॉक (एंगुलर पैरेलल ब्लॉक)",
       "Adjustable parallel block — समायोज्य समानांतर ब्लॉक (एडजस्टबल पैरेलल ब्लॉक)"
     ],
@@ -2111,7 +2111,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Engineering Materials",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which metal property permits no permanent distortion on before breaking?\nकौन सा धातु गुण टूटने से पहले कोई स्थायी विकृति नहीं होने देता है?",
+    "q": "Which metal property permits no permanent distortion before breaking?\nकौन सा धातु गुण टूटने से पहले कोई स्थायी विकृति नहीं होने देता है?",
     "img": null,
     "options": [
       "Tenacity — टनैसिटी",
@@ -2136,7 +2136,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Why surface plates are made of up of stress-relieved, good quality cast iron?\nसरफेस प्लेट तनाव-मुक्त, अच्छी गुणवत्ता वाले कास्ट आयरन से क्यों बनाई जाती हैं?",
+    "q": "Why surface plates are made up of stress-relieved, good quality cast iron?\nसरफेस प्लेट तनाव-मुक्त, अच्छी गुणवत्ता वाले कास्ट आयरन से क्यों बनाई जाती हैं?",
     "img": null,
     "options": [
       "To prevent corrosion — क्षरण को रोकने के लिए",
@@ -2236,7 +2236,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Engineering Materials",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which metal property can with stand shock or impact?\nकौन सा धातु गुण झटके या आघात को झेल सकता है?",
+    "q": "Which metal property can withstand shock or impact?\nकौन सा धातु गुण झटके या आघात को झेल सकता है?",
     "img": null,
     "options": [
       "Tenacity — टनैसिटी",
@@ -2339,10 +2339,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which metal property is beneficial for melting?\nपिघलने के लिए कौन सा धातु गुण फायदेमंद है?",
     "img": null,
     "options": [
-      "Fusibility — फूसबिलिटी",
+      "Fusibility — फ्यूज़िबिलिटी",
       "Specific gravity — विशिष्ट गुरुत्वाकर्षण",
       "Conductivity — चालकता",
-      "Structure — निर्माण"
+      "Structure — संरचना"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2361,11 +2361,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is the name of the metal-cutting saws shown in the figure?\nचित्र में दिखाए गए धातु काटने वाले आरे का नाम क्या है?",
+    "q": "What is the name of the metal-cutting saw shown in the figure?\nचित्र में दिखाए गए धातु काटने वाले आरे का नाम क्या है?",
     "img": "images/qbank/set2_q20.png",
     "options": [
       "Power saw — पॉवर सॉ",
-      "Horizontal band - saw — हॉरिजॉन्टल बैंड - सॉ",
+      "Horizontal band saw — हॉरिजॉन्टल बैंड सॉ",
       "Circular saw — सर्कुलर सॉ",
       "Contour saw — कंटूर सॉ"
     ],
@@ -2392,7 +2392,7 @@ window.ITI_OFFICIAL_AITT = [
       "Tool steel — टूल स्टील",
       "Carbon steel — कार्बन स्टील",
       "High quality steel — उच्च गुणवत्ता वाला स्टील",
-      "Closely grained cast iron — बारीक दानेदार वाला कास्ट आयरन"
+      "Closely grained cast iron — बारीक दानेदार कास्ट आयरन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2414,10 +2414,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which metal is a good conductor of heat and electricity?\nकौन सी धातु ऊष्मा और बिजली की अच्छी संवाहक है?",
     "img": null,
     "options": [
-      "Cast iron — ढलवा लोहा",
+      "Cast iron — ढलवाँ लोहा",
       "Mild steel — मृदु इस्पात",
       "Copper — ताँबा",
-      "Wrought iron — पिटवा लोहा"
+      "Wrought iron — पिटवाँ लोहा"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2492,7 +2492,7 @@ window.ITI_OFFICIAL_AITT = [
       "Malleability — आघातवर्धनीयता",
       "Ductility — तन्यता",
       "Fusibility — गलनीयता",
-      "Elasiticity — प्रत्यास्थता"
+      "Elasticity — प्रत्यास्थता"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2511,7 +2511,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheet Metal & Soldering",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which is used for locating the holes in the assembly shown in the figure?\nचित्र में दर्शाए गए संयोजन में छिद्रों का पता लगाने के लिए किसका उपयोग किया जाता है?",
+    "q": "Which is used for locating the holes in the assembly shown in the figure?\nचित्र में दर्शाए गए संयोजन में छिद्रों को सटीक स्थिति में लोकेट करने के लिए किसका उपयोग किया जाता है?",
     "img": "images/qbank/set2_q26.png",
     "options": [
       "Dowel — डॉवेल",
@@ -2536,13 +2536,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Measuring Instruments",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is the reading of the vernier bevel protractor shown in the figure?\nचित्र में दर्शाए गए वर्नियर बेवल प्रोट्रैक्टर का पाठ्यांांक क्या है?",
+    "q": "What is the reading of the vernier bevel protractor shown in the figure?\nचित्र में दर्शाए गए वर्नियर बेवल प्रोट्रैक्टर का पाठ्यांक क्या है?",
     "img": "images/qbank/set2_q27.png",
     "options": [
-      "18o 50'",
-      "41o 50'",
-      "50o 50'",
-      "58o 50'"
+      "18° 50'",
+      "41° 50'",
+      "50° 50'",
+      "58° 50'"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2564,7 +2564,7 @@ window.ITI_OFFICIAL_AITT = [
     "q": "What type of operation is carried out in a gang drilling machine?\nगैंग ड्रिलिंग मशीन में किस प्रकार का ऑपरेशन किया जाता है?",
     "img": null,
     "options": [
-      "Idle operation — निष्क्रि — य संचालन",
+      "Idle operation — निष्क्रिय संचालन",
       "Repeated operation of drilling — ड्रिलिंग का बार-बार संचालन",
       "Continuous milling operation — निरंतर मिलिंग ऑपरेशन",
       "Successive operation of drilling — ड्रिलिंग का क्रमिक संचालन"
@@ -2614,10 +2614,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "What is the name of the part marked as 'X' shown in the figure?\nचित्र में दिखाए गए 'X' से चिह्नित भाग का नाम क्या है?",
     "img": "images/qbank/set2_q30.png",
     "options": [
-      "Anvil — एन्वि — ल",
-      "Thimble — थिम्ब्ल",
-      "Spindle — स्पिं — डल",
-      "Spindle lock — स्पिं — डल लॉक"
+      "Anvil — एन्विल",
+      "Thimble — थिम्बल",
+      "Spindle — स्पिंडल",
+      "Spindle lock — स्पिंडल लॉक"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -2691,8 +2691,8 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Beam — बीम",
       "Main scale — मुख्य पैमाना (मेन स्केल)",
-      "Fine adjusting nut — फाइन एडजस्टइंग नट",
-      "Fine adjusting slide — फाइन एडजस्टइंग स्लाइड"
+      "Fine adjusting nut — फाइन एडजस्टिंग नट",
+      "Fine adjusting slide — फाइन एडजस्टिंग स्लाइड"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -2711,7 +2711,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Drilling & Fasteners",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is the name of the drilling machine shown in the figure?\nचित्र में दिखाए गए ड्रिलिंग मशीन का नाम क्या है?",
+    "q": "What is the name of the drilling machine shown in the figure?\nचित्र में दिखाई गई ड्रिलिंग मशीन का नाम क्या है?",
     "img": "images/qbank/set2_q34.png",
     "options": [
       "Pillar drilling machine — पिलर ड्रिलिंग मशीन",
@@ -2736,11 +2736,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Measuring Instruments",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "How can a wide range of depth be measured using a depth micrometer?\nडेप्थ माइक्रोमीटर का उपयोग करके गहराई की विस्तृत श्रृंृंखला को कैसे मापा जा सकता है?",
+    "q": "How can a wide range of depth be measured using a depth micrometer?\nडेप्थ माइक्रोमीटर का उपयोग करके गहराई की विस्तृत श्रृंखला को कैसे मापा जा सकता है?",
     "img": null,
     "options": [
       "Lengthy sleeve — लम्बी स्लीव के द्वारा",
-      "Lengthy spindle — लम्बी स्पिं — डल के द्वारा",
+      "Lengthy spindle — लम्बी स्पिंडल के द्वारा",
       "Adjustable base — समायोज्य बेस के द्वारा",
       "Use of extension rods — एक्सटेंशन रॉड्स का उपयोग करके"
     ],
@@ -2761,7 +2761,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Drilling & Fasteners",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which part of the drilling machine is used to achieve set a different speed?\nड्रिलिंग मशीन के किस भाग का उपयोग अलग गति निर्धारित करने के लिए किया जाता है?",
+    "q": "Which part of the drilling machine is used to set a different speed?\nड्रिलिंग मशीन के किस भाग का उपयोग अलग गति निर्धारित करने के लिए किया जाता है?",
     "img": null,
     "options": [
       "Flat pulley — फ्लैट पुल्ली",
@@ -2861,7 +2861,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Units",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is called mass per unit volume of a substances?\nकिसी पदार्थ के द्रव्यमान प्रति इकाई आयतन को क्या कहते हैं?",
+    "q": "What is called mass per unit volume of a substance?\nकिसी पदार्थ के द्रव्यमान प्रति इकाई आयतन को क्या कहते हैं?",
     "img": null,
     "options": [
       "Mass — द्रव्यमान",
@@ -2886,13 +2886,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "WCS",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is the ratio of power output to power input?\nशक्तिआउटपुट और शक्तिइनपुट का अनुपात क्‍या होता है?",
+    "q": "What is the ratio of power output to power input?\nशक्ति आउटपुट और शक्ति इनपुट का अनुपात क्या होता है?",
     "img": null,
     "options": [
       "Work — कार्य",
       "Energy — ऊर्जा",
       "Efficiency — दक्षता",
-      "Acceleration — त्‍वरण"
+      "Acceleration — त्वरण"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -2911,7 +2911,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Work, Power & Machines",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "How many watts for 1 horse power in British system?\nब्रिटिश सिस्‍टम में, 1 हॉर्स पावर में कितने वाट्स होते हैं?",
+    "q": "How many watts for 1 horse power in British system?\nब्रिटिश सिस्टम में, 1 हॉर्स पावर में कितने वाट्स होते हैं?",
     "img": null,
     "options": [
       "726 watts",
@@ -2936,7 +2936,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Units",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is the S.I unit of heat?\nऊष्‍मा की एस.आई. इकाई क्‍या है?",
+    "q": "What is the S.I. unit of heat?\nऊष्मा की एस.आई. इकाई क्या है?",
     "img": null,
     "options": [
       "Calorie",
@@ -2961,13 +2961,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "WCS",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "What is known for the temperature at which any solid melts into liquid?\nकिस तापमान पर कोई ठोस, द्रव में पिघलता है?",
+    "q": "What is known as the temperature at which any solid melts into liquid?\nवह तापमान क्या कहलाता है जिस पर कोई ठोस, द्रव में पिघलता है?",
     "img": null,
     "options": [
-      "Boiling point — क्‍वथनांक",
+      "Boiling point — क्वथनांक",
       "Melting point — गलनांक",
-      "Latent heat of fusion — फ्यूज़न की गुप्‍त ऊष्‍मा",
-      "Latent heat of vaporisation — वाष्‍पीकरण की गुप्‍त ऊष्‍मा"
+      "Latent heat of fusion — फ्यूज़न की गुप्त ऊष्मा",
+      "Latent heat of vaporisation — वाष्पीकरण की गुप्त ऊष्मा"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -2986,13 +2986,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Material Symbols",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपरिक प्रतीक को पहचानें?",
+    "q": "Identify the conventional symbol of material.\nसामग्री के पारंपरिक प्रतीक को पहचानें।",
     "img": "images/qbank/set2_q45.png",
     "options": [
       "Lead — लेड",
       "Steel — इस्पात",
       "Glass — कांच",
-      "Porcelain — चीनी मिटटी"
+      "Porcelain — चीनी मिट्टी"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -3011,10 +3011,10 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Material Symbols",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपरिक प्रतीक को पहचानें?",
+    "q": "Identify the conventional symbol of material.\nसामग्री के पारंपरिक प्रतीक को पहचानें।",
     "img": "images/qbank/set2_q46.png",
     "options": [
-      "Concrete — संगीत कार्यक्रम",
+      "Concrete — कंक्रीट",
       "Steel — इस्पात",
       "Wood — लकड़ी",
       "Glass — कांच"
@@ -3036,13 +3036,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Material Symbols",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Identify the conventional symbol of material?\nसामग्री के पारंपरिक प्रतीक को पहचानें?",
+    "q": "Identify the conventional symbol of material.\nसामग्री के पारंपरिक प्रतीक को पहचानें।",
     "img": "images/qbank/set2_q47.png",
     "options": [
       "Steel — इस्पात",
       "Wood — लकड़ी",
       "Glass — कांच",
-      "Concrete — ठोस"
+      "Concrete — कंक्रीट"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -3052,7 +3052,7 @@ window.ITI_OFFICIAL_AITT = [
       "Steel (इस्पात) को लगातार 45° कोण की समानांतर हैचिंग रेखाओं से दर्शाया जाता है।",
       "Wood (लकड़ी) के प्रतीक में रेशों जैसी वक्र और सीधी रेखाएँ दिखाई जाती हैं।",
       "Glass (कांच) के प्रतीक में तिरछी रेखाओं के जोड़े बीच में खाली जगह छोड़कर बनाए जाते हैं।",
-      "सही: Concrete (कंक्रीट/ठोस) का पारंपरिक प्रतीक छोटे त्रिभुजों और बिंदुओं के संयोजन से बनता है।"
+      "सही: Concrete (कंक्रीट) का पारंपरिक प्रतीक छोटे त्रिभुजों और बिंदुओं के संयोजन से बनता है।"
     ]
   },
   {
@@ -3116,7 +3116,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Tools & Geometry",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Identify the name of prism?\nचित्र में दिखाए गए प्रिज्म का नाम क्या है?",
+    "q": "Identify the name of the prism.\nचित्र में दिखाए गए प्रिज्म का नाम क्या है?",
     "img": "images/qbank/set2_q50.png",
     "options": [
       "Square prism — स्क्वायर प्रिज्म",
@@ -3141,7 +3141,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with correct word. “They _________ good friends”\nरिक्त में सही शब्द भरें। “They_________good friends”",
+    "q": "Fill in the blank with correct word. “They _________ good friends”\nरिक्त स्थान में सही शब्द भरें। “They _________ good friends”",
     "img": null,
     "options": [
       "is",
@@ -3191,7 +3191,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with proper interrogative adjective. ___________ are you going?\nउचित ईंटोरोगेटिव विशेषण के साथ रिक्त स्थान भरें। ___________ are you going?",
+    "q": "Fill in the blank with proper interrogative adjective. ___________ are you going?\nउचित इंटेरोगेटिव विशेषण के साथ रिक्त स्थान भरें। ___________ are you going?",
     "img": null,
     "options": [
       "Who",
@@ -3216,7 +3216,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with proper pronoun. “I made this cake ___________”\nरिक्त स्थान में उचित सर्वनाम के साथ भरें। “I made this cake ___________”",
+    "q": "Fill in the blank with proper pronoun. “I made this cake ___________”\nरिक्त स्थान में उचित सर्वनाम भरें। “I made this cake ___________”",
     "img": null,
     "options": [
       "myself",
@@ -3241,7 +3241,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with proper pronoun. “She made this cake ___________”\nरिक्त स्थान में उचित सर्वनाम के साथ भरें। “She made this cake ___________”",
+    "q": "Fill in the blank with proper pronoun. “She made this cake ___________”\nरिक्त स्थान में उचित सर्वनाम भरें। “She made this cake ___________”",
     "img": null,
     "options": [
       "itself",
@@ -3266,7 +3266,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with proper reflexive pronoun. “She has hurt___________”\nरिक्त स्थान में उचित प्रतिवर्ती सर्वनाम के साथ भरें। “She has hurt___________”",
+    "q": "Fill in the blank with proper reflexive pronoun. “She has hurt ___________”\nरिक्त स्थान में उचित निजवाचक सर्वनाम भरें। “She has hurt ___________”",
     "img": null,
     "options": [
       "myself",
@@ -3291,7 +3291,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with suitable adjective for the given sentence “The little girl’s…… eyes revealed her mischief”\nदिए गए वाक्य के लिए उपयुक्त विशेषण के साथ रिक्त स्थान भरें “The little girl’s…… eyes revealed her mischief”",
+    "q": "Fill in the blank with suitable adjective for the given sentence. “The little girl’s ______ eyes revealed her mischief”\nदिए गए वाक्य के लिए उपयुक्त विशेषण के साथ रिक्त स्थान भरें। “The little girl’s ______ eyes revealed her mischief”",
     "img": null,
     "options": [
       "chubby",
@@ -3316,7 +3316,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the blank with suitable place preposition. “My house is ___________ the third floor”\nउपयुक्त स्थान पूर्वसर्ग के साथ रिक्त स्थान भरें। “My house is ___________the third floor”",
+    "q": "Fill in the blank with suitable place preposition. “My house is ___________ the third floor”\nउपयुक्त स्थान पूर्वसर्ग के साथ रिक्त स्थान भरें। “My house is ___________ the third floor”",
     "img": null,
     "options": [
       "at",
@@ -3341,7 +3341,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Fill in the correct question word. “_______________ is the speaker at the function?”\nसही प्रश्न शब्द भरें। “_______________is the speaker at the function?”",
+    "q": "Fill in the correct question word. “_______________ is the speaker at the function?”\nसही प्रश्नवाचक शब्द भरें। “_______________ is the speaker at the function?”",
     "img": null,
     "options": [
       "What",
@@ -3366,11 +3366,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "ICT & Digital",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Low level language is also called ______.\nनिम्न स्तर की भाषा को ______ भी कहा जाता है",
+    "q": "Low level language is also called ______.\nनिम्न स्तर की भाषा को ______ भी कहा जाता है।",
     "img": null,
     "options": [
       "source code — सोर्स कोड",
-      "middle ware — मध्यस्थ",
+      "middleware — मिडलवेयर",
       "machine language — मशीन भाषा",
       "assembly language — असेंबली भाषा"
     ],
@@ -3391,7 +3391,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Pronunciation refers to___________.\nउच्चारण ___________ को संदर्भित करता है",
+    "q": "Pronunciation refers to ___________.\nउच्चारण ___________ को संदर्भित करता है।",
     "img": null,
     "options": [
       "diphthong — संयुक्त स्वर",
@@ -3416,7 +3416,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Re-arrange the following set of words into meaningful sentence. “teacher / school / worked / she / a / as”.\nशब्दों के निम्नलिखित सेट को सार्थक वाक्य में फिर से व्यवस्थित करें। “teacher / school / worked / she / a / as”",
+    "q": "Re-arrange the following set of words into a meaningful sentence. “teacher / school / worked / she / a / as”.\nशब्दों के निम्नलिखित सेट को सार्थक वाक्य में फिर से व्यवस्थित करें। “teacher / school / worked / she / a / as”",
     "img": null,
     "options": [
       "School worked as a she teacher",
@@ -3441,7 +3441,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Rise and fall of pitch of voice is called __________.\nआवाज की पिच का उठना और गिरना __________ कहलाता है",
+    "q": "Rise and fall of pitch of voice is called __________.\nआवाज की पिच का उठना और गिरना __________ कहलाता है।",
     "img": null,
     "options": [
       "vowel — स्वर",
@@ -3466,13 +3466,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "The word that expresses a sudden and strong feeling is called _________.\nवह शब्द जो अचानक और मजबूत भावना व्यक्त करता है उसे _________ कहा जाता है",
+    "q": "The word that expresses a sudden and strong feeling is called _________.\nवह शब्द जो अचानक और तीव्र भावना व्यक्त करता है उसे _________ कहा जाता है।",
     "img": null,
     "options": [
       "punctuation — विराम चिह्न",
       "interjection — विस्मयादिबोधक",
-      "conjunction — संयोजन के रूप",
-      "apostrophe — एपोसट्राफी"
+      "conjunction — संयोजक",
+      "apostrophe — एपोस्ट्रॉफी"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -3491,7 +3491,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "When you greet higher official’s such as Teacher, Instructor or Supervisor, you should use ___________.\nजब आप शिक्षक, प्रशिक्षक या पर्यवेक्षक जैसे उच्च अधिकारियों का अभिवादन करते हैं, तो आपको ___________ का उपयोग करना चाहिए",
+    "q": "When you greet higher officials such as Teacher, Instructor or Supervisor, you should use ___________.\nजब आप शिक्षक, प्रशिक्षक या पर्यवेक्षक जैसे उच्च अधिकारियों का अभिवादन करते हैं, तो आपको ___________ का उपयोग करना चाहिए।",
     "img": null,
     "options": [
       "Good morning",
@@ -3544,7 +3544,7 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which one is a “Do’s” of discussion etiquettes?\nचर्चा के शिष्टाचारों में से कौन सा “Do’s” है?",
     "img": null,
     "options": [
-      "Loose your temper — अपना आपा खोएं",
+      "Lose your temper — अपना आपा खोएं",
       "Listen to others — दूसरों की सुनें",
       "Talk about irrelevant details — अप्रासंगिक विवरण के बारे में बात करें",
       "Use impolite or rude language — अभद्र या अशिष्ट भाषा का उपयोग करें"
@@ -3566,23 +3566,23 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Ethics & Etiquette",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which one is a “Don’t” of discussion etiquette?\nचर्चा शिष्टाचार का “Don’t” है?",
+    "q": "Which one is a “Don’t” of discussion etiquette?\nचर्चा शिष्टाचार का कौन सा “Don’t” है?",
     "img": null,
     "options": [
-      "Be open minded — दिमाग खुला रखना",
+      "Be open minded — दिमाग खुला रखें",
       "Use moderate tone — मध्यम स्वर का प्रयोग करें",
       "Listen to others — दूसरों की सुनें",
-      "Argue unnecessary — अनावश्यक बहस करें"
+      "Argue unnecessarily — अनावश्यक बहस करें"
     ],
     "optionImgs": null,
     "ans": 3,
     "hint": "चर्चा के दौरान किस नकारात्मक व्यवहार से बचना चाहिए (Don't), वह विकल्प पहचानें।",
-    "exp": "चर्चा के दौरान अनावश्यक बहस करना (Argue unnecessary) संवाद की गुणवत्ता को बिगाड़ता है, इसलिए यह 'Don't' (न करने योग्य कार्य) की श्रेणी में आता है।",
+    "exp": "चर्चा के दौरान अनावश्यक बहस करना (Argue unnecessarily) संवाद की गुणवत्ता को बिगाड़ता है, इसलिए यह 'Don't' (न करने योग्य कार्य) की श्रेणी में आता है।",
     "wrongReasons": [
       "खुले दिमाग से सोचना (Be open minded) दूसरों के विचार समझने का एक अच्छा गुण (Do's) है।",
       "मध्यम व संतुलित स्वर में बोलना प्रभावी संवाद का सही नियम (Do's) है।",
       "दूसरों की बात सुनना सम्मानजनक और सकारात्मक चर्चा शिष्टाचार (Do's) है।",
-      "सही: अनावश्यक बहस करना (Argue unnecessary) चर्चा का माहौल खराब करता है, इसलिए इससे बचना चाहिए (Don't)।"
+      "सही: अनावश्यक बहस करना (Argue unnecessarily) चर्चा का माहौल खराब करता है, इसलिए इससे बचना चाहिए (Don't)।"
     ]
   },
   {
@@ -3641,7 +3641,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which one is in active voice?\nसक्रिय आवाज में कौन सा है?",
+    "q": "Which one is in active voice?\nकौन सा वाक्य एक्टिव वॉइस (कर्तृवाच्य) में है?",
     "img": null,
     "options": [
       "Ram has passed the exam.",
@@ -3666,7 +3666,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which one is in passive voice?\nनिष्क्रिय आवाज में कौन सा है?",
+    "q": "Which one is in passive voice?\nकौन सा वाक्य पैसिव वॉइस (कर्मवाच्य) में है?",
     "img": null,
     "options": [
       "Mohan is painting a house.",
@@ -3691,7 +3691,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-2",
     "examYear": "AITT Set-2",
-    "q": "Which one is NOT a conjunction?\nकौन सा एक संयोजन नहीं है?",
+    "q": "Which one is NOT a conjunction?\nकौन सा एक संयोजक नहीं है?",
     "img": null,
     "options": [
       "And",
@@ -3769,10 +3769,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "What is the name of the part marked as ‘X’ shown in the figure?\nचित्र में दिखाए गए ‘X’ से चिह्नित भाग का नाम क्या है?",
     "img": "images/qbank/set3_q1.png",
     "options": [
-      "Spindle — स्पिं — डल",
+      "Spindle — स्पिंडल",
       "Sleeve — स्लीव",
       "Thimble — थिम्बल",
-      "Spindle lock — स्पिं — डल लॉक"
+      "Spindle lock — स्पिंडल लॉक"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -3880,7 +3880,7 @@ window.ITI_OFFICIAL_AITT = [
     "exp": "बेंट स्निप्स (Bent snips) के ब्लेड मुड़े हुए (Curved) होते हैं, जिससे पतली धातु की शीट पर गोलाकार (Circular) या वक्राकार कट आसानी से काटे जा सकते हैं।",
     "wrongReasons": [
       "ग्रूव (नाली) काटने के लिए स्निप्स नहीं, बल्कि क्रॉस-कट या केप चिज़ल (Cape chisel) जैसे औज़ारों का उपयोग होता है।",
-      "जिग-जैग (Zigzag) कट विशेष आवृत्ति के लिए एविएशन/स्क्रॉल स्निप्स से किए जाते हैं, साधारण बेंट स्निप्स मुख्यतः गोलाकार कट के लिए हैं।",
+      "जिग-जैग (Zigzag) कट विशेष आकृति के लिए एविएशन/स्क्रॉल स्निप्स से किए जाते हैं, साधारण बेंट स्निप्स मुख्यतः गोलाकार कट के लिए हैं।",
       "सीधा काटने के लिए स्ट्रेट स्निप्स (Straight snips) का उपयोग किया जाता है, जिनके ब्लेड सीधे होते हैं।",
       "सही: बेंट स्निप्स के मुड़े हुए ब्लेड शीट मेटल में गोलाकार (Circular) या घुमावदार कटाई के लिए बनाए जाते हैं।"
     ]
@@ -3895,7 +3895,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": "images/qbank/set3_q6.png",
     "options": [
       "Base plate — बेस प्लेट",
-      "Lever arm — लिवर आर्म",
+      "Lever arm — लीवर आर्म",
       "Lower blade — निचला ब्लेड",
       "Upper blade — ऊपरी ब्लेड"
     ],
@@ -3905,7 +3905,7 @@ window.ITI_OFFICIAL_AITT = [
     "exp": "हैंड लीवर शियर में दो ब्लेड होते हैं: निचला ब्लेड (Lower blade) बॉडी/बेस पर स्थिर रहता है और ऊपरी ब्लेड लीवर आर्म के साथ नीचे आकर शीट को काटता है। चित्र में 'X' स्थिर निचले ब्लेड को दर्शाता है।",
     "wrongReasons": [
       "बेस प्लेट (Base plate) शियर मशीन का सबसे निचला आधार है जो बेंच या स्टैंड पर कसा जाता है।",
-      "लिवर आर्म (Lever arm) वह लंबा हैंडल है जिसे नीचे दबाकर काटने के लिए बल लगाया जाता है।",
+      "लीवर आर्म (Lever arm) वह लंबा हैंडल है जिसे नीचे दबाकर काटने के लिए बल लगाया जाता है।",
       "सही: निचला ब्लेड (Lower blade) शियर के फ्रेम पर स्थिर रहता है और ऊपरी ब्लेड के साथ मिलकर शीट को शेयर (Shear) करता है।",
       "ऊपरी ब्लेड (Upper blade) गतिशील होता है जो लीवर आर्म को नीचे दबाने पर नीचे आता है।"
     ]
@@ -3947,14 +3947,14 @@ window.ITI_OFFICIAL_AITT = [
       "Rest of work — बाकी काम",
       "Supporting piece — सपोर्टिंग पीस",
       "For sharpening — धार तेज करने के लिए",
-      "For folding shapes — आकृतियों को फोल्ड के लिए"
+      "For folding shapes — आकृतियों को फोल्ड करने के लिए"
     ],
     "optionImgs": null,
     "ans": 1,
     "hint": "शीट मेटल को मोड़ते, सीम बनाते या पीटते समय नीचे से सहारा देने के लिए एनविल (Anvil) की तरह किसका उपयोग होता है?",
     "exp": "शीट मेटल कार्य में स्टेक (Stakes) एक सहायक टूल या सपोर्टिंग पीस (Supporting piece/Anvil) की तरह कार्य करते हैं। ये हैमरिंग, बेंडिंग और फॉर्मिंग के दौरान शीट को नीचे से सहारा देते हैं।",
     "wrongReasons": [
-      "'Rest of work' एक अस्पष्ट शब्द है; स्टेक काम रोकने के लिए नहीं बल्कि शीट को सहारा देने के लिए उपयोग होते हैं।",
+      "'Rest of work' (बाकी काम) एक अस्पष्ट विकल्प है; स्टेक बाकी काम के लिए नहीं बल्कि शीट को सहारा देने के लिए उपयोग होते हैं।",
       "सही: स्टेक (Stakes) छोटे एनविल की तरह सपोर्टिंग पीस होते हैं जो शीट मेटल को बेंडिंग, फॉर्मिंग और सीमिंग के दौरान सहारा देते हैं।",
       "धार तेज करने के लिए ग्राइंडिंग व्हील या ऑयल स्टोन का उपयोग होता है, स्टेक का नहीं।",
       "सीधी आकृतियों को मोड़ने के लिए फोल्डिंग बार या फोल्डिंग मशीन का उपयोग किया जाता है, जबकि स्टेक मुख्यतः सपोर्टिंग टूल हैं।"
@@ -3969,8 +3969,8 @@ window.ITI_OFFICIAL_AITT = [
     "q": "What is the purpose of a groover?\nग्रूवर का उद्देश्य क्या है?",
     "img": null,
     "options": [
-      "Releasing of seam — सीम को रिलीज़ करना",
-      "Compress the seam — सीवन को कॉम्प्रेस करना",
+      "Releasing of seam — सीम को रिलीज़ करना",
+      "Compress the seam — सीम को कॉम्प्रेस करना",
       "Closing and locking of seam — सीम को क्लोज और लॉक करना",
       "Stress relieving during seam operation — सीम ऑपरेशन के दौरान स्ट्रेस से राहत"
     ],
@@ -3991,10 +3991,10 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Hand & Marking Tools",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which tool is used in sheet metal work to scribe a circle or arc with a large diameter?\nशीट मेटल में किस उपकरण का उपयोग एक बड़े व्यास का एक सर्कल या चाप बनाने के लिए किया जाता है?",
+    "q": "Which tool is used in sheet metal work to scribe a circle or arc with a large diameter?\nशीट मेटल कार्य में किस उपकरण का उपयोग बड़े व्यास का सर्कल या चाप बनाने के लिए किया जाता है?",
     "img": null,
     "options": [
-      "Spring compass — स्प्रिं — ग कंपास",
+      "Spring compass — स्प्रिंग कंपास",
       "Trammel — ट्रैमल",
       "Wing compass — विंग कम्पास",
       "Ordinary compass — साधारण कम्पास"
@@ -4016,13 +4016,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheet Metal & Soldering",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which stake is used to form an arc of a circle bevelled along one side?\nएक पक्ष के साथ एक सर्कल के चाप को बनाने के लिए किस स्टेक का उपयोग किया जाता है?",
+    "q": "Which stake is used to form an arc of a circle bevelled along one side?\nएक तरफ से बेवेल किए गए वृत्त के चाप को बनाने के लिए किस स्टेक का उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Funnel stake — फनल स्टेक",
       "Hatchet stake — हैचिट स्टेक",
       "Half moon stake — हाफ मून स्टेक",
-      "Beak iron — बीक या बिक आयरन"
+      "Beak iron — बीक आयरन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4046,7 +4046,7 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Grooved joint — ग्रूवेड जॉइंट",
       "Pane down joint — पेन डाउन जॉइंट",
-      "Knocked up joint — नॉकड उप जॉइंट",
+      "Knocked up joint — नॉकड अप जॉइंट",
       "Double grooved seam/joint — डबल ग्रूवेड सीम/जॉइंट"
     ],
     "optionImgs": null,
@@ -4096,18 +4096,18 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Drift — ड्रिफ्ट",
       "Rivet snap — रिवेट स्नैप",
-      "Fullering tool — फुल्लेरिंग टूल",
+      "Fullering tool — फुलरिंग टूल",
       "Caulking tool — कॉकिंग टूल"
     ],
     "optionImgs": null,
     "ans": 2,
     "hint": "प्लेट की पूरी मोटाई वाले किनारे को दबाकर रिवेट किए गए जोड़ को लीक-प्रूफ (Fluid tight) बनाने वाला टूल चुनें।",
-    "exp": "फुलरिग टूल (Fullering tool) की मोटाई प्लेट की मोटाई के बराबर होती है और इसका उपयोग प्लेट के किनारों को अंदर की ओर दबाकर रिवेट जोड़ को द्रव-रोधी (Fluid tight) बनाने के लिए किया जाता है।",
+    "exp": "फुलरिंग टूल (Fullering tool) की मोटाई प्लेट की मोटाई के बराबर होती है और इसका उपयोग प्लेट के किनारों को अंदर की ओर दबाकर रिवेट जोड़ को द्रव-रोधी (Fluid tight) बनाने के लिए किया जाता है।",
     "wrongReasons": [
       "ड्रिफ्ट (Drift) का उपयोग दो प्लेटों के रिवेट छिद्रों को एक सीध में (Align) लाने के लिए किया जाता है।",
       "रिवेट स्नैप (Rivet snap) का उपयोग रिवेट के हेड को अंतिम गोल या स्नैप आकार देने के लिए किया जाता है।",
-      "सही: फुलरिग टूल प्लेट के पूरे किनारे की मोटाई पर दबाव डालकर उसे सील करता है, जिससे जोड़ फ्लूइड-टाइट (लीक-प्रूफ) बनता है।",
-      "कॉकिंग टूल (Caulking tool) का सिरा संकरा होता है जिससे रिवेट हेड या प्लेट के ऊपरी कोने को दबाया जाता है, जबकि फुलरिग टूल पूरी प्लेट की मोटाई को दबाकर लीक-प्रूफ सील बनाता है।"
+      "सही: फुलरिंग टूल प्लेट के पूरे किनारे की मोटाई पर दबाव डालकर उसे सील करता है, जिससे जोड़ फ्लूइड-टाइट (लीक-प्रूफ) बनता है।",
+      "कॉकिंग टूल (Caulking tool) का सिरा संकरा होता है जिससे रिवेट हेड या प्लेट के ऊपरी कोने को दबाया जाता है, जबकि फुलरिंग टूल पूरी प्लेट की मोटाई को दबाकर लीक-प्रूफ सील बनाता है।"
     ]
   },
   {
@@ -4116,7 +4116,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheet Metal & Soldering",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which sheet metal is easier to joint using soldering?\nसोल्डरिंग का उपयोग करके किस शीट धातु को जोड़ना आसान है?",
+    "q": "Which sheet metal is easier to join using soldering?\nसोल्डरिंग का उपयोग करके किस शीट धातु को जोड़ना आसान है?",
     "img": null,
     "options": [
       "Tinned plate — टिन्ड प्लेट",
@@ -4144,10 +4144,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which metal is very soft and heavy in sheet metal work?\nशीट मेटल के काम में कौन सी धातु बहुत नरम और भारी होती है?",
     "img": null,
     "options": [
-      "Lead — लीड",
+      "Lead — लेड (सीसा)",
       "Black iron — काला लोहा",
-      "Aluminium — अल्युमीनियम",
-      "Copper sheet — तांबा की शीट"
+      "Aluminium — एल्यूमीनियम",
+      "Copper sheet — तांबे की शीट"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4169,10 +4169,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which hammer is suitable for riveting?\nकौन सा हथौड़ा रिवेटिंग के लिए उपयुक्त है?",
     "img": null,
     "options": [
-      "Plastic hammer — प्लास्टि — क का हथौड़ा",
+      "Plastic hammer — प्लास्टिक का हथौड़ा",
       "Ball pein hammer — बॉल पीन हथौड़ा",
       "Cross pein hammer — क्रॉस पिन हथौड़ा",
-      "Straight pein hammer — स्ट्रैट पिन हथौड़ा"
+      "Straight pein hammer — स्ट्रेट पिन हथौड़ा"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4191,7 +4191,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheet Metal & Soldering",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which process makes joints by fastening two edges of the sheet metal together?\nकौन सी प्रक्रिया शीट मेटल के दो किनारों को एक साथ जोड़कर जोड़ बनाती है?",
+    "q": "Which process makes joints by fastening two edges of the sheet metal together?\nकौन सी प्रक्रिया शीट मेटल के दो किनारों को एक साथ जोड़कर जॉइंट बनाती है?",
     "img": null,
     "options": [
       "Hemming — हेमिंग",
@@ -4247,7 +4247,7 @@ window.ITI_OFFICIAL_AITT = [
       "Horse — हॉर्स",
       "Bick iron — बिक आयरन",
       "Funnel stake — फनल स्टेक",
-      "Creasing iron — क्रि — सिंग आयरन"
+      "Creasing iron — क्रीज़िंग आयरन"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4270,7 +4270,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": "images/qbank/set3_q21.png",
     "options": [
       "Clamp — क्लैंप",
-      "Lever arm — लिवर आर्म",
+      "Lever arm — लीवर आर्म",
       "Lower blade — निचला ब्लेड",
       "Upper blade — ऊपरी ब्लेड"
     ],
@@ -4280,7 +4280,7 @@ window.ITI_OFFICIAL_AITT = [
     "exp": "हैंड लीवर शियर में ऊपरी ब्लेड (Upper blade) लीवर आर्म से जुड़ा होता है और कटिंग के समय नीचे की ओर गति करता है। यह स्थिर निचले ब्लेड के साथ कैंची की तरह शीट को काटता है।",
     "wrongReasons": [
       "क्लैंप (Clamp/Hold-down) कटिंग के दौरान शीट को अपनी जगह स्थिर दबाए रखने का भाग होता है।",
-      "लिवर आर्म (Lever arm) वह लंबा हैंडल है जिसे हाथ से खींचकर कटिंग बल लगाया जाता है।",
+      "लीवर आर्म (Lever arm) वह लंबा हैंडल है जिसे हाथ से खींचकर कटिंग बल लगाया जाता है।",
       "निचला ब्लेड (Lower blade) मशीन के बेस/बॉडी पर नीचे की ओर स्थिर कसा होता है।",
       "सही: ऊपरी ब्लेड (Upper blade) लीवर आर्म से जुड़ा गतिशील कटिंग ब्लेड है जो नीचे आकर शीट को काटता है।"
     ]
@@ -4291,7 +4291,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Safety",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "How many basic categories of safety signs are available?\nसुरक्षा चिन्होंों की कितनी बुनियादी श्रेणियाँ उपलब्ध हैं?",
+    "q": "How many basic categories of safety signs are available?\nसुरक्षा चिह्नों की कितनी बुनियादी श्रेणियाँ उपलब्ध हैं?",
     "img": null,
     "options": [
       "Two — दो",
@@ -4341,10 +4341,10 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheet Metal & Soldering",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Why acid tanks are made of lead sheets?\nएसिड टैंक लीड शीट से क्योंों बनाए जाते हैं?",
+    "q": "Why are acid tanks made of lead sheets?\nएसिड टैंक लेड शीट से क्यों बनाए जाते हैं?",
     "img": null,
     "options": [
-      "To protect against corrosive — संक्षारक से बचाने के लिए",
+      "To protect against corrosive — संक्षारण से बचाने के लिए",
       "To protect against oxidation — ऑक्सीकरण से बचाने के लिए",
       "Highly resistant to abrasion — घर्षण के प्रति अत्यधिक प्रतिरोधी",
       "To avoid leakage — रिसाव से बचने के लिए"
@@ -4366,11 +4366,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheet Metal & Soldering",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the name of the tool used in the sheet metal work is shown in the figure?\nचित्र में दिखाए गए शीट मेटल कार्य में उपयोग किए जाने वाले उपकरण का नाम क्या है?",
+    "q": "What is the name of the tool used in the sheet metal work shown in the figure?\nचित्र में दिखाए गए शीट मेटल कार्य में उपयोग किए जाने वाले उपकरण का नाम क्या है?",
     "img": "images/qbank/set3_q25.png",
     "options": [
       "Jenny caliper — जेनी कैलिपर",
-      "Trammel — ट्रामेल",
+      "Trammel — ट्रैमल",
       "Divider — डिवाइडर",
       "Wing compass — विंग कम्पास"
     ],
@@ -4391,7 +4391,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Measuring Instruments",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the name of the gauge shown in the figure?\nचित्र में दिखाए गए गेज का नाम क्या है?\"",
+    "q": "What is the name of the gauge shown in the figure?\nचित्र में दिखाए गए गेज का नाम क्या है?",
     "img": "images/qbank/set3_q26.png",
     "options": [
       "Screw pitch gauge — स्क्रू पिच गेज",
@@ -4520,7 +4520,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": null,
     "options": [
       "Guillotine shears — गिलोटिन शियर",
-      "Squaring shear — चौकोर शियर",
+      "Squaring shear — स्क्वायरिंग शियर",
       "Bench shear — बेंच शियर",
       "Hand lever shear — हैंड लीवर शियर"
     ],
@@ -4545,7 +4545,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": null,
     "options": [
       "Bench shear — बेंच शियर",
-      "Squaring shear — चौकोर शियर",
+      "Squaring shear — स्क्वायरिंग शियर",
       "Hand lever shear — हैंड लीवर शियर",
       "Guillotine shear — गिलोटिन शियर"
     ],
@@ -4570,7 +4570,7 @@ window.ITI_OFFICIAL_AITT = [
     "img": null,
     "options": [
       "To draw angular lines — कोणीय रेखाएँ खींचना",
-      "Stepping off distances — दूरियाँ कम करना",
+      "Stepping off distances — क्रमिक दूरियाँ नापकर निशान लगाना",
       "To draw parallel line — समानांतर रेखा खींचना",
       "To draw perpendicular line — लंबवत रेखा खींचना"
     ],
@@ -4641,7 +4641,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Basic Fitting",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which part of the combination set is used for marking and measuring angles within an accuracy of 1o?\nसंयोजन सेट का कौन सा भाग 1o की सटीकता के भीतर कोणों को चिह्नित करने और मापने के लिए उपयोग किया जाता है?",
+    "q": "Which part of the combination set is used for marking and measuring angles within an accuracy of 1°?\nकॉम्बिनेशन सेट का कौन सा भाग 1° की सटीकता के भीतर कोणों को चिह्नित करने और मापने के लिए उपयोग किया जाता है?",
     "img": null,
     "options": [
       "Protractor head — प्रोट्रैक्टर हेड",
@@ -4669,8 +4669,8 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which stake is used for turning up flanges on metal discs?\nधातु डिस्क पर फ्लैंज को मोड़ने के लिए किस स्टेक का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Half - moon stake — हॉफ-मून स्टेक",
-      "Hatched stake — हैचेट स्टेक",
+      "Half-moon stake — हाफ-मून स्टेक",
+      "Hatchet stake — हैचेट स्टेक",
       "Funnel stake — फ़नल स्टेक",
       "Round bottom stake — राउंड बॉटम स्टेक"
     ],
@@ -4694,10 +4694,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which type of material is used to make solder?\nसोल्डर बनाने के लिए किस प्रकार की सामग्री का उपयोग किया जाता है?",
     "img": null,
     "options": [
-      "Welding rod — वेल्डिं — ग रॉड",
+      "Welding rod — वेल्डिंग रॉड",
       "Synthetic element — सिंथेटिक तत्व",
       "Pure metal or alloy — शुद्ध धातु या मिश्र धातु",
-      "Non metallic element — गैर धातु तत्व"
+      "Non metallic element — गैर-धातु तत्व"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4716,13 +4716,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Heat & Electricity",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the boiling point of water?\nपानी का क्‍वथनांक क्‍या होता है?",
+    "q": "What is the boiling point of water?\nपानी का क्वथनांक क्या होता है?",
     "img": null,
     "options": [
-      "0oC",
-      "32oC",
-      "100oC",
-      "212oC"
+      "0°C",
+      "32°C",
+      "100°C",
+      "212°C"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4741,11 +4741,11 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Units",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which is the unit of current?\nधारा की इकाई क्‍या है?",
+    "q": "Which is the unit of current?\nधारा की इकाई क्या है?",
     "img": null,
     "options": [
-      "Ampere — एम्पि — यर",
-      "Volt — वोल्‍ट",
+      "Ampere — एम्पियर",
+      "Volt — वोल्ट",
       "Ohm — ओम",
       "Watt — वाट"
     ],
@@ -4766,10 +4766,10 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Heat & Electricity",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the flow of electrons in any conductor?\nकिसी कंडक्‍टर में इलेक्‍ट्रॉन का प्रवाह क्‍या होता है?",
+    "q": "What is the flow of electrons in any conductor?\nकिसी कंडक्टर में इलेक्ट्रॉन का प्रवाह क्या होता है?",
     "img": null,
     "options": [
-      "Voltage — वोल्‍टेज",
+      "Voltage — वोल्टेज",
       "Current — धारा",
       "Resistance — प्रतिरोध",
       "Power — शक्ति"
@@ -4791,7 +4791,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Maths & Mensuration",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the side of a square whose area is 625mm2?\nएक वर्ग की भुजा क्‍या होगी, जिसका क्षेत्रफल 625 मिमी2 है?",
+    "q": "What is the side of a square whose area is 625 mm²?\nएक वर्ग की भुजा क्या होगी, जिसका क्षेत्रफल 625 मिमी² है?",
     "img": null,
     "options": [
       "15 mm",
@@ -4816,13 +4816,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Maths & Mensuration",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the area of a rectangle, whose length and breadth are 10cm and 8cm respectively?\nएक आयत का क्षेत्रफल क्‍या होगा, जिसकी लम्‍बाई एवं चौड़ाई क्रमश: 10 से.मी. एवं 8 से.मी. हैं?",
+    "q": "What is the area of a rectangle, whose length and breadth are 10 cm and 8 cm respectively?\nएक आयत का क्षेत्रफल क्या होगा, जिसकी लम्बाई एवं चौड़ाई क्रमशः 10 से.मी. एवं 8 से.मी. हैं?",
     "img": null,
     "options": [
-      "75 cm2",
-      "80 cm2",
-      "85 cm2",
-      "90 cm2"
+      "75 cm²",
+      "80 cm²",
+      "85 cm²",
+      "90 cm²"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4841,12 +4841,12 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Work, Power & Machines",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "What is the ratio of mechanical advantage to the velocity ratio of a simple machine?\nएक साधारण मशीन के वेग अनुपात में यांत्रिक लाभ का अनुपात क्या है?",
+    "q": "What is the ratio of mechanical advantage to the velocity ratio of a simple machine?\nएक साधारण मशीन के यांत्रिक लाभ और वेग अनुपात का अनुपात क्या होता है?",
     "img": null,
     "options": [
       "Load — लोड",
       "Effort — एफर्ट",
-      "Efficiency — एफिशिऐंसी",
+      "Efficiency — एफिशिएंसी",
       "Power — पावर"
     ],
     "optionImgs": null,
@@ -4869,10 +4869,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Identify the name of tool?\nउपकरण का नाम पहचानें?",
     "img": "images/qbank/set3_q45.png",
     "options": [
-      "Try square — बढ़ई की गुनिया",
-      "Surface gauge — सतह नापने का यंत्र",
+      "Try square — ट्राई स्क्वायर (गुनिया)",
+      "Surface gauge — सरफेस गेज",
       "Steel rule — स्टील रूल",
-      "Feeler gauge — फ़ीलर गौज़"
+      "Feeler gauge — फ़ीलर गेज"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4896,7 +4896,7 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Ball pein hammer — बॉल पीन हैमर",
       "Cross pein hammer — क्रॉस पीन हैमर",
-      "Straight pein hammer — सीधे पीन हथौड़ा",
+      "Straight pein hammer — स्ट्रेट पीन हैमर",
       "Sledge hammer — स्लेज हैमर"
     ],
     "optionImgs": null,
@@ -4920,9 +4920,9 @@ window.ITI_OFFICIAL_AITT = [
     "img": "images/qbank/set3_q47.png",
     "options": [
       "Hawk-billed shear — हॉक-बिल शीयर",
-      "Aviation shear — उड्डयन कतरनी",
-      "Cutting plier — काटने वाला सरौता",
-      "Double cutting shear — डबल काटने कतरनी"
+      "Aviation shear — एविएशन शीयर",
+      "Cutting plier — कटिंग प्लायर",
+      "Double cutting shear — डबल कटिंग शीयर"
     ],
     "optionImgs": null,
     "ans": 2,
@@ -4947,7 +4947,7 @@ window.ITI_OFFICIAL_AITT = [
       "Ball pein hammer — बॉल पीन हैमर",
       "Mallet — लकड़ी का हथौड़ा",
       "Cross pein hammer — क्रॉस पीन हैमर",
-      "Staright pein hammer — स्ट्रेट पीन हैमर"
+      "Straight pein hammer — स्ट्रेट पीन हैमर"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -4970,9 +4970,9 @@ window.ITI_OFFICIAL_AITT = [
     "img": "images/qbank/set3_q49.png",
     "options": [
       "Open end spanner — ओपन एंड स्पैनर",
-      "Ring spanner — गोल पाना",
-      "Combination spanner — संयोजन स्पैनर",
-      "Adjustable spanner — समायोज्य औजार"
+      "Ring spanner — रिंग स्पैनर",
+      "Combination spanner — कॉम्बिनेशन स्पैनर",
+      "Adjustable spanner — एडजस्टेबल स्पैनर"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -4991,7 +4991,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Sheets & Dimensioning",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which dimension correctly marked in the circle as per standard?\nमानक के अनुसार सर्कल में कौन सा आयाम सही ढंग से चिह्नित है?",
+    "q": "Which dimension is correctly marked in the circle as per standard?\nमानक के अनुसार वृत्त में कौन-सा आयाम सही ढंग से चिह्नित है?",
     "img": null,
     "options": [
       "Option A",
@@ -5024,10 +5024,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which one of the following is a good office etiquette?\nनिम्नलिखित में से कौन सा एक अच्छा कार्यालय शिष्टाचार है?",
     "img": null,
     "options": [
-      "One should dress formally — एक को औपचारिक रूप से पोशाक पहननी चाहिए",
-      "One should not be punctual to work — काम के लिए समय का पाबंद नहीं होना चाहिए",
-      "One should have fancy mobile ring tone — एक के पास फैंसी मोबाइल रिंग टोन होना चाहिए",
-      "One should litter one’s work place — व्यक्ति — को अपने काम के स्थान पर कूड़ा डालना चाहिए"
+      "One should dress formally — व्यक्ति को औपचारिक पोशाक पहननी चाहिए",
+      "One should not be punctual to work — काम पर समय का पाबंद नहीं होना चाहिए",
+      "One should have fancy mobile ring tone — व्यक्ति के पास फैंसी मोबाइल रिंगटोन होनी चाहिए",
+      "One should litter one’s work place — व्यक्ति को अपने काम के स्थान पर कूड़ा डालना चाहिए"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -5046,13 +5046,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Word that is pronounced the same as another word but differs in meaning is called __________\nवह शब्द जो किसी दूसरे शब्द के समान होता है, लेकिन अर्थ में भिन्न होता है, जिसे __________________ कहा जाता है",
+    "q": "Word that is pronounced the same as another word but differs in meaning is called __________.\nवह शब्द जो उच्चारण में किसी दूसरे शब्द के समान होता है, लेकिन अर्थ में भिन्न होता है, उसे __________ कहा जाता है।",
     "img": null,
     "options": [
       "homophone — होमोफ़ोन",
-      "homograph — होमोग्रफ़",
+      "homograph — होमोग्राफ़",
       "diphthong — संयुक्त स्वर",
-      "syllable — शब्दांांश"
+      "syllable — शब्दांश"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -5096,7 +5096,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which punctuation mark should be used in the following sentence?\nIs there any site engineer here निम्नलिखित वाक्य में किस विराम चिह्न का प्रयोग किया जाना चाहिए? Is there any site engineer here",
+    "q": "Which punctuation mark should be used in the following sentence?\n\"Is there any site engineer here\"\nनिम्नलिखित वाक्य में किस विराम चिह्न का प्रयोग किया जाना चाहिए?\n\"Is there any site engineer here\"",
     "img": null,
     "options": [
       "? (question mark)",
@@ -5125,9 +5125,9 @@ window.ITI_OFFICIAL_AITT = [
     "img": null,
     "options": [
       "Beginning of a sentence — एक वाक्य की शुरुआत",
-      "Names of persons — व्यक्ति — यों के नाम",
+      "Names of persons — व्यक्तियों के नाम",
       "Names of places — स्थानों के नाम",
-      "All the above — सब से ऊपर"
+      "All the above — उपरोक्त सभी"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5149,7 +5149,7 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which one of the following is a describing word?\nनिम्नलिखित में से कौन-सा एक वर्णनात्मक शब्द है?",
     "img": null,
     "options": [
-      "eat — खाना खा लो",
+      "eat — खाना",
       "repair — मरम्मत",
       "hot — गरम",
       "soup — शोरबा"
@@ -5174,7 +5174,7 @@ window.ITI_OFFICIAL_AITT = [
     "q": "When someone says 'Thank you' we should reply and say ______.\nजब कोई 'Thank you (धन्यवाद)' कहता है तो हमें जवाब देना चाहिए और ______ कहना चाहिए।",
     "img": null,
     "options": [
-      "Thank you. — शुक्रि — या",
+      "Thank you. — शुक्रिया",
       "You're welcome. — आपका स्वागत है",
       "Bye-bye — बाई-बाई",
       "How are you? — आप कैसे हैं?"
@@ -5221,12 +5221,12 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "I am a welder. I work with ______\nमैं एक वेल्डर हूँँ। मैं ______ साथ कार्य करता हूँँ ।",
+    "q": "I am a welder. I work with ______.\nमैं एक वेल्डर हूँ। मैं ______ के साथ कार्य करता हूँ।",
     "img": null,
     "options": [
       "nail polish — नेल पॉलिश",
       "robots — रोबोटों",
-      "welding tools — वेल्डिं — ग उपकरण",
+      "welding tools — वेल्डिंग उपकरण",
       "laptops — लैपटॉप"
     ],
     "optionImgs": null,
@@ -5271,7 +5271,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "The word 'when' denotes __________\nशब्द 'when (जब)' _________ को दर्शाता है",
+    "q": "The word 'when' denotes __________.\nशब्द 'when (जब)' _________ को दर्शाता है।",
     "img": null,
     "options": [
       "place — स्थान",
@@ -5321,13 +5321,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Having a clear idea of our personality including strengths, weaknesses, thoughts, beliefs, motivation, values etc is called\n__________. हमारे व्यक्तित्व का स्पष्ट विचार रखने को ताकत, कमजोरियों, विचारों, विश्वासों, प्रेरणा, मूल्योंों आदि सहित को __________ कहा जाता है।",
+    "q": "Having a clear idea of our personality including strengths, weaknesses, thoughts, beliefs, motivation, values etc is called __________.\nताकत, कमजोरियों, विचारों, विश्वासों, प्रेरणा, मूल्यों आदि सहित अपने व्यक्तित्व की स्पष्ट समझ रखने को __________ कहा जाता है।",
     "img": null,
     "options": [
       "Belief — विश्वास",
       "Self Awareness — आत्म जागरूकता",
-      "Myth — मिथ",
-      "Threat — धमकी"
+      "Myth — मिथक",
+      "Threat — खतरा"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5346,13 +5346,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Employability Skills",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "___________ are the abilities and qualities you have as a person that helps you grow well in life and career.\n___________ एक व्यक्तिके रूप में आपके पास मौजूद क्षमताएं और गुण हैं जो आपको जीवन और करियर में अच्छी तरह से बढ़ने में मदद करते हैं।",
+    "q": "___________ are the abilities and qualities you have as a person that helps you grow well in life and career.\n___________ एक व्यक्ति के रूप में आपके पास मौजूद क्षमताएं और गुण हैं जो आपको जीवन और करियर में अच्छी तरह से बढ़ने में मदद करते हैं।",
     "img": null,
     "options": [
-      "Personal Strengths — व्यक्ति — गत ताक़त",
-      "Personal weaknesses — व्यक्ति — गत कमजोरियां",
+      "Personal Strengths — व्यक्तिगत ताक़त",
+      "Personal weaknesses — व्यक्तिगत कमजोरियां",
       "Opportunities — मौके",
-      "Threats — धमकी"
+      "Threats — खतरे"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -5374,10 +5374,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "__________ are the qualities that are considered negative, and need to be worked on.\n__________ ऐसे गुण हैं जिन्हें नकारात्मक माना जाता है और जिन पर काम करने की आवश्यकता है।",
     "img": null,
     "options": [
-      "Personal Strengths — व्यक्ति — गत ताक़त",
-      "Personal weaknesses — व्यक्ति — गत कमजोरियां",
+      "Personal Strengths — व्यक्तिगत ताक़त",
+      "Personal weaknesses — व्यक्तिगत कमजोरियां",
       "Opportunities — मौके",
-      "Threats — धमकी"
+      "Threats — खतरे"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5396,13 +5396,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which of the following is an example of personal weakness?\nव्यक्तिगत कमजोरी का उदाहरण निम्नलिखित में से कौन सी है?",
+    "q": "Which of the following is an example of personal weakness?\nव्यक्तिगत कमजोरी का उदाहरण निम्नलिखित में से कौन सा है?",
     "img": null,
     "options": [
       "Confidence — आत्मविश्वास",
       "Being lazy — आलसी होना",
       "Hard working — मेहनती",
-      "Active — सक्रि — य"
+      "Active — सक्रिय"
     ],
     "optionImgs": null,
     "ans": 1,
@@ -5421,7 +5421,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Goals are of 2 types ______\nलक्ष्य 2 प्रकार के होते हैं:",
+    "q": "Goals are of 2 types ______.\nलक्ष्य 2 प्रकार के होते हैं:",
     "img": null,
     "options": [
       "Good and bad goals — अच्छे और बुरे लक्ष्य",
@@ -5451,8 +5451,8 @@ window.ITI_OFFICIAL_AITT = [
     "options": [
       "Feeling of joy — आनंद की अनुभूति",
       "Feeling of surprise — आश्चर्य की अनुभूति",
-      "Feeling of delight — आनंद की अनुभूति",
-      "Feeling of frustration / disappointment — निराशा / निराशा की भावना"
+      "Feeling of delight — प्रसन्नता की अनुभूति",
+      "Feeling of frustration / disappointment — हताशा / निराशा की भावना"
     ],
     "optionImgs": null,
     "ans": 3,
@@ -5474,9 +5474,9 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which of these is a sign of good stress?\nअच्छे तनाव का संकेत इनमें से कौन सा है?",
     "img": null,
     "options": [
-      "It prevents you from pursuing your goals. — यह आपको अपने लक्ष्योंों का पीछा करने से रोकता है।",
-      "It makes you doubt yourself. — यह आपको खुद पर शक करता है।",
-      "Does not lead to long-term tension, loss of sleep. — लंबे समय तक तनाव, नींद की कमी नहीं होती है।",
+      "It prevents you from pursuing your goals. — यह आपको अपने लक्ष्यों को प्राप्त करने से रोकता है।",
+      "It makes you doubt yourself. — यह आपको खुद पर संदेह करने पर मजबूर करता है।",
+      "Does not lead to long-term tension, loss of sleep. — इससे लंबे समय तक तनाव या नींद की कमी नहीं होती है।",
       "Makes you physically ill or causes pain. — आपको शारीरिक रूप से बीमार बनाता है या दर्द का कारण बनता है।"
     ],
     "optionImgs": null,
@@ -5496,12 +5496,12 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "An activity that stops or reduces stress is called a stress buster. Which of the following according to you is not a stress buster?\nएक गतिविधि जो तनाव को रोकती है या कम करती है उसे स्ट्रेस बस्टर कहा जाता है। आपके अनुसार निम्नलिखित में से कौन एक स्ट्रेस बस्टर नहींहै?",
+    "q": "An activity that stops or reduces stress is called a stress buster. Which of the following according to you is not a stress buster?\nएक गतिविधि जो तनाव को रोकती है या कम करती है उसे स्ट्रेस बस्टर कहा जाता है। आपके अनुसार निम्नलिखित में से कौन एक स्ट्रेस बस्टर नहीं है?",
     "img": null,
     "options": [
       "Spending long hours thinking about the problem. — लंबे समय तक समस्या के बारे में सोचते रहना।",
-      "Going to bed on time. — समय पर बिस्तर जाना",
-      "Listening to music. — संगीत सुनना",
+      "Going to bed on time. — समय पर सोने जाना।",
+      "Listening to music. — संगीत सुनना।",
       "Gardening — बागवानी"
     ],
     "optionImgs": null,
@@ -5546,13 +5546,13 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "Self-Management",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which of the following is true about stress?\nतनाव के बारे में सही निम्नलिखित में से कौन सी है?",
+    "q": "Which of the following is true about stress?\nतनाव के बारे में निम्नलिखित में से कौन-सा कथन सही है?",
     "img": null,
     "options": [
       "Stress can be managed — तनाव को प्रबंधित किया जा सकता है",
       "Stress cannot be controlled — तनाव को नियंत्रित नहीं किया जा सकता",
-      "Stress can not be decreased — तनाव कम नहीं हो सकता",
-      "All of the above — ऊपर के सभी"
+      "Stress cannot be decreased — तनाव को कम नहीं किया जा सकता",
+      "All of the above — उपरोक्त सभी"
     ],
     "optionImgs": null,
     "ans": 0,
@@ -5571,7 +5571,7 @@ window.ITI_OFFICIAL_AITT = [
     "topic": "English & Communication",
     "examTag": "Official AITT 2024/25 • Set-3",
     "examYear": "AITT Set-3",
-    "q": "Which of the following statements is true?\nनिम्नलिखित में से कौन से वतव्य विवरण सत्य हैं?",
+    "q": "Which of the following statements is true?\nनिम्नलिखित में से कौन-सा कथन सत्य है?",
     "img": null,
     "options": [
       "Only experts can solve any problem — किसी भी समस्या का समाधान केवल विशेषज्ञ ही कर सकते हैं",
@@ -5599,10 +5599,10 @@ window.ITI_OFFICIAL_AITT = [
     "q": "Which of these should be considered while making decisions?\nनिर्णय लेते समय इनमें से किस पर विचार किया जाना चाहिए?",
     "img": null,
     "options": [
-      "Your mood — तुम्हारा मिज़ाज",
-      "The choices of your friends — आपके दोस्तोंों की पसंद",
+      "Your mood — आपका मिज़ाज",
+      "The choices of your friends — आपके दोस्तों की पसंद",
       "The rules of your community — आपके समुदाय के नियम",
-      "Your personal priorities. — आपकी व्यक्ति — गत प्राथमिकताएं।"
+      "Your personal priorities — आपकी व्यक्तिगत प्राथमिकताएं"
     ],
     "optionImgs": null,
     "ans": 3,

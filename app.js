@@ -6,7 +6,7 @@
   const SHORTCUTS_KEY = "iti_fitter_shortcuts_v1";
   const REMINDER_KEY = "iti_fitter_reminder_v1";
   const PREFS_KEY = "iti_fitter_prefs_v1";
-  const APP_VERSION = "v19";
+  const APP_VERSION = "v28";
 
   const SHORTCUT_CATALOG = [
     { view: "dashboard", shortLabel: "होम", label: "डैशबोर्ड (Home)", icon: () => IC.home },
@@ -81,6 +81,7 @@
       defaultStudyMode: "remember", // remember | normal | exam
       lastExamMode: false,
       examHideDetail: false,
+      autoMarkReadOnNext: true,
       notesFontSize: "normal", // small | normal | large
       quizDefaultSource: "official", // official | pyq | all
       quizDefaultMarks: 2,
@@ -129,6 +130,25 @@
   const ICON_PREV = IC.prev;
   const ICON_NEXT = IC.next;
 
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function dedupeQuestions(list) {
+    const seen = new Set();
+    return list.filter((q) => {
+      const key = `${(q.q || "").trim().toLowerCase()}||${q.img || ""}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
   function getQuestionBank() {
     return [...(window.ITI_QUIZZES || []), ...(window.ITI_OFFICIAL_AITT || [])];
   }
@@ -138,9 +158,9 @@
   }
 
   function getQuizBuilderBank(source) {
-    if (source === "pyq") return getPyqBank();
-    if (source === "all") return [...getQuestionBank(), ...getPyqBank()];
-    return getQuestionBank();
+    if (source === "pyq") return dedupeQuestions(getPyqBank());
+    if (source === "all") return dedupeQuestions([...getQuestionBank(), ...getPyqBank()]);
+    return dedupeQuestions(getQuestionBank());
   }
 
   window.handleDiagramError = function (imgEl, src) {
@@ -523,21 +543,10 @@
     const ta = document.getElementById("sharePreviewArea");
     if (ta) ta.value = fullText;
     document.getElementById("shareModalCopyBtn")?.addEventListener("click", async () => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(fullText);
-        } else if (ta) {
-          ta.select();
-          document.execCommand("copy");
-        }
-        showToast("टेक्स्ट कॉपी हो गया!");
-      } catch {
-        showToast("कॉपी नहीं हो सका।");
-      }
+      const ok = await copyTextSafe(fullText);
+      showToast(ok ? "टेक्स्ट कॉपी हो गया!" : "कॉपी नहीं हो सका।");
     });
-    modal.classList.remove("hidden");
-    document.body.classList.add("overlay-open");
-    pushNavHistory({ view: state.view, chapterId: state.currentChapterId, subSectionId: state.currentSubSectionId, quizActive: Boolean(state.quiz), overlay: "modal" });
+    showPhotoModalDialog();
   }
 
   async function shareNotesText(title, bodyText, shareUrl) {
@@ -1206,7 +1215,7 @@
       <div class="reminder-banner">
         <div>
           <strong style="display:flex;align-items:center;gap:6px;">${IC.bell} पढ़ाई रिमाइंडर (Study Reminder)</strong>
-          <div style="font-size:0.88rem;margin-top:2px;">${rem.message}</div>
+          <div style="font-size:0.88rem;margin-top:2px;">${escapeHtml(rem.message)}</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-sm btn-primary" id="remStartActionBtn">${IC.play} अभी शुरू करें</button>
@@ -1264,8 +1273,8 @@
         </div>
         <div class="stat-box">
           <div class="stat-label">अंतिम CBT स्कोर</div>
-          <div class="stat-val">${state.progress.lastScore ? state.progress.lastScore.pct + "%" : "—"}</div>
-          <div class="stat-sub">${state.progress.lastScore ? state.progress.lastScore.label : "अभी टेस्ट नहीं दिया"}</div>
+          <div class="stat-val">${state.progress.lastScore ? escapeHtml(String(state.progress.lastScore.pct)) + "%" : "—"}</div>
+          <div class="stat-sub">${state.progress.lastScore ? escapeHtml(state.progress.lastScore.label) : "अभी टेस्ट नहीं दिया"}</div>
         </div>
       </div>
 
@@ -1474,11 +1483,11 @@
                   const isAns = oi === q.ans;
                   const cls = isRev ? (isAns ? "correct" : "") : "";
                   const reasonTxt = isRev && q.wrongReasons && q.wrongReasons[oi]
-                    ? `<div style="font-size:0.82rem;color:${isAns ? "var(--success)" : "var(--text-muted)"};margin-top:3px;">${q.wrongReasons[oi]}</div>`
+                    ? `<div style="font-size:0.82rem;color:${isAns ? "var(--success)" : "var(--text-muted)"};margin-top:3px;">${escapeHtml(q.wrongReasons[oi])}</div>`
                     : "";
                   return `
                     <div class="quiz-option ${cls}" style="cursor:default;flex-direction:column;gap:2px;">
-                      <div class="opt-row"><strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong><span class="opt-text">${opt}${renderOptionFigure(q, oi)}</span></div>
+                      <div class="opt-row"><strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong><span class="opt-text">${escapeHtml(opt)}${renderOptionFigure(q, oi)}</span></div>
                       ${reasonTxt}
                     </div>
                   `;
@@ -1489,17 +1498,17 @@
                 <div class="card">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
                     <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                      <span class="badge badge-blue">${q.subject} • ${q.topic}</span>
-                      <span class="badge badge-amber">${q.examYear}</span>
-                      <span class="badge badge-purple">${q.examTag}</span>
+                      <span class="badge badge-blue">${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
+                      <span class="badge badge-amber">${escapeHtml(q.examYear)}</span>
+                      <span class="badge badge-purple">${escapeHtml(q.examTag)}</span>
                     </div>
                     <span style="font-size:0.78rem;color:var(--text-muted);">#${startIdx + idx + 1}</span>
                   </div>
-                  <div style="font-weight:700;font-size:1rem;margin-bottom:10px;white-space:pre-line;">${q.q}</div>
+                  <div style="font-weight:700;font-size:1rem;margin-bottom:10px;white-space:pre-line;">${escapeHtml(q.q)}</div>
                   ${renderQuestionFigure(q)}
-                  ${isHint && q.hint ? `<div class="hint-box"><strong>Hint:</strong> ${q.hint}</div>` : ""}
+                  ${isHint && q.hint ? `<div class="hint-box"><strong>Hint:</strong> ${escapeHtml(q.hint)}</div>` : ""}
                   ${optsHtml}
-                  ${isRev ? `<div class="callout tip" style="margin-bottom:8px;"><strong>विस्तृत व्याख्या:</strong> ${q.exp}</div>` : ""}
+                  ${isRev ? `<div class="callout tip" style="margin-bottom:8px;"><strong>विस्तृत व्याख्या:</strong> ${escapeHtml(q.exp)}</div>` : ""}
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
                     <button class="btn btn-sm" data-qb-hint="${q.id}">${isHint ? IC.eyeOff + " Hint छिपाएँ" : IC.bulb + " Hint देखें"}</button>
                     <button class="btn btn-sm btn-primary" data-qb-rev="${q.id}">${isRev ? IC.eyeOff + " उत्तर छिपाएँ" : IC.eye + " उत्तर व व्याख्या देखें"}</button>
@@ -1762,6 +1771,8 @@
     if (isSubView) {
       const prevSub = subIdx > 0 ? subs[subIdx - 1] : null;
       const nextSub = subIdx >= 0 && subIdx < subs.length - 1 ? subs[subIdx + 1] : null;
+      const curSubSt = getSubSectionState(chapterId, activeSub.id);
+      const doneFooterBtn = `<button type="button" class="btn ${curSubSt === "done" ? "btn-success" : ""}" id="toggleSubDoneFooterBtn">${IC.check} ${curSubSt === "done" ? "पढ़ा गया (Done)" : "Mark Read"}</button>`;
       footerNavHtml = `
         <div class="chapter-footer-nav">
           ${
@@ -1769,13 +1780,16 @@
               ? `<button class="btn" id="prevSubBtn">${ICON_PREV} पिछला टॉपिक: ${prevSub.title}</button>`
               : `<button class="btn" id="prevSubSummaryBtn">${ICON_PREV} Summary</button>`
           }
-          ${
-            nextSub
-              ? `<button class="btn btn-primary" id="nextSubBtn" style="margin-left:auto;">अगला टॉपिक: ${nextSub.title} ${ICON_NEXT}</button>`
-              : nextCh
-              ? `<button class="btn btn-primary" id="nextChBtn" style="margin-left:auto;">अगला अध्याय: ${nextCh.title} ${ICON_NEXT}</button>`
-              : ""
-          }
+          <div class="chapter-footer-right">
+            ${doneFooterBtn}
+            ${
+              nextSub
+                ? `<button class="btn btn-primary" id="nextSubBtn">अगला टॉपिक: ${nextSub.title} ${ICON_NEXT}</button>`
+                : nextCh
+                ? `<button class="btn btn-primary" id="nextChBtn">अगला अध्याय: ${nextCh.title} ${ICON_NEXT}</button>`
+                : ""
+            }
+          </div>
         </div>
       `;
     } else {
@@ -1870,13 +1884,16 @@
       });
     }
 
-    document.getElementById("backToSummaryBtn")?.addEventListener("click", () => openChapter(chapterId, null));
-    document.getElementById("toggleSubDoneBtn")?.addEventListener("click", () => {
+    function handleToggleSubDone() {
       const cur = getSubSectionState(chapterId, activeSub.id);
       setSubSectionState(chapterId, activeSub.id, cur === "done" ? "none" : "done");
       renderSubjectTree();
       renderChapter(container, chapterId, activeSub.id);
-    });
+    }
+
+    document.getElementById("backToSummaryBtn")?.addEventListener("click", () => openChapter(chapterId, null));
+    document.getElementById("toggleSubDoneBtn")?.addEventListener("click", handleToggleSubDone);
+    document.getElementById("toggleSubDoneFooterBtn")?.addEventListener("click", handleToggleSubDone);
     document.getElementById("toggleSubRevBtn")?.addEventListener("click", () => {
       const cur = getSubSectionState(chapterId, activeSub.id);
       setSubSectionState(chapterId, activeSub.id, cur === "revision" ? "none" : "revision");
@@ -1919,11 +1936,25 @@
       const nextSub = subIdx >= 0 && subIdx < subs.length - 1 ? subs[subIdx + 1] : null;
       if (prevSub) document.getElementById("prevSubBtn")?.addEventListener("click", () => openChapter(chapterId, prevSub.id));
       document.getElementById("prevSubSummaryBtn")?.addEventListener("click", () => openChapter(chapterId, null));
-      if (nextSub) document.getElementById("nextSubBtn")?.addEventListener("click", () => openChapter(chapterId, nextSub.id));
+      if (nextSub) {
+        document.getElementById("nextSubBtn")?.addEventListener("click", () => {
+          if (loadPrefs().autoMarkReadOnNext) {
+            setSubSectionState(chapterId, activeSub.id, "done");
+          }
+          openChapter(chapterId, nextSub.id);
+        });
+      }
     }
 
     if (prevCh) document.getElementById("prevChBtn")?.addEventListener("click", () => openChapter(prevCh.id, null));
-    if (nextCh) document.getElementById("nextChBtn")?.addEventListener("click", () => openChapter(nextCh.id, null));
+    if (nextCh) {
+      document.getElementById("nextChBtn")?.addEventListener("click", () => {
+        if (isSubView && activeSub && loadPrefs().autoMarkReadOnNext) {
+          setSubSectionState(chapterId, activeSub.id, "done");
+        }
+        openChapter(nextCh.id, null);
+      });
+    }
 
     if (chapterId === "tt_4_calipers") mountVernierSimulator();
     if (chapterId === "tt_5_micrometer") mountMicrometerSimulator();
@@ -2008,39 +2039,58 @@
   }
 
   // ==================== PHOTO & DIAGRAM ZOOM MODAL ====================
-  window.openImageZoom = function (src, caption) {
+  let lastModalTrigger = null;
+  function showPhotoModalDialog() {
     const modal = document.getElementById("photoModal");
+    if (!modal) return;
+    if (!lastModalTrigger && document.activeElement instanceof HTMLElement) {
+      lastModalTrigger = document.activeElement;
+    }
+    modal.classList.remove("hidden");
+    document.body.classList.add("overlay-open");
+    setTimeout(() => {
+      document.getElementById("closePhotoModalBtn")?.focus();
+    }, 0);
+    pushNavHistory({ view: state.view, chapterId: state.currentChapterId, subSectionId: state.currentSubSectionId, quizActive: Boolean(state.quiz), overlay: "modal" });
+  }
+
+  window.openImageZoom = function (src, caption) {
     document.getElementById("photoModalTitle").textContent = caption;
     document.getElementById("photoModalBody").innerHTML = `
       <div style="text-align:center;">
-        <img src="${src}" alt="${caption}" style="max-width:100%;max-height:75vh;width:auto;height:auto;border-radius:10px;background:#ffffff;object-fit:contain;" />
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" style="max-width:100%;max-height:75vh;width:auto;height:auto;border-radius:10px;background:#ffffff;object-fit:contain;" />
       </div>
     `;
-    modal.classList.remove("hidden");
-    document.body.classList.add("overlay-open");
-    pushNavHistory({ view: state.view, chapterId: state.currentChapterId, quizActive: Boolean(state.quiz), overlay: "modal" });
+    showPhotoModalDialog();
   };
 
   function openPhotoModal(title, photos) {
-    const modal = document.getElementById("photoModal");
     document.getElementById("photoModalTitle").textContent = `${title} — हस्तलिखित रेफरेंस नोट्स`;
     document.getElementById("photoModalBody").innerHTML = `
       <div class="photo-grid">
         ${photos
           .map(
             (p, i) => `
-          <div class="photo-card" onclick="window.openImageZoom && window.openImageZoom('${p}', '${title.replace(/'/g, "\\'")} — पेज ${i + 1}')">
-            <img src="${p}" alt="Reference page ${i + 1}" loading="lazy" />
-            <span>पेज ${i + 1}: ${p.split("/").pop()} (ज़ूम करने के लिए क्लिक करें)</span>
+          <div class="photo-card" role="button" tabindex="0" data-zoom-src="${escapeHtml(p)}" data-zoom-cap="${escapeHtml(title)} — पेज ${i + 1}">
+            <img src="${escapeHtml(p)}" alt="Reference page ${i + 1}" loading="lazy" />
+            <span>पेज ${i + 1}: ${escapeHtml(p.split("/").pop())} (ज़ूम करने के लिए क्लिक करें)</span>
           </div>
         `
           )
           .join("")}
       </div>
     `;
-    modal.classList.remove("hidden");
-    document.body.classList.add("overlay-open");
-    pushNavHistory({ view: state.view, chapterId: state.currentChapterId, quizActive: Boolean(state.quiz), overlay: "modal" });
+    document.getElementById("photoModalBody").querySelectorAll("[data-zoom-src]").forEach((card) => {
+      const openIt = () => window.openImageZoom && window.openImageZoom(card.getAttribute("data-zoom-src"), card.getAttribute("data-zoom-cap"));
+      card.addEventListener("click", openIt);
+      card.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openIt();
+        }
+      });
+    });
+    showPhotoModalDialog();
   }
 
   function getBuilderFilteredPool(bank, b) {
@@ -2134,7 +2184,7 @@
       ? state.progress.quizHistory
           .slice(-5)
           .reverse()
-          .map((h) => `<li><strong>${h.label}</strong>: ${h.scoreText || (h.score + "/" + h.total)} (${h.pct}%) — <span style="color:var(--text-muted);">${h.date}</span></li>`)
+          .map((h) => `<li><strong>${escapeHtml(h.label)}</strong>: ${escapeHtml(h.scoreText || (h.score + "/" + h.total))} (${escapeHtml(String(h.pct))}%) — <span style="color:var(--text-muted);">${escapeHtml(h.date)}</span></li>`)
           .join("")
       : "<li>अभी कोई क्विज़ पूरा नहीं किया गया है।</li>";
 
@@ -2346,7 +2396,13 @@
       renderQuizHome(container);
     });
     const totEl = document.getElementById("bldTotalQ");
-    if (totEl) totEl.addEventListener("change", (e) => { b.totalQ = Math.max(1, Number(e.target.value) || 1); });
+    if (totEl) {
+      totEl.addEventListener("change", (e) => {
+        const maxQ = Math.max(1, selectedPool.length);
+        b.totalQ = Math.min(maxQ, Math.max(1, Number(e.target.value) || 1));
+        e.target.value = String(b.totalQ);
+      });
+    }
 
     container.querySelectorAll("[data-pct-sub]").forEach((inp) => {
       inp.addEventListener("input", (e) => { b.pct[inp.getAttribute("data-pct-sub")] = Math.max(0, Number(e.target.value) || 0); });
@@ -2360,7 +2416,12 @@
       renderQuizHome(container);
     });
     const tmEl = document.getElementById("bldTimerMin");
-    if (tmEl) tmEl.addEventListener("change", (e) => { b.timerMin = Math.max(1, Number(e.target.value) || 10); });
+    if (tmEl) {
+      tmEl.addEventListener("change", (e) => {
+        b.timerMin = Math.min(180, Math.max(1, Number(e.target.value) || 10));
+        e.target.value = String(b.timerMin);
+      });
+    }
 
     document.getElementById("bldMarksPos").addEventListener("change", (e) => { b.marksCorrect = Number(e.target.value); });
     document.getElementById("bldMarksNeg").addEventListener("change", (e) => { b.negMarks = Number(e.target.value); });
@@ -2563,7 +2624,7 @@
           <div class="quiz-option ${cls}" data-opt="${i}" style="flex-direction:column;">
             <div class="opt-row">
               <strong class="opt-letter">(${String.fromCharCode(65 + i)})</strong>
-              <span class="opt-text">${opt}</span>
+              <span class="opt-text">${escapeHtml(opt)}</span>
             </div>
             ${renderOptionFigure(item, i)}
           </div>
@@ -2575,26 +2636,27 @@
     if (showInstant) {
       const isRight = selected === item.ans;
       const whyWrong = !isRight && item.wrongReasons && item.wrongReasons[selected]
-        ? `<div class="wrong-reason-box"><strong>आपका चुना विकल्प (${String.fromCharCode(65 + selected)}) गलत क्यों है:</strong> ${item.wrongReasons[selected]}</div>`
+        ? `<div class="wrong-reason-box"><strong>आपका चुना विकल्प (${String.fromCharCode(65 + selected)}) गलत क्यों है:</strong> ${escapeHtml(item.wrongReasons[selected])}</div>`
         : "";
       instantFeedbackHtml = `
         ${whyWrong}
         <div class="callout ${isRight ? "tip" : "exam"}" style="margin-top:10px;">
-          <div class="callout-title">${isRight ? IC.checkCircle + " बिल्कुल सही!" : `${IC.checkCircle} सही उत्तर (${String.fromCharCode(65 + item.ans)}): ${item.options[item.ans]}`}</div>
-          <div>${item.exp}</div>
+          <div class="callout-title">${isRight ? IC.checkCircle + " बिल्कुल सही!" : `${IC.checkCircle} सही उत्तर (${String.fromCharCode(65 + item.ans)}): ${escapeHtml(item.options[item.ans])}`}</div>
+          <div>${escapeHtml(item.exp)}</div>
         </div>
       `;
     }
 
     const hintHtml =
       qz.hintsEnabled && qz.hintShown[qz.idx] && item.hint
-        ? `<div class="hint-box"><strong>Hint:</strong> ${item.hint}</div>`
+        ? `<div class="hint-box"><strong>Hint:</strong> ${escapeHtml(item.hint)}</div>`
         : "";
 
     const paletteHtml = qz.questions
       .map((_, i) => {
         const cls = i === qz.idx ? "current" : qz.answers[i] !== null ? "answered" : "";
-        return `<button class="q-num-btn ${cls}" data-jump="${i}">${i + 1}</button>`;
+        const stLbl = i === qz.idx ? "वर्तमान प्रश्न" : qz.answers[i] !== null ? "उत्तर दिया" : "अनुत्तरित";
+        return `<button class="q-num-btn ${cls}" data-jump="${i}" ${i === qz.idx ? 'aria-current="step"' : ""} aria-label="प्रश्न ${i + 1} (${stLbl})">${i + 1}</button>`;
       })
       .join("");
 
@@ -2624,7 +2686,7 @@
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
-          <div style="font-size:1.06rem;font-weight:700;white-space:pre-line;flex:1;min-width:0;">Q${qz.idx + 1}. ${item.q}</div>
+          <div style="font-size:1.06rem;font-weight:700;white-space:pre-line;flex:1;min-width:0;">Q${qz.idx + 1}. ${escapeHtml(item.q)}</div>
           ${qz.hintsEnabled && item.hint ? `<button class="btn btn-sm" id="toggleQuizHintBtn" style="flex-shrink:0;white-space:nowrap;">${qz.hintShown[qz.idx] ? IC.eyeOff + " Hint छिपाएँ" : IC.bulb + " Hint"}</button>` : ""}
         </div>
         ${renderQuestionFigure(item)}
@@ -2634,8 +2696,8 @@
 
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;">
           <button class="btn" id="prevQBtn" ${qz.idx === 0 ? "disabled" : ""}>${ICON_PREV} पिछला</button>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn" id="clearOptBtn" ${qz.instantFeedback && selected !== null ? "disabled" : ""}>साफ़ करें</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn" id="clearOptBtn" ${qz.instantFeedback && selected !== null ? 'disabled title="Instant Practice में उत्तर लॉक रहता है"' : ""}>साफ़ करें</button>
             ${
               qz.idx < qz.questions.length - 1
                 ? `<button class="btn btn-primary" id="nextQBtn">अगला ${ICON_NEXT}</button>`
@@ -2720,8 +2782,9 @@
       else if (qz.answers[i] !== null) wrong++;
     });
 
-    const rawMarks = correct * qz.marksCorrect - wrong * qz.negMarks;
-    const maxMarks = qz.questions.length * qz.marksCorrect;
+    const marksPerQ = Math.max(0.25, Number(qz.marksCorrect) || 1);
+    const rawMarks = correct * marksPerQ - wrong * qz.negMarks;
+    const maxMarks = Math.max(1, qz.questions.length * marksPerQ);
     const pct = Math.max(0, Math.round((rawMarks / maxMarks) * 100));
 
     state.progress.hasStarted = true;
@@ -2793,8 +2856,9 @@
     });
 
     const total = qz.questions.length;
-    const marks = correct * qz.marksCorrect - wrong * qz.negMarks;
-    const maxMarks = total * qz.marksCorrect;
+    const marksPerQ = Math.max(0.25, Number(qz.marksCorrect) || 1);
+    const marks = correct * marksPerQ - wrong * qz.negMarks;
+    const maxMarks = Math.max(1, total * marksPerQ);
     const pct = Math.max(0, Math.round((marks / maxMarks) * 100));
 
     const subHtml = Object.entries(subStats)
@@ -2813,24 +2877,24 @@
 
         const wrongWhyHtml =
           !isRight && userAns !== null && q.wrongReasons && q.wrongReasons[userAns]
-            ? `<div class="wrong-reason-box"><strong>आपका चुना विकल्प (${String.fromCharCode(65 + userAns)}) गलत क्यों है:</strong> ${q.wrongReasons[userAns]}</div>`
+            ? `<div class="wrong-reason-box"><strong>आपका चुना विकल्प (${String.fromCharCode(65 + userAns)}) गलत क्यों है:</strong> ${escapeHtml(q.wrongReasons[userAns])}</div>`
             : "";
 
         return `
         <div class="card" style="border-left:5px solid ${isRight ? "var(--success)" : userAns === null ? "var(--text-muted)" : "var(--danger)"};">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <div style="flex:1;min-width:0;">
-              <span class="badge badge-purple">${q.examTag} (${q.examYear})</span>
-              <strong style="display:block;margin-top:4px;white-space:pre-line;">Q${i + 1}. ${q.q}</strong>
+              <span class="badge badge-purple">${escapeHtml(q.examTag)} (${escapeHtml(q.examYear)})</span>
+              <strong style="display:block;margin-top:4px;white-space:pre-line;">Q${i + 1}. ${escapeHtml(q.q)}</strong>
             </div>
             <span class="badge ${isRight ? "badge-green" : "badge-red"}" style="flex-shrink:0;">${badgeText}</span>
           </div>
           ${renderQuestionFigure(q)}
           <div style="font-size:0.9rem;">
-            ${!isRight && userAns !== null ? `<div>आपका उत्तर: <span style="color:var(--danger);font-weight:700;">(${String.fromCharCode(65 + userAns)}) ${q.options[userAns]}</span></div>` : ""}
-            <div>सही उत्तर: <span style="color:var(--success);font-weight:700;">(${String.fromCharCode(65 + q.ans)}) ${q.options[q.ans]}</span>${renderOptionFigure(q, q.ans)}</div>
+            ${!isRight && userAns !== null ? `<div>आपका उत्तर: <span style="color:var(--danger);font-weight:700;">(${String.fromCharCode(65 + userAns)}) ${escapeHtml(q.options[userAns])}</span></div>` : ""}
+            <div>सही उत्तर: <span style="color:var(--success);font-weight:700;">(${String.fromCharCode(65 + q.ans)}) ${escapeHtml(q.options[q.ans])}</span>${renderOptionFigure(q, q.ans)}</div>
             ${wrongWhyHtml}
-            <div style="margin-top:8px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:8px;"><strong>सही व्याख्या:</strong> ${q.exp}</div>
+            <div style="margin-top:8px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:8px;"><strong>सही व्याख्या:</strong> ${escapeHtml(q.exp)}</div>
           </div>
         </div>
       `;
@@ -3053,7 +3117,7 @@
           <strong>ट्रेड:</strong> ${meta.trade} | <strong>योजना:</strong> ${meta.scheme} | <strong>अवधि:</strong> ${meta.duration} | <strong>मानक:</strong> ${meta.revision}
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          ${meta.sources.map((s) => `<a class="btn btn-sm" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join("")}
+          ${meta.sources.map((s) => `<a class="btn btn-sm" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join("")}
         </div>
         <div class="callout warn" style="margin-bottom:0;">
           <div class="callout-title">महत्वपूर्ण अंतर (Theory Study vs Official Practical/Exam)</div>
@@ -3265,6 +3329,10 @@
             <input type="checkbox" id="prefExamHideDetailChk" ${prefs.examHideDetail ? "checked" : ""} />
             <span>Exam Mode में सामान्य थ्योरी को पूरी तरह छिपाएँ (सिर्फ Exam/Formula बॉक्स दिखें)</span>
           </label>
+          <label class="check-chip">
+            <input type="checkbox" id="prefAutoMarkNextChk" ${prefs.autoMarkReadOnNext ? "checked" : ""} />
+            <span>${IC.check} अगला टॉपिक (Next Topic) दबाने पर वर्तमान टॉपिक अपने-आप Read मार्क हो</span>
+          </label>
         </div>
       </div>
 
@@ -3454,6 +3522,12 @@
       savePrefs(next);
       applyPrefsToDOM(next);
       showToast(e.target.checked ? "Exam Mode में सामान्य थ्योरी अब पूरी तरह छिपेगी।" : "Exam Mode में सामान्य थ्योरी हल्की दिखेगी।");
+    });
+
+    document.getElementById("prefAutoMarkNextChk").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), autoMarkReadOnNext: e.target.checked };
+      savePrefs(next);
+      showToast(e.target.checked ? "Next Topic दबाने पर टॉपिक अपने-आप Read (✓) मार्क होगा।" : "Auto Mark Read बंद कर दिया गया।");
     });
 
     // Quiz Defaults listeners
@@ -3777,9 +3851,9 @@
           .slice(0, 10)
           .map(
             (m) => `
-          <div class="search-item" data-search-ch="${m.id}" data-search-sub="${m.subId}">
-            <div class="search-item-title">${m.title}</div>
-            <div class="search-item-meta">${m.sub}</div>
+          <div class="search-item" data-search-ch="${escapeHtml(m.id)}" data-search-sub="${escapeHtml(m.subId)}">
+            <div class="search-item-title">${escapeHtml(m.title)}</div>
+            <div class="search-item-meta">${escapeHtml(m.sub)}</div>
           </div>
         `
           )
@@ -4010,6 +4084,10 @@
   function closePhotoModal(popHistory) {
     document.getElementById("photoModal").classList.add("hidden");
     syncOverlayLock();
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      try { lastModalTrigger.focus(); } catch {}
+    }
+    lastModalTrigger = null;
     if (popHistory && history.state && history.state.overlay === "modal") {
       isRestoringHistory = true;
       try { history.back(); } catch {}
@@ -4146,6 +4224,22 @@
     document.getElementById("sidebar")?.addEventListener("scroll", closeKebabMenu, { passive: true });
 
     document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("photoModal");
+      if (e.key === "Tab" && modal && !modal.classList.contains("hidden")) {
+        const focusables = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'));
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
       if (e.key === "Escape") {
         if (document.getElementById("sidebarKebabMenu")) {
           closeKebabMenu();
@@ -4172,7 +4266,19 @@
           return;
         }
       }
-      if (state.view === "flashcards" && !e.target.closest("input, textarea, select")) {
+      if (state.view === "quiz" && state.quiz && !state.quiz.submitted && (!modal || modal.classList.contains("hidden")) && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("input, textarea, select")) {
+        if (e.key === "ArrowLeft" && state.quiz.idx > 0) {
+          e.preventDefault();
+          state.quiz.idx--;
+          renderActiveQuiz(document.getElementById("mainContent"));
+        } else if (e.key === "ArrowRight" && state.quiz.idx < state.quiz.questions.length - 1) {
+          e.preventDefault();
+          state.quiz.idx++;
+          renderActiveQuiz(document.getElementById("mainContent"));
+        }
+        return;
+      }
+      if (state.view === "flashcards" && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("input, textarea, select")) {
         const list = state.flashcardList;
         if (!list.length) return;
         if (e.key === "ArrowLeft") {

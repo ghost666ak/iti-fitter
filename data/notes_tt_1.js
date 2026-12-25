@@ -145,6 +145,9 @@ window.ITI_NOTES["tt_1_safety"] = {
             </tbody>
           </table>
         </div>
+        <div class="callout tip">
+          <strong>NIMI CBT परीक्षा नोट:</strong> DGT / NIMI प्रश्न बैंक में बुनियादी सुरक्षा संकेत की <strong>4 श्रेणियाँ</strong> (Prohibition, Mandatory, Warning, Information) पूछी जाती हैं, जबकि ISO 7010 में <strong>5वीं श्रेणी</strong> (Fire Equipment) अलग से शामिल है।
+        </div>
       `
     },
     {
@@ -426,8 +429,9 @@ window.ITI_NOTES["tt_1_safety"] = {
               </table>
             </div>
             <div class="callout exam">
-              <div class="callout-title">🎯 रटने की आसान ट्रिक</div>
-              <strong>गोल + लाल क्रॉस</strong> = मना है (Prohibition) | <strong>त्रिभुज + पीला</strong> = खतरा (Warning) | <strong>गोल + नीला</strong> = पहनना जरूरी (Mandatory) | <strong>चौकोर + हरा</strong> = बचाव/रास्ता (Safe) | <strong>चौकोर + लाल</strong> = आग का सामान।
+              <div class="callout-title">🎯 रटने की आसान ट्रिक &amp; NIMI CBT नोट</div>
+              <strong>गोल + लाल क्रॉस</strong> = मना है (Prohibition) | <strong>त्रिभुज + पीला</strong> = खतरा (Warning) | <strong>गोल + नीला</strong> = पहनना जरूरी (Mandatory) | <strong>चौकोर + हरा</strong> = बचाव/रास्ता (Safe) | <strong>चौकोर + लाल</strong> = आग का सामान।<br/>
+              <strong>⚠️ परीक्षा ध्यान:</strong> DGT / NIMI प्रश्न बैंक में "सुरक्षा संकेतों की बुनियादी श्रेणियाँ" पूछे जाने पर उत्तर <strong>4 (Four)</strong> माना जाता है (Prohibition, Mandatory, Warning, Information — ISO 7010 में Fire Equipment 5वीं श्रेणी है)।
             </div>
           `
         }

@@ -24,7 +24,7 @@ window.ITI_QUIZZES = [
     q: "अनिवार्य सुरक्षा संकेत (Mandatory Sign) का आकार और पृष्ठभूमि का रंग क्या होता है?",
     options: ["त्रिभुजाकार, पीली पृष्ठभूमि", "गोल, नीली पृष्ठभूमि पर सफेद प्रतीक", "गोल, लाल बॉर्डर व क्रॉस", "वर्गाकार, हरी पृष्ठभूमि"],
     ans: 1,
-    hint: "Mandatory का Prefix 'M' है और यह बताता है कि क्या पहनना या करना ज़रूरी है (जैसे Wear Helmet)।",
+    hint: "Mandatory का पहला अक्षर 'M' है और यह बताता है कि क्या पहनना या करना ज़रूरी है (जैसे Wear Helmet)।",
     exp: "Mandatory Sign गोल आकार का होता है जिसमें ठोस नीली पृष्ठभूमि (कम से कम 50%) पर सफेद प्रतीक बना होता है।",
     wrongReasons: [
       "त्रिभुजाकार व पीली पृष्ठभूमि Warning Sign (चेतावनी संकेत) की होती है।",
@@ -261,7 +261,7 @@ window.ITI_QUIZZES = [
   {
     id: "tt18", subject: "TT", topic: "Steel Rule & Calipers",
     examTag: "NCVT CBT 2023/2024 • NIMI QB", examYear: "2024 CBT",
-    q: "निम्न में से कौन-सा यंत्र बाहरी व्यास, आंतरिक व्यास, खाँचों (Grooves) और गहराई — तीनों की सटीक माप एक साथ ले सकता है?",
+    q: "निम्न में से कौन-सा यंत्र बाहरी व्यास, आंतरिक व्यास/खाँचों (Grooves) और गहराई — तीनों की सटीक माप एक साथ ले सकता है?",
     options: ["Vernier Caliper", "Outside Micrometer", "Inside Caliper", "Surface Gauge"],
     ans: 0,
     hint: "इसमें Outside jaws, Inside jaws और पीछे एक Depth rod भी होती है।",
@@ -505,7 +505,7 @@ window.ITI_QUIZZES = [
     options: ["30°", "45°", "55°", "75°"],
     ans: 2,
     hint: "एल्युमिनियम 30° और कास्ट आयरन 60° के ठीक बीच-पास (55°) देखें।",
-    exp: "चैनेल/छेनी के Point Angles: Aluminium = 30°, Brass/Copper = 45°–50°, Mild Steel = 55°, Cast Iron = 60°, HCS = 65°।",
+    exp: "चिज़ल/छेनी के Point Angles: Aluminium = 30°, Brass/Copper = 45°–50°, Mild Steel = 55°, Cast Iron = 60°, HCS = 65°।",
     wrongReasons: [
       "30° बहुत तीखा कोण है — यह केवल Aluminium जैसी बहुत नरम धातु के लिए है।",
       "45° पीतल (Brass) या ताँबे के लिए उपयुक्त होता है।",
@@ -564,7 +564,7 @@ window.ITI_QUIZZES = [
     q: "Brass (पीतल) किन दो धातुओं का मिश्रण (Alloy) है?",
     options: ["Copper + Tin", "Copper + Zinc", "Copper + Lead", "Zinc + Aluminium"],
     ans: 1,
-    hint: "याद रखने की ट्रिक: Bra'ss' में 'Z' से Zinc आता है, Bron'ze' में नहीं बल्कि Tin (Sn) आता है।",
+    hint: "याद रखने की ट्रिक: Bra'ss' में 'Z' नहीं है फिर भी Zinc आता है, जबकि Bron'ze' में 'Z' होने पर भी Zinc नहीं बल्कि Tin (Sn) आता है।",
     exp: "Brass (पीतल) = Copper + Zinc (Cu + Zn), जबकि Bronze (काँसा) = Copper + Tin (Cu + Sn)।",
     wrongReasons: [
       "Copper + Tin मिलकर Bronze (काँसा) बनाते हैं, Brass नहीं।",
@@ -806,7 +806,7 @@ window.ITI_QUIZZES = [
     q: "बिना शब्दों का उपयोग किए बॉडी लैंग्वेज, हाव-भाव और आँखों के संपर्क से संवाद करना क्या कहलाता है?",
     options: ["Written Communication", "Non-Verbal Communication", "Oral Communication", "Formal Letter"],
     ans: 1,
-    hint: "जहाँ शब्दों (Verbs/Words) का प्रयोग न हो उसे क्या कहते हैं?",
+    hint: "जहाँ शब्दों (Words) का प्रयोग न हो उसे क्या कहते हैं?",
     exp: "बिना बोले या लिखे, केवल इशारों, चेहरे के भाव और बॉडी लैंग्वेज से संवाद Non-Verbal Communication है।",
     wrongReasons: [
       "Written में शब्दों को लिखकर संवाद होता है।",
@@ -972,7 +972,7 @@ window.ITI_QUIZZES = [
     options: ["To", "CC", "BCC", "Subject"],
     ans: 2,
     hint: "इसमें 'B' का अर्थ Blind (गुप्त) है।",
-    exp: "BCC (Blind Carbon Copy) में रखे गए ईमेल पते अन्य प्राप्तकर्ताओं को छिपे रहते हैं।",
+    exp: "BCC (Blind Carbon Copy) में रखे गए ईमेल पते अन्य प्राप्तकर्ताओं से छिपे रहते हैं।",
     wrongReasons: [
       "'To' मुख्य प्राप्तकर्ता का बॉक्स है जो सबको दिखता है।",
       "CC (Carbon Copy) में डाले गए ईमेल पते सभी को दिखाई देते हैं।",
@@ -1127,7 +1127,7 @@ window.ITI_QUIZZES = [
       "देर से पहुँचना गैर-जिम्मेदारी दर्शाता है।",
       "सही: औपचारिक पोशाक, आत्मविश्वास व विनम्रता पेशेवर व्यवहार है।",
       "इंटरव्यू के दौरान फोन चलाना अनुशासनहीनता है।",
-      "झूठा अनुभव जाँच में पकड़े जाने पर नौकरी रद्द हो सकती है।"
+      "झूठा अनुभव बताने और जाँच में पकड़े जाने पर नौकरी रद्द हो सकती है।"
     ]
   },
   {
@@ -1302,7 +1302,7 @@ window.ITI_QUIZZES = [
   {
     id: "ed1", subject: "ED", topic: "Sheets",
     examTag: "NCVT CBT Repeated • ED", examYear: "2024 CBT",
-    q: "सभी मानक ड्राइंग शीट्स (A0 से A4) की लंबाई और चौड़ाई का अनुपात क्या होता है?",
+    q: "सभी मानक ड्राइंग शीट्स (A0 से A4) की चौड़ाई और लंबाई का अनुपात क्या होता है?",
     options: ["1 : 2", "1 : √2", "3 : 4", "2 : 3"],
     ans: 1,
     hint: "शीट को आधा मोड़ने पर भी यही अनुपात बना रहता है (1 : 1.414)।",
