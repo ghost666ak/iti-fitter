@@ -90,12 +90,43 @@ window.ITI_FLASHCARDS = [
   { id: 87, tag: "ES", q: "MS Word/Excel में Copy, Paste, Undo और Underline की Shortcut Key क्या है?", a: "Copy = Ctrl+C | Paste = Ctrl+V | Undo = Ctrl+Z | Underline = Ctrl+U | Save = Ctrl+S।" },
   { id: 88, tag: "ES", q: "Kaizen और Quality Circle में मुख्य अंतर क्या है?", a: "Kaizen = निरंतर छोटा सुधार (Continuous Improvement) | Quality Circle = कर्मचारियों का छोटा समूह जो गुणवत्ता समस्याएँ सुलझाता है।" },
   { id: 89, tag: "ES", q: "7 Quality Tools में Fishbone Diagram का दूसरा नाम क्या है?", a: "Ishikawa Diagram या Cause & Effect Diagram (कारण एवं प्रभाव आरेख)।" },
-  { id: 90, tag: "ES", q: "Entrepreneurship में SWOT Analysis का पूरा नाम क्या है?", a: "S = Strengths (ताकत), W = Weaknesses (कमज़ोरी), O = Opportunities (अवसर), T = Threats (खतरे)।" }
+  { id: 90, tag: "ES", q: "Entrepreneurship में SWOT Analysis का पूरा नाम क्या है?", a: "S = Strengths (ताकत), W = Weaknesses (कमज़ोरी), O = Opportunities (अवसर), T = Threats (खतरे)।" },
+  { id: 91, tag: "WCS", q: "दो संख्याओं के HCF और LCM के बीच क्या संबंध होता है?", a: "पहली संख्या × दूसरी संख्या = HCF × LCM।" },
+  { id: 92, tag: "WCS", q: "दाब (Pressure), Pascal का नियम और घर्षण बल (Friction) का सूत्र क्या है?", a: "P = Force/Area (Pascal; 1 Bar = 10⁵ Pa) | Pascal: F₁/A₁ = F₂/A₂ | घर्षण: F = μ × R।" },
+  { id: 93, tag: "WCS", q: "Series और Parallel क्रम में प्रतिरोध (Resistance) कैसे जोड़ते हैं?", a: "Series: R = R₁ + R₂ (Current समान) | Parallel: 1/R = 1/R₁ + 1/R₂ (Voltage समान, घरेलू वायरिंग)।" },
+  { id: 94, tag: "WCS", q: "km/h को m/s में और 1 Unit (kWh) बिजली को कैसे निकालते हैं?", a: "km/h × (5/18) = m/s | 1 Unit (kWh) = (Watt × Hours) / 1000 = 3.6 × 10⁶ Joules।" },
+  { id: 95, tag: "ED", q: "Drawing Board D2 का साइज, Filing Margin और Title Block साइज क्या है?", a: "D2 Board = 700 × 500 mm | बायाँ Margin = 20 mm (अन्य 10 mm) | Title Block = 185 × 65 mm (Bottom-Right)।" },
+  { id: 96, tag: "ED", q: "Isometric Projection और Isometric View में क्या अंतर है?", a: "Isometric Projection में वास्तविक माप × 0.816 (Isometric Scale) करते हैं; Isometric View में वास्तविक माप सीधे लेते हैं।" },
+  { id: 97, tag: "ED", q: "किन पुर्जों को लंबाई में काटने पर भी Section Hatching (45°) नहीं की जाती?", a: "Shaft, Bolt, Nut, Screw, Key, Pin, Rivet, Rib और Ball/Roller को लंबाई में Hatch नहीं करते!" },
+  { id: 98, tag: "ED", q: "Hexagonal Nut/Bolt के मानक ड्राइंग अनुपात (d के रूप में) क्या हैं?", a: "Nut मोटाई = d | Bolt Head = 0.8d | Across Flats = 1.5d + 3 mm | Across Corners = 2d | Chamfer = 30°।" },
+  { id: 99, tag: "ES", q: "Non-Verbal Communication में बॉडी लैंग्वेज और आवाज़ का कितना % प्रभाव होता है?", a: "~55% बॉडी लैंग्वेज + ~38% आवाज़ का लहजा + ~7% शब्द (अर्थात 93% Non-Verbal/Tone)।" },
+  { id: 100, tag: "ES", q: "NEFT और RTGS में मुख्य अंतर और न्यूनतम सीमा क्या है?", a: "NEFT में कोई न्यूनतम सीमा नहीं (बैच में ट्रांसफर); RTGS बड़े लेनदेन हेतु तुरंत ट्रांसफर (न्यूनतम ₹2 लाख)।" },
+  { id: 101, tag: "ES", q: "POSH Act (2013) और EPF (12%) का मुख्य नियम क्या है?", a: "POSH: 10+ कर्मचारियों वाले संस्थान में ICC अनिवार्य | EPF: 12% कर्मचारी + 12% नियोक्ता योगदान।" },
+  { id: 102, tag: "ES", q: "MUDRA Loan की 3 श्रेणियाँ (Shishu, Kishor, Tarun) क्या हैं?", a: "Shishu = ₹50,000 तक | Kishor = ₹50k–₹5 लाख | Tarun = ₹5 लाख–₹10 लाख।" },
+  { id: 103, tag: "Sheet/Weld", q: "Cone/Funnel और Cylinder/Prism के लिए Sheet Pattern Development की कौन-सी विधियाँ हैं?", a: "Cone/Funnel/Pyramid = Radial Line Method | Cylinder/Prism/Elbow = Parallel Line Method।" },
+  { id: 104, tag: "Materials", q: "Stainless Steel (18-8) और HSS (18-4-1) में कौन-से मुख्य तत्व होते हैं?", a: "Stainless Steel = 18% Chromium + 8% Nickel | HSS = 18% Tungsten + 4% Chromium + 1% Vanadium।" },
+  { id: 105, tag: "Gauges", q: "Grinding Wheel कोड '51 A 46 L 5 V 23' में A, 46, L, V क्या दर्शाते हैं?", a: "A = Aluminium Oxide | 46 = Medium Grain | L = Medium Grade | V = Vitrified Bond।" },
+  { id: 106, tag: "Materials", q: "Case Hardening की 4 मुख्य विधियाँ कौन-सी हैं और किस स्टील पर होती हैं?", a: "Carburizing, Nitriding, Cyaniding, Flame/Induction Hardening — यह Mild Steel (<0.3% C) पर होती हैं।" },
+  { id: 107, tag: "Fitting", q: "Year 2: Sunk Key का टेपर व Cotter Joint का मानक टेपर कितना होता है?", a: "Sunk Key = 1 : 100 | Cotter Joint = 1 : 24 से 1 : 30 (Co-axial rods जोड़ने हेतु)।" },
+  { id: 108, tag: "Gauges", q: "Year 2: Sine Bar का कोण सूत्र क्या है और यह किस कोण तक अधिक सटीक रहता है?", a: "sin θ = h / L (जहाँ h = Slip Gauge ऊँचाई, L = रोलर दूरी 100/200 mm) — 45° तक सटीक।" },
+  { id: 109, tag: "Drilling", q: "Year 2: Pipe Thread (BSP) का कोण व टेपर और Gear का Module सूत्र क्या है?", a: "BSP Pipe Thread = 55° (1:16 टेपर) | Gear Module (m) = Pitch Circle Diameter (D) / Teeth (T)।" },
+  { id: 110, tag: "Fitting", q: "Year 2: Pneumatics में FRL और CNC में G00, G01, M03, M30 क्या हैं?", a: "FRL = Filter-Regulator-Lubricator | G00 = Rapid, G01 = Linear Feed, M03 = Spindle CW, M30 = Program End।" },
+  { id: 111, tag: "ES", q: "Year 2 ES: CTC और In-Hand Salary तथा NAPS के बाद मिलने वाला प्रमाणपत्र क्या है?", a: "CTC कुल पैकेज (PF/Bonus सहित) है; कटौती के बाद मिला वेतन In-Hand है | NAPS पूरा करने पर NAC मिलता है।" },
+  { id: 112, tag: "ES", q: "Year 2 ES: Marketing के 4Ps और Industry 4.0 की मुख्य तकनीकें क्या हैं?", a: "4Ps: Product, Price, Place, Promotion | Industry 4.0: IoT, AI, Robotics, Cloud Computing व 3D Printing।" },
+  { id: 113, tag: "WCS", q: "Year 2 WCS: Triangle, Semicircle और Solid Cone का Centre of Gravity (आधार से) क्या है?", a: "Triangle = h/3 | Semicircle = 4r/(3π) | Solid Cone = h/4 | Solid Hemisphere = 3r/8।" },
+  { id: 114, tag: "WCS", q: "Year 2 WCS: Hooke's Law, Young's Modulus (E) और Factor of Safety (FOS) सूत्र क्या हैं?", a: "E = Stress / Strain (Stress = F/A, Strain = ΔL/L Unitless) | FOS = Ultimate Stress / Working Stress (>1)।" },
+  { id: 115, tag: "WCS", q: "Year 2 WCS: α, β और γ (ऊष्मीय प्रसार गुणांक) का अनुपात और ΔL सूत्र क्या है?", a: "α : β : γ = 1 : 2 : 3 (β = 2α, γ = 3α) | ΔL = L × α × ΔT।" },
+  { id: 116, tag: "ED", q: "Year 2 ED: Knuckle Joint और Cotter Joint में क्या अंतर है?", a: "Cotter Joint सीधी co-axial छड़ों (1:24 टेपर) हेतु; Knuckle Joint थोड़ा कोणीय घुमाव (Angular movement) देने हेतु।" },
+  { id: 117, tag: "ED", q: "Year 2 ED: Pitch vs Lead और Single/Double-start Thread में संबंध क्या है?", a: "Lead = नट द्वारा 1 चक्कर में तय दूरी = n × Pitch (Double-start में Lead = 2 × Pitch)।" },
+  { id: 118, tag: "ED", q: "Year 2 ED: Surface Roughness Grades (N1–N12) और Tick के अंदर गोला (○) क्या दर्शाता है?", a: "N1 (0.025 µm सबसे चिकनी) से N12 (50 µm) | Tick में गोला (○) = मशीनिंग वर्जित (Removal Prohibited)।" },
+  { id: 119, tag: "Fitting", q: "Year 2 Practical: Dovetail की चौड़ाई और Valve Gland Packing कैसे लगाते हैं?", a: "Dovetail चौड़ाई 2 Precision Rollers + Micrometer से | Gland Packing 45° पर काटकर Staggered (बिना सीध के) भरते हैं।" },
+  { id: 120, tag: "Gauges", q: "Year 2 Practical: Lathe Spindle Run-out और Machine Levelling किससे जाँचते हैं?", a: "Spindle Run-out = Test Mandrel + DTI (0.01 mm) से | Bed Levelling = Master Precision Spirit Level (0.02 mm/m) से।" }
 ];
 
 window.ITI_CHEATSHEET = [
   {
-    title: "📏 मापन यंत्रों के अल्पतमांक (Least Counts)",
+    year: 1,
+    title: "📏 मापन यंत्रों के अल्पतमांक (Least Counts — Year 1)",
     items: [
       ["Steel Rule (Metric / British)", "0.5 mm / 1/64 inch"],
       ["Vernier Caliper (Metric)", "0.02 mm (या 0.05 mm)"],
@@ -106,7 +137,8 @@ window.ITI_CHEATSHEET = [
     ]
   },
   {
-    title: "📐 महत्वपूर्ण कोण व सूत्र (Angles & Formulas)",
+    year: 1,
+    title: "📐 महत्वपूर्ण कोण व सूत्र (Angles & Formulas — Year 1)",
     items: [
       ["Vernier Caliper Reading", "MSR + (VSR × LC)"],
       ["Micrometer Reading", "Sleeve Reading + (Thimble × 0.01)"],
@@ -121,7 +153,8 @@ window.ITI_CHEATSHEET = [
     ]
   },
   {
-    title: "🛡️ सुरक्षा संकेत व अग्निशामक (Safety Quick Table)",
+    year: 1,
+    title: "🛡️ सुरक्षा संकेत व अग्निशामक (Safety Quick Table — Year 1)",
     items: [
       ["Prohibition (निषेध — Prefix P)", "गोल, लाल बॉर्डर व क्रॉस, सफेद बैक (Red ≥ 35%)"],
       ["Warning (चेतावनी — Prefix W)", "त्रिभुज, पीला बैक (≥ 50%), काला प्रतीक"],
@@ -133,7 +166,8 @@ window.ITI_CHEATSHEET = [
     ]
   },
   {
-    title: "⚙️ WCS & ED के पक्के मान (100% Exam Value)",
+    year: 1,
+    title: "⚙️ WCS & ED के पक्के मान (Year 1 Exam Value)",
     items: [
       ["1 Inch / 1 Metre", "25.4 mm / 39.37 inches"],
       ["1 Metric HP / 1 British HP", "735.5 Watts / 746 Watts"],
@@ -142,6 +176,42 @@ window.ITI_CHEATSHEET = [
       ["Drawing Sheet Ratio", "1 : √2 (A0 = 841×1189 mm, A4 = 210×297 mm)"],
       ["Arrowhead Ratio", "3 : 1 (लंबाई : चौड़ाई)"],
       ["Title Block Position", "Bottom-Right Corner (185 × 65 mm)"]
+    ]
+  },
+  {
+    year: 2,
+    title: "🔧 Year 2 Trade Theory — Keys, Pipes, Gears, FRL & CNC कोड",
+    items: [
+      ["Sunk Key / Cotter Taper", "Sunk Key = 1 : 100 | Cotter Joint = 1 : 24 से 1 : 30"],
+      ["Sine Bar कोण सूत्र", "sin θ = h / L (L = 100/200 mm, 45° तक सटीक)"],
+      ["BSP Pipe Thread / Taper", "55° कोण, 1 : 16 टेपर (PTFE Teflon Tape)"],
+      ["Gear Module व Pulley RPM", "m = PCD / Teeth (T)  |  N₁ × D₁ = N₂ × D₂"],
+      ["Pneumatics FRL & Valves", "Filter-Regulator-Lubricator | 3/2 (Single) & 5/2 (Double)"],
+      ["CNC G-Codes (प्रमुख)", "G00 Rapid | G01 Linear | G02/G03 Circular CW/CCW | G90/G91"],
+      ["CNC M-Codes (प्रमुख)", "M03/M04 Spindle | M05 Stop | M06 Tool | M08 Coolant | M30 End"]
+    ]
+  },
+  {
+    year: 2,
+    title: "📐 Year 2 WCS — Friction, CG, Stress-Strain & Thermal Expansion",
+    items: [
+      ["Friction & Repose", "F = μ × R  |  tan θ = μ  (Rolling < Sliding < Static)"],
+      ["Centre of Gravity (आधार से)", "Triangle = h/3 | Semicircle = 4r/(3π) | Cone = h/4 | Hemisphere = 3r/8"],
+      ["Stress / Strain / Young's (E)", "σ = F/A | e = ΔL/L (Unitless) | E = σ / e"],
+      ["Factor of Safety (FOS)", "FOS = Ultimate Stress / Working Stress  (हमेशा > 1)"],
+      ["Thermal Expansion (α:β:γ)", "α : β : γ = 1 : 2 : 3  (β = 2α, γ = 3α) | ΔL = L·α·ΔT"],
+      ["Algebraic Identities", "(a+b)² = a²+2ab+b²  |  a²−b² = (a+b)(a−b)"]
+    ]
+  },
+  {
+    year: 2,
+    title: "✏️ Year 2 ED & ES — Roughness, Threads, Valves & 4Ps",
+    items: [
+      ["Multi-start Thread Lead", "Lead = n × Pitch (Double-start में Lead = 2 × Pitch)"],
+      ["Surface Roughness (Ra)", "N1 (0.025 µm सबसे चिकनी) से N12 (50 µm) | ○ = मशीनिंग वर्जित"],
+      ["Pipe Valve Symbols", "खाली Bowtie = Gate | बीच में ● = Globe | तीर+रेखा = Check (NRV)"],
+      ["Marketing 4Ps & Industry 4.0", "Product, Price, Place, Promotion | IoT, AI, Robotics, Cloud, 3D"],
+      ["NAPS & Offer Letter", "NAPS पास करने पर NAC प्रमाणपत्र | CTC = कुल पैकेज, Net = In-Hand"]
     ]
   }
 ];

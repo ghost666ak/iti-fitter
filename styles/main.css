@@ -262,6 +262,34 @@ body.overlay-open { overflow: hidden; }
   margin: 8px 4px;
 }
 
+.year-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin: 0 2px 10px;
+}
+.year-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.year-pill:hover { color: var(--text); }
+.year-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
 .subject-group { margin-bottom: 10px; }
 .subject-row {
   display: flex;

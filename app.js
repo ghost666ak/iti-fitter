@@ -6,6 +6,22 @@
   const SHORTCUTS_KEY = "iti_fitter_shortcuts_v1";
   const REMINDER_KEY = "iti_fitter_reminder_v1";
   const PREFS_KEY = "iti_fitter_prefs_v1";
+  const YEAR_FILTER_KEY = "iti_fitter_year_v1";
+
+  function loadYearFilter() {
+    try {
+      const v = localStorage.getItem(YEAR_FILTER_KEY);
+      return v === "y1" || v === "y2" || v === "mix" ? v : "y1";
+    } catch {
+      return "y1";
+    }
+  }
+
+  function saveYearFilter(val) {
+    try {
+      localStorage.setItem(YEAR_FILTER_KEY, val);
+    } catch {}
+  }
   const APP_VERSION = "v28";
 
   const SHORTCUT_CATALOG = [
@@ -149,6 +165,34 @@
     });
   }
 
+  function getQuestionYear(q) {
+    if (q && (q.year === 2 || q.year === 1)) return q.year;
+    return /Year 2/i.test(`${(q && q.topic) || ""} ${(q && q.examTag) || ""}`) ? 2 : 1;
+  }
+
+  function getFlashcardYear(f) {
+    if (f && (f.year === 2 || f.year === 1)) return f.year;
+    return /^Year 2/i.test((f && f.q) || "") ? 2 : 1;
+  }
+
+  function filterByYearMode(items, getYrFn) {
+    if (state.yearFilter === "y1") return items.filter((x) => getYrFn(x) === 1);
+    if (state.yearFilter === "y2") return items.filter((x) => getYrFn(x) === 2);
+    return items;
+  }
+
+  function getYearModeLabel() {
+    if (state.yearFilter === "y1") return "Year 1";
+    if (state.yearFilter === "y2") return "Year 2";
+    return "Year 1 + Year 2 (Mix)";
+  }
+
+  function syncHeaderBrandSub() {
+    const el = document.querySelector(".brand-sub");
+    if (!el) return;
+    el.textContent = `DGT / NCVT ${getYearModeLabel()} CBT • Offline PWA`;
+  }
+
   function getQuestionBank() {
     return [...(window.ITI_QUIZZES || []), ...(window.ITI_OFFICIAL_AITT || [])];
   }
@@ -158,9 +202,11 @@
   }
 
   function getQuizBuilderBank(source) {
-    if (source === "pyq") return dedupeQuestions(getPyqBank());
-    if (source === "all") return dedupeQuestions([...getQuestionBank(), ...getPyqBank()]);
-    return dedupeQuestions(getQuestionBank());
+    let pool = [];
+    if (source === "pyq") pool = dedupeQuestions(getPyqBank());
+    else if (source === "all") pool = dedupeQuestions([...getQuestionBank(), ...getPyqBank()]);
+    else pool = dedupeQuestions(getQuestionBank());
+    return filterByYearMode(pool, getQuestionYear);
   }
 
   window.handleDiagramError = function (imgEl, src) {
@@ -238,6 +284,7 @@
   // App State
   let state = {
     view: "dashboard",
+    yearFilter: loadYearFilter(),
     currentChapterId: "tt_1_safety",
     currentSubSectionId: null,
     fastTrackMode: false,
@@ -344,8 +391,24 @@
     return arr;
   }
 
+  function getVisibleSubjects() {
+    const subjects = window.ITI_SYLLABUS.subjects || [];
+    if (state.yearFilter === "y1") return subjects.filter((s) => (s.year || 1) === 1);
+    if (state.yearFilter === "y2") return subjects.filter((s) => s.year === 2);
+    return subjects;
+  }
+
+  function getVisibleChaptersFlat() {
+    const arr = [];
+    getVisibleSubjects().forEach((s) => {
+      s.chapters.forEach((c) => arr.push({ ...c, subjectTitle: s.title, subjectId: s.id }));
+    });
+    return arr;
+  }
+
   function getNextTopicRecommendation() {
-    const all = getAllChaptersFlat();
+    const all = getVisibleChaptersFlat();
+    if (!all.length) return getAllChaptersFlat()[0];
     if (!state.progress.hasStarted) {
       const firstSubs = getChapterSubSections(all[0].id);
       return !state.fastTrackMode && firstSubs.length
@@ -582,6 +645,13 @@
     return { title: `${note.title} [Summary]`, text: text.slice(0, 3200), shareUrl };
   }
 
+  function normalizeQuizSubjectId(subId) {
+    if (subId === "ES" || subId === "ES2") return "ES";
+    if (subId === "WCS" || subId === "WCS2") return "WCS";
+    if (subId === "ED" || subId === "ED2") return "ED";
+    return "TT";
+  }
+
   function redirectToQuizBuilder({ subjects, chapters, topic }) {
     closeKebabMenu();
     if (state.quiz && !state.quiz.submitted) {
@@ -595,10 +665,32 @@
       state.quiz = null;
     }
 
-    if (Array.isArray(subjects) && subjects.length) {
-      state.builder.subjects = [...subjects];
+    const chList = Array.isArray(chapters) ? [...chapters] : [];
+    const hasY2Target =
+      (Array.isArray(subjects) && subjects.some((s) => /^(TT2|ES2|WCS2|ED2|PR2)$/.test(s))) ||
+      chList.some((cid) => /^(tt2|es2|wcs2|ed2|pr2)_/.test(cid));
+    const hasY1Target =
+      (Array.isArray(subjects) && subjects.some((s) => /^(TT|ES|WCS|ED|PR1)$/.test(s))) ||
+      chList.some((cid) => !/^(tt2|es2|wcs2|ed2|pr2)_/.test(cid));
+
+    if (hasY2Target && state.yearFilter === "y1") {
+      state.yearFilter = "y2";
+      saveYearFilter("y2");
+      syncHeaderBrandSub();
+      renderSubjectTree();
+      updateSidebarProgress();
+    } else if (hasY1Target && !hasY2Target && state.yearFilter === "y2" && chList.length) {
+      state.yearFilter = "y1";
+      saveYearFilter("y1");
+      syncHeaderBrandSub();
+      renderSubjectTree();
+      updateSidebarProgress();
     }
-    state.builder.chapters = Array.isArray(chapters) ? [...chapters] : [];
+
+    if (Array.isArray(subjects) && subjects.length) {
+      state.builder.subjects = Array.from(new Set(subjects.map(normalizeQuizSubjectId)));
+    }
+    state.builder.chapters = chList;
     state.builder.topic = topic || "ALL";
     state.builder.distMode = "auto";
     state.selectMode = false;
@@ -659,7 +751,8 @@
         ` : ""}
       `;
       menu.querySelector('[data-act="sub-quiz"]').addEventListener("click", () => {
-        redirectToQuizBuilder({ subjects: [sub.id], chapters: [], topic: "ALL" });
+        const chIds = /^(PR1|PR2|TT2|ES2|WCS2|ED2)$/.test(sub.id) ? sub.chapters.map((c) => c.id) : [];
+        redirectToQuizBuilder({ subjects: [sub.id], chapters: chIds, topic: "ALL" });
       });
       menu.querySelector('[data-act="sub-select"]').addEventListener("click", () => {
         closeKebabMenu();
@@ -786,7 +879,7 @@
     const expandedMap = state.expandedChapters || {};
     const collapsedSubs = state.collapsedSubjects || {};
 
-    const subjectsHtml = window.ITI_SYLLABUS.subjects
+    const subjectsHtml = getVisibleSubjects()
       .map((sub) => {
         const chaptersHtml = sub.chapters
           .map((ch) => {
@@ -930,7 +1023,7 @@
         });
       });
       document.getElementById("selectAllChBtn")?.addEventListener("click", () => {
-        const all = getAllChaptersFlat();
+        const all = getVisibleChaptersFlat();
         const allChecked = all.every((c) => state.selectedChapters[c.id]);
         all.forEach((c) => { state.selectedChapters[c.id] = !allChecked; });
         renderSubjectTree();
@@ -939,7 +1032,7 @@
         if (!selectedIds.length) return;
         const subSet = new Set();
         getAllChaptersFlat().forEach((c) => {
-          if (selectedIds.includes(c.id)) subSet.add(c.subjectId);
+          if (selectedIds.includes(c.id)) subSet.add(normalizeQuizSubjectId(c.subjectId));
         });
         redirectToQuizBuilder({ subjects: Array.from(subSet), chapters: selectedIds, topic: "ALL" });
       });
@@ -1026,14 +1119,23 @@
   }
 
   function updateSidebarProgress() {
-    const all = getAllChaptersFlat();
+    const all = getVisibleChaptersFlat();
     const done = all.filter((c) => {
       const s = state.progress.chapters[c.id];
       return s === "practised" || s === "mastered";
     }).length;
     const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+    const lblEl = document.getElementById("sidebarProgressLabel");
     const pctEl = document.getElementById("sidebarProgressPct");
     const barEl = document.getElementById("sidebarProgressBar");
+    if (lblEl) {
+      lblEl.textContent =
+        state.yearFilter === "y1"
+          ? "Year 1 तैयारी (Practised/Mastered)"
+          : state.yearFilter === "y2"
+            ? "Year 2 तैयारी (Practised/Mastered)"
+            : "कुल तैयारी (Year 1 + Year 2)";
+    }
     if (pctEl) pctEl.textContent = `${pct}% (${done}/${all.length})`;
     if (barEl) barEl.style.width = `${pct}%`;
   }
@@ -1145,7 +1247,7 @@
 
   // ==================== DASHBOARD VIEW ====================
   function renderDashboard(container) {
-    const all = getAllChaptersFlat();
+    const all = getVisibleChaptersFlat();
     const counts = { mastered: 0, practised: 0, learning: 0, needs_revision: 0, not_started: 0 };
     all.forEach((c) => {
       const s = state.progress.chapters[c.id] || "not_started";
@@ -1184,7 +1286,17 @@
       )
       .join("");
 
-    const sprintHtml = window.ITI_SYLLABUS.fastTrackPlan
+    const sprintList =
+      state.yearFilter === "y2"
+        ? (window.ITI_SYLLABUS.fastTrackPlanYear2 || [])
+        : state.yearFilter === "mix"
+          ? [
+              ...(window.ITI_SYLLABUS.fastTrackPlan || []).map((x) => ({ ...x, day: `Y1 ${x.day}` })),
+              ...(window.ITI_SYLLABUS.fastTrackPlanYear2 || []).map((x) => ({ ...x, day: `Y2 ${x.day}` }))
+            ]
+          : (window.ITI_SYLLABUS.fastTrackPlan || []);
+
+    const sprintHtml = sprintList
       .map((item) => {
         const btns = item.targets
           .map((tid) => {
@@ -1193,11 +1305,12 @@
             return `<button class="btn btn-sm" data-open-ch="${tid}">${IC.book} ${note.title.split(":")[0]}</button>`;
           })
           .join(" ");
+        const mockBtnLabel = item.day.startsWith("Y2") ? "Year 2 Practice Mock" : "75-Q Mock Test";
         return `
         <div class="stat-box" style="margin-bottom:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
             <strong>${item.day}: ${item.focus}</strong>
-            <div>${btns || `<button class="btn btn-sm btn-primary" id="sprintMockBtn">${IC.quiz} 75-Q Mock Test</button>`}</div>
+            <div>${btns || `<button class="btn btn-sm btn-primary" data-sprint-mock="${item.day.startsWith("Y2") ? "Y2_FULL" : "FULL_MOCK"}">${IC.quiz} ${mockBtnLabel}</button>`}</div>
           </div>
           <div style="font-size:0.84rem;color:var(--text-muted);margin-top:6px;">${IC.bulb} ${item.tip}</div>
         </div>
@@ -1205,8 +1318,24 @@
       })
       .join("");
 
-    const totalBankCount = getQuestionBank().length;
+    const totalBankCount = filterByYearMode(getQuestionBank(), getQuestionYear).length;
     const totalPyqCount = getPyqBank().length;
+    const yrLabel = getYearModeLabel();
+    const dashHeading =
+      state.yearFilter === "y2"
+        ? "ITI Fitter Year 2 CBT — संपूर्ण अध्ययन व परीक्षा तैयारी"
+        : state.yearFilter === "mix"
+          ? "ITI Fitter (Year 1 + Year 2) — संपूर्ण अध्ययन पोर्टल"
+          : "ITI Fitter Year 1 CBT — संपूर्ण अध्ययन व परीक्षा तैयारी";
+    const toolShortcutId = state.yearFilter === "y2" ? "tt2_2_precision_surface" : "tt_5_micrometer";
+    const toolShortcutLbl = state.yearFilter === "y2" ? "Sine Bar, Lapping &amp; Honing (Year 2)" : "Micrometer (0.01 mm LC &amp; Simulator)";
+    const mockBtnTitle = state.yearFilter === "y2" ? "Year 2 Practice Mock Test" : "75-प्रश्न Full CBT Mock Test";
+    const sprintTitle =
+      state.yearFilter === "y2"
+        ? "7-Day Year 2 Exam Sprint Plan"
+        : state.yearFilter === "mix"
+          ? "14-Day Combined (Year 1 + Year 2) Study Plan"
+          : "7-Day Year 1 Fast-Track Exam Sprint Plan";
     const rem = loadReminder();
     const todayStr = getLocalDateStr();
     const showRemBanner = rem.enabled && rem.lastNotifiedDate === todayStr && rem.dismissedDate !== todayStr;
@@ -1237,8 +1366,8 @@
     container.innerHTML = `
       ${reminderBannerHtml}
       <section class="hero-card">
-        <span class="badge badge-amber" style="margin-bottom:8px;">DGT / NCVT ITI Fitter (NSQF Level 4) — All Students Portal</span>
-        <h1>ITI Fitter Year 1 CBT — संपूर्ण अध्ययन व परीक्षा तैयारी</h1>
+        <span class="badge badge-amber" style="margin-bottom:8px;">DGT / NCVT ITI Fitter (NSQF Level 4) — ${yrLabel}</span>
+        <h1>${dashHeading}</h1>
         <p>सरल हिंदी + अंग्रेज़ी तकनीकी शब्दावली में पूरे नोट्स, डायग्राम, आधिकारिक <strong>NIMI / AITT प्रश्न बैंक</strong>, कस्टम क्विज़ बिल्डर और ऑफ़लाइन रिवीज़न। आपकी प्रगति इसी डिवाइस पर सुरक्षित रहती है।</p>
         <div class="hero-cta-row" style="display:flex;flex-wrap:wrap;gap:10px;">
           ${primaryCtaHtml}
@@ -1280,7 +1409,7 @@
 
       <div class="grid-2">
         <div class="card">
-          <h2 class="title-with-icon" style="margin-top:0;font-size:1.1rem;">${IC.chart} <span>Year 1 CBT परीक्षा पैटर्न (कुल 150 अंक)</span></h2>
+          <h2 class="title-with-icon" style="margin-top:0;font-size:1.1rem;">${IC.chart} <span>${yrLabel} CBT परीक्षा पैटर्न (कुल 150 अंक)</span></h2>
           <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
             कुल प्रश्न: <strong>${pat.totalQuestions}</strong> | समय: <strong>${pat.durationMinutes} मिनट (2 घंटे)</strong> | Negative Marking: <strong>${pat.negativeMarking}</strong>
           </p>
@@ -1296,8 +1425,8 @@
           <h2 class="title-with-icon" style="margin-top:0;font-size:1.1rem;">${IC.tool} <span>अध्ययन टूल्स व बैकअप</span></h2>
           <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">मोबाइल पर ऑफ़लाइन पढ़ें, प्रगति का बैकअप लें या अगले टॉपिक से शुरू करें:</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button class="btn" data-open-ch="tt_5_micrometer">${IC.ruler} Micrometer (0.01 mm LC & Simulator)</button>
-            <button class="btn" id="dashStartMockBtn">${IC.award} 75-प्रश्न Full CBT Mock Test</button>
+            <button class="btn" data-open-ch="${toolShortcutId}">${IC.ruler} ${toolShortcutLbl}</button>
+            <button class="btn" id="dashStartMockBtn">${IC.award} ${mockBtnTitle}</button>
             <button class="btn" id="dashCheatBtn">${IC.noteDoc} Master Formula Cheat Sheet</button>
           </div>
           <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
@@ -1309,8 +1438,8 @@
       </div>
 
       <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.15rem;">${IC.zap} <span>7-Day Fast-Track Exam Sprint Plan</span></h2>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">कम दिनों में तेज़ तैयारी के लिए विषयवार योजना:</p>
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.15rem;">${IC.zap} <span>${sprintTitle}</span></h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">चुने गए सत्र (${yrLabel}) के अनुसार विषयवार तेज़ तैयारी योजना:</p>
         ${sprintHtml}
       </div>
     `;
@@ -1332,9 +1461,11 @@
         curRem.dismissedDate = getLocalDateStr();
         saveReminder(curRem);
         if (curRem.focus === "pyq") switchView("pyqbank");
-        else if (curRem.focus === "TT" || curRem.focus === "ES") startPresetQuiz(curRem.focus);
-        else if (curRem.focus === "WCS") startPresetQuiz("WCS");
-        else switchView("flashcards");
+        else if (curRem.focus === "TT" || curRem.focus === "ES") {
+          startPresetQuiz(state.yearFilter === "y2" ? `Y2_${curRem.focus}` : curRem.focus);
+        } else if (curRem.focus === "WCS") {
+          startPresetQuiz(state.yearFilter === "y2" ? "Y2_WCS" : "WCS");
+        } else switchView("flashcards");
       });
     }
     const remDisBtn = document.getElementById("remDismissBtn");
@@ -1346,9 +1477,10 @@
         renderDashboard(container);
       });
     }
-    document.getElementById("dashStartMockBtn").addEventListener("click", () => startPresetQuiz("FULL_MOCK"));
-    const smBtn = document.getElementById("sprintMockBtn");
-    if (smBtn) smBtn.addEventListener("click", () => startPresetQuiz("FULL_MOCK"));
+    document.getElementById("dashStartMockBtn").addEventListener("click", () => startPresetQuiz(state.yearFilter === "y2" ? "Y2_FULL" : "FULL_MOCK"));
+    container.querySelectorAll("[data-sprint-mock]").forEach((b) => {
+      b.addEventListener("click", () => startPresetQuiz(b.getAttribute("data-sprint-mock")));
+    });
     document.getElementById("dashFlashBtn").addEventListener("click", () => switchView("flashcards"));
     document.getElementById("dashCheatBtn").addEventListener("click", () => switchView("cheatsheet"));
     document.getElementById("copySummaryBtn").addEventListener("click", copyProgressSummary);
@@ -1357,26 +1489,32 @@
 
   // ==================== QUESTION BANK VIEWS (SHARED RENDERER) ====================
   function renderQuestionBank(container) {
+    const filteredBank = filterByYearMode(getQuestionBank(), getQuestionYear);
+    const yrLabel = getYearModeLabel();
     renderBankView(container, {
-      bank: getQuestionBank(),
+      bank: filteredBank,
       filterState: state.qbankFilter,
-      title: "Official NIMI & AITT Question Bank",
+      title: `Official NIMI & AITT Question Bank (${yrLabel})`,
       subtitleHtml: (n) =>
-        `कुल <strong>${n}</strong> परीक्षा-पैटर्न व आधिकारिक AITT प्रश्न (Set-1, Set-2, Set-3 सहित) — परीक्षा वर्ष/स्रोत टैग, Hint और व्याख्या सहित।`,
+        `चुने गए सत्र (<strong>${yrLabel}</strong>) के <strong>${n}</strong> प्रश्न — परीक्षा वर्ष/स्रोत टैग, Hint और व्याख्या सहित। (सभी प्रश्न देखने के लिए साइडबार में Mix चुनें)`,
       yearLabel: "परीक्षा वर्ष / स्रोत (Exam Year)",
       yearAllLabel: "सभी वर्ष / NIMI QB",
-      quizPrefix: "Question Bank",
+      quizPrefix: `Question Bank (${yrLabel})`,
       rerender: () => renderQuestionBank(container)
     });
   }
 
   function renderPyqBank(container) {
+    const yrNotice =
+      state.yearFilter === "y2"
+        ? `<div class="callout tip" style="margin-top:10px;margin-bottom:0;"><strong>नोट (Year 2 सक्रिय है):</strong> यह CBT PYQ Archive मुख्यतः Year 1 पिछली परीक्षाओं के प्रश्नों का है — बुनियादी अभ्यास के लिए नीचे दिखाया जा रहा है। Year 2 के प्रश्न <strong>Official Question Bank</strong> व <strong>CBT क्विज़</strong> में उपलब्ध हैं।</div>`
+        : "";
     renderBankView(container, {
       bank: getPyqBank(),
       filterState: state.pyqFilter,
-      title: "CBT PYQ Practice Bank (Year 1)",
+      title: "CBT PYQ Practice Bank (Year 1 Archive)",
       subtitleHtml: (n) =>
-        `मुख्य प्रश्न बैंक से अलग <strong>${n}</strong> पिछले वर्षों के CBT प्रश्न (Trade Theory, WCS, Engg. Drawing और Employability Skills) — डायग्राम व उत्तर कुंजी सहित।`,
+        `मुख्य प्रश्न बैंक से अलग <strong>${n}</strong> पिछले वर्षों के CBT प्रश्न (Trade Theory, WCS, Engg. Drawing और Employability Skills) — डायग्राम व उत्तर कुंजी सहित।${yrNotice}`,
       yearLabel: "PYQ सेक्शन (Section)",
       yearAllLabel: "सभी सेक्शन (All)",
       quizPrefix: "CBT PYQ Bank",
@@ -1619,19 +1757,35 @@
     tt_5_micrometer: { sub: "TT", topics: ["Micrometer", "Measuring Instruments"], kw: /micrometer|thimble|ratchet|anvil|spindle|0\.01\s*mm|माइक्रोमीटर/i },
     tt_6_marking: { sub: "TT", topics: ["Marking Tools", "Hand & Marking Tools"], kw: /punch|scriber|surface plate|angle plate|v-block|bevel|divider|trammel|try square|marking|पंच|स्क्राइबर|मार्किंग|ट्राई स्क्वायर/i },
     tt_7_basic_fitting: { sub: "TT", topics: ["Basic Fitting", "Hand & Marking Tools"] },
-    tt_8_materials: { sub: "TT", topics: ["Materials", "Engineering Materials"] },
-    tt_9_sheet_metal: { sub: "TT", topics: ["Sheet Metal", "Sheet Metal & Soldering"] },
+    tt_8_materials: { sub: "TT", topics: ["Materials", "Engineering Materials"], kw: /steel|iron|cast|brass|bronze|copper|aluminium|alloy|anneal|temper|harden|normaliz|case harden|heat treat|metal|carbon|hss|toughness|malleability|ductility|hardness|brittleness|इस्पात|धातु|ताँबा|पीतल|ऊष्मा उपचार/i },
+    tt_9_sheet_metal: { sub: "TT", topics: ["Sheet Metal", "Sheet Metal & Soldering", "Sheet Metal & Heat Treatment"], kw: /sheet|snip|stake|seam|hem|notch|rivet|solder|braz|flux|swg|tinman|रिवेट|सोल्डर|चादर|स्टेक|स्निप्स/i },
     tt_10_welding: { sub: "TT", topics: ["Welding"], kw: /weld|arc|gas|electrode|acetylene|oxygen|braz|solder|flux|वेल्ड|सोल्डर|ब्रेज/i },
     tt_11_drilling_threads: { sub: "TT", topics: ["Drilling & Threads", "Drilling & Fasteners"], kw: /drill|tap|die|thread|ream|counter|ड्रिल|टैप|थ्रेड/i },
     tt_12_fits_grinding: { sub: "TT", topics: ["Fits & Gauges"], kw: /grind|scrap|fit|tolerance|clearance|gauge|feeler|plug|slip|ग्राइंड|गेज|फिट/i },
     tt_13_lathe_maint: { sub: "TT", topics: ["Lathe"], kw: /lathe|chuck|tailstock|carriage|lubric|bearing|maintenance|belt|pulley|लेथ|चक|बेयरिंग/i },
-    es_1_comm_soft: { sub: "ES", topics: ["Intro to ES", "Self-Management", "Communication", "Workplace Ethics", "Basic English", "Ethics & Etiquette", "English & Communication"] },
+    es_1_comm_soft: { sub: "ES", topics: ["Intro to ES", "Self-Management", "Communication", "Workplace Ethics", "Basic English", "Ethics & Etiquette", "English & Communication"], kw: /communicat|english|grammar|verb|noun|tense|pronoun|self.?manag|swot|smart|ethics|etiquette|quality|5s|kaizen|posh|environment|pollution|3r|teamwork|resume|स्वच्छता|पर्यावरण|संचार|अंग्रेजी|शिष्टाचार/i },
     es_2_digital_ai: { sub: "ES", topics: ["ICT & Digital", "ICT & AI"], kw: /computer|internet|email|excel|word|paint|browser|wifi|bluetooth|network|lan|wan|ram|rom|shortcut|ctrl|कंप्यूटर|इंटरनेट|ईमेल/i },
     es_3_finance_career: { sub: "ES", topics: ["Career & Resume", "Financial Literacy", "Legal Literacy", "Entrepreneurship", "Career & Interview", "Environment"], kw: /resume|interview|bank|gst|upi|kyc|entrepreneur|swot|posh|environment|pollution|रिज्यूमे|इंटरव्यू|उद्यमी/i },
-    wcs_1_math: { sub: "WCS", topics: ["Units", "Square Root", "Pythagoras", "Mensuration", "Maths & Mensuration"] },
-    wcs_2_science: { sub: "WCS", topics: ["Power", "Heat", "Electricity", "Density", "Levers", "Work, Power & Machines", "Heat & Electricity"] },
-    ed_1_basics: { sub: "ED", topics: ["Sheets", "Title Block", "Lines", "Dimensioning", "Instruments", "Sheets & Dimensioning", "Tools & Geometry"] },
-    ed_2_projections: { sub: "ED", topics: ["Projections", "Isometric", "Polygons", "Material Symbols", "Engineering Drawing"] }
+    wcs_1_math: { sub: "WCS", topics: ["Units", "Units & Fractions", "Square Root", "Pythagoras", "Mensuration", "Maths & Mensuration", "Mensuration & Trig", "HCF & LCM", "Ratio & Percentage", "Trigonometry"], kw: /inch|mm|mks|cgs|fps|fraction|decimal|percentage|square root|hcf|lcm|ratio|proportion|pythagoras|trigonometry|sin|cos|tan|area|perimeter|volume|triangle|square|rectangle|circle|इंच|भिन्न|दशमलव|प्रतिशत|वर्गमूल|क्षेत्रफल|परिमाप|आयत|वर्ग/i },
+    wcs_2_science: { sub: "WCS", topics: ["Power", "Heat", "Electricity", "Density", "Levers", "Work, Power & Machines", "Heat & Electricity", "Simple Machines & Metals", "Speed & Velocity", "Pressure & Friction"], kw: /mass|weight|density|specific gravity|speed|velocity|force|work|power|watt|hp|heat|temperature|specific heat|pressure|friction|lubric|ohm|current|voltage|resistance|conductor|insulator|lever|mechanical advantage|efficiency|घनत्व|ऊष्मा|तापमान|दाब|घर्षण|लीवर|उत्तोलक|करंट/i },
+    ed_1_basics: { sub: "ED", topics: ["Sheets", "Title Block", "Lines", "Dimensioning", "Instruments", "Sheets & Dimensioning", "Tools & Geometry"], kw: /sheet|title block|lettering|pencil|drawing board|t-square|mini drafter|set square|line|arrowhead|dimension|aligned|unidirectional|शीट|पेंसिल|रेखा|आयाम/i },
+    ed_2_projections: { sub: "ED", topics: ["Projections", "Isometric", "Polygons", "Material Symbols", "Engineering Drawing", "Projections & Geometry"], kw: /projection|orthographic|isometric|1st angle|3rd angle|polygon|hexagon|pentagon|prism|pyramid|section|symbol|fastener|bolt|nut|rivet|प्रक्षेपण|प्रिज्म|षट्भुज|प्रतीक/i },
+    pr_1_bench_fitting: { sub: "TT", topics: ["Safety", "Basic Fitting", "Hand & Marking Tools", "Drilling & Threads", "Drilling & Fasteners"], kw: /bench vice|file|hacksaw|chisel|punch|drill|tap|ream|marking|वाइस|फाइल|हैकसॉ|छेनी|ड्रिल|टैप/i },
+    pr_2_sheet_weld_lathe: { sub: "TT", topics: ["Sheet Metal", "Welding", "Lathe"], kw: /sheet|rivet|solder|braz|weld|lathe|facing|turning|maintenance|शीट|वेल्ड|सोल्डर|लेथ|रखरखाव/i },
+    tt2_1_adv_fitting: { sub: "TT", topics: ["Basic Fitting", "Year 2 Fitting & Keys"], kw: /key|cotter|circlip|torque|dovetail|blue match|चाबी|कॉटर|टॉर्क/i },
+    tt2_2_precision_surface: { sub: "TT", topics: ["Fits & Gauges", "Year 2 Precision & Bearings"], kw: /lapp|hon|scrap|sine bar|dial|bore gauge|bearing|seal|लैप|होनिंग|बेयरिंग|साइन बार/i },
+    tt2_3_pipes_valves_jigs: { sub: "TT", topics: ["Drilling & Threads", "Year 2 Pipes & Jigs"], kw: /pipe|valve|bsp|union|jig|fixture|bush|3-2-1|पाइप|वाल्व|जिग|फिक्स्चर/i },
+    tt2_4_power_hydraulics: { sub: "TT", topics: ["Lathe", "Year 2 Power & Hydraulics"], kw: /belt|pulley|gear|module|clutch|pneumatic|hydraulic|frl|dcv|बेल्ट|गियर|पुल्ली|हाइड्रॉलिक/i },
+    tt2_5_maint_erection_cnc: { sub: "TT", topics: ["Lathe", "Year 2 Maintenance & CNC"], kw: /maintenance|tpm|overhaul|spirit level|mandrel|foundation|grout|cnc|g00|m03|मेंटेनेंस|फाउंडेशन|सीएनसी/i },
+    es2_1_comm_career: { sub: "ES", topics: ["Communication", "Career & Interview", "Career & Resume", "Year 2 ES"], kw: /handover|meeting|negotiat|email|report|naps|cits|ctc|career|interview|रिपोर्ट|ईमेल|करियर|इंटरव्यू/i },
+    es2_2_digital_future: { sub: "ES", topics: ["ICT & Digital", "ICT & AI", "Year 2 ES"], kw: /excel|vlookup|countif|chart|cloud|linkedin|e-commerce|gem|industry 4|iot|green job|एक्सेल|क्लाउड|ग्रीन/i },
+    es2_3_entrepreneur_finance: { sub: "ES", topics: ["Entrepreneurship", "Financial Literacy", "Workplace Ethics", "Year 2 ES"], kw: /4ps|marketing|pitch|fixed cost|gst|pmegp|mudra|leader|dei|gender|उद्यमी|विपणन|लीडर/i },
+    wcs2_1_algebra_geo: { sub: "WCS", topics: ["Pressure & Friction", "Mensuration", "Year 2 WCS"], kw: /friction|repose|centre of gravity|semicircle|cutout|ring|sector|algebra|indices|घर्षण|गुरुत्व केंद्र|बीजगणित/i },
+    wcs2_2_strength_heat_cost: { sub: "WCS", topics: ["Heat", "Power", "Year 2 WCS"], kw: /stress|strain|young|hooke|elastic|factor of safety|thermal expansion|profit|interest|estimation|प्रतिबल|विकृति|प्रसार|लागत/i },
+    ed2_1_fasteners_joints: { sub: "ED", topics: ["Projections", "Engineering Drawing", "Year 2 ED"], kw: /thread|knuckle|stud|castle nut|cotter|flanged coupling|foundation bolt|थ्रेड|स्टड|कॉटर|कपलिंग/i },
+    ed2_2_pipes_assemblies: { sub: "ED", topics: ["Material Symbols", "Engineering Drawing", "Year 2 ED"], kw: /pipe|valve|gate valve|globe valve|roughness|ra|gear|bearing|assembly|bom|plummer|रफनेस|पाइप|वाल्व|असेंबली/i },
+    pr2_1_adv_fitting_pipes: { sub: "TT", topics: ["Fits & Gauges", "Year 2 Fitting & Keys", "Year 2 Precision & Bearings", "Year 2 Pipes & Jigs"], kw: /dovetail|blue match|snap gauge|pipe|bsp|valve|gland|डवटेल|पाइप|वाल्व|गेज/i },
+    pr2_2_jigs_power_erection: { sub: "TT", topics: ["Year 2 Pipes & Jigs", "Year 2 Power & Hydraulics", "Year 2 Maintenance & CNC"], kw: /jig|bush|pulley|coupling|pneumatic|frl|spirit level|mandrel|foundation|grout|जिग|पुल्ली|फाउंडेशन/i }
   };
 
   function matchesChapterFilter(q, chapterId) {
@@ -1651,7 +1805,10 @@
     if (!cfg) return bank;
     const subPool = bank.filter((q) => q.subject === cfg.sub);
     const matched = subPool.filter((q) => matchesChapterFilter(q, chapterId));
-    return matched.length ? matched : subPool;
+    if (!matched.length) return subPool;
+    const isY2Chapter = /^(tt2|es2|wcs2|ed2|pr2)_/.test(chapterId);
+    const yrMatched = matched.filter((q) => getQuestionYear(q) === (isY2Chapter ? 2 : 1));
+    return yrMatched.length ? yrMatched : matched;
   }
 
   // ==================== NOTES READER VIEW ====================
@@ -1669,13 +1826,14 @@
     const isLastSub = isSubView && subIdx === subs.length - 1;
     const showChapterQuizCard = !isSubView || isLastSub;
 
-    const all = getAllChaptersFlat();
+    const visAll = getVisibleChaptersFlat();
+    const all = visAll.some((c) => c.id === chapterId) ? visAll : getAllChaptersFlat();
     const idx = all.findIndex((c) => c.id === chapterId);
     const prevCh = idx > 0 ? all[idx - 1] : null;
     const nextCh = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
     const curStatus = state.progress.chapters[chapterId] || "not_started";
     const nextRec = getNextTopicRecommendation();
-    const subCode = chapterId.startsWith("es_") ? "ES" : chapterId.startsWith("wcs_") ? "WCS" : chapterId.startsWith("ed_") ? "ED" : "TT";
+    const subCode = /^es2?_/.test(chapterId) ? "ES" : /^wcs2?_/.test(chapterId) ? "WCS" : /^ed2?_/.test(chapterId) ? "ED" : "TT";
     const chapterQs = getChapterQuizQuestions(chapterId);
 
     const statusOptions = Object.entries(STATUS_LABELS)
@@ -1928,7 +2086,12 @@
     });
 
     document.getElementById("subjectQuizBtn")?.addEventListener("click", () => {
-      startPresetQuiz(subCode);
+      const isY2Chapter = /^(tt2|es2|wcs2|ed2|pr2)_/.test(chapterId);
+      if (isY2Chapter) {
+        startPresetQuiz(subCode === "ES" ? "Y2_ES" : subCode === "WCS" || subCode === "ED" ? "Y2_WCS" : "Y2_TT");
+      } else {
+        startPresetQuiz(subCode);
+      }
     });
 
     if (isSubView) {
@@ -2122,17 +2285,17 @@
       WCS: bank.filter((q) => q.subject === "WCS").length,
       ED: bank.filter((q) => q.subject === "ED").length
     };
-    const allChapters = getAllChaptersFlat();
+    const allChapters = getVisibleChaptersFlat();
     b.chapters = b.chapters.filter((cid) => {
       const ch = allChapters.find((c) => c.id === cid);
-      return ch && b.subjects.includes(ch.subjectId);
+      return ch && b.subjects.includes(normalizeQuizSubjectId(ch.subjectId));
     });
     const selectedPool = getBuilderFilteredPool(bank, b);
-    const availChapters = allChapters.filter((c) => b.subjects.includes(c.subjectId) && !b.chapters.includes(c.id));
+    const availChapters = allChapters.filter((c) => b.subjects.includes(normalizeQuizSubjectId(c.subjectId)) && !b.chapters.includes(c.id));
     const allTopics = ["ALL", ...Array.from(new Set(bank.filter((q) => b.subjects.includes(q.subject)).map((q) => q.topic)))];
     if (!allTopics.includes(b.topic)) b.topic = "ALL";
 
-    const presetBtns = [
+    const y1Presets = [
       { key: "FULL_MOCK", title: "Full NIMI CBT Mock (75 Qs | 150 Marks)", desc: "38 TT + 25 ES + 6 WCS + 6 ED • 120 मिनट • कोई Negative Marking नहीं", primary: true },
       { key: "AITT_SET_1", title: "Official AITT Paper Set-1 (75 Qs)", desc: "आधिकारिक DGT/NIMI Set-1 (Bilingual + Figures)" },
       { key: "AITT_SET_2", title: "Official AITT Paper Set-2 (75 Qs)", desc: "आधिकारिक DGT/NIMI Set-2 (Bilingual + Figures)" },
@@ -2141,10 +2304,23 @@
       { key: "PYQ_TT", title: "PYQ Bank — Trade Theory (240 Qs)", desc: "अलग PYQ संग्रह से सभी Fitter Theory प्रश्न (डायग्राम सहित)" },
       { key: "PYQ_ES", title: "PYQ Bank — Employability Skills (210 Qs)", desc: "अलग PYQ संग्रह से सभी ES 1st Year CBT प्रश्न" },
       { key: "PYQ_WCS", title: "PYQ Bank — WCS + Engg. Drawing (59 Qs)", desc: "अलग PYQ संग्रह से 34 WCS + 25 ED प्रश्न (डायग्राम सहित)" },
-      { key: "TT", title: "Official Bank — Trade Theory", desc: `मुख्य बैंक के TT प्रश्न (Safety, Tools, Micrometer, Lathe आदि)` },
-      { key: "ES", title: "Official Bank — Employability Skills", desc: `मुख्य बैंक के ES प्रश्न (50 अंक का स्कोरिंग सेक्शन)` },
-      { key: "WCS", title: "Official Bank — WCS + Engg. Drawing", desc: `मुख्य बैंक के WCS व Engineering Drawing प्रश्न` }
+      { key: "TT", title: "Year 1 Bank — Trade Theory", desc: `मुख्य बैंक के Year 1 TT प्रश्न` },
+      { key: "ES", title: "Year 1 Bank — Employability Skills", desc: `मुख्य बैंक के Year 1 ES प्रश्न` },
+      { key: "WCS", title: "Year 1 Bank — WCS + Engg. Drawing", desc: `मुख्य बैंक के Year 1 WCS व ED प्रश्न` }
     ];
+    const y2Count = getQuestionBank().filter((q) => getQuestionYear(q) === 2).length;
+    const y2Presets = [
+      { key: "Y2_FULL", title: `Year 2 Complete Practice Mock (${y2Count} Qs)`, desc: "Year 2 के सभी TT, ES, WCS, ED व Practical प्रश्नों का संयुक्त अभ्यास टेस्ट", primary: true },
+      { key: "Y2_TT", title: "Year 2 — Trade Theory & Practical (TT2/PR2)", desc: "Keys, Cotters, Sine Bar, Lapping, Pipes, Valves, Jigs, Gears व CNC" },
+      { key: "Y2_ES", title: "Year 2 — Employability Skills (ES2)", desc: "NAPS/NAC, Shift Handover, Fixed Cost, Industry 4.0, Marketing 4Ps व GeM" },
+      { key: "Y2_WCS", title: "Year 2 — WCS + Engg. Drawing", desc: "Centre of Gravity, Stress/Strain, α:β:γ, Knuckle Joint व Surface Roughness" }
+    ];
+    const presetBtns =
+      state.yearFilter === "y2"
+        ? y2Presets
+        : state.yearFilter === "mix"
+          ? [...y2Presets, ...y1Presets]
+          : y1Presets;
 
     const distDetailHtml =
       b.distMode === "pct"
@@ -2190,19 +2366,19 @@
 
     container.innerHTML = `
       <div class="card">
-        <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.sliders} <span>Manual Quiz Builder & NIMI CBT Test Center</span></h1>
-        <p style="color:var(--text-muted);margin-bottom:0;">अपनी मर्ज़ी से विषय, टॉपिक, प्रश्नों की संख्या, प्रतिशत, टाइमर, नेगेटिव मार्किंग और Hints चुनकर क्विज़ बनाएँ — या सीधे नीचे के मानक टेस्ट व आधिकारिक AITT सेट्स शुरू करें।</p>
+        <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.sliders} <span>Manual Quiz Builder &amp; CBT Test Center (${getYearModeLabel()})</span></h1>
+        <p style="color:var(--text-muted);margin-bottom:0;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के अनुसार विषय, अध्याय, टॉपिक, प्रश्नों की संख्या और टाइमर चुनकर क्विज़ बनाएँ।</p>
       </div>
 
       <!-- Custom Manual Quiz Builder -->
       <div class="card" style="border:2px solid var(--primary-soft);">
-        <h2 class="title-with-icon" style="margin-top:0;color:var(--primary);font-size:1.18rem;">${IC.sliders} <span>Custom / Manual Quiz बनाएँ</span></h2>
+        <h2 class="title-with-icon" style="margin-top:0;color:var(--primary);font-size:1.18rem;">${IC.sliders} <span>Custom / Manual Quiz बनाएँ (${getYearModeLabel()})</span></h2>
 
         <label class="field-label" style="margin-bottom:10px;">0. प्रश्न बैंक स्रोत (Question Bank Source)
           <select id="bldSourceSel" class="field-select">
-            <option value="official" ${b.source === "official" ? "selected" : ""}>Official NIMI & AITT (${officialLen} Qs)</option>
-            <option value="pyq" ${b.source === "pyq" ? "selected" : ""}>CBT PYQ Bank (${pyqLen} Qs)</option>
-            <option value="all" ${b.source === "all" ? "selected" : ""}>Combined All (${officialLen + pyqLen} Qs)</option>
+            <option value="official" ${b.source === "official" ? "selected" : ""}>Official NIMI &amp; AITT (${getQuizBuilderBank("official").length} Qs — ${getYearModeLabel()})</option>
+            <option value="pyq" ${b.source === "pyq" ? "selected" : ""}>CBT PYQ Bank (${getQuizBuilderBank("pyq").length} Qs — ${state.yearFilter === "y2" ? "Year 1 Only" : getYearModeLabel()})</option>
+            <option value="all" ${b.source === "all" ? "selected" : ""}>Combined All (${getQuizBuilderBank("all").length} Qs — ${getYearModeLabel()})</option>
           </select>
         </label>
 
@@ -2490,11 +2666,28 @@
     let label = "";
     let timerMin = 20;
 
-    if (mode === "FULL_MOCK") {
-      const tt = shuffle(bank.filter((q) => q.subject === "TT")).slice(0, 38);
-      const es = shuffle(bank.filter((q) => q.subject === "ES")).slice(0, 25);
-      const wcs = shuffle(bank.filter((q) => q.subject === "WCS")).slice(0, 6);
-      const ed = shuffle(bank.filter((q) => q.subject === "ED")).slice(0, 6);
+    if (mode === "Y2_FULL") {
+      questions = shuffle(bank.filter((q) => getQuestionYear(q) === 2));
+      label = `Year 2 Complete Practice (${questions.length} Qs)`;
+      timerMin = Math.max(20, questions.length);
+    } else if (mode === "Y2_TT") {
+      questions = shuffle(bank.filter((q) => getQuestionYear(q) === 2 && q.subject === "TT"));
+      label = `Year 2 — Trade Theory (${questions.length} Qs)`;
+      timerMin = 15;
+    } else if (mode === "Y2_ES") {
+      questions = shuffle(bank.filter((q) => getQuestionYear(q) === 2 && q.subject === "ES"));
+      label = `Year 2 — Employability Skills (${questions.length} Qs)`;
+      timerMin = 15;
+    } else if (mode === "Y2_WCS") {
+      questions = shuffle(bank.filter((q) => getQuestionYear(q) === 2 && (q.subject === "WCS" || q.subject === "ED")));
+      label = `Year 2 — WCS + ED (${questions.length} Qs)`;
+      timerMin = 15;
+    } else if (mode === "FULL_MOCK") {
+      const y1Bank = bank.filter((q) => getQuestionYear(q) === 1);
+      const tt = shuffle(y1Bank.filter((q) => q.subject === "TT")).slice(0, 38);
+      const es = shuffle(y1Bank.filter((q) => q.subject === "ES")).slice(0, 25);
+      const wcs = shuffle(y1Bank.filter((q) => q.subject === "WCS")).slice(0, 6);
+      const ed = shuffle(y1Bank.filter((q) => q.subject === "ED")).slice(0, 6);
       questions = [...tt, ...es, ...wcs, ...ed];
       label = "Full NIMI CBT Mock (75 Qs)";
       timerMin = 120;
@@ -2524,12 +2717,12 @@
       label = `Official AITT Paper Set-${sn} (75 Qs)`;
       timerMin = 120;
     } else if (mode === "WCS") {
-      questions = shuffle(bank.filter((q) => q.subject === "WCS" || q.subject === "ED"));
-      label = "WCS + Engineering Drawing";
+      questions = shuffle(filterByYearMode(bank, getQuestionYear).filter((q) => q.subject === "WCS" || q.subject === "ED"));
+      label = `WCS + Engineering Drawing (${getYearModeLabel()})`;
       timerMin = 25;
     } else {
-      questions = shuffle(bank.filter((q) => q.subject === mode));
-      label = `${mode} Practice Quiz`;
+      questions = shuffle(filterByYearMode(bank, getQuestionYear).filter((q) => q.subject === mode));
+      label = `${mode} Practice Quiz (${getYearModeLabel()})`;
       timerMin = Math.max(15, Math.min(90, questions.length));
     }
 
@@ -2976,20 +3169,29 @@
 
   // ==================== FLASHCARDS ====================
   function renderFlashcards(container) {
-    const tags = ["ALL", ...Array.from(new Set(window.ITI_FLASHCARDS.map((f) => f.tag)))];
-    const list = state.flashcardList;
+    const yearPool = filterByYearMode(window.ITI_FLASHCARDS || [], getFlashcardYear);
+    const tags = ["ALL", ...Array.from(new Set(yearPool.map((f) => f.tag)))];
+    if (!tags.includes(state.flashcardTag)) state.flashcardTag = "ALL";
+    const allowedIds = new Set(
+      (state.flashcardTag === "ALL" ? yearPool : yearPool.filter((f) => f.tag === state.flashcardTag)).map((f) => f.id)
+    );
+    let list = state.flashcardList.filter((f) => allowedIds.has(f.id));
+    if (!list.length) {
+      list = state.flashcardTag === "ALL" ? [...yearPool] : yearPool.filter((f) => f.tag === state.flashcardTag);
+      state.flashcardList = list;
+    }
     if (!list.length) return;
     if (state.flashcardIdx >= list.length) state.flashcardIdx = 0;
     const card = list[state.flashcardIdx];
 
     container.innerHTML = `
       <div class="card">
-        <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.cards} <span>Active Recall Flashcards (तेज़ रिविज़न)</span></h1>
-        <p style="color:var(--text-muted);margin-bottom:10px;">मोबाइल पर कभी भी 5 मिनट में याद करने के लिए। कार्ड पर टैप करके उत्तर देखें।</p>
+        <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.cards} <span>Active Recall Flashcards (${getYearModeLabel()})</span></h1>
+        <p style="color:var(--text-muted);margin-bottom:10px;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के ${yearPool.length} कार्ड — कार्ड पर टैप करके उत्तर देखें।</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           ${tags
             .map((t) => {
-              const cnt = t === "ALL" ? window.ITI_FLASHCARDS.length : window.ITI_FLASHCARDS.filter((f) => f.tag === t).length;
+              const cnt = t === "ALL" ? yearPool.length : yearPool.filter((f) => f.tag === t).length;
               return `<button class="btn btn-sm ${state.flashcardTag === t ? "btn-primary" : ""}" data-fc-tag="${t}">${t} (${cnt})</button>`;
             })
             .join("")}
@@ -3015,7 +3217,7 @@
       b.addEventListener("click", () => {
         const t = b.getAttribute("data-fc-tag");
         state.flashcardTag = t;
-        state.flashcardList = t === "ALL" ? [...window.ITI_FLASHCARDS] : window.ITI_FLASHCARDS.filter((f) => f.tag === t);
+        state.flashcardList = t === "ALL" ? [...yearPool] : yearPool.filter((f) => f.tag === t);
         state.flashcardIdx = 0;
         state.flashcardFlipped = false;
         renderFlashcards(container);
@@ -3023,7 +3225,7 @@
     });
 
     document.getElementById("shuffleFcBtn").addEventListener("click", () => {
-      state.flashcardList = shuffle(state.flashcardList);
+      state.flashcardList = shuffle(list);
       state.flashcardIdx = 0;
       state.flashcardFlipped = false;
       renderFlashcards(container);
@@ -3056,7 +3258,8 @@
 
   // ==================== MASTER FORMULA CHEAT SHEET ====================
   function renderCheatsheet(container) {
-    const cardsHtml = window.ITI_CHEATSHEET.map(
+    const visibleSheets = filterByYearMode(window.ITI_CHEATSHEET || [], (s) => s.year || 1);
+    const cardsHtml = visibleSheets.map(
       (sec) => `
       <div class="card">
         <h2 style="margin-top:0;font-size:1.15rem;color:var(--primary);">${sec.title}</h2>
@@ -3074,8 +3277,8 @@
     container.innerHTML = `
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h1 class="title-with-icon" style="margin:0;font-size:1.4rem;">${IC.ruler} <span>Master Formula & Constants Cheat Sheet</span></h1>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">परीक्षा से 1 घंटे पहले दोहराने के लिए एक ही पेज पर सभी Least Count, कोण और सूत्र।</p>
+          <h1 class="title-with-icon" style="margin:0;font-size:1.4rem;">${IC.ruler} <span>Master Formula &amp; Constants Cheat Sheet (${getYearModeLabel()})</span></h1>
+          <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के सभी मुख्य Least Count, कोण, सूत्र व कोड एक ही पेज पर।</p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="window.print()">${IC.print} Print Cheat Sheet</button>
       </div>
@@ -3125,12 +3328,13 @@
         </div>
       </div>
 
-      ${buildChecklistBlock("tt1", "Year 1 — Trade Theory (15 मॉड्यूल)", chks.ttYear1)}
-      ${buildChecklistBlock("es1", "Employability Skills (11 मॉड्यूल)", chks.esChecklist)}
-      ${buildChecklistBlock("wcs1", "Workshop Calculation & Science (17 विषय)", chks.wcsChecklist)}
-      ${buildChecklistBlock("ed1", "Engineering Drawing (13 विषय)", chks.edChecklist)}
-      ${buildChecklistBlock("pr1", "Year 1 — Trade Practical (वर्कशॉप अभ्यास सूची)", chks.practicalYear1)}
-      ${buildChecklistBlock("tt2", "Year 2 — Trade Theory रोडमैप (15 मॉड्यूल — Year 1 के बाद)", chks.ttYear2)}
+      ${state.yearFilter !== "y2" ? buildChecklistBlock("tt1", "Year 1 — Trade Theory (15 मॉड्यूल)", chks.ttYear1) : ""}
+      ${state.yearFilter !== "y2" ? buildChecklistBlock("es1", "Year 1 — Employability Skills (11 मॉड्यूल)", chks.esChecklist) : ""}
+      ${state.yearFilter !== "y2" ? buildChecklistBlock("wcs1", "Year 1 — Workshop Calculation & Science (17 विषय)", chks.wcsChecklist) : ""}
+      ${state.yearFilter !== "y2" ? buildChecklistBlock("ed1", "Year 1 — Engineering Drawing (13 विषय)", chks.edChecklist) : ""}
+      ${state.yearFilter !== "y2" ? buildChecklistBlock("pr1", "Year 1 — Trade Practical (वर्कशॉप अभ्यास सूची)", chks.practicalYear1) : ""}
+      ${state.yearFilter !== "y1" ? buildChecklistBlock("tt2", "Year 2 — Trade Theory रोडमैप (15 मॉड्यूल)", chks.ttYear2) : ""}
+      ${state.yearFilter !== "y1" && chks.practicalYear2 ? buildChecklistBlock("pr2", "Year 2 — Trade Practical (10 उन्नत वर्कशॉप अभ्यास)", chks.practicalYear2) : ""}
     `;
 
     container.querySelectorAll("[data-chk-key]").forEach((cb) => {
@@ -3829,20 +4033,28 @@
         return;
       }
       const matches = [];
+      const chYearMap = {};
+      (window.ITI_SYLLABUS.subjects || []).forEach((s) => {
+        s.chapters.forEach((c) => { chYearMap[c.id] = s.year || 1; });
+      });
       Object.values(window.ITI_NOTES).forEach((note) => {
+        const yr = chYearMap[note.id] || 1;
+        const yrBadge = yr === 2 ? "Year 2" : "Year 1";
+        const isPreferred = (state.yearFilter === "y1" && yr === 1) || (state.yearFilter === "y2" && yr === 2) || state.yearFilter === "mix";
         const hay = `${note.title} ${note.summary} ${note.sections.map((s) => s.heading + " " + s.html.replace(/<[^>]+>/g, " ")).join(" ")}`.toLowerCase();
         if (hay.includes(q)) {
-          matches.push({ id: note.id, subId: "", title: note.title, sub: `${note.subject} • Summary` });
+          matches.push({ id: note.id, subId: "", title: note.title, sub: `[${yrBadge}] ${note.subject} • Summary`, pref: isPreferred ? 0 : 1 });
         }
         if (!state.fastTrackMode && Array.isArray(note.subSections)) {
           note.subSections.forEach((sec) => {
             const subHay = `${sec.title} ${sec.summary || ""} ${(sec.sections || []).map((x) => x.heading + " " + x.html.replace(/<[^>]+>/g, " ")).join(" ")}`.toLowerCase();
             if (subHay.includes(q)) {
-              matches.push({ id: note.id, subId: sec.id, title: sec.title, sub: `${note.subject} • ${note.title}` });
+              matches.push({ id: note.id, subId: sec.id, title: sec.title, sub: `[${yrBadge}] ${note.subject} • ${note.title}`, pref: isPreferred ? 0 : 1 });
             }
           });
         }
       });
+      matches.sort((a, b) => a.pref - b.pref);
 
       if (!matches.length) {
         drop.innerHTML = `<div class="search-item"><div class="search-item-title">कोई परिणाम नहीं मिला</div></div>`;
@@ -4007,14 +4219,14 @@
   }
 
   function copyProgressSummary() {
-    const all = getAllChaptersFlat();
+    const all = getVisibleChaptersFlat();
     const done = all.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).map((c) => c.title);
     const learning = all.filter((c) => state.progress.chapters[c.id] === "learning").map((c) => c.title);
     const pending = all.filter((c) => !["practised", "mastered", "learning"].includes(state.progress.chapters[c.id])).map((c) => c.title);
     const nextRec = getNextTopicRecommendation();
 
     const txt = [
-      "=== ITI Fitter Study Progress Summary ===",
+      `=== ITI Fitter Study Progress Summary (${getYearModeLabel()}) ===`,
       `Date: ${new Date().toLocaleDateString("en-IN")}`,
       `Completed/Practised (${done.length}): ${done.join(", ") || "None"}`,
       `Currently Learning (${learning.length}): ${learning.join(", ") || "None"}`,
@@ -4299,6 +4511,47 @@
         closeMobileSidebar(false);
       });
     });
+
+    const yearSwitch = document.getElementById("yearFilterSwitch");
+    if (yearSwitch) {
+      const syncYearPills = () => {
+        yearSwitch.querySelectorAll(".year-pill").forEach((b) => {
+          const active = b.getAttribute("data-year") === state.yearFilter;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      };
+      syncYearPills();
+      syncHeaderBrandSub();
+      yearSwitch.querySelectorAll(".year-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextY = btn.getAttribute("data-year");
+          if (!nextY || nextY === state.yearFilter) return;
+          state.yearFilter = nextY;
+          saveYearFilter(nextY);
+          state.flashcardTag = "ALL";
+          state.flashcardIdx = 0;
+          state.flashcardFlipped = false;
+          state.flashcardList = filterByYearMode(window.ITI_FLASHCARDS || [], getFlashcardYear);
+          state.qbankFilter.page = 1;
+          syncYearPills();
+          syncHeaderBrandSub();
+          renderSubjectTree();
+          updateSidebarProgress();
+          const mainEl = document.getElementById("mainContent");
+          if (state.view === "dashboard") renderDashboard(mainEl);
+          else if (state.view === "qbank") renderQuestionBank(mainEl);
+          else if (state.view === "pyqbank") renderPyqBank(mainEl);
+          else if (state.view === "quiz" && !state.quiz) renderQuizHome(mainEl);
+          else if (state.view === "flashcards") renderFlashcards(mainEl);
+          else if (state.view === "cheatsheet") renderCheatsheet(mainEl);
+          else if (state.view === "syllabus") renderSyllabus(mainEl);
+          else if (state.view === "notes" && state.currentChapterId) {
+            renderChapter(mainEl, state.currentChapterId, state.currentSubSectionId);
+          }
+        });
+      });
+    }
 
     document.getElementById("menuToggleBtn").addEventListener("click", toggleMobileSidebar);
     document.getElementById("sidebarBackdrop").addEventListener("click", () => closeMobileSidebar(true));

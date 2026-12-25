@@ -1,4 +1,4 @@
-const CACHE_NAME = "iti-fitter-pwa-v28";
+const CACHE_NAME = "iti-fitter-pwa-v33";
 const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
 
 const CORE_ASSETS = [
@@ -15,6 +15,8 @@ const CORE_ASSETS = [
   "./data/notes_tt_1.js",
   "./data/notes_tt_2.js",
   "./data/notes_core.js",
+  "./data/notes_y2_practical.js",
+  "./data/notes_y2_core.js",
   "./data/flashcards.js",
   "./data/quizzes.js",
   "./data/official_aitt_sets.js",

@@ -767,6 +767,7 @@ window.ITI_NOTES["tt_3_steel_rule"] = {
         {
           heading: "Direct Line Measuring Tool — बुनियादी समझ",
           html: `
+            ${window.ITI_DIAGRAMS.tt_steel_rule}
             <p><strong>Steel Rule</strong> फिटर के हाथ का सबसे पहला मापने वाला औज़ार है। इसे <strong>Direct Measuring Tool</strong> कहते हैं क्योंकि आप इस पर सीधे आँखों से माप (mm या inch में) पढ़ सकते हैं।</p>
             <ul>
               <li><strong>धातु (Material):</strong> यह <strong>Spring Steel</strong> या <strong>Stainless Steel</strong> से बनाया जाता है — Spring Steel लचीला होता है (हल्का मुड़ने पर भी वापस सीधा हो जाता है) और Stainless Steel पर हाथ के पसीने से जंग नहीं लगता।</li>

@@ -74,9 +74,56 @@ window.ITI_SYLLABUS = {
     }
   ],
 
+  // Fast-Track Exam Sprint Plan for Year 2
+  fastTrackPlanYear2: [
+    {
+      day: "Day 1",
+      focus: "Advanced Fitting, Keys, Cotters & Torque Wrenches",
+      targets: ["tt2_1_adv_fitting", "pr2_1_adv_fitting_pipes"],
+      tip: "Sunk Key (1:100), Cotter (1:24–1:30), Woodruff Key, Circlips और Torque = F×r (N·m) याद करें।"
+    },
+    {
+      day: "Day 2",
+      focus: "Precision Gauges (Sine Bar/DTI), Lapping, Honing & Bearings",
+      targets: ["tt2_2_precision_surface"],
+      tip: "Sine Bar सूत्र (sin θ = h/L), Soft Lap नियम, Honing 45° Cross-Hatch और Bearings/Puller पर ध्यान दें।"
+    },
+    {
+      day: "Day 3",
+      focus: "Employability Skills Year 2 (50 Marks Scoring Section!)",
+      targets: ["es2_1_comm_career", "es2_2_digital_future", "es2_3_entrepreneur_finance"],
+      tip: "NAPS (NAC), CTC vs In-Hand, Excel (=IF/=COUNTIF), Industry 4.0, GeM और Marketing 4Ps रट लें।"
+    },
+    {
+      day: "Day 4",
+      focus: "Pipes, Valves (Gate/Globe/NRV) & Drill Jigs / Fixtures",
+      targets: ["tt2_3_pipes_valves_jigs"],
+      tip: "BSP Thread (55°, 1:16), Union फिटिंग, NRV, 3-2-1 Location Principle और Jig vs Fixture अंतर पक्का करें।"
+    },
+    {
+      day: "Day 5",
+      focus: "Power Transmission, Gears, Pneumatics/Hydraulics & CNC",
+      targets: ["tt2_4_power_hydraulics", "tt2_5_maint_erection_cnc", "pr2_2_jigs_power_erection"],
+      tip: "Gear Module (D/T), FRL Unit, 3/2 & 5/2 DCV Valves, Spirit Level (0.02 mm/m) और CNC G00/G01/M03/M30 कोड पढ़ें।"
+    },
+    {
+      day: "Day 6",
+      focus: "WCS Year 2 (12 Marks) + Engineering Drawing Year 2 (12 Marks)",
+      targets: ["wcs2_1_algebra_geo", "wcs2_2_strength_heat_cost", "ed2_1_fasteners_joints", "ed2_2_pipes_assemblies"],
+      tip: "CG (h/3, 4r/3π, h/4), Stress/Strain/FOS, α:β:γ (1:2:3), Knuckle vs Cotter, Valve Symbols व Roughness (N1–N12) याद करें।"
+    },
+    {
+      day: "Day 7",
+      focus: "Year 2 Practice Mock Test + Flashcards & Formula Revision",
+      targets: [],
+      tip: "Year 2 Practice Test दें, गलत हुए सवालों को Year 2 Flashcards और Formula Sheet से दोहराएं।"
+    }
+  ],
+
   subjects: [
     {
       id: "TT",
+      year: 1,
       title: "Trade Theory (Year 1)",
       badge: "38 Qs | 76 Marks",
       badgeClass: "badge-blue",
@@ -98,6 +145,7 @@ window.ITI_SYLLABUS = {
     },
     {
       id: "ES",
+      year: 1,
       title: "Employability Skills (Year 1)",
       badge: "25 Qs | 50 Marks",
       badgeClass: "badge-green",
@@ -109,6 +157,7 @@ window.ITI_SYLLABUS = {
     },
     {
       id: "WCS",
+      year: 1,
       title: "Workshop Calculation & Science",
       badge: "6 Qs | 12 Marks",
       badgeClass: "badge-purple",
@@ -119,12 +168,83 @@ window.ITI_SYLLABUS = {
     },
     {
       id: "ED",
+      year: 1,
       title: "Engineering Drawing (Year 1)",
       badge: "6 Qs | 12 Marks",
       badgeClass: "badge-amber",
       chapters: [
         { id: "ed_1_basics", title: "1. Drawing Instruments, Sheets, Lines & Dimensioning", statusDefault: "not_started" },
         { id: "ed_2_projections", title: "2. Scales, Polygons, Projections & Trade Symbols", statusDefault: "not_started" }
+      ]
+    },
+    {
+      id: "PR1",
+      year: 1,
+      title: "Trade Practical (Year 1)",
+      badge: "10 Jobs | 250 Marks",
+      badgeClass: "badge-red",
+      chapters: [
+        { id: "pr_1_bench_fitting", title: "1. Bench Fitting, Marking, Drilling & Tapping (Jobs 1–5)", statusDefault: "not_started" },
+        { id: "pr_2_sheet_weld_lathe", title: "2. Sheet Metal, Welding, Lathe & Maintenance (Jobs 6–10)", statusDefault: "not_started" }
+      ]
+    },
+    {
+      id: "TT2",
+      year: 2,
+      title: "Trade Theory (Year 2)",
+      badge: "15 Modules | Year 2",
+      badgeClass: "badge-blue",
+      chapters: [
+        { id: "tt2_1_adv_fitting", title: "1. Advanced Fitting, Fasteners, Keys & Power Tools", statusDefault: "not_started" },
+        { id: "tt2_2_precision_surface", title: "2. Precision Gauges, Lapping, Honing & Bearings", statusDefault: "not_started" },
+        { id: "tt2_3_pipes_valves_jigs", title: "3. Pipes, Valves & Drill Jigs / Fixtures", statusDefault: "not_started" },
+        { id: "tt2_4_power_hydraulics", title: "4. Power Transmission, Gears & Pneumatics/Hydraulics", statusDefault: "not_started" },
+        { id: "tt2_5_maint_erection_cnc", title: "5. Machine Maintenance, Accuracy, Erection & CNC", statusDefault: "not_started" }
+      ]
+    },
+    {
+      id: "ES2",
+      year: 2,
+      title: "Employability Skills (Year 2)",
+      badge: "25 Qs | 50 Marks",
+      badgeClass: "badge-green",
+      chapters: [
+        { id: "es2_1_comm_career", title: "1. Workplace Communication, English Fluency & Career", statusDefault: "not_started" },
+        { id: "es2_2_digital_future", title: "2. Advanced Excel, LinkedIn, Industry 4.0 & Green Jobs", statusDefault: "not_started" },
+        { id: "es2_3_entrepreneur_finance", title: "3. Business Plan, Marketing 4Ps, Costing & Leadership", statusDefault: "not_started" }
+      ]
+    },
+    {
+      id: "WCS2",
+      year: 2,
+      title: "Workshop Calculation & Science (Year 2)",
+      badge: "6 Qs | 12 Marks",
+      badgeClass: "badge-purple",
+      chapters: [
+        { id: "wcs2_1_algebra_geo", title: "1. Friction, Centre of Gravity, Cutouts & Algebra", statusDefault: "not_started" },
+        { id: "wcs2_2_strength_heat_cost", title: "2. Elasticity, Stress/Strain, Thermal Expansion & Costing", statusDefault: "not_started" }
+      ]
+    },
+    {
+      id: "ED2",
+      year: 2,
+      title: "Engineering Drawing (Year 2)",
+      badge: "6 Qs | 12 Marks",
+      badgeClass: "badge-amber",
+      chapters: [
+        { id: "ed2_1_fasteners_joints", title: "1. Threads, Fasteners, Keys, Cotter/Knuckle & Couplings", statusDefault: "not_started" },
+        { id: "ed2_2_pipes_assemblies", title: "2. Piping, Valves, Gears, Roughness & Assembly Drawings", statusDefault: "not_started" }
+      ]
+    },
+    {
+      id: "PR2",
+      year: 2,
+      title: "Trade Practical (Year 2)",
+      badge: "10 Jobs | 250 Marks",
+      badgeClass: "badge-red",
+      chapters: [
+        { id: "pr2_1_adv_fitting_pipes", title: "1. Advanced Fitting, Gauges, Pipe & Valve Practicals (Jobs 1–5)", statusDefault: "not_started" },
+        { id: "pr2_2_jigs_power_erection", title: "2. Drill Jig, Power Trans., Pneumatics & Erection (Jobs 6–10)", statusDefault: "not_started" }
       ]
     }
   ],
@@ -223,6 +343,18 @@ window.ITI_SYLLABUS = {
       "Interview एवं Resume Preparation",
       "Workplace Ethics एवं Teamwork",
       "Safety, Environment एवं Sustainability (POSH Act)"
+    ],
+    practicalYear2: [
+      "Advanced Fitting (Dovetail / Angular / Step Fit)",
+      "Precision Fitting (±0.02 mm व Prussian Blue Matching)",
+      "Limit / Form Gauge निर्माण (Snap / Radius Gauge)",
+      "Pipe Fitting (Cutting, BSP Threading, Bending & Hydro Test)",
+      "Valve Overhauling एवं Assembly (Gate / Globe Valve)",
+      "Drill Jig निर्माण (Plate Jig व Hardened Drill Bush)",
+      "Power Transmission Repair (Belt, Pulley & Coupling Alignment)",
+      "Pneumatic / Hydraulic Circuits (3/2 व 5/2 DCV)",
+      "Machine Accuracy Testing (Spirit Level, Test Mandrel + DTI)",
+      "Machine Erection, Foundation Bolts & Grouting"
     ]
   }
 };

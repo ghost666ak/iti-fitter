@@ -531,12 +531,14 @@ window.ITI_NOTES["tt_8_materials"] = {
                 <thead><tr><th>धातु</th><th>भट्टी (Furnace) व कार्बन %</th><th>गुण व प्रमुख उपयोग</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Pig Iron (कच्चा लोहा)</strong></td><td><strong>Blast Furnace</strong> (3%–4% C)</td><td>Limestone (फ्लक्स) + Coke के साथ पिघलाकर बना पहला उत्पाद; बहुत भंगुर।</td></tr>
-                  <tr><td><strong>Cast Iron (ढलवाँ लोहा)</strong></td><td><strong>Cupola Furnace</strong> (2%–4.5% C)</td><td>कंपन सोखता है (Grey CI), अच्छी Compressive strength — मशीन बेड, सरफेस प्लेट, बेंच वाइस बॉडी।</td></tr>
+                  <tr><td><strong>Grey Cast Iron</strong></td><td><strong>Cupola Furnace</strong> (2.5%–4% C, ग्रेफाइट फ्लेक्स)</td><td>कंपन सोखता है, अच्छी मशीनिंग — मशीन बेड, सरफेस प्लेट, बेंच वाइस बॉडी।</td></tr>
+                  <tr><td><strong>White / Malleable / SG Iron</strong></td><td>2%–4% C (White भंगुर; SG/Nodular तन्य)</td><td>Malleable (Annealing द्वारा — पाइप फिटिंग); SG Iron (Mg मिलाने से मजबूत क्रैंकशाफ्ट)।</td></tr>
                   <tr><td><strong>Wrought Iron (पिटवाँ लोहा)</strong></td><td><strong>Puddling Furnace</strong> (&lt;0.1% C)</td><td><strong>सबसे शुद्ध लोहा (99.8% Fe)</strong> — बहुत तन्य व जंगरोधी: क्रेन हुक, चेन, कपलिंग।</td></tr>
                   <tr><td><strong>Mild Steel (LCS)</strong></td><td>0.05% – 0.30% C</td><td>नरम व आसानी से वेल्ड/फोर्ज होने वाला — नट-बोल्ट, चादर, पाइप, स्ट्रक्चर।</td></tr>
                   <tr><td><strong>Medium Carbon Steel</strong></td><td>0.30% – 0.70% C</td><td>मजबूत व टफ — शाफ्ट, एक्सल, गियर, क्रैंकशाफ्ट, स्पैनर।</td></tr>
                   <tr><td><strong>High Carbon Steel (HCS)</strong></td><td>0.70% – 1.50% C</td><td>कठोर — फाइल, छेनी, पंच, स्क्राइबर, हैमर, हैकसॉ ब्लेड।</td></tr>
                   <tr><td><strong>High Speed Steel (HSS)</strong></td><td><strong>18-4-1</strong> (18% W, 4% Cr, 1% V)</td><td>600°C (Red Hot) पर भी धार नहीं खोता (<strong>Red Hardness</strong>) — ड्रिल, रीमर, लेथ टूल।</td></tr>
+                  <tr><td><strong>Stainless Steel (18-8)</strong></td><td>18% Chromium + 8% Nickel</td><td>जंग-रोधी (Corrosion resistant — क्रोमियम मुख्य तत्व!) — स्टील रूल, मेडिकल व किचन उपकरण।</td></tr>
                 </tbody>
               </table>
             </div>
@@ -574,19 +576,26 @@ window.ITI_NOTES["tt_8_materials"] = {
         {
           heading: "Heat Treatment के 4 मुख्य प्रोसेस — ठंडा करने की दर ही असली अंतर है!",
           html: `
+            ${window.ITI_DIAGRAMS.tt_sheet_heat}
             <p>स्टील को उसके Critical Temperature (~723°C–850°C) तक गर्म करके अलग-अलग गति से ठंडा करके उसके अंदर के गुणों को बदला जाता है:</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>प्रोसेस</th><th>कैसे ठंडा करते हैं?</th><th>मुख्य उद्देश्य</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Annealing</strong></td><td><strong>भट्टी के अंदर ही बहुत धीरे-धीरे</strong></td><td>स्टील को एकदम नरम (Soft) व मशीनिंग/फाइलिंग योग्य बनाना।</td></tr>
+                  <tr><td><strong>1. Annealing</strong></td><td><strong>भट्टी के अंदर ही बहुत धीरे-धीरे</strong> (राख/चूना में दबाकर)</td><td>स्टील को एकदम नरम (Soft) व मशीनिंग/फाइलिंग योग्य बनाना।</td></tr>
                   <tr><td><strong>2. Normalizing</strong></td><td><strong>शांत हवा (Still Air)</strong> में कमरे के तापमान पर</td><td>फोर्जिंग/वेल्डिंग से आया आंतरिक तनाव हटाना व ग्रेन स्ट्रक्चर सुधारना।</td></tr>
-                  <tr><td><strong>3. Hardening</strong></td><td><strong>पानी, Brine (नमक पानी) या तेल</strong> में तेज़ी से डुबोकर (Quenching)</td><td>स्टील को अत्यंत कठोर व घिसाव-रोधी बनाना (पर यह भंगुर भी हो जाता है)।</td></tr>
-                  <tr><td><strong>4. Tempering</strong></td><td>हार्डनिंग के बाद <strong>200°C–500°C</strong> तक पुनः हल्का गर्म कर ठंडा करना</td><td>हार्डनिंग से आई भंगुरता (Brittleness) कम करके Toughness बढ़ाना (जैसे Chisel को Blue/Purple रंग तक)।</td></tr>
+                  <tr><td><strong>3. Hardening</strong></td><td><strong>पानी, Brine (नमक पानी) या तेल</strong> में तेज़ी से डुबोकर (Quenching)</td><td>स्टील को अत्यंत कठोर व घिसाव-रोधी बनाना (Brine सबसे तेज ठंडा करता है)।</td></tr>
+                  <tr><td><strong>4. Tempering</strong></td><td>हार्डनिंग के बाद <strong>200°C–500°C</strong> तक पुनः गर्म कर ठंडा करना</td><td>भंगुरता (Brittleness) कम करके Toughness बढ़ाना (रंग: 230°C Pale Straw — स्क्राइबर; 280°C Purple — पंच/छेनी; 300°C Blue — स्प्रिंग)।</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>Case Hardening (Surface Hardening):</strong> Mild Steel (&lt;0.3% C) को सीधे Hardening नहीं कर सकते, इसलिए <strong>Carburizing (कार्बन बढ़ाना), Nitriding, Cyaniding, Flame व Induction Hardening</strong> से केवल बाहरी परत (Case) को कठोर व अंदरूनी कोर को नरम/टफ रखा जाता है (उदा. गियर के दाँते, कैलीपर की नोक)।</p>
+            <p><strong>Case Hardening (Surface Hardening):</strong> Mild Steel (&lt;0.3% C) को सीधे Hardening नहीं कर सकते, इसलिए केवल बाहरी परत को कठोर और कोर को टफ रखते हैं:</p>
+            <ul>
+              <li><strong>Carburizing:</strong> चारकोल/कार्बन माध्यम में 900°C पर गर्म कर सतह में कार्बन बढ़ाना।</li>
+              <li><strong>Nitriding:</strong> अमोनिया गैस (500°C) द्वारा नाइट्रोजन सोखकर अति-कठोर सतह (बिना क्वेंचिंग के)।</li>
+              <li><strong>Cyaniding:</strong> पिघले साइनाइड लवण में कार्बन + नाइट्रोजन दोनों प्रवेश कराना।</li>
+              <li><strong>Flame / Induction Hardening:</strong> केवल गियर दाँतों या लेथ बेड को स्थानीय रूप से गर्म व क्वेंच करना।</li>
+            </ul>
           `
         }
       ]
@@ -732,6 +741,7 @@ window.ITI_NOTES["tt_9_sheet_metal"] = {
         {
           heading: "Riveting प्रक्रिया, टूल्स व मुख्य सूत्र",
           html: `
+            ${window.ITI_DIAGRAMS.tt_sheet_heat}
             <p><strong>Riveting</strong> दो प्लेटों/चादरों को जोड़ने की <strong>Semi-permanent (अर्ध-स्थायी)</strong> विधि है (क्योंकि बिना प्लेट तोड़े रिवेट काटकर अलग की जा सकती है)।</p>
             <ul>
               <li><strong>Rivet Head प्रकार:</strong> <em>Snap/Button Head</em> (सबसे मजबूत, संरचनात्मक), <em>Pan Head</em> (बॉयलर/भारी कार्य), <em>Countersunk Head</em> (जहाँ सतह सपाट चाहिए), <em>Flat/Tinman's Rivet</em> (पतली शीट)।</li>
@@ -771,6 +781,25 @@ window.ITI_NOTES["tt_9_sheet_metal"] = {
                 </tbody>
               </table>
             </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "9.5",
+      title: "9.5 Sheet Metal Pattern Development (सतह विकास विधियाँ)",
+      summary: "Parallel Line (Cylinder/Prism/Elbow), Radial Line (Cone/Funnel/Pyramid) व Triangulation (Transition Piece) विधि।",
+      sections: [
+        {
+          heading: "चादर काटने से पहले Pattern Development कैसे करें?",
+          html: `
+            <p>किसी 3D शीट मेटल वस्तु (जैसे बाल्टी, फनल, पाइप एल्बो, स्क्वायर ट्रे) को मोड़ने से पहले चपटी शीट पर उसका सही आकार खींचना <strong>Pattern Development</strong> कहलाता है:</p>
+            <ul>
+              <li><strong>1. Parallel Line Method:</strong> समान क्रॉस-सेक्शन वाली वस्तुओं — जैसे <em>Cylinder, Square/Hexagonal Prism, Pipe Elbow व T-Joint</em> के लिए। (वृत्त की परिधि = <code>π × D</code> लेकर शीट की लंबाई तय करते हैं)।</li>
+              <li><strong>2. Radial Line Method:</strong> नुकीले शीर्ष वाली शंक्वाकार वस्तुओं — जैसे <em>Cone, Funnel (कीप), बाल्टी (Frustum) व Pyramid</em> के लिए।</li>
+              <li><strong>3. Triangulation Method:</strong> टेढ़े-मेढ़े या बदलने वाले क्रॉस-सेक्शन (जैसे <em>Square-to-Round Transition Hood / Hopper</em>) के लिए।</li>
+              <li><strong>Unwin's Formula (प्लेट की मोटाई t के अनुसार Rivet व्यास):</strong> <code>d = 6 × √t</code> (mm में)।</li>
+            </ul>
           `
         }
       ]
@@ -1273,6 +1302,12 @@ window.ITI_NOTES["tt_12_fits_grinding"] = {
               <li><strong>Bond (कणों को बाँधने वाला):</strong> <em>Vitrified (V)</em> (सबसे आम), <em>Resinoid (B)</em> (तेज गति व कट-ऑफ व्हील), <em>Rubber (R)</em> (पतले व्हील)।</li>
               <li><strong>Grade (A से Z):</strong> A–H (Soft), I–P (Medium), Q–Z (Hard)। <strong>विपरीत नियम:</strong> <em>कठोर धातु की ग्राइंडिंग के लिए Soft Wheel और नरम धातु के लिए Hard Wheel</em> चुनें (ताकि कठोर धातु पर घिसे हुए कण जल्दी गिरकर नए तेज कण निकलें)!</li>
               <li><strong>Pedestal Grinder सुरक्षा:</strong> Tool rest और व्हील के बीच का गैप <strong>2 mm से 3 mm</strong> रखें (वरना छोटा जॉब अंदर खिंचकर व्हील तोड़ सकता है!)।</li>
+              <li><strong>BIS Grinding Wheel Marking Code (उदा. <code>51 A 46 L 5 V 23</code>):</strong>
+                <ul>
+                  <li><code>51</code> = Manufacturer Prefix | <code>A</code> = Abrasive (Al₂O₃) | <code>46</code> = Grain Size (Coarse 10–24, Medium 30–60, Fine 80–180)</li>
+                  <li><code>L</code> = Grade (Medium) | <code>5</code> = Structure (Dense 1–8, Open 9–16) | <code>V</code> = Bond (Vitrified) | <code>23</code> = Manufacturer Suffix।</li>
+                </ul>
+              </li>
             </ul>
             <div class="callout exam">
               <div class="callout-title">🎯 4 मुख्य शब्द (Exam Guarantee!)</div>
@@ -1349,6 +1384,13 @@ window.ITI_NOTES["tt_12_fits_grinding"] = {
                   <tr><td><strong>Slip Gauges (Johansson)</strong></td><td>अति-सटीक कैलिब्रेशन ब्लॉक — इन्हें स्लाइड व प्रेस करके जोड़ने की विधि को <strong>Wringing</strong> कहते हैं।</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 Taylor's Principle &amp; Slip Gauge Grades</div>
+              <ul>
+                <li><strong>Taylor's Principle (Limit Gauges):</strong> <em>GO Gauge</em> एक साथ सभी अधिकतम सामग्री सीमा (Size + Form/Alignment) जांचता है; <em>NO-GO Gauge</em> केवल एक बार में एक ही डायमेंशन जाँचता है।</li>
+                <li><strong>Slip Gauge Grades:</strong> <strong>Grade 00</strong> (Reference/Calibration लैब), <strong>Grade 0</strong> (Inspection), <strong>Grade I</strong> (Tool Room), <strong>Grade II</strong> (Workshop उपयोग)।</li>
+              </ul>
             </div>
           `
         }
@@ -1540,6 +1582,27 @@ window.ITI_NOTES["tt_13_lathe_maint"] = {
               <div class="callout-title">📌 Solved Example (Availability %)</div>
               <code>Availability % = (Actual Running Hours / Available Hours) × 100</code><br/>
               यदि 20 उपलब्ध घंटों में से मशीन 15 घंटे चली हो ⇒ <code>(15 / 20) × 100 = <strong>75%</strong></code>।
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "13.5",
+      title: "13.5 Single-Point Tool Angles, Cutting Speed & Lathe Safety",
+      summary: "Rake/Clearance/Lip Angle, Machining Time सूत्र (L/(f×N)), Soluble Oil (1:20) व Lathe सुरक्षा नियम।",
+      sections: [
+        {
+          heading: "लेथ कटिंग टूल कोण, कूलैंट व सुरक्षा नियम",
+          html: `
+            <ul>
+              <li><strong>Single-Point Tool के मुख्य कोण:</strong> <em>Rake Angle</em> (चिप्स आसानी से बहने देने व कटिंग बल कम करने हेतु — <strong>Aluminium के लिए अधिक Positive (~15°–20°), Brass के लिए 0°</strong>), <em>Clearance (Relief) Angle</em> (6°–8° ताकि टूल जॉब से न रगड़े), <em>Wedge / Lip Angle</em>।</li>
+              <li><strong>Coolant / Cutting Fluid:</strong> Mild Steel हेतु <strong>Soluble Oil (1 भाग तेल + 20 भाग पानी — सफेद दूध जैसा)</strong>; Aluminium हेतु Kerosene; <strong>Cast Iron व Brass को सूखा (Dry)</strong> काटा जाता है!</li>
+              <li><strong>Machining Time सूत्र:</strong> <code>T = L / (f × N)</code> (जहाँ L = टर्निंग लंबाई, f = feed mm/rev, N = RPM)।</li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ लेथ मशीन पर 4 पक्के सुरक्षा नियम</div>
+              1. स्पिंडल चालू करने से पहले हमेशा <strong>Chuck Key चक से बाहर</strong> निकाल लें! 2. घूमते जॉब को हाथ से कभी न रोकें व न मापें। 3. लंबे चिप्स हाथ से नहीं बल्कि <em>Chip Hook</em> से हटाएँ। 4. ढीले कपड़े, घड़ी या दस्ताने पहनकर लेथ न चलाएँ।
             </div>
           `
         }

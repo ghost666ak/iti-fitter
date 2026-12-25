@@ -753,6 +753,461 @@ window.ITI_QUIZZES = [
       "Honing सिलेंडर बोर को फिनिश करने की प्रक्रिया है।"
     ]
   },
+  {
+    id: "tt51", subject: "TT", topic: "Sheet Metal",
+    examTag: "NIMI Sheet Metal • CBT", examYear: "2024 CBT",
+    q: "यदि रिवेट का व्यास 'd' है, तो दो रिवेटों के बीच न्यूनतम पिच (Pitch) और किनारे से दूरी (Margin) क्रमशः क्या होती है?",
+    options: ["1.5d और 3d", "3d और 1.5d", "2d और 4d", "6d और 2d"],
+    ans: 1,
+    hint: "किनारे पर प्लेट फटने से बचाने के लिए Margin = 1.5d रखते हैं।",
+    exp: "मानक रिवेटिंग नियम: Minimum Pitch = 3 × d तथा Edge Margin = 1.5 × d।",
+    wrongReasons: [
+      "मान उल्टे लिखे हैं — Pitch 3d और Margin 1.5d होता है।",
+      "सही: Pitch = 3d और Margin = 1.5d।",
+      "2d और 4d मानक रिवेटिंग सूत्र नहीं हैं।",
+      "6d बहुत अधिक पिच है जिससे जोड़ ढीला/लीक हो सकता है।"
+    ]
+  },
+  {
+    id: "tt52", subject: "TT", topic: "Sheet Metal",
+    examTag: "NIMI Sheet Metal • CBT", examYear: "2024 CBT",
+    q: "शंक्वाकार (Conical / Funnel) आकार की शीट मेटल वस्तुओं का पैटर्न विकास (Pattern Development) किस विधि से किया जाता है?",
+    options: ["Parallel Line Method", "Radial Line Method", "Geometrical Method", "Projection Method"],
+    ans: 1,
+    hint: "Cone और Pyramid का शीर्ष एक केंद्र बिंदु (Apex) पर मिलता है।",
+    exp: "Cone, Funnel और Pyramid जैसी वस्तुओं के लिए Radial Line Method तथा Cylinder/Prism के लिए Parallel Line Method उपयोग होता है।",
+    wrongReasons: [
+      "Parallel Line Method बेलन (Cylinder) और प्रिज्म के लिए उपयोग होती है।",
+      "सही: Cone/Funnel के लिए Radial Line Method उपयोग होता है।",
+      "Geometrical Method मानक विकास विधि का नाम नहीं है।",
+      "Projection Method सामान्य दृश्य बनाने की विधि है।"
+    ]
+  },
+  {
+    id: "tt53", subject: "TT", topic: "Materials",
+    examTag: "NIMI Metallurgy • CBT", examYear: "2024 CBT",
+    q: "स्टेनलेस स्टील (Stainless Steel) को जंग-रोधी (Corrosion Resistant) बनाने वाला मुख्य मिश्र धातु तत्व कौन-सा है?",
+    options: ["टंगस्टन (Tungsten)", "क्रोमियम (Chromium)", "वैनेडियम (Vanadium)", "सल्फर (Sulphur)"],
+    ans: 1,
+    hint: "18-8 Stainless Steel में 18% यही तत्व होता है।",
+    exp: "स्टेनलेस स्टील में मुख्यतः 18% Chromium और 8% Nickel होता है; क्रोमियम इसे जंग-रोधी बनाता है।",
+    wrongReasons: [
+      "टंगस्टन HSS में Red Hardness बढ़ाने हेतु होता है।",
+      "सही: क्रोमियम स्टेनलेस स्टील को जंग-रोधी बनाता है।",
+      "वैनेडियम ग्रेन रिफाइनमेंट और टफनेस बढ़ाता है।",
+      "सल्फर स्टील में भंगुरता (Hot shortness) लाता है।"
+    ]
+  },
+  {
+    id: "tt54", subject: "TT", topic: "Materials",
+    examTag: "NIMI Heat Treatment • CBT", examYear: "2024 CBT",
+    q: "Mild Steel (कम कार्बन स्टील) की केवल बाहरी सतह को कठोर बनाने के लिए किस ऊष्मा उपचार प्रक्रिया का उपयोग होता है?",
+    options: ["Annealing", "Normalizing", "Case Hardening (Carburizing)", "Tempering"],
+    ans: 2,
+    hint: "Mild Steel में कार्बन <0.3% होता है, इसलिए बाहरी सतह में कार्बन मिलाया जाता है।",
+    exp: "Case Hardening (Carburizing, Nitriding आदि) से Mild Steel की बाहरी सतह को कठोर और अंदरूनी कोर को टफ रखा जाता है।",
+    wrongReasons: [
+      "Annealing से स्टील नरम (Soft) होता है, कठोर नहीं।",
+      "Normalizing से आंतरिक तनाव दूर होता है।",
+      "सही: Case Hardening द्वारा Mild Steel की बाहरी सतह कठोर की जाती है।",
+      "Tempering हार्ड किए गए HCS की भंगुरता कम करने हेतु होता है।"
+    ]
+  },
+  {
+    id: "tt55", subject: "TT", topic: "Fits & Gauges",
+    examTag: "NIMI Precision • CBT", examYear: "2024 CBT",
+    q: "Grinding Wheel कोड '51 A 46 L 5 V 23' में अक्षर 'V' और 'A' क्रमशः क्या दर्शाते हैं?",
+    options: [
+      "V = Velocity, A = Alloy",
+      "V = Vitrified Bond, A = Aluminium Oxide Abrasive",
+      "V = Vanadium, A = Accuracy",
+      "V = Very Hard, A = Coarse Grain"
+    ],
+    ans: 1,
+    hint: "Abrasives: A = Al₂O₃, C = SiC; Bonds: V = Vitrified, B = Resinoid।",
+    exp: "BIS मार्किंग में 'A' = Aluminium Oxide अपघर्षक और 'V' = Vitrified Bond (सबसे प्रचलित बॉन्ड) को दर्शाता है।",
+    wrongReasons: [
+      "V Velocity या A Alloy को नहीं दर्शाता।",
+      "सही: A = Aluminium Oxide और V = Vitrified Bond।",
+      "ये स्टील के तत्व हैं, ग्राइंडिंग व्हील कोड नहीं।",
+      "Grade व Grain size क्रमशः L व 46 हैं।"
+    ]
+  },
+  {
+    id: "tt56", subject: "TT", topic: "Fits & Gauges",
+    examTag: "NIMI Precision • CBT", examYear: "2024 CBT",
+    q: "वर्कशॉप में सामान्य दैनिक उपयोग के लिए किस Grade का Slip Gauge प्रयोग किया जाता है?",
+    options: ["Grade 00", "Grade 0", "Grade I", "Grade II"],
+    ans: 3,
+    hint: "सबसे सटीक 00 कैलिब्रेशन लैब में और सबसे आम II वर्कशॉप में होता है।",
+    exp: "Slip Gauges में Grade II वर्कशॉप उपयोग हेतु, Grade I टूल रूम हेतु, Grade 0 इंस्पेक्शन हेतु और Grade 00 कैलिब्रेशन लैब हेतु होता है।",
+    wrongReasons: [
+      "Grade 00 अति-सटीक Reference/Calibration मानक के लिए होता है।",
+      "Grade 0 मुख्यतः Inspection विभाग के लिए होता है।",
+      "Grade I Tool Room और सटीक मापन के लिए होता है।",
+      "सही: Grade II सामान्य वर्कशॉप उपयोग हेतु होता है।"
+    ]
+  },
+  {
+    id: "tt57", subject: "TT", topic: "Lathe",
+    examTag: "NIMI Lathe • CBT", examYear: "2024 CBT",
+    q: "लेथ मशीन पर Mild Steel की टर्निंग करते समय किस कूलैंट (Cutting Fluid) का उपयोग किया जाता है?",
+    options: ["सूखा (Dry — कोई कूलैंट नहीं)", "Soluble Oil (तेल + पानी का घोल)", "केवल शुद्ध पानी", "तारपीन का तेल"],
+    ans: 1,
+    hint: "यह सफेद दूधिया रंग का कूलैंट होता है (1:20 अनुपात)।",
+    exp: "Mild Steel की टर्निंग/ड्रिलिंग में Soluble Oil (1:20 पानी में घोल) प्रयोग होता है, जबकि Cast Iron व Brass को सूखा (Dry) काटते हैं।",
+    wrongReasons: [
+      "Cast Iron और Brass की मशीनिंग सूखी की जाती है, Mild Steel की नहीं।",
+      "सही: Mild Steel के लिए Soluble Oil सबसे उपयुक्त कूलैंट है।",
+      "शुद्ध पानी मशीन व जॉब पर तुरंत जंग लगा देगा।",
+      "तारपीन का तेल लेथ कूलैंट नहीं है।"
+    ]
+  },
+  {
+    id: "tt58", subject: "TT", topic: "Lathe",
+    examTag: "NIMI Maintenance • CBT", examYear: "2024 CBT",
+    q: "मशीन मेंटेनेंस में BIS मानक के अनुसार रोज़ाना (Daily) ऑयलिंग दिखाने के लिए कौन-सा प्रतीक चिह्न प्रयोग होता है?",
+    options: ["त्रिभुज (Triangle)", "वृत्त (Circle)", "वर्ग (Square)", "षट्भुज (Hexagon)"],
+    ans: 1,
+    hint: "Weekly के लिए त्रिभुज और Monthly के लिए वर्ग होता है।",
+    exp: "BIS लुब्रिकेशन सिंबल: Daily = वृत्त (Circle), Weekly = त्रिभुज (Triangle), Monthly = वर्ग (Square)।",
+    wrongReasons: [
+      "त्रिभुज साप्ताहिक (Weekly) स्नेहन का प्रतीक है।",
+      "सही: वृत्त (Circle) दैनिक (Daily) स्नेहन दर्शाता है।",
+      "वर्ग मासिक (Monthly) स्नेहन का प्रतीक है।",
+      "षट्भुज मानक स्नेहन प्रतीक नहीं है।"
+    ]
+  },
+  {
+    id: "tt59", subject: "TT", topic: "Year 2 Fitting & Keys",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "ऑटोमोबाइल के टेपर शाफ्ट में स्वतः संरेखित (Self-aligning) होने वाली अर्ध-वृत्ताकार चाबी (Key) कौन-सी है?",
+    options: ["Gib-Head Key", "Feather Key", "Woodruff Key", "Hollow Saddle Key"],
+    ans: 2,
+    hint: "इसका आकार आधे चंद्रमा (Semi-circular disc) जैसा होता है।",
+    exp: "Woodruff Key का आकार अर्ध-वृत्ताकार होता है, जिससे यह शाफ्ट के गोलाकार खाँचे में बैठकर स्वतः टेपर के अनुसार एडजस्ट हो जाती है।",
+    wrongReasons: [
+      "Gib-Head Key में आसानी से निकालने हेतु सिर बना होता है।",
+      "Feather Key अक्षीय स्लाइडिंग की अनुमति देती है।",
+      "सही: Woodruff Key अर्ध-वृत्ताकार व Self-aligning होती है।",
+      "Saddle Key बिना खाँचे वाली हल्की ड्यूटी कुंजी है।"
+    ]
+  },
+  {
+    id: "tt60", subject: "TT", topic: "Year 2 Precision & Bearings",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "Lapping प्रक्रिया में Lap (लैप टूल) की धातु Workpiece (जॉब) की तुलना में कैसी होनी चाहिए?",
+    options: ["अधिक कठोर (Harder)", "अधिक नरम (Softer)", "समान कठोरता वाली", "भंगुर (Brittle)"],
+    ans: 1,
+    hint: "ताकि अपघर्षक कण Lap की सतह में धँस (Charge) सकें।",
+    exp: "Lap हमेशा Workpiece से नरम धातु (जैसे Cast Iron, Copper, Brass) का बनता है ताकि Abrasive कण Lap में चार्ज होकर जॉब की कटिंग करें।",
+    wrongReasons: [
+      "यदि Lap कठोर होगा तो जॉब ही Lap को घिस देगा और कण चार्ज नहीं होंगे।",
+      "सही: Lap हमेशा Workpiece से नरम होता है।",
+      "समान कठोरता होने पर दोनों बराबर घिसेंगे।",
+      "भंगुर होने पर टूटने का खतरा रहेगा।"
+    ]
+  },
+  {
+    id: "tt61", subject: "TT", topic: "Year 2 Precision & Bearings",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "इंजन सिलेंडर बोर की Honing करने पर सतह पर बनने वाला 45° Cross-Hatch पैटर्न किस काम आता है?",
+    options: ["दिखावे के लिए", "लुब्रिकेटिंग ऑयल (तेल की परत) को सतह पर रोके रखने हेतु", "बोर का व्यास बड़ा करने हेतु", "जंग लगाने हेतु"],
+    ans: 1,
+    hint: "पिस्टन रिंग के सुचारु चलने के लिए सतह पर सूक्ष्म तेल के खाँचे चाहिए।",
+    exp: "Honing में बना 45° Cross-Hatch पैटर्न सूक्ष्म ऑयल-पॉकेट्स बनाता है जो पिस्टन रिंग्स के बीच लुब्रिकेशन बनाए रखता है।",
+    wrongReasons: [
+      "यह सजावट नहीं बल्कि कार्यात्मक इंजीनियरिंग पैटर्न है।",
+      "सही: ऑयल फिल्म बनाए रखने व घिसाव रोकने हेतु Cross-Hatch बनता है।",
+      "व्यास बड़ा करने के लिए बोरिंग होती है, Honing फिनिशिंग है।",
+      "ऑयल परत तो जंग से बचाती है।"
+    ]
+  },
+  {
+    id: "tt62", subject: "TT", topic: "Year 2 Pipes & Jigs",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "दो जुड़े हुए पाइपों को बिना पाइप घुमाए बीच से आसानी से खोलने व जोड़ने के लिए किस फिटिंग का उपयोग होता है?",
+    options: ["Elbow", "Socket", "Union (यूनियन)", "Reducer"],
+    ans: 2,
+    hint: "इसमें तीन भाग और एक बड़ा कॉलर नट होता है।",
+    exp: "Union फिटिंग की मदद से किसी स्थापित पाइपलाइन के बीच के हिस्से को बिना पाइप मोड़े या घुमाए आसानी से खोला-जोड़ा जा सकता है।",
+    wrongReasons: [
+      "Elbow पाइप को 90° या 45° मोड़ने हेतु होती है।",
+      "Socket सीधे जोड़ती है, पर खोलने के लिए पाइप घुमाना पड़ता है।",
+      "सही: Union बिना पाइप घुमाए जोड़ खोलने-बंद करने हेतु प्रयुक्त होती है।",
+      "Reducer अलग-अलग व्यास के पाइप जोड़ने हेतु होती है।"
+    ]
+  },
+  {
+    id: "tt63", subject: "TT", topic: "Year 2 Pipes & Jigs",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "प्रवाह को केवल एक दिशा में जाने देने और उल्टे प्रवाह (Backflow) को रोकने के लिए कौन-सा वाल्व लगाया जाता है?",
+    options: ["Gate Valve", "Globe Valve", "Check / Non-Return Valve (NRV)", "Needle Valve"],
+    ans: 2,
+    hint: "नाम से ही स्पष्ट है — Return नहीं होने देता।",
+    exp: "Check Valve (Non-Return Valve / NRV) तरल को केवल एक दिशा में बहने देता है और विपरीत दिशा में स्वतः बंद हो जाता है।",
+    wrongReasons: [
+      "Gate Valve पूरा On/Off करने के लिए होता है।",
+      "Globe Valve प्रवाह की मात्रा नियंत्रित (Throttle) करने हेतु है।",
+      "सही: Check / NRV एकदिशीय प्रवाह सुनिश्चित करता है।",
+      "Needle Valve बहुत सूक्ष्म प्रवाह नियंत्रण हेतु होता है।"
+    ]
+  },
+  {
+    id: "tt64", subject: "TT", topic: "Year 2 Pipes & Jigs",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "Jig और Fixture में सबसे मुख्य अंतर क्या है?",
+    options: [
+      "Jig सिर्फ जॉब पकड़ता है, Fixture टूल गाइड करता है",
+      "Jig जॉब को पकड़ने व लोकेट करने के साथ टूल को गाइड (Drill Bush) भी करता है",
+      "दोनों बिल्कुल एक ही हैं",
+      "Fixture हमेशा हाथ से पकड़ा जाता है"
+    ],
+    ans: 1,
+    hint: "Drill Jig में Hardened Drill Bush लगी होती है।",
+    exp: "Jig जॉब को Hold + Locate करने के साथ कटिंग टूल को गाइड भी करता है, जबकि Fixture केवल Hold व Locate करता है (टूल गाइड नहीं करता)।",
+    wrongReasons: [
+      "यह उल्टा लिखा हुआ है।",
+      "सही: Jig टूल को गाइड करता है, Fixture नहीं।",
+      "दोनों का कार्य अलग होता है।",
+      "Fixture भारी मशीन टेबल पर बोल्ट से कसा जाता है।"
+    ]
+  },
+  {
+    id: "tt65", subject: "TT", topic: "Year 2 Power & Hydraulics",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "फ्लैट बेल्ट वाली पुल्ली के बीच के हिस्से को हल्का उभरा (Crowning) क्यों बनाया जाता है?",
+    options: [
+      "पुल्ली सुंदर दिखने के लिए",
+      "ताकि चलते समय बेल्ट केंद्र (Centre) में टिकी रहे और उतरे नहीं",
+      "बेल्ट की गति कम करने के लिए",
+      "पुल्ली का वजन बढ़ाने के लिए"
+    ],
+    ans: 1,
+    hint: "बेल्ट हमेशा सबसे बड़े व्यास (उभरे केंद्र) की ओर खिंचती है।",
+    exp: "Pulley Crowning के कारण चलते समय फ्लैट बेल्ट स्वतः पुल्ली के बीच में केंद्रित रहती है और फिसलकर बाहर नहीं गिरती।",
+    wrongReasons: [
+      "यह सजावट नहीं बल्कि बेल्ट ट्रैकिंग का यांत्रिक सिद्धांत है।",
+      "सही: बेल्ट को केंद्र में टिकाए रखने हेतु Crowning की जाती है।",
+      "इससे गति कम नहीं होती।",
+      "वजन बढ़ाने के लिए Crowning नहीं की जाती।"
+    ]
+  },
+  {
+    id: "tt66", subject: "TT", topic: "Year 2 Power & Hydraulics",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "यदि एक गियर का Pitch Circle Diameter (D) 120 mm और दाँतों की संख्या (T) 40 है, तो उसका Module (m) कितना होगा?",
+    options: ["2 mm", "3 mm", "4 mm", "48 mm"],
+    ans: 1,
+    hint: "Module (m) = D / T।",
+    exp: "Module m = Pitch Circle Diameter / Teeth = 120 / 40 = 3 mm।",
+    wrongReasons: [
+      "120 / 40 = 3 होता है, 2 नहीं।",
+      "सही: m = 120 / 40 = 3 mm।",
+      "4 mm के लिए दाँते 30 होने चाहिए।",
+      "48 mm गणना गलत है।"
+    ]
+  },
+  {
+    id: "tt67", subject: "TT", topic: "Year 2 Power & Hydraulics",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "Pneumatic सिस्टम में FRL Unit का पूरा नाम क्या होता है?",
+    options: [
+      "Flow, Resistance, Load",
+      "Filter, Regulator, Lubricator",
+      "Force, Ratio, Lever",
+      "Friction, Roller, Linear"
+    ],
+    ans: 1,
+    hint: "हवा को साफ करना, दाब स्थिर रखना और तेल की धुंध मिलाना।",
+    exp: "FRL Unit में Filter (धूल/नमी हटाना), Regulator (दाब नियंत्रित करना) और Lubricator (ऑयल मिस्ट मिलाना) शामिल होते हैं।",
+    wrongReasons: [
+      "यह FRL का सही विस्तार नहीं है।",
+      "सही: Filter, Regulator, Lubricator।",
+      "यह सरल मशीनों के शब्द हैं।",
+      "यह घर्षण व बेयरिंग से जुड़े शब्द हैं।"
+    ]
+  },
+  {
+    id: "tt68", subject: "TT", topic: "Year 2 Maintenance & CNC",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "CNC मशीन प्रोग्रामिंग में 'G00' और 'M03' कोड क्रमशः क्या दर्शाते हैं?",
+    options: [
+      "G00 = Linear Cut, M03 = Coolant ON",
+      "G00 = Rapid Positioning, M03 = Spindle ON (Clockwise)",
+      "G00 = Program End, M03 = Tool Change",
+      "G00 = Circular Cut, M03 = Spindle Stop"
+    ],
+    ans: 1,
+    hint: "G00 बिना कटिंग के तेज गति से पोजिशनिंग है और M03 स्पिंडल को Clockwise घुमाता है।",
+    exp: "CNC में G00 = Rapid Traverse Positioning और M03 = Spindle Start Clockwise होता है (M05 = Stop, M06 = Tool Change, M30 = Program End)।",
+    wrongReasons: [
+      "Linear Cut के लिए G01 और Coolant ON के लिए M08 होता है।",
+      "सही: G00 = Rapid Positioning और M03 = Spindle ON (CW)।",
+      "Program End = M30 और Tool Change = M06 होता है।",
+      "Circular Cut = G02/G03 और Spindle Stop = M05 होता है।"
+    ]
+  },
+  {
+    id: "tt69", subject: "TT", topic: "Year 2 Fitting & Keys",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "दो सह-अक्षीय (Co-axial) छड़ों को जोड़ने के लिए प्रयुक्त Cotter Joint में Cotter का मानक टेपर कितना होता है?",
+    options: ["1 : 100", "1 : 24 से 1 : 30", "1 : 16", "1 : 5"],
+    ans: 1,
+    hint: "Sunk Key में 1:100 और Pipe में 1:16 होता है।",
+    exp: "Cotter में मानक टेपर 1 : 24 से 1 : 30 रखा जाता है ताकि यह कंपन में भी आसानी से न खुले और हटाना आसान रहे।",
+    wrongReasons: [
+      "1 : 100 Sunk Key का मानक टेपर होता है।",
+      "सही: Cotter Joint में टेपर 1 : 24 से 1 : 30 होता है।",
+      "1 : 16 BSP Pipe Thread का टेपर है।",
+      "1 : 5 बहुत अधिक टेपर है जो फिसलकर खुल जाएगा।"
+    ]
+  },
+  {
+    id: "tt70", subject: "TT", topic: "Year 2 Fitting & Keys",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "बोल्ट कसते समय Torque Wrench द्वारा लागू होने वाले टॉर्क (Torque) का सही सूत्र व SI इकाई क्या है?",
+    options: ["Force / Area (Pascal)", "Force × Perpendicular Distance (N·m)", "Mass × Velocity (kg·m/s)", "Work / Time (Watt)"],
+    ans: 1,
+    hint: "मरोड़ बल = बल × लंबवत दूरी।",
+    exp: "Torque (τ) = Force (F) × Distance (r), जिसकी SI इकाई Newton-Metre (N·m) होती है।",
+    wrongReasons: [
+      "Force / Area दाब (Pressure) का सूत्र है।",
+      "सही: Torque = Force × Distance (N·m)।",
+      "Mass × Velocity संवेग (Momentum) है।",
+      "Work / Time शक्ति (Power) है।"
+    ]
+  },
+  {
+    id: "tt71", subject: "TT", topic: "Year 2 Precision & Bearings",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "Sine Bar से किसी कोण को मापते समय सटीकता बनाए रखने हेतु इसे अधिकतम कितने डिग्री कोण तक प्रयोग करना चाहिए?",
+    options: ["15° तक", "45° तक", "75° तक", "90° तक"],
+    ans: 1,
+    hint: "45° से ऊपर sin θ के बदलाव में त्रुटि बहुत तेजी से बढ़ती है।",
+    exp: "Sine Bar (sin θ = h/L) को उच्च सटीकता के लिए अधिकतम 45° कोण तक ही प्रयोग किया जाता है।",
+    wrongReasons: [
+      "15° से काफी आगे तक यह सटीक रहता है।",
+      "सही: Sine Bar को 45° से अधिक कोण पर प्रयोग नहीं करना चाहिए।",
+      "75° पर छोटी ऊँचाई त्रुटि से बड़ा कोण अंतर आ जाता है।",
+      "90° पर यह व्यावहारिक रूप से काम नहीं करता।"
+    ]
+  },
+  {
+    id: "tt72", subject: "TT", topic: "Year 2 Precision & Bearings",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "शाफ्ट से किसी घिसे या जाम हुए Ball Bearing को बिना नुकसान पहुँचाए बाहर निकालने के लिए किस टूल का प्रयोग करते हैं?",
+    options: ["Cold Chisel और Hammer", "Bearing Puller", "Drift Punch", "Pipe Wrench"],
+    ans: 1,
+    hint: "खींचकर बाहर निकालने वाला विशेष 2/3 जबड़े वाला टूल।",
+    exp: "Bearing को शाफ्ट से निकालने के लिए हमेशा 2-Jaw या 3-Jaw Bearing Puller का प्रयोग करते हैं, हथौड़े से सीधे कभी नहीं मारते।",
+    wrongReasons: [
+      "छेनी/हथौड़े से मारने पर बेयरिंग रेस और शाफ्ट खराब हो जाते हैं।",
+      "सही: Bearing Puller सुरक्षित व मानक टूल है।",
+      "Drift टेपर ड्रिल निकालने हेतु होता है।",
+      "Pipe Wrench पाइप घुमाने हेतु होता है।"
+    ]
+  },
+  {
+    id: "tt73", subject: "TT", topic: "Year 2 Pipes & Jigs",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "Mass Production में किसी 3D जॉब को लोकेट करने के लिए प्रयुक्त '3-2-1 Locating Principle' में कुल कितने Locating Pins लगते हैं?",
+    options: ["3 Pins", "5 Pins", "6 Pins", "12 Pins"],
+    ans: 2,
+    hint: "3 + 2 + 1 जोड़कर देखें।",
+    exp: "3-2-1 सिद्धांत में आधार पर 3, लंबे किनारे पर 2 और छोटे किनारे पर 1 पिन — कुल 6 Locating Pins द्वारा 9 Degrees of Freedom रोकी जाती हैं।",
+    wrongReasons: [
+      "3 पिन केवल आधार तल को रोकती हैं।",
+      "5 पिन से सभी 9 आवश्यक स्वतंत्रताएँ नहीं रुकतीं।",
+      "सही: 3 + 2 + 1 = कुल 6 Locating Pins।",
+      "12 कुल Degrees of Freedom होती हैं, पिनों की संख्या नहीं।"
+    ]
+  },
+  {
+    id: "tt74", subject: "TT", topic: "Year 2 Power & Hydraulics",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "दो 90° पर कटती (Intersecting) शाफ्ट्स के बीच शक्ति संचरण के लिए किस गियर का उपयोग किया जाता है?",
+    options: ["Spur Gear", "Helical Gear", "Bevel Gear", "Rack & Pinion"],
+    ans: 2,
+    hint: "शंक्वाकार (Conical) आकार का गियर — यदि बराबर दाँते हों तो Mitre Gear।",
+    exp: "Bevel Gear का उपयोग 90° या किसी कोण पर कटने वाली (Intersecting) शाफ्ट्स के बीच पावर ट्रांसमिट करने हेतु होता है।",
+    wrongReasons: [
+      "Spur Gear समानांतर (Parallel) शाफ्ट के लिए होता है।",
+      "Helical Gear भी समानांतर शाफ्ट के लिए होता है।",
+      "सही: Bevel Gear 90° पर कटती शाफ्ट्स को जोड़ता है।",
+      "Rack & Pinion रोटरी गति को सीधी रेखा में बदलता है।"
+    ]
+  },
+  {
+    id: "tt75", subject: "TT", topic: "Year 2 Maintenance & CNC",
+    examTag: "NIMI Year 2 • CBT", examYear: "2024 CBT",
+    q: "नई मशीन की स्थापना (Erection) करते समय लेथ बेड की समतलता (Levelness) जाँचने के लिए कौन-सा यंत्र प्रयोग होता है?",
+    options: ["Try Square", "Master Precision Spirit Level (0.02 mm/m)", "Feeler Gauge", "Vernier Caliper"],
+    ans: 1,
+    hint: "इसमें हवा का बुलबुला मध्य में लाकर क्षैतिज स्तर जाँचते हैं।",
+    exp: "मशीन टूल के बेड को 0-0 क्षैतिज सेट करने हेतु Master Precision Spirit Level (Sensitivity 0.02–0.05 mm/m) उपयोग होता है।",
+    wrongReasons: [
+      "Try Square 90° समकोण जाँचने हेतु होता है।",
+      "सही: Precision Spirit Level बेड लेवल जाँचता है।",
+      "Feeler Gauge दो सतहों का गैप मापता है।",
+      "Vernier Caliper लंबाई/व्यास मापता है।"
+    ]
+  },
+  {
+    id: "tt76", subject: "TT", topic: "Year 2 Pipes & Jigs",
+    examTag: "NIMI Year 2 Practical • Viva", examYear: "2024 CBT",
+    q: "Gate या Globe Valve की ओवरहॉलिंग करते समय Stuffing Box में नई Gland Packing किस प्रकार भरनी चाहिए?",
+    options: [
+      "सभी कट सिरे एक ही सीध में ऊपर रखें",
+      "45° तिरछा काटकर जोड़ों को 180°/120° घुमाकर (Staggered) भरें",
+      "बिना काटे ठूँस दें",
+      "पैकिंग की जगह रेत भर दें"
+    ],
+    ans: 1,
+    hint: "यदि सभी जोड़ एक सीध में होंगे तो वहां से पानी लीक हो जाएगा।",
+    exp: "Gland Packing रिंग्स को 45° पर काटकर उनके जोड़ों को Staggered (अलग-अलग दिशाओं में) रखने से लीकेज पूरी तरह रुकती है।",
+    wrongReasons: [
+      "जोड़ एक सीध में रखने पर सीधा लीकेज रास्ता बन जाता है।",
+      "सही: स्टैगर्ड जोड़ लगाने से सील एयर/वाटर-टाइट बनती है।",
+      "बिना सही साइज काटे फिटिंग खराब होगी।",
+      "रेत स्पिंडल को घिस देगी।"
+    ]
+  },
+  {
+    id: "tt77", subject: "TT", topic: "Basic Fitting",
+    examTag: "NIMI Year 1 Practical • Viva", examYear: "2024 CBT",
+    q: "फाइलिंग प्रैक्टिकल जॉब में समतलता (Flatness) और 90° समकोण (Squareness) की जाँच Try Square से किस विधि द्वारा की जाती है?",
+    options: ["Spark Test", "Light Gap Method (रोशनी की झिरी देखना)", "Sound Test", "Acid Test"],
+    ans: 1,
+    hint: "जॉब के किनारे पर Try Square रखकर रोशनी की तरफ देखते हैं।",
+    exp: "Try Square ब्लेड को जॉब सतह पर रखकर रोशनी की ओर देखने (Light Gap Method) से ऊँच-नीच व 90° त्रुटि तुरंत दिख जाती है।",
+    wrongReasons: [
+      "Spark Test धातु की पहचान करने हेतु ग्राइंडर पर होता है।",
+      "सही: Light Gap Method मानक निरीक्षण विधि है।",
+      "Sound Test ग्राइंडिंग व्हील की दरार जाँचने हेतु होता है।",
+      "Acid Test यहां प्रयुक्त नहीं होता।"
+    ]
+  },
+  {
+    id: "tt78", subject: "TT", topic: "Drilling & Threads",
+    examTag: "NIMI Year 1 Practical • Viva", examYear: "2024 CBT",
+    q: "हैंड टैपिंग प्रैक्टिकल में चिप्स तोड़ने और टैप को टूटने से बचाने के लिए हर आधे चक्कर आगे घुमाने के बाद क्या करना चाहिए?",
+    options: [
+      "टैप को हथौड़े से ठोकना",
+      "लगभग 1/4 चक्कर पीछे (Reverse) घुमाना",
+      "तेजी से पूरा बाहर निकाल लेना",
+      "Cast Iron में पानी डालना"
+    ],
+    ans: 1,
+    hint: "Forward–Reverse गति से चिप्स टूटकर फ्लूट से बाहर गिरते हैं।",
+    exp: "हैंड टैपिंग में हर 1/2 चक्कर Clockwise घुमाने पर ~1/4 चक्कर Anti-clockwise घुमाने से चिप्स टूट जाते हैं और टैप फँसकर नहीं टूटता।",
+    wrongReasons: [
+      "टैप अत्यंत भंगुर होता है, ठोकने पर तुरंत टूट जाएगा।",
+      "सही: 1/4 चक्कर पीछे घुमाने से चिप्स आसानी से टूटते हैं।",
+      "बार-बार बाहर निकालने से थ्रेड खराब हो सकती है।",
+      "Cast Iron की टैपिंग सूखी (Dry) की जाती है।"
+    ]
+  },
 
   // ==================== EMPLOYABILITY SKILLS (ES: 26 Questions) ====================
   {
@@ -1145,6 +1600,241 @@ window.ITI_QUIZZES = [
       "यह मेंटेनेंस के शब्द हैं, पर्यावरण 3Rs नहीं।"
     ]
   },
+  {
+    id: "es27", subject: "ES", topic: "Basic English",
+    examTag: "NCVT CBT • ES", examYear: "2024 CBT",
+    q: "अंग्रेजी व्याकरण में 'honest man' या 'ITI trainee' से पहले किस Article का प्रयोग सही होगा?",
+    options: ["a", "an", "the", "कोई Article नहीं"],
+    ans: 1,
+    hint: "उच्चारण (Sound) स्वर (Vowel — अ/आ/इ/ए) से शुरू हो रहा है।",
+    exp: "यहाँ 'honest' (ऑनेस्ट) और 'ITI' (आई-टी-आई) दोनों की पहली ध्वनि स्वर (Vowel sound) है, इसलिए 'an' प्रयोग होगा।",
+    wrongReasons: [
+      "'a' केवल व्यंजन ध्वनि (Consonant sound) से पहले आता है।",
+      "सही: स्वर ध्वनि होने के कारण 'an' सही Article है।",
+      "'the' किसी विशेष संज्ञा के लिए आता है।",
+      "एकवचन गणनीय संज्ञा के साथ Article आवश्यक है।"
+    ]
+  },
+  {
+    id: "es28", subject: "ES", topic: "ICT & Digital",
+    examTag: "NCVT CBT Repeated • ES", examYear: "2024 CBT",
+    q: "MS Excel में सभी फॉर्मूले (Formulas) किस चिह्न से शुरू होते हैं तथा PowerPoint में Slide Show शुरू करने की कुंजी क्या है?",
+    options: ["+ और F2", "= और F5", "# और F1", "@ और F7"],
+    ans: 1,
+    hint: "Excel में गणना '=' से तथा Slide Show 'F5' से शुरू होता है।",
+    exp: "MS Excel में हर फॉर्मूला '=' चिह्न से शुरू होता है (जैसे =SUM(A1:A5)) और PowerPoint में F5 से Slide Show चलता है।",
+    wrongReasons: [
+      "+ चिह्न मानक प्रारंभ नहीं है और F2 Edit सेल के लिए होता है।",
+      "सही: '=' फॉर्मूले के लिए और F5 Slide Show के लिए।",
+      "F1 Help के लिए होता है।",
+      "F7 Spell Check के लिए होता है।"
+    ]
+  },
+  {
+    id: "es29", subject: "ES", topic: "ICT & Digital",
+    examTag: "NCVT CBT • ES", examYear: "2024 CBT",
+    q: "भारत सरकार का वह आधिकारिक ऐप कौन-सा है जहाँ ITI की डिजिटल मार्कशीट और NTC सर्टिफिकेट सुरक्षित रहते हैं?",
+    options: ["Instagram", "DigiLocker", "Photoshop", "WinRAR"],
+    ans: 1,
+    hint: "यह डिजिटल दस्तावेज़ रखने का सरकारी लॉकर है।",
+    exp: "DigiLocker भारत सरकार का आधिकारिक डिजिटल दस्तावेज़ प्लेटफॉर्म है जहाँ Aadhaar, PAN, और ITI प्रमाणपत्र वैध रूप में मिलते हैं।",
+    wrongReasons: [
+      "Instagram एक सोशल मीडिया ऐप है।",
+      "सही: DigiLocker सरकारी डिजिटल दस्तावेज़ों के लिए है।",
+      "Photoshop फोटो एडिटिंग सॉफ्टवेयर है।",
+      "WinRAR फाइल कंप्रेस करने का टूल है।"
+    ]
+  },
+  {
+    id: "es30", subject: "ES", topic: "Financial Literacy",
+    examTag: "NCVT CBT • ES", examYear: "2024 CBT",
+    q: "बैंक द्वारा बड़े पैसों के तुरंत ट्रांसफर के लिए प्रयोग होने वाले RTGS की न्यूनतम सीमा कितनी होती है?",
+    options: ["₹1,000", "₹10,000", "₹50,000", "₹2,00,000 (₹2 लाख)"],
+    ans: 3,
+    hint: "NEFT में कोई न्यूनतम सीमा नहीं है, पर RTGS बड़े लेनदेन के लिए है।",
+    exp: "RTGS (Real Time Gross Settlement) का उपयोग ₹2 लाख या उससे अधिक राशि को तुरंत ट्रांसफर करने के लिए किया जाता है।",
+    wrongReasons: [
+      "छोटे लेनदेन के लिए UPI, IMPS या NEFT प्रयोग होता है।",
+      "₹10,000 से RTGS नहीं होता।",
+      "₹50,000 भी RTGS की न्यूनतम सीमा से कम है।",
+      "सही: RTGS की न्यूनतम सीमा ₹2,00,000 है।"
+    ]
+  },
+  {
+    id: "es31", subject: "ES", topic: "Entrepreneurship",
+    examTag: "NCVT CBT • ES", examYear: "2024 CBT",
+    q: "MUDRA योजना के अंतर्गत ₹50,000 तक के छोटे व्यावसायिक ऋण किस श्रेणी में आते हैं?",
+    options: ["शिशु (Shishu)", "किशोर (Kishor)", "तरुण (Tarun)", "मित्र (Mitra)"],
+    ans: 0,
+    hint: "सबसे शुरुआती/छोटी श्रेणी का नाम।",
+    exp: "MUDRA योजना में Shishu (₹50,000 तक), Kishor (₹50,000 से ₹5 लाख) और Tarun (₹5 लाख से ₹10 लाख) तीन श्रेणियाँ हैं।",
+    wrongReasons: [
+      "सही: ₹50,000 तक का लोन 'शिशु' श्रेणी में आता है।",
+      "किशोर श्रेणी ₹50,000 से ₹5 लाख तक के लिए है।",
+      "तरुण श्रेणी ₹5 लाख से ₹10 लाख तक के लिए है।",
+      "'मित्र' MUDRA लोन की कोई श्रेणी नहीं है।"
+    ]
+  },
+  {
+    id: "es32", subject: "ES", topic: "Legal Literacy",
+    examTag: "NCVT CBT • ES", examYear: "2024 CBT",
+    q: "EPF (Employees' Provident Fund) में कर्मचारी और नियोक्ता दोनों का मासिक मानक योगदान वेतन का कितने प्रतिशत होता है?",
+    options: ["5% प्रत्येक", "10% प्रत्येक", "12% प्रत्येक", "20% प्रत्येक"],
+    ans: 2,
+    hint: "रिटायरमेंट बचत के लिए बराबर-बराबर योगदान।",
+    exp: "EPF योजना में कर्मचारी के मूल वेतन का 12% और नियोक्ता (Employer) की ओर से भी 12% योगदान जमा किया जाता है।",
+    wrongReasons: [
+      "5% मानक EPF दर नहीं है।",
+      "10% कुछ विशेष अपवादों में होता है, मानक दर नहीं।",
+      "सही: EPF में 12% कर्मचारी + 12% नियोक्ता योगदान होता है।",
+      "20% दर लागू नहीं होती।"
+    ]
+  },
+  {
+    id: "es33", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "NAPS अप्रेंटिसशिप पूरी करने के बाद परीक्षा पास करने पर कौन-सा राष्ट्रीय प्रमाणपत्र मिलता है?",
+    options: ["NTC (National Trade Certificate)", "NAC (National Apprenticeship Certificate)", "PAN Certificate", "Udyam Certificate"],
+    ans: 1,
+    hint: "Apprenticeship शब्द से जुड़ा प्रमाणपत्र।",
+    exp: "ITI पास करने पर NTC और Apprenticeship (NAPS) सफलतापूर्वक पूर्ण करने पर NAC (National Apprenticeship Certificate) मिलता है।",
+    wrongReasons: [
+      "NTC केवल ITI कोर्स पूरा करने पर मिलता है।",
+      "सही: अप्रेंटिसशिप पूर्ण करने पर NAC मिलता है।",
+      "PAN आयकर पहचान संख्या है।",
+      "Udyam MSME व्यवसाय पंजीकरण के लिए होता है।"
+    ]
+  },
+  {
+    id: "es34", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "MS Excel में दी गई शर्त (जैसे पास या फेल) की जाँच करने के लिए किस फॉर्मूला फ़ंक्शन का उपयोग किया जाता है?",
+    options: ["=SUM()", "=IF()", "=AVERAGE()", "=MAX()"],
+    ans: 1,
+    hint: "तार्किक शर्त (Logical Condition) लगाने वाला फ़ंक्शन।",
+    exp: "Excel में शर्त के आधार पर परिणाम दिखाने हेतु =IF(condition, true_val, false_val) प्रयोग होता है।",
+    wrongReasons: [
+      "=SUM() संख्याओं को जोड़ने के लिए होता है।",
+      "सही: =IF() शर्त जाँचने हेतु प्रयोग होता है।",
+      "=AVERAGE() औसत निकालने के लिए होता है।",
+      "=MAX() सबसे बड़ा मान खोजने के लिए होता है।"
+    ]
+  },
+  {
+    id: "es35", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "Industry 4.0 (चौथी औद्योगिक क्रांति) में निम्न में से कौन-सी तकनीक मुख्य रूप से शामिल है?",
+    options: ["केवल भाप इंजन", "IoT, AI, Robotics, Cloud और 3D Printing", "केवल टाइपराइटर", "केवल हस्तलिखित बहीखाता"],
+    ans: 1,
+    hint: "स्मार्ट फैक्ट्री और डिजिटल ऑटोमेशन।",
+    exp: "Industry 4.0 स्मार्ट फैक्ट्री युग है जिसमें IoT सेंसर, AI, Robotics, Cloud Computing व 3D Printing प्रमुख हैं।",
+    wrongReasons: [
+      "भाप इंजन पहली औद्योगिक क्रांति (Industry 1.0) थी।",
+      "सही: IoT, AI, Robotics व Cloud Industry 4.0 के स्तंभ हैं।",
+      "टाइपराइटर आधुनिक डिजिटल तकनीक नहीं है।",
+      "हस्तलिखित बहीखाता पारंपरिक तरीका है।"
+    ]
+  },
+  {
+    id: "es36", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "Marketing Mix के '4Ps' में कौन-से 4 तत्व आते हैं?",
+    options: [
+      "People, Paper, Pen, Profit",
+      "Product, Price, Place, Promotion",
+      "Plan, Prepare, Perform, Pass",
+      "Power, Pressure, Pitch, Pulley"
+    ],
+    ans: 1,
+    hint: "उत्पाद, कीमत, स्थान और प्रचार।",
+    exp: "Marketing के 4Ps: Product (उत्पाद), Price (कीमत), Place (स्थान/चैनल) और Promotion (प्रचार) होते हैं।",
+    wrongReasons: [
+      "ये 4Ps ऑफ मार्केटिंग नहीं हैं।",
+      "सही: Product, Price, Place, Promotion।",
+      "ये कार्य योजना के सामान्य शब्द हैं।",
+      "ये मैकेनिकल ट्रेड के शब्द हैं।"
+    ]
+  },
+  {
+    id: "es37", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "सरकारी विभागों द्वारा सामान और सेवाएँ ऑनलाइन खरीदने के लिए भारत सरकार का आधिकारिक पोर्टल कौन-सा है?",
+    options: ["GeM (Government e-Marketplace)", "OLX", "Snapchat", "Trello"],
+    ans: 0,
+    hint: "G से Government और M से Marketplace।",
+    exp: "GeM (gem.gov.in) सरकारी खरीद का आधिकारिक ई-मार्केटप्लेस पोर्टल है जहाँ MSME उद्यमी भी उत्पाद बेच सकते हैं।",
+    wrongReasons: [
+      "सही: GeM भारत सरकार का आधिकारिक ई-कॉमर्स पोर्टल है।",
+      "OLX निजी सेकंड-हैंड बिक्री मंच है।",
+      "Snapchat सोशल मीडिया ऐप है।",
+      "Trello प्रोजेक्ट टास्क बोर्ड ऐप है।"
+    ]
+  },
+  {
+    id: "es38", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "नौकरी के ऑफर लेटर में 'CTC' और 'In-Hand Salary' में क्या अंतर होता है?",
+    options: [
+      "दोनों हमेशा बिल्कुल बराबर होते हैं",
+      "CTC कुल वार्षिक पैकेज (PF/Bonus सहित) है, जबकि कटौती के बाद मिलने वाला वेतन In-Hand है",
+      "In-Hand हमेशा CTC से अधिक होता है",
+      "CTC केवल यात्रा भत्ता है"
+    ],
+    ans: 1,
+    hint: "CTC = Cost to Company।",
+    exp: "CTC में बेसिक वेतन के साथ EPF, ग्रेच्युटी/बोनस आदि भी जुड़े होते हैं; कटौतियों के बाद बैंक में आने वाली राशि Net/In-Hand Salary है।",
+    wrongReasons: [
+      "PF व टैक्स कटौती के कारण दोनों बराबर नहीं होते।",
+      "सही: CTC कुल पैकेज है और कटौती के बाद In-Hand वेतन मिलता है।",
+      "In-Hand वेतन CTC से कम या बराबर ही होता है।",
+      "CTC केवल भत्ता नहीं है।"
+    ]
+  },
+  {
+    id: "es39", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "शिफ्ट बदलते समय अगली शिफ्ट के ऑपरेटर को मशीन की स्थिति, पूरे काम और सुरक्षा सावधानी लिखित रूप में देना क्या कहलाता है?",
+    options: ["Brainstorming", "Shift Handover Log", "Elevator Pitch", "SWOT Matrix"],
+    ans: 1,
+    hint: "एक शिफ्ट से दूसरी शिफ्ट को जिम्मेदारी सौंपना।",
+    exp: "Shift Handover Logbook से काम में निरंतरता बनी रहती है और किसी खराबी या सुरक्षा खतरे की अनदेखी नहीं होती।",
+    wrongReasons: [
+      "Brainstorming नए विचार सोचने की समूह चर्चा है।",
+      "सही: इसे Shift Handover Log कहते हैं।",
+      "Elevator Pitch 1-2 मिनट का बिज़नेस परिचय होता है।",
+      "SWOT स्व-विश्लेषण का तरीका है।"
+    ]
+  },
+  {
+    id: "es40", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "व्यवसाय की लागत में दुकान का किराया और मशीन की किस्त (जो काम कम-ज्यादा होने पर भी नहीं बदलती) किस श्रेणी में आती हैं?",
+    options: ["Variable Cost", "Fixed Cost", "Selling Price", "Net Profit"],
+    ans: 1,
+    hint: "स्थायी / निश्चित लागत।",
+    exp: "किराया, स्थायी वेतन आदि Fixed Cost हैं; कच्चा माल व बिजली उत्पादन के साथ घटते-बढ़ते हैं इसलिए वे Variable Cost हैं।",
+    wrongReasons: [
+      "Variable Cost उत्पादन की मात्रा के साथ बदलती है।",
+      "सही: किराया और मशीन किस्त Fixed Cost होती हैं।",
+      "Selling Price बिक्री मूल्य है, लागत नहीं।",
+      "Net Profit शुद्ध लाभ है।"
+    ]
+  },
+  {
+    id: "es41", subject: "ES", topic: "Year 2 ES",
+    examTag: "NIMI ES Year 2 • CBT", examYear: "2024 CBT",
+    q: "इनमें से कौन-सा 'Green Job' (हरित रोजगार) का उदाहरण है?",
+    options: ["कोयला खनन बढ़ाना", "Solar Panel और EV Maintenance टेक्नीशियन", "प्लास्टिक कचरा जलाना", "अवैध लकड़ी कटाई"],
+    ans: 1,
+    hint: "स्वच्छ ऊर्जा और पर्यावरण संरक्षण से जुड़ा कौशल।",
+    exp: "Solar/Wind ऊर्जा, Electric Vehicle (EV) और Waste Recycling से जुड़े रोजगार Green Jobs कहलाते हैं।",
+    wrongReasons: [
+      "कोयला खनन पर्यावरण प्रदूषण बढ़ाता है।",
+      "सही: Solar व EV टेक्नीशियन स्वच्छ ऊर्जा के Green Jobs हैं।",
+      "प्लास्टिक जलाने से विषैली गैसें फैलती हैं।",
+      "जंगल काटना पर्यावरण के विरुद्ध है।"
+    ]
+  },
 
   // ==================== WORKSHOP CALCULATION & SCIENCE (WCS: 10 Questions) ====================
   {
@@ -1297,6 +1987,291 @@ window.ITI_QUIZZES = [
       "50 cm² त्रिभुज (½ × 10 × 10) का क्षेत्रफल होता, वर्ग का नहीं।"
     ]
   },
+  {
+    id: "wcs11", subject: "WCS", topic: "HCF & LCM",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "18, 24 और 36 का लघुत्तम समापवर्त्य (LCM) कितना होगा?",
+    options: ["6", "36", "72", "144"],
+    ans: 2,
+    hint: "वह सबसे छोटी संख्या जो 18, 24 और 36 तीनों से कट जाए।",
+    exp: "18 = 2×3², 24 = 2³×3, 36 = 2²×3² ⇒ LCM = 2³ × 3² = 8 × 9 = 72।",
+    wrongReasons: [
+      "6 तो 18, 24 व 36 का HCF (म.स.प.) है, LCM नहीं।",
+      "36 संख्या 24 से विभाजित नहीं होती।",
+      "सही: 72 तीनों संख्याओं से विभाजित होने वाला सबसे छोटा गुणज है।",
+      "144 गुणज तो है पर सबसे छोटा (Lowest) नहीं है।"
+    ]
+  },
+  {
+    id: "wcs12", subject: "WCS", topic: "Ratio & Percentage",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "20 kg पीतल (Brass) में ताँबा और जस्ता 7 : 3 के अनुपात में है, तो ताँबे की मात्रा कितनी होगी?",
+    options: ["6 kg", "10 kg", "14 kg", "17 kg"],
+    ans: 2,
+    hint: "कुल अनुपात भाग = 7 + 3 = 10।",
+    exp: "ताँबा = (7 / 10) × 20 = 14 kg और जस्ता = 6 kg।",
+    wrongReasons: [
+      "6 kg तो जस्ते (Zinc) की मात्रा है।",
+      "10 तो कुल अनुपात भागों का योग (7+3) है।",
+      "सही: (7/10) × 20 = 14 kg।",
+      "17 kg सही अनुपात गणना नहीं है।"
+    ]
+  },
+  {
+    id: "wcs13", subject: "WCS", topic: "Trigonometry",
+    examTag: "NCVT CBT Repeated • WCS", examYear: "2024 CBT",
+    q: "यदि एक समकोण त्रिभुज में sin θ = 3/5 है, तो cos θ का मान क्या होगा?",
+    options: ["5/3", "4/5", "3/4", "4/3"],
+    ans: 1,
+    hint: "Pythagoras से Base = √(H² − P²) = √(5² − 3²)।",
+    exp: "P = 3, H = 5 ⇒ Base = √(25 − 9) = 4 ⇒ cos θ = B/H = 4/5।",
+    wrongReasons: [
+      "5/3 तो cosec θ (H/P) का मान होता है।",
+      "सही: cos θ = Base / Hypotenuse = 4/5।",
+      "3/4 तो tan θ (P/B) का मान होता है।",
+      "4/3 तो cot θ (B/P) का मान होता है।"
+    ]
+  },
+  {
+    id: "wcs14", subject: "WCS", topic: "Mensuration",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "14 cm व्यास (Diameter) वाले वृत्त का क्षेत्रफल कितना होगा? (π = 22/7)",
+    options: ["44 cm²", "88 cm²", "154 cm²", "616 cm²"],
+    ans: 2,
+    hint: "त्रिज्या r = व्यास/2 = 7 cm, क्षेत्रफल = πr²।",
+    exp: "r = 14/2 = 7 cm ⇒ क्षेत्रफल = (22/7) × 7 × 7 = 154 cm²।",
+    wrongReasons: [
+      "44 cm तो इस वृत्त की परिधि (πd) होती है, क्षेत्रफल नहीं।",
+      "88 cm² सही गणना नहीं है।",
+      "सही: πr² = (22/7) × 49 = 154 cm²।",
+      "616 cm² तब होता जब त्रिज्या (r) खुद 14 cm होती, न कि व्यास।"
+    ]
+  },
+  {
+    id: "wcs15", subject: "WCS", topic: "Speed & Velocity",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "54 km/h की चाल (Speed) को m/s में बदलने पर मान कितना होगा?",
+    options: ["10 m/s", "15 m/s", "18 m/s", "27 m/s"],
+    ans: 1,
+    hint: "km/h को m/s में बदलने के लिए 5/18 से गुणा करते हैं।",
+    exp: "54 × (5 / 18) = 3 × 5 = 15 m/s।",
+    wrongReasons: [
+      "10 m/s के लिए चाल 36 km/h होनी चाहिए।",
+      "सही: 54 × 5/18 = 15 m/s।",
+      "18 m/s नहीं, 18 से भाग देकर 5 से गुणा करते हैं।",
+      "27 तो 54 का आधा है, m/s रूपांतरण नहीं।"
+    ]
+  },
+  {
+    id: "wcs16", subject: "WCS", topic: "Pressure & Friction",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "दाब (Pressure) की SI इकाई क्या होती है और 1 Bar में कितने Pascal होते हैं?",
+    options: ["Newton ; 10³ Pa", "Pascal ; 10⁵ Pa", "Joule ; 10⁴ Pa", "Watt ; 10⁶ Pa"],
+    ans: 1,
+    hint: "Pressure = Force / Area (N/m²)।",
+    exp: "दाब की SI इकाई Pascal (N/m²) है तथा 1 Bar = 10⁵ Pascal (100 kPa) होता है।",
+    wrongReasons: [
+      "Newton बल (Force) की इकाई है।",
+      "सही: Pascal (N/m²) और 1 Bar = 10⁵ Pa।",
+      "Joule कार्य और ऊष्मा की SI इकाई है।",
+      "Watt शक्ति (Power) की इकाई है।"
+    ]
+  },
+  {
+    id: "wcs17", subject: "WCS", topic: "Pressure & Friction",
+    examTag: "NCVT CBT Repeated • WCS", examYear: "2024 CBT",
+    q: "यदि 500 N भार वाले ब्लॉक को क्षैतिज सतह पर सरकाने के लिए 100 N बल की आवश्यकता हो, तो घर्षण गुणांक (μ) क्या होगा?",
+    options: ["0.02", "0.2", "5.0", "400"],
+    ans: 1,
+    hint: "घर्षण गुणांक μ = F / R (घर्षण बल / अभिलंब प्रतिक्रिया)।",
+    exp: "μ = F / R = 100 / 500 = 0.2 (यह एक इकाई-रहित राशि है)।",
+    wrongReasons: [
+      "100 / 500 = 0.2 होता है, 0.02 नहीं।",
+      "सही: μ = 100 / 500 = 0.2।",
+      "5.0 तो R / F का मान है, जो गलत है।",
+      "400 N तो R − F का अंतर है।"
+    ]
+  },
+  {
+    id: "wcs18", subject: "WCS", topic: "Heat",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "उच्च तापमान (जैसे भट्टी का तापमान) मापने के लिए किस यंत्र का प्रयोग किया जाता है?",
+    options: ["Hydrometer", "Barometer", "Pyrometer", "Ammeter"],
+    ans: 2,
+    hint: "साधारण थर्मामीटर बहुत उच्च तापमान पर काम नहीं कर पाता।",
+    exp: "भट्टियों व 500°C से अधिक के उच्च तापमान मापने के लिए Pyrometer का उपयोग होता है।",
+    wrongReasons: [
+      "Hydrometer द्रव का आपेक्षिक घनत्व (Specific Gravity) मापता है।",
+      "Barometer वायुमंडलीय दाब मापता है।",
+      "सही: Pyrometer उच्च तापमान मापने हेतु प्रयोग होता है।",
+      "Ammeter विद्युत धारा (Current) मापता है।"
+    ]
+  },
+  {
+    id: "wcs19", subject: "WCS", topic: "Electricity",
+    examTag: "NCVT CBT Repeated • WCS", examYear: "2024 CBT",
+    q: "4 Ω और 6 Ω के दो प्रतिरोधों को समानांतर (Parallel) क्रम में जोड़ने पर कुल समतुल्य प्रतिरोध कितना होगा?",
+    options: ["10 Ω", "5 Ω", "2.4 Ω", "24 Ω"],
+    ans: 2,
+    hint: "Parallel में R = (R₁ × R₂) / (R₁ + R₂)।",
+    exp: "1/R = 1/4 + 1/6 = (6+4)/24 ⇒ R = 24 / 10 = 2.4 Ω।",
+    wrongReasons: [
+      "10 Ω तो Series (श्रेणी) क्रम में जोड़ने पर प्राप्त होता है।",
+      "5 Ω औसत मान है, समानांतर प्रतिरोध नहीं।",
+      "सही: (4 × 6) / (4 + 6) = 2.4 Ω।",
+      "24 Ω केवल R₁ × R₂ का गुणनफल है।"
+    ]
+  },
+  {
+    id: "wcs20", subject: "WCS", topic: "Power",
+    examTag: "NCVT CBT • WCS", examYear: "2024 CBT",
+    q: "1000 W का एक हीटर प्रतिदिन 5 घंटे चलता है, तो 10 दिनों में कुल कितनी Unit (kWh) बिजली खपत होगी?",
+    options: ["5 Units", "50 Units", "500 Units", "100 Units"],
+    ans: 1,
+    hint: "Units (kWh) = (Watt × घंटे × दिन) / 1000।",
+    exp: "खपत Units = (1000 × 5 × 10) / 1000 = 50 kWh (50 Units)।",
+    wrongReasons: [
+      "5 Units तो केवल 1 दिन की खपत है।",
+      "सही: (1000 × 5 × 10) / 1000 = 50 Units।",
+      "1000 से भाग देना भूलने पर 500 जैसी त्रुटि होती है।",
+      "100 Units के लिए 10 घंटे प्रतिदिन चलाना होगा।"
+    ]
+  },
+  {
+    id: "wcs21", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "एक ठोस त्रिभुज (Triangle) जिसकी ऊँचाई 'h' है, उसका गुरुत्व केंद्र (Centre of Gravity) आधार से कितनी ऊँचाई पर होता है?",
+    options: ["h / 2", "h / 3", "h / 4", "2h / 3"],
+    ans: 1,
+    hint: "शंकु (Cone) का h/4 और त्रिभुज का h/3 होता है।",
+    exp: "किसी त्रिभुज का Centre of Gravity उसके आधार (Base) से h/3 ऊँचाई पर स्थित होता है (शीर्ष से 2h/3 पर)।",
+    wrongReasons: [
+      "h/2 आयत या वर्ग के लिए होता है, त्रिभुज के लिए नहीं।",
+      "सही: त्रिभुज का CG आधार से h/3 पर होता है।",
+      "h/4 ठोस शंकु (Solid Cone) के लिए होता है।",
+      "2h/3 शीर्ष (Apex) से दूरी होती है, आधार से नहीं।"
+    ]
+  },
+  {
+    id: "wcs22", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "अर्धवृत्त (Semicircle — त्रिज्या r) का गुरुत्व केंद्र उसके व्यास आधार से कितनी दूरी पर होता है?",
+    options: ["r / 2", "3r / 8", "4r / 3π", "2r / π"],
+    ans: 2,
+    hint: "यह लगभग 0.424 r होता है।",
+    exp: "अर्धवृत्त (Semicircle) का गुरुत्व केंद्र व्यास आधार से 4r / (3π) दूरी पर होता है।",
+    wrongReasons: [
+      "r/2 अर्धवृत्त का CG नहीं है।",
+      "3r/8 ठोस अर्धगोले (Solid Hemisphere) का CG होता है।",
+      "सही: Semicircle का CG = 4r / 3π।",
+      "2r/π अर्धवृत्तीय तार (Arc) के लिए होता है, प्लेट के लिए नहीं।"
+    ]
+  },
+  {
+    id: "wcs23", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "किस भौतिक राशि की कोई इकाई (Unitless) नहीं होती?",
+    options: ["Stress (प्रतिबल)", "Young's Modulus (E)", "Strain (विकृति)", "Force (बल)"],
+    ans: 2,
+    hint: "यह लंबाई में परिवर्तन (ΔL) और मूल लंबाई (L) का अनुपात है।",
+    exp: "Strain = ΔL / L — समान इकाइयों का अनुपात होने के कारण इसकी कोई इकाई नहीं होती।",
+    wrongReasons: [
+      "Stress की इकाई N/m² (Pascal) या N/mm² होती है।",
+      "Young's Modulus की इकाई भी N/mm² (MPa) होती है।",
+      "सही: Strain (ΔL/L) एक इकाई-रहित राशि है।",
+      "Force की इकाई Newton होती है।"
+    ]
+  },
+  {
+    id: "wcs24", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "किसी धातु का Ultimate Stress 420 MPa और Working Stress 70 MPa है, तो Factor of Safety (FOS) कितना होगा?",
+    options: ["0.16", "6", "350", "490"],
+    ans: 1,
+    hint: "FOS = Ultimate Stress / Working Stress।",
+    exp: "Factor of Safety = 420 / 70 = 6 (यह हमेशा 1 से अधिक होता है)।",
+    wrongReasons: [
+      "70/420 उल्टा अनुपात है।",
+      "सही: FOS = 420 / 70 = 6।",
+      "350 तो दोनों Stress का अंतर है।",
+      "490 दोनों का योग है।"
+    ]
+  },
+  {
+    id: "wcs25", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "रेखीय (α), क्षेत्रीय (β) और आयतन (γ) ऊष्मीय प्रसार गुणांकों के बीच सही अनुपात (α : β : γ) क्या होता है?",
+    options: ["1 : 1 : 1", "1 : 2 : 3", "1 : 3 : 6", "3 : 2 : 1"],
+    ans: 1,
+    hint: "β = 2α और γ = 3α।",
+    exp: "ऊष्मीय प्रसार में β = 2α तथा γ = 3α होता है, इसलिए α : β : γ = 1 : 2 : 3।",
+    wrongReasons: [
+      "तीन विमाओं के कारण तीनों बराबर नहीं होते।",
+      "सही: α : β : γ = 1 : 2 : 3।",
+      "1 : 3 : 6 गलत अनुपात है।",
+      "क्रम उल्टा लिखा है।"
+    ]
+  },
+  {
+    id: "wcs26", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "यदि x + y = 10 और x − y = 4 है, तो x² − y² का मान कितना होगा?",
+    options: ["14", "20", "40", "116"],
+    ans: 2,
+    hint: "बीजगणित सूत्र: a² − b² = (a + b)(a − b)।",
+    exp: "x² − y² = (x + y)(x − y) = 10 × 4 = 40।",
+    wrongReasons: [
+      "14 केवल (10 + 4) का योग है।",
+      "20 सही गुणनफल नहीं है।",
+      "सही: 10 × 4 = 40।",
+      "116 (10² + 4²) है, जो गलत सूत्र है।"
+    ]
+  },
+  {
+    id: "wcs27", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "यदि 1000 N भार वाली मशीन स्लाइड और टेबल के बीच घर्षण गुणांक (μ) 0.15 है, तो उसे चलाने हेतु न्यूनतम कितना बल लगेगा?",
+    options: ["15 N", "150 N", "666 N", "1000 N"],
+    ans: 1,
+    hint: "F = μ × R जहाँ R = भार (1000 N)।",
+    exp: "घर्षण बल F = μ × R = 0.15 × 1000 = 150 N।",
+    wrongReasons: [
+      "0.15 × 100 = 15 होता है, यहाँ भार 1000 N है।",
+      "सही: 0.15 × 1000 = 150 N।",
+      "1000 / 0.15 करना गलत सूत्र है।",
+      "पूरा 1000 N उठाने हेतु लगेगा, सरकाने हेतु नहीं।"
+    ]
+  },
+  {
+    id: "wcs28", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "एक 200 mm² क्षेत्रफल वाली स्टील छड़ पर 10,000 N का खिंचाव बल लगा है, तो Tensile Stress कितना होगा?",
+    options: ["20 N/mm²", "50 N/mm² (MPa)", "2000 N/mm²", "500 N/mm²"],
+    ans: 1,
+    hint: "Stress = Force / Area।",
+    exp: "Stress σ = 10000 / 200 = 50 N/mm² (या 50 MPa)।",
+    wrongReasons: [
+      "10000 / 200 = 50 होता है, 20 नहीं।",
+      "सही: 10000 / 200 = 50 N/mm²।",
+      "2000 गलत भागफल है।",
+      "500 में एक अतिरिक्त शून्य लग गया है।"
+    ]
+  },
+  {
+    id: "wcs29", subject: "WCS", topic: "Year 2 WCS",
+    examTag: "NIMI WCS Year 2 • CBT", examYear: "2024 CBT",
+    q: "100 × 80 mm आयताकार प्लेट से 28 mm व्यास (r = 14 mm) का वृत्ताकार छेद काटा गया है, तो शेष क्षेत्रफल (π = 22/7) कितना होगा?",
+    options: ["8000 mm²", "7384 mm²", "616 mm²", "7000 mm²"],
+    ans: 1,
+    hint: "शेष क्षेत्रफल = आयत का क्षेत्रफल − वृत्त (πr²) का क्षेत्रफल।",
+    exp: "आयत = 100×80 = 8000 mm²; छेद = (22/7)×14×14 = 616 mm² ⇒ शेष = 8000 − 616 = 7384 mm²।",
+    wrongReasons: [
+      "8000 mm² तो बिना छेद काटे पूरी प्लेट का क्षेत्रफल है।",
+      "सही: 8000 − 616 = 7384 mm²।",
+      "616 mm² केवल काटे गए छेद का क्षेत्रफल है।",
+      "7000 mm² सही गणना नहीं है।"
+    ]
+  },
 
   // ==================== ENGINEERING DRAWING (ED: 10 Questions) ====================
   {
@@ -1447,6 +2422,226 @@ window.ITI_QUIZZES = [
       "108° पंचभुज (Pentagon — 5 भुजाओं) का आंतरिक कोण है।",
       "सही: Hexagon का प्रत्येक आंतरिक कोण 120° होता है।",
       "135° अष्टभुज (Octagon — 8 भुजाओं) का आंतरिक कोण है।"
+    ]
+  },
+  {
+    id: "ed11", subject: "ED", topic: "Instruments",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "ITI विद्यार्थियों के लिए मानक Drawing Board (D2) का आकार (mm में) कितना होता है?",
+    options: ["1500 × 1000 mm", "1000 × 700 mm", "700 × 500 mm", "500 × 350 mm"],
+    ans: 2,
+    hint: "D0 सबसे बड़ा (1500×1000) और D2 मध्यम आकार होता है।",
+    exp: "BIS के अनुसार D2 Drawing Board का मानक आकार 700 × 500 mm होता है, जो ITI में प्रयोग किया जाता है।",
+    wrongReasons: [
+      "1500 × 1000 mm सबसे बड़े D0 बोर्ड का साइज है।",
+      "1000 × 700 mm D1 बोर्ड का साइज है।",
+      "सही: D2 = 700 × 500 mm।",
+      "500 × 350 mm सबसे छोटे D3 बोर्ड का साइज है।"
+    ]
+  },
+  {
+    id: "ed12", subject: "ED", topic: "Projections",
+    examTag: "NCVT CBT Repeated • ED", examYear: "2024 CBT",
+    q: "Isometric Projection बनाते समय वास्तविक लंबाई को Isometric Scale में बदलने के लिए किस मान से गुणा किया जाता है?",
+    options: ["0.500", "0.707", "0.816", "1.414"],
+    ans: 2,
+    hint: "Isometric लंबाई वास्तविक लंबाई की लगभग 82% होती है (√2 / √3)।",
+    exp: "Isometric Projection में वास्तविक लंबाई × 0.816 (√2/√3 ≈ 81.6%) करके Isometric Scale प्राप्त होता है।",
+    wrongReasons: [
+      "0.500 (50%) Isometric Scale नहीं है।",
+      "0.707 (1/√2) sin 45° का मान है।",
+      "सही: 0.816 से गुणा किया जाता है।",
+      "1.414 (√2) ड्राइंग शीट के अनुपात (1:√2) में आता है।"
+    ]
+  },
+  {
+    id: "ed13", subject: "ED", topic: "Projections",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "Engineering Drawing में 2nd और 4th Quadrant में Orthographic Projection क्यों नहीं बनाए जाते?",
+    options: [
+      "इनमें वस्तु दिखाई नहीं देती",
+      "HP को 90° घुमाने पर HP और VP एक-दूसरे पर Overlap हो जाते हैं",
+      "इनमें स्केल छोटा हो जाता है",
+      "इनमें केवल Isometric दृश्य बनते हैं"
+    ],
+    ans: 1,
+    hint: "1st व 3rd Quadrant में HP घूमने पर VP से दूर खुलता है।",
+    exp: "HP को 90° Clockwise घुमाने पर 2nd और 4th क्वाड्रेंट में Front View व Top View एक ही ओर आकर Overlap हो जाते हैं।",
+    wrongReasons: [
+      "दृश्यता की समस्या नहीं, बल्कि दोनों views के एक-दूसरे पर चढ़ जाने की समस्या है।",
+      "सही: HP व VP एक-दूसरे के ऊपर (Overlap) आ जाते हैं।",
+      "स्केल का कोई संबंध क्वाड्रेंट से नहीं है।",
+      "Orthographic में Isometric दृश्य नहीं बनते।"
+    ]
+  },
+  {
+    id: "ed14", subject: "ED", topic: "Projections",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "यदि 5 मीटर की वास्तविक लंबाई को ड्राइंग पर 10 cm से दर्शाया जाए, तो Representative Fraction (RF) क्या होगा?",
+    options: ["1 : 5", "1 : 50", "50 : 1", "1 : 500"],
+    ans: 1,
+    hint: "दोनों लंबाइयों को cm में बदलकर भाग दें: 5 m = 500 cm।",
+    exp: "RF = 10 cm / 500 cm = 1 / 50 (या 1 : 50 — Reducing Scale)।",
+    wrongReasons: [
+      "इकाइयाँ बराबर किए बिना 10/5 लेने की गलती न करें।",
+      "सही: 10 cm / 500 cm = 1 : 50।",
+      "50 : 1 तो Enlarging Scale होता।",
+      "1 : 500 में 1 cm के बराबर 5 m होगा, यहाँ 10 cm है।"
+    ]
+  },
+  {
+    id: "ed15", subject: "ED", topic: "Material Symbols",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "Sectional View में कटी हुई सतह दिखाने के लिए Section (Hatching) रेखाएँ क्षैतिज से कितने डिग्री कोण पर खींची जाती हैं?",
+    options: ["30°", "45°", "60°", "90°"],
+    ans: 1,
+    hint: "ये पतली सतत रेखाएँ होती हैं।",
+    exp: "मानक नियम के अनुसार Section Hatching रेखाएँ मुख्य अक्ष/क्षैतिज से 45° के कोण पर खींची जाती हैं।",
+    wrongReasons: [
+      "30° Isometric अक्ष का कोण होता है।",
+      "सही: Section Hatching हमेशा 45° कोण पर खींचते हैं।",
+      "60° Metric Thread का कोण होता है।",
+      "90° लंबवत रेखा का कोण है।"
+    ]
+  },
+  {
+    id: "ed16", subject: "ED", topic: "Projections",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "Hexagonal Nut की मानक ड्राइंग में शैंक व्यास 'd' के मुकाबले नट की मोटाई (Thickness) और Width Across Corners क्रमशः क्या होती है?",
+    options: ["0.5d और 1.5d", "d और 2d", "2d और d", "1.5d और 3d"],
+    ans: 1,
+    hint: "Hex Bolt Head 0.8d होता है जबकि Nut पूरा d होता है।",
+    exp: "मानक Hexagonal Nut की मोटाई = d तथा कोनों के बीच की दूरी (Width Across Corners) = 2d होती है।",
+    wrongReasons: [
+      "0.5d बहुत पतला है (केवल Lock Nut लगभग 0.5d–0.6d होता है)।",
+      "सही: Nut की मोटाई = d और Across Corners = 2d।",
+      "मान उल्टे लिखे गए हैं।",
+      "3d बहुत अधिक मान है।"
+    ]
+  },
+  {
+    id: "ed17", subject: "ED", topic: "Material Symbols",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "वेल्डिंग ड्राइंग में चारों ओर (All-Around) वेल्ड करने को दर्शाने के लिए Reference Line और Arrow Line के जोड़ पर कौन-सा प्रतीक चिह्न बनाते हैं?",
+    options: ["त्रिभुज (Δ)", "छोटा गोला (○)", "क्रॉस (×)", "वर्ग (□)"],
+    ans: 1,
+    hint: "'चारों ओर' = गोल घेरा।",
+    exp: "जब जोड़ के चारों ओर वेल्डिंग करनी हो, तो Arrow व Reference line के जोड़ पर एक छोटा वृत्त (○) बनाया जाता है।",
+    wrongReasons: [
+      "त्रिभुज (Δ) Fillet Weld का प्रतीक है।",
+      "सही: छोटा गोला (○) Weld All-Around दर्शाता है।",
+      "क्रॉस प्रतीक उपयोग नहीं होता।",
+      "वर्ग Symbol All-Around के लिए नहीं है।"
+    ]
+  },
+  {
+    id: "ed18", subject: "ED", topic: "Engineering Drawing",
+    examTag: "NCVT CBT • ED", examYear: "2024 CBT",
+    q: "भारी मशीनों को कंक्रीट के फर्श में स्थायी रूप से कसने के लिए किस प्रकार के बोल्ट का प्रयोग किया जाता है?",
+    options: ["Carriage Bolt", "Foundation Bolt (Rag/Lewis/Eye)", "T-Bolt", "Stud Bolt"],
+    ans: 1,
+    hint: "मशीन की नींव (Foundation) के लिए प्रयुक्त बोल्ट।",
+    exp: "भारी मशीनों को कंक्रीट की नींव (Foundation) में जकड़ने के लिए Rag, Lewis, Eye व Cotter प्रकार के Foundation Bolts प्रयोग होते हैं।",
+    wrongReasons: [
+      "Carriage Bolt लकड़ी के कार्यों में उपयोग होता है।",
+      "सही: Foundation Bolts नींव में कसे जाते हैं।",
+      "T-Bolt मशीन टेबल के T-Slots में जॉब/वाइस कसने हेतु होता है।",
+      "Stud Bolt बिना हेड वाला थ्रेडेड बोल्ट है जो सिलेंडर हेड आदि में लगता है।"
+    ]
+  },
+  {
+    id: "ed19", subject: "ED", topic: "Year 2 ED",
+    examTag: "NIMI ED Year 2 • CBT", examYear: "2024 CBT",
+    q: "दो सह-अक्षीय (Co-axial) छड़ों के बीच हल्का कोणीय घुमाव (Angular Movement) देने के लिए किस जोड़ का प्रयोग होता है?",
+    options: ["Cotter Joint", "Knuckle Joint", "Riveted Lap Joint", "Pipe Union"],
+    ans: 1,
+    hint: "इसमें Single Eye, Double Eye (Fork) और Knuckle Pin होती है।",
+    exp: "Knuckle Joint का उपयोग उन छड़ों को जोड़ने में होता है जिनमें थोड़ा कोणीय झुकाव/गति आवश्यक हो (जैसे साइकिल ब्रेक रॉड, रेलवे कपलिंग)।",
+    wrongReasons: [
+      "Cotter Joint बिल्कुल सीधी बिना कोणीय घुमाव वाली छड़ों हेतु है।",
+      "सही: Knuckle Joint कोणीय गति प्रदान करता है।",
+      "Riveted Joint स्थायी शीट/प्लेट जोड़ है।",
+      "Pipe Union पाइपलाइन जोड़ने की फिटिंग है।"
+    ]
+  },
+  {
+    id: "ed20", subject: "ED", topic: "Year 2 ED",
+    examTag: "NIMI ED Year 2 • CBT", examYear: "2024 CBT",
+    q: "बल्ब कैप, काँच की बोतल और रेलवे वैगन कपलिंग में किस प्रकार का गोल थ्रेड (Thread Profile) प्रयोग होता है?",
+    options: ["Square Thread", "Acme Thread", "Knuckle Thread", "Buttress Thread"],
+    ans: 2,
+    hint: "इसके शिखर और जड़ पूरे अर्धवृत्ताकार (Round) होते हैं।",
+    exp: "Knuckle Thread के शिखर व जड़ गोल होते हैं जिससे यह धूल-मिट्टी या हल्की चोट से खराब नहीं होता (बल्ब, बोतल, कपलिंग)।",
+    wrongReasons: [
+      "Square Thread स्क्रू जैक और बेंच वाइस में होता है।",
+      "Acme Thread लेथ के Lead Screw में होता है।",
+      "सही: Knuckle Thread गोल प्रोफ़ाइल वाला थ्रेड है।",
+      "Buttress Thread एक दिशा में भारी भार सहने हेतु होता है।"
+    ]
+  },
+  {
+    id: "ed21", subject: "ED", topic: "Year 2 ED",
+    examTag: "NIMI ED Year 2 • CBT", examYear: "2024 CBT",
+    q: "पाइपिंग ड्राइंग में Gate Valve के प्रतीक (दो मिले त्रिभुजों — Bowtie) के ठीक बीच में एक भरा काला डॉट (●) लगा देने से वह किस वाल्व का प्रतीक बन जाता है?",
+    options: ["Check Valve", "Globe Valve", "Safety Valve", "Needle Valve"],
+    ans: 1,
+    hint: "प्रवाह नियंत्रित (Throttle) करने वाला गोल बॉडी वाल्व।",
+    exp: "पाइपिंग कन्वेंशन में खाली Bowtie = Gate Valve और बीच में भरे काले डॉट (●) वाला Bowtie = Globe Valve दर्शाता है।",
+    wrongReasons: [
+      "Check Valve को प्रवाह दिशा में तीर व खड़ी रेखा से दिखाते हैं।",
+      "सही: बीच में भरा काला डॉट Globe Valve का प्रतीक है।",
+      "Safety Valve में स्प्रिंग/एंगल सिंबल होता है।",
+      "Needle Valve में सुई जैसा पॉइंटर सिंबल होता है।"
+    ]
+  },
+  {
+    id: "ed22", subject: "ED", topic: "Year 2 ED",
+    examTag: "NIMI ED Year 2 • CBT", examYear: "2024 CBT",
+    q: "Surface Roughness प्रतीक चिह्न (Tick 'V') के अंदर यदि एक छोटा वृत्त (○) बना हो, तो उसका क्या अर्थ है?",
+    options: [
+      "मशीनिंग द्वारा धातु हटाना अनिवार्य है",
+      "धातु हटाना (मशीनिंग) वर्जित है (As-cast / Forged अवस्था)",
+      "सतह पर पेंट करना अनिवार्य है",
+      "केवल ग्राइंडिंग करनी है"
+    ],
+    ans: 1,
+    hint: "बंद त्रिभुज मशीनिंग अनिवार्य दिखाता है और गोला मशीनिंग मना होने का संकेत है।",
+    exp: "Surface Roughness प्रतीक में Tick के अंदर वृत्त (○) का अर्थ है कि इस सतह से मशीनिंग द्वारा कोई धातु नहीं हटानी है (Removal Prohibited)।",
+    wrongReasons: [
+      "मशीनिंग अनिवार्य दिखाने के लिए बंद त्रिभुज (ऊपर सीधी रेखा) बनाते हैं।",
+      "सही: अंदर वृत्त (○) का अर्थ मशीनिंग वर्जित है।",
+      "यह पेंटिंग का प्रतीक नहीं है।",
+      "ग्राइंडिंग के लिए प्रतीक के ऊपर Ra मान लिखा होता है।"
+    ]
+  },
+  {
+    id: "ed23", subject: "ED", topic: "Year 2 ED",
+    examTag: "NIMI ED Year 2 • CBT", examYear: "2024 CBT",
+    q: "Double-Start Screw Thread में नट को एक पूरा चक्कर घुमाने पर वह कितनी दूरी (Lead) आगे बढ़ता है?",
+    options: ["0.5 × Pitch", "1 × Pitch", "2 × Pitch", "4 × Pitch"],
+    ans: 2,
+    hint: "Lead = Starts की संख्या (n) × Pitch।",
+    exp: "Multi-start thread में Lead = n × Pitch होता है, इसलिए Double-Start में Lead = 2 × Pitch होगा।",
+    wrongReasons: [
+      "0.5 × Pitch नहीं होता।",
+      "1 × Pitch केवल Single-Start थ्रेड में होता है।",
+      "सही: Double-Start में Lead = 2 × Pitch होता है।",
+      "4 × Pitch Quadruple-Start में होता है।"
+    ]
+  },
+  {
+    id: "ed24", subject: "ED", topic: "Year 2 ED",
+    examTag: "NIMI ED Year 2 • CBT", examYear: "2024 CBT",
+    q: "Assembly Drawing में प्रत्येक पुर्जे का क्रमांक (Balloon No.), नाम, संख्या और सामग्री जिस तालिका में लिखी होती है, उसे क्या कहते हैं?",
+    options: ["Index Chart", "Bill of Materials (BOM / Part List)", "Tolerance Table", "Flow Chart"],
+    ans: 1,
+    hint: "Title Block के ठीक ऊपर बनी पुर्जों की सूची।",
+    exp: "Assembly Drawing में Title Block के ऊपर Bill of Materials (BOM / Part List) बनाई जाती है जिसमें हर पार्ट की जानकारी होती है।",
+    wrongReasons: [
+      "Index Chart मानक ड्राइंग टर्म नहीं है।",
+      "सही: इसे Bill of Materials (BOM) कहते हैं।",
+      "Tolerance Table केवल माप सीमाएँ दर्शाती है।",
+      "Flow Chart प्रक्रिया चरण दिखाती है।"
     ]
   }
 ];

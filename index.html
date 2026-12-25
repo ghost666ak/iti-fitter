@@ -74,7 +74,7 @@
 
       <div class="sidebar-progress-box">
         <div class="progress-row">
-          <span>कुल तैयारी (Practised/Mastered)</span>
+          <span id="sidebarProgressLabel">Year 1 तैयारी (Practised/Mastered)</span>
           <strong id="sidebarProgressPct">0%</strong>
         </div>
         <div class="progress-track">
@@ -83,6 +83,11 @@
       </div>
 
       <div class="sidebar-section-title">विषय और अध्याय (Subjects)</div>
+      <div id="yearFilterSwitch" class="year-switch" role="group" aria-label="सत्र / वर्ष चुनें">
+        <button type="button" class="year-pill active" data-year="y1">Year 1</button>
+        <button type="button" class="year-pill" data-year="y2">Year 2</button>
+        <button type="button" class="year-pill" data-year="mix">Mix (All)</button>
+      </div>
       <nav id="subjectTree" class="subject-tree"></nav>
     </aside>
 
@@ -124,6 +129,8 @@
   <script src="data/notes_tt_1.js"></script>
   <script src="data/notes_tt_2.js"></script>
   <script src="data/notes_core.js"></script>
+  <script src="data/notes_y2_practical.js"></script>
+  <script src="data/notes_y2_core.js"></script>
   <script src="data/flashcards.js"></script>
   <script src="data/quizzes.js"></script>
   <script src="data/official_aitt_sets.js"></script>

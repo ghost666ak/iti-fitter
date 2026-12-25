@@ -318,5 +318,407 @@ window.ITI_DIAGRAMS = {
       </svg>
       <div class="diagram-caption">चित्र 7: प्रथम कोण (1st Angle) व तृतीय कोण (3rd Angle) प्रक्षेपण का प्रतीक चिह्न (ED Exam Favourite!)</div>
     </div>
+  `,
+
+  wcs_triangle_trig: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right Triangle Pythagoras & Trigonometry">
+        <!-- Left: Right Triangle -->
+        <g transform="translate(55,25)">
+          <polygon points="20,140 230,140 20,25" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="20" y="122" width="18" height="18" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+          <!-- Angle arc at bottom-right -->
+          <path d="M192,140 A38,38 0 0,1 198,122" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="176" y="132" font-size="14" font-weight="700" fill="#dc2626">θ</text>
+          <text x="-8" y="85" text-anchor="middle" transform="rotate(-90 -8 85)" font-size="12" font-weight="700" fill="currentColor">Perpendicular (P / लंब)</text>
+          <text x="125" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Base / Adjacent (B / आधार)</text>
+          <text x="140" y="72" text-anchor="middle" transform="rotate(28.5 140 72)" font-size="12" font-weight="700" fill="#1d4ed8">Hypotenuse (H / कर्ण)</text>
+        </g>
+        <!-- Right: Formula Summary Box -->
+        <g transform="translate(345,22)">
+          <rect x="0" y="0" width="305" height="158" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="152" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Pythagoras &amp; Trigonometry सूत्र</text>
+          <text x="18" y="52" font-size="12" font-weight="700" fill="#0f172a">• H² = P² + B²   (Triplets: 3-4-5, 5-12-13, 8-15-17)</text>
+          <text x="18" y="77" font-size="12" fill="#0f172a">• sin θ = P / H     |   cosec θ = H / P</text>
+          <text x="18" y="99" font-size="12" fill="#0f172a">• cos θ = B / H     |   sec θ = H / B</text>
+          <text x="18" y="121" font-size="12" fill="#0f172a">• tan θ = P / B = sin θ / cos θ</text>
+          <text x="18" y="144" font-size="12" font-weight="700" fill="#b45309">• tan(α/2) = (D − d) / (2L)  [Taper Angle]</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 8: समकोण त्रिभुज — Pythagoras प्रमेय (H² = P² + B²) व Trigonometry अनुपात</div>
+    </div>
+  `,
+
+  wcs_levers_electric: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three Orders of Levers and Series/Parallel Circuits">
+        <!-- Lever 1: E - F - L -->
+        <g transform="translate(20,25)">
+          <text x="115" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">1st Order (F बीच में)</text>
+          <line x1="20" y1="45" x2="210" y2="45" stroke="#334155" stroke-width="4"/>
+          <polygon points="115,47 103,67 127,67" fill="#dc2626"/>
+          <text x="115" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F (Fulcrum)</text>
+          <text x="25" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">L (Load)</text>
+          <text x="205" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">E (Effort)</text>
+        </g>
+        <!-- Lever 2: F - L - E -->
+        <g transform="translate(255,25)">
+          <text x="115" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">2nd Order (L बीच में)</text>
+          <line x1="20" y1="45" x2="210" y2="45" stroke="#334155" stroke-width="4"/>
+          <polygon points="28,47 16,67 40,67" fill="#dc2626"/>
+          <text x="28" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F</text>
+          <rect x="98" y="25" width="34" height="18" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+          <text x="115" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Load</text>
+          <text x="200" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">E (Effort ↑)</text>
+        </g>
+        <!-- Lever 3: F - E - L -->
+        <g transform="translate(490,25)">
+          <text x="110" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#9333ea">3rd Order (E बीच में)</text>
+          <line x1="15" y1="45" x2="205" y2="45" stroke="#334155" stroke-width="4"/>
+          <polygon points="25,47 13,67 37,67" fill="#dc2626"/>
+          <text x="25" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F</text>
+          <text x="110" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#9333ea">E (Effort ↑)</text>
+          <rect x="172" y="25" width="34" height="18" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+          <text x="189" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Load</text>
+        </g>
+        <!-- Bottom: Series vs Parallel -->
+        <g transform="translate(30,122)">
+          <rect x="0" y="0" width="315" height="66" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="157" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Series Circuit (श्रेणी क्रम)</text>
+          <text x="157" y="40" text-anchor="middle" font-size="12" fill="#0f172a">R_total = R₁ + R₂ + R₃</text>
+          <text x="157" y="57" text-anchor="middle" font-size="11" fill="#475569">(Current समान रहता है, Voltage बँटता है)</text>
+        </g>
+        <g transform="translate(375,122)">
+          <rect x="0" y="0" width="315" height="66" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="157" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Parallel Circuit (समानांतर क्रम)</text>
+          <text x="157" y="40" text-anchor="middle" font-size="12" fill="#0f172a">1/R_total = 1/R₁ + 1/R₂ + 1/R₃</text>
+          <text x="157" y="57" text-anchor="middle" font-size="11" fill="#475569">(Voltage समान रहता है, घरेलू वायरिंग में प्रयुक्त)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 9: उत्तोलक की 3 श्रेणियाँ (F-L-E ट्रिक) व Series/Parallel परिपथ सूत्र</div>
+    </div>
+  `,
+
+  ed_lines_dimensioning: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BIS Lines and Dimensioning Systems">
+        <!-- Left: BIS Lines -->
+        <g transform="translate(20,18)">
+          <rect x="0" y="0" width="340" height="175" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="170" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">BIS SP:46 मानक रेखाएँ (Lines)</text>
+          <line x1="15" y1="48" x2="155" y2="48" stroke="#0f172a" stroke-width="3.2"/>
+          <text x="168" y="52" font-size="11" fill="#0f172a">A: Continuous Thick (Visible)</text>
+
+          <line x1="15" y1="74" x2="155" y2="74" stroke="#334155" stroke-width="1.3"/>
+          <text x="168" y="78" font-size="11" fill="#0f172a">B: Continuous Thin (Dim/Hatch)</text>
+
+          <line x1="15" y1="100" x2="155" y2="100" stroke="#0f172a" stroke-dasharray="7,4" stroke-width="1.6"/>
+          <text x="168" y="104" font-size="11" fill="#dc2626" font-weight="700">E/F: Dashed (Hidden Edge)</text>
+
+          <line x1="15" y1="126" x2="155" y2="126" stroke="#2563eb" stroke-dasharray="16,4,3,4" stroke-width="1.4"/>
+          <text x="168" y="130" font-size="11" fill="#1d4ed8" font-weight="700">G: Chain Thin (Centre/Axis)</text>
+
+          <line x1="15" y1="152" x2="40" y2="152" stroke="#0f172a" stroke-width="3.2"/>
+          <line x1="44" y1="152" x2="126" y2="152" stroke="#0f172a" stroke-dasharray="14,4,3,4" stroke-width="1.4"/>
+          <line x1="130" y1="152" x2="155" y2="152" stroke="#0f172a" stroke-width="3.2"/>
+          <text x="168" y="156" font-size="11" fill="#0f172a">H: Cutting Plane (Ends Thick)</text>
+        </g>
+
+        <!-- Right: Arrowhead 3:1 & Dimensioning -->
+        <g transform="translate(380,18)">
+          <rect x="0" y="0" width="320" height="175" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="160" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Arrowhead (3:1) व Dimensioning</text>
+          <!-- Arrowhead 3:1 -->
+          <polygon points="35,55 95,45 95,65" fill="#0f172a"/>
+          <line x1="95" y1="55" x2="175" y2="55" stroke="#0f172a" stroke-width="2"/>
+          <text x="195" y="59" font-size="11.5" font-weight="700" fill="#b45309">लंबाई : चौड़ाई = 3 : 1</text>
+
+          <!-- Aligned vs Unidirectional -->
+          <rect x="30" y="88" width="95" height="58" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+          <line x1="30" y1="160" x2="125" y2="160" stroke="#1d4ed8" stroke-width="1.2"/>
+          <text x="77" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">50</text>
+          <line x1="140" y1="88" x2="140" y2="146" stroke="#1d4ed8" stroke-width="1.2"/>
+          <text x="150" y="120" text-anchor="middle" transform="rotate(-90 150 120)" font-size="10.5" font-weight="700" fill="#1d4ed8">30 (Aligned)</text>
+
+          <rect x="195" y="88" width="85" height="58" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+          <line x1="292" y1="88" x2="292" y2="110" stroke="#15803d" stroke-width="1.2"/>
+          <line x1="292" y1="126" x2="292" y2="146" stroke="#15803d" stroke-width="1.2"/>
+          <text x="292" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">30</text>
+          <text x="242" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Unidirectional (सीधे)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 10: BIS मानक रेखाएँ, 3:1 Arrowhead तथा Aligned बनाम Unidirectional Dimensioning</div>
+    </div>
+  `,
+
+  ed_fasteners_section: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sectional Hatching, Hex Nut Bolt Proportions & Weld/Pipe Symbols">
+        <!-- 1. Section Hatching -->
+        <g transform="translate(20,18)">
+          <rect x="0" y="0" width="210" height="158" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="105" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Section Hatching (45°)</text>
+          <rect x="35" y="36" width="140" height="75" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <line x1="35" y1="60" x2="59" y2="36" stroke="#475569" stroke-width="1.2"/>
+          <line x1="35" y1="84" x2="83" y2="36" stroke="#475569" stroke-width="1.2"/>
+          <line x1="35" y1="108" x2="107" y2="36" stroke="#475569" stroke-width="1.2"/>
+          <line x1="56" y1="111" x2="131" y2="36" stroke="#475569" stroke-width="1.2"/>
+          <line x1="80" y1="111" x2="155" y2="36" stroke="#475569" stroke-width="1.2"/>
+          <line x1="104" y1="111" x2="175" y2="40" stroke="#475569" stroke-width="1.2"/>
+          <line x1="128" y1="111" x2="175" y2="64" stroke="#475569" stroke-width="1.2"/>
+          <line x1="152" y1="111" x2="175" y2="88" stroke="#475569" stroke-width="1.2"/>
+          <text x="105" y="132" text-anchor="middle" font-size="10.5" fill="#0f172a">पतली सतत रेखाएँ 45° पर</text>
+          <text x="105" y="147" text-anchor="middle" font-size="10" fill="#dc2626">(असली कटी धातु पर ही)</text>
+        </g>
+
+        <!-- 2. Hex Bolt / Nut Proportions -->
+        <g transform="translate(250,18)">
+          <rect x="0" y="0" width="225" height="158" rx="6" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Hex Bolt &amp; Nut अनुपात (d = व्यास)</text>
+          <rect x="45" y="42" width="135" height="32" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="85" y1="42" x2="85" y2="74" stroke="#0f172a" stroke-width="1.4"/>
+          <line x1="140" y1="42" x2="140" y2="74" stroke="#0f172a" stroke-width="1.4"/>
+          <rect x="92" y="74" width="40" height="30" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="112" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Nut मोटाई = d | Head = 0.8d</text>
+          <text x="112" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Across Flats (W) = 1.5d + 3 mm</text>
+          <text x="112" y="152" text-anchor="middle" font-size="10" fill="#475569">Across Corners = 2d | Chamfer = 30°</text>
+        </g>
+
+        <!-- 3. Weld & Pipe Symbols -->
+        <g transform="translate(495,18)">
+          <rect x="0" y="0" width="205" height="158" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="102" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Weld व Pipe प्रतीक</text>
+          <!-- Fillet Weld -->
+          <polygon points="28,60 48,60 28,40" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <text x="62" y="55" font-size="11" fill="#0f172a">Fillet Weld (Δ)</text>
+          <!-- Single V Butt -->
+          <polyline points="24,78 38,94 52,78" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <text x="62" y="90" font-size="11" fill="#0f172a">Single-V Butt (V)</text>
+          <!-- Pipe 90 Elbow -->
+          <polyline points="26,112 26,136 50,136" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+          <circle cx="26" cy="112" r="2.5" fill="#1d4ed8"/>
+          <circle cx="50" cy="136" r="2.5" fill="#1d4ed8"/>
+          <text x="62" y="130" font-size="11" fill="#0f172a">90° Pipe Elbow</text>
+          <text x="102" y="150" text-anchor="middle" font-size="10" fill="#475569">Single-line Pipe Schematic</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 11: Section Hatching (45°), Hex Bolt/Nut अनुपात (2d / 1.5d+3) व Weld/Pipe ड्राइंग प्रतीक</div>
+    </div>
+  `,
+
+  es_comm_4ms: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Communication Cycle & Business 4Ms + 50-30-20 Budget">
+        <!-- Top: Communication Cycle -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="690" height="72" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="345" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Communication Cycle (संचार के 7 चरण — Feedback अनिवार्य)</text>
+          <rect x="14" y="28" width="84" height="30" rx="5" fill="#2563eb"/><text x="56" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1. Sender</text>
+          <text x="106" y="47" font-size="14" fill="#1e3a8a">→</text>
+          <rect x="122" y="28" width="88" height="30" rx="5" fill="#3b82f6"/><text x="166" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2. Encoding</text>
+          <text x="218" y="47" font-size="14" fill="#1e3a8a">→</text>
+          <rect x="234" y="28" width="90" height="30" rx="5" fill="#3b82f6"/><text x="279" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3. Message</text>
+          <text x="332" y="47" font-size="14" fill="#1e3a8a">→</text>
+          <rect x="348" y="28" width="90" height="30" rx="5" fill="#3b82f6"/><text x="393" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4. Channel</text>
+          <text x="446" y="47" font-size="14" fill="#1e3a8a">→</text>
+          <rect x="462" y="28" width="92" height="30" rx="5" fill="#3b82f6"/><text x="508" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5. Receiver</text>
+          <text x="562" y="47" font-size="14" fill="#1e3a8a">→</text>
+          <rect x="578" y="28" width="98" height="30" rx="5" fill="#16a34a"/><text x="627" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6-7. Feedback</text>
+        </g>
+        <!-- Bottom Left: 4Ms -->
+        <g transform="translate(15,100)">
+          <rect x="0" y="0" width="335" height="75" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="167" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">व्यवसाय के 4Ms (Entrepreneurship)</text>
+          <text x="167" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Manpower  +  Machine  +  Material  +  Money</text>
+          <text x="167" y="61" text-anchor="middle" font-size="10.5" fill="#475569">Break-Even Point: Total Income = Total Cost (No Profit/No Loss)</text>
+        </g>
+        <!-- Bottom Right: 50-30-20 Budget -->
+        <g transform="translate(365,100)">
+          <rect x="0" y="0" width="340" height="75" rx="6" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="170" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">50-30-20 व्यक्तिगत बजट नियम (Financial Literacy)</text>
+          <rect x="20" y="34" width="150" height="24" fill="#2563eb"/><text x="95" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">50% Needs (जरूरत)</text>
+          <rect x="170" y="34" width="90" height="24" fill="#f59e0b"/><text x="215" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">30% Wants</text>
+          <rect x="260" y="34" width="60" height="24" fill="#16a34a"/><text x="290" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">20% Save</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 12: Communication Cycle, व्यवसाय के 4Ms तथा 50-30-20 बजट नियम</div>
+    </div>
+  `,
+
+  tt_steel_rule: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steel Rule Graduations & Parallax Error">
+        <!-- Steel Rule -->
+        <g transform="translate(25,35)">
+          <rect x="0" y="25" width="420" height="70" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <circle cx="395" cy="60" r="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+          <text x="210" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">STAINLESS / SPRING STEEL RULE (150/300 mm)</text>
+          <!-- Top Inch edge -->
+          <line x1="20" y1="25" x2="20" y2="42" stroke="#0f172a" stroke-width="2"/>
+          <line x1="60" y1="25" x2="60" y2="38" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="100" y1="25" x2="100" y2="42" stroke="#0f172a" stroke-width="2"/>
+          <line x1="140" y1="25" x2="140" y2="38" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="180" y1="25" x2="180" y2="42" stroke="#0f172a" stroke-width="2"/>
+          <text x="200" y="16" font-size="11" font-weight="700" fill="#1d4ed8">British Side: 1/8", 1/16", 1/32", 1/64" (LC = 1/64")</text>
+          <!-- Bottom Metric edge -->
+          <line x1="20" y1="95" x2="20" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <line x1="35" y1="95" x2="35" y2="85" stroke="#dc2626" stroke-width="1.2"/>
+          <line x1="50" y1="95" x2="50" y2="81" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="65" y1="95" x2="65" y2="85" stroke="#dc2626" stroke-width="1.2"/>
+          <line x1="80" y1="95" x2="80" y2="81" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="110" y1="95" x2="110" y2="78" stroke="#0f172a" stroke-width="2"/>
+          <text x="195" y="116" font-size="11" font-weight="700" fill="#dc2626">Metric Side: 1 mm व 0.5 mm (LC = 0.5 mm)</text>
+        </g>
+        <!-- Right: Parallax Error -->
+        <g transform="translate(475,20)">
+          <rect x="0" y="0" width="225" height="145" rx="6" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Parallax Error से बचाव</text>
+          <circle cx="112" cy="48" r="11" fill="#16a34a"/>
+          <text x="112" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">90°</text>
+          <line x1="112" y1="60" x2="112" y2="108" stroke="#16a34a" stroke-width="2"/>
+          <text x="112" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">सही: ठीक ऊपर 90° से देखें</text>
+          <line x1="55" y1="55" x2="108" y2="108" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5"/>
+          <line x1="169" y1="55" x2="116" y2="108" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5"/>
+          <text x="112" y="138" text-anchor="middle" font-size="10" fill="#dc2626">तिरछा देखने पर Parallax त्रुटि</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 13: Steel Rule (Metric 0.5 mm व British 1/64" LC) तथा Parallax Error से बचाव</div>
+    </div>
+  `,
+
+  tt_sheet_heat: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Riveting Proportions, Sheet Metal Notches & Heat Treatment Cooling">
+        <!-- 1. Riveting Margin & Pitch -->
+        <g transform="translate(15,18)">
+          <rect x="0" y="0" width="225" height="155" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Riveting सूत्र (d = व्यास)</text>
+          <rect x="25" y="42" width="175" height="58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="62" cy="71" r="10" fill="#1e3a8a"/>
+          <circle cx="122" cy="71" r="10" fill="#1e3a8a"/>
+          <circle cx="182" cy="71" r="10" fill="#1e3a8a"/>
+          <line x1="25" y1="112" x2="62" y2="112" stroke="#dc2626" stroke-width="2"/>
+          <text x="43" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">1.5d</text>
+          <line x1="62" y1="112" x2="122" y2="112" stroke="#15803d" stroke-width="2"/>
+          <text x="92" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Pitch = 3d</text>
+          <text x="112" y="144" text-anchor="middle" font-size="10.5" fill="#0f172a">Margin = 1.5d | Snap L = T + 1.5d</text>
+        </g>
+
+        <!-- 2. Sheet Metal Notches -->
+        <g transform="translate(255,18)">
+          <rect x="0" y="0" width="215" height="155" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="107" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">प्रमुख Sheet Notches</text>
+          <!-- Square Notch -->
+          <path d="M25,45 L75,45 L75,65 L95,65 L95,95 L25,95 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <text x="60" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Square Notch</text>
+          <!-- V Notch -->
+          <path d="M125,45 L145,45 L155,70 L165,45 L185,45 L185,95 L125,95 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>
+          <text x="155" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">V-Notch (90°)</text>
+          <text x="107" y="138" text-anchor="middle" font-size="10" fill="#475569">Notch कोनों पर Overlapping रोकता है</text>
+        </g>
+
+        <!-- 3. Heat Treatment Cooling -->
+        <g transform="translate(485,18)">
+          <rect x="0" y="0" width="220" height="155" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <text x="110" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Heat Treatment (ठंडा दर)</text>
+          <text x="14" y="48" font-size="11" font-weight="700" fill="#0f172a">1. Annealing: भट्टी में (बहुत धीरे)</text>
+          <text x="14" y="72" font-size="11" font-weight="700" fill="#0f172a">2. Normalizing: शांत हवा में</text>
+          <text x="14" y="96" font-size="11" font-weight="700" fill="#dc2626">3. Hardening: पानी/तेल (अति तेज)</text>
+          <text x="14" y="120" font-size="11" font-weight="700" fill="#b45309">4. Tempering: 200–500°C पुनः गर्म</text>
+          <text x="110" y="144" text-anchor="middle" font-size="10" fill="#475569">Case Hardening = Mild Steel हेतु</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 14: Riveting सूत्र (1.5d / 3d), Sheet Metal Notches व Heat Treatment ठंडा करने की दर</div>
+    </div>
+  `,
+
+  y2_stress_gear: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Year 2 Stress-Strain, Centre of Gravity & Gear/FRL Diagrams">
+        <!-- 1. Friction on Inclined Plane & CG -->
+        <g transform="translate(15,18)">
+          <rect x="0" y="0" width="225" height="158" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">CG व Friction (WCS Year 2)</text>
+          <!-- Triangle CG -->
+          <polygon points="35,112 105,112 65,44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+          <circle cx="68" cy="89" r="3.5" fill="#dc2626"/>
+          <text x="72" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Triangle CG = h/3</text>
+          <!-- Semicircle CG -->
+          <path d="M135,112 A36,36 0 0,1 207,112 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <circle cx="171" cy="96" r="3.5" fill="#dc2626"/>
+          <text x="171" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">4r / 3π</text>
+          <text x="112" y="148" text-anchor="middle" font-size="10" fill="#475569">Angle of Repose: tan α = μ = F/R</text>
+        </g>
+
+        <!-- 2. Stress, Strain & Young's Modulus -->
+        <g transform="translate(255,18)">
+          <rect x="0" y="0" width="220" height="158" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="110" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Elasticity &amp; Stress-Strain</text>
+          <text x="14" y="48" font-size="11" font-weight="700" fill="#0f172a">• Stress (σ) = Force / Area (N/mm²)</text>
+          <text x="14" y="72" font-size="11" font-weight="700" fill="#0f172a">• Strain (e) = ΔL / L (Unitless)</text>
+          <text x="14" y="96" font-size="11" font-weight="700" fill="#15803d">• Hooke's Law: E = Stress / Strain</text>
+          <text x="14" y="120" font-size="11" font-weight="700" fill="#b45309">• FOS = Ultimate Stress / Working</text>
+          <text x="110" y="146" text-anchor="middle" font-size="10" fill="#475569">Thermal Exp: β = 2α | γ = 3α</text>
+        </g>
+
+        <!-- 3. Gear Module & FRL -->
+        <g transform="translate(490,18)">
+          <rect x="0" y="0" width="215" height="158" rx="6" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="107" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Gear &amp; FRL (TT Year 2)</text>
+          <circle cx="62" cy="70" r="28" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="62" cy="70" r="20" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+          <text x="62" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">PCD</text>
+          <text x="150" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">m = D / T</text>
+          <text x="150" y="76" text-anchor="middle" font-size="10" fill="#475569">OD = m(T + 2)</text>
+          <text x="107" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">FRL = Filter → Regulator → Lubricator</text>
+          <text x="107" y="144" text-anchor="middle" font-size="10" fill="#475569">3/2 &amp; 5/2 DCV Valves (Pneumatics)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 15: Year 2 WCS (CG, Stress-Strain, α/β/γ) व TT (Gear Module &amp; FRL) सूत्र आरेख</div>
+    </div>
+  `,
+
+  y2_surface_roughness: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Surface Roughness Symbols & Pipe/Thread Drawing Conventions">
+        <!-- 1. Surface Roughness Symbols -->
+        <g transform="translate(15,18)">
+          <rect x="0" y="0" width="335" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="167" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Surface Roughness प्रतीक (BIS / ISO)</text>
+          <!-- Basic tick -->
+          <polyline points="35,55 47,78 72,38" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+          <text x="90" y="64" font-size="11" fill="#0f172a">Basic Symbol (किसी भी विधि से सतह)</text>
+          <!-- Machining required -->
+          <polygon points="35,100 47,123 72,83" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="35" y1="100" x2="60" y2="100" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="90" y="106" font-size="11" font-weight="700" fill="#1d4ed8">Machining (मशीनिंग अनिवार्य)</text>
+          <!-- Machining prohibited -->
+          <polyline points="195,126 207,143 226,113" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+          <circle cx="207" cy="130" r="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="115" y="138" text-anchor="middle" font-size="10.5" fill="#dc2626">गोला = मशीनिंग वर्जित (As-cast)</text>
+        </g>
+
+        <!-- 2. Pipe & Thread Conventions -->
+        <g transform="translate(370,18)">
+          <rect x="0" y="0" width="335" height="150" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="167" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Valves, Gears &amp; Thread ड्राइंग प्रतीक</text>
+          <!-- Gate Valve symbol (bowtie + vertical stem) -->
+          <polygon points="32,48 54,60 32,72" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="76,48 54,60 76,72" fill="none" stroke="#0f172a" stroke-width="2"/>
+          <line x1="54" y1="60" x2="54" y2="38" stroke="#0f172a" stroke-width="2"/>
+          <line x1="44" y1="38" x2="64" y2="38" stroke="#0f172a" stroke-width="2"/>
+          <text x="92" y="63" font-size="11" fill="#0f172a">Gate Valve (बीच में काला डॉट = Globe)</text>
+
+          <!-- Check Valve symbol (N / arrow in bowtie) -->
+          <line x1="34" y1="100" x2="74" y2="100" stroke="#15803d" stroke-width="2"/>
+          <polygon points="48,92 64,100 48,108" fill="#15803d"/>
+          <line x1="64" y1="90" x2="64" y2="110" stroke="#15803d" stroke-width="2.2"/>
+          <text x="92" y="104" font-size="11" fill="#0f172a">Check / Non-Return Valve (NRV)</text>
+
+          <text x="167" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">External Thread: Crest मोटी | Internal: Crest पतली</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 16: Year 2 ED — Surface Roughness प्रतीक (Ra / N1–N12) व Pipe/Valve/Thread कन्वेंशन</div>
+    </div>
   `
 };
