@@ -22,7 +22,7 @@
       localStorage.setItem(YEAR_FILTER_KEY, val);
     } catch {}
   }
-  const APP_VERSION = "v28";
+  const APP_VERSION = "v48";
 
   const SHORTCUT_CATALOG = [
     { view: "dashboard", shortLabel: "होम", label: "डैशबोर्ड (Home)", icon: () => IC.home },
@@ -244,9 +244,16 @@
     return `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.img}" alt="Question diagram" decoding="async" onerror="window.handleDiagramError && window.handleDiagramError(this, '${q.img}')" onclick="window.openImageZoom && window.openImageZoom('${q.img}', 'Question Diagram')" /></div>`;
   }
 
-  function renderOptionFigure(q, oi) {
+  function renderOptionFigure(q, oi, allowZoom) {
     if (!q.optionImgs || !q.optionImgs[oi]) return "";
-    return `<img class="opt-figure-img" src="${q.optionImgs[oi]}" alt="Option ${String.fromCharCode(65 + oi)}" decoding="async" />`;
+    const src = q.optionImgs[oi];
+    const safeSrc = escapeHtml(src);
+    const jsSrc = src.replace(/'/g, "\\'");
+    const lbl = `Option ${String.fromCharCode(65 + oi)}`;
+    const zoomAttr = allowZoom
+      ? ` data-zoomable="1" onclick="event.stopPropagation(); window.openImageZoom && window.openImageZoom('${jsSrc}', '${lbl} Diagram')"`
+      : "";
+    return `<img class="opt-figure-img" src="${safeSrc}" alt="${lbl}" decoding="async" onerror="window.handleDiagramError && window.handleDiagramError(this, '${jsSrc}')"${zoomAttr} />`;
   }
 
   let deferredInstallPrompt = null;
@@ -331,6 +338,10 @@
     flashcardIdx: 0,
     flashcardFlipped: false,
     flashcardTag: "ALL",
+    flashcardFilterMode: "all", // all | due | review | starred | known
+    flashcardBrowseMode: false,
+    flashcardSearch: "",
+    flashcardOrderIds: null,
     flashcardList: [...window.ITI_FLASHCARDS]
   };
 
@@ -347,6 +358,8 @@
       lastSubSectionId: null,
       chapters: map,
       subSections: {},
+      flashcards: {},
+      flashcardStars: {},
       lastScore: null,
       quizHistory: [],
       checklistChecks: {}
@@ -365,6 +378,8 @@
         lastSubSectionId: parsed.lastSubSectionId || null,
         chapters: { ...def.chapters, ...(parsed.chapters || {}) },
         subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
+        flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
+        flashcardStars: parsed.flashcardStars && typeof parsed.flashcardStars === "object" ? parsed.flashcardStars : {},
         lastScore: parsed.lastScore || null,
         quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
         checklistChecks: parsed.checklistChecks || {}
@@ -588,7 +603,7 @@
   function openShareModal(title, fullText, shareUrl) {
     const modal = document.getElementById("photoModal");
     if (!modal) return;
-    document.getElementById("photoModalTitle").textContent = "नोट्स शेयर करें (Share Notes)";
+    document.getElementById("photoModalTitle").textContent = "शेयर करें (Share)";
     const waHref = `https://wa.me/?text=${encodeURIComponent(fullText)}`;
     const tgHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(fullText)}`;
     const body = document.getElementById("photoModalBody");
@@ -713,7 +728,7 @@
     const mw = menu.offsetWidth || 225;
     const mh = menu.offsetHeight || 220;
     let left = Math.min(rect.right - mw + 6, window.innerWidth - mw - 10);
-    if (left < 10) left = Math.min(rect.left, window.innerWidth - mw - 10);
+    if (left < 10) left = Math.max(10, Math.min(rect.left, window.innerWidth - mw - 10));
     let top = rect.bottom + 4;
     if (top + mh > window.innerHeight - 10) {
       top = Math.max(10, rect.top - mh - 4);
@@ -1154,6 +1169,31 @@
     }
   }
 
+  function confirmLeaveActiveQuiz(targetView) {
+    if (!state.quiz || targetView === "settings" || targetView === "quiz") return true;
+    if (!state.quiz.submitted) {
+      const hasAnswers = state.quiz.answers.some((a) => a !== null);
+      if (hasAnswers && !window.confirm("क्विज़ अभी चल रहा है — क्या आप इसे छोड़कर आगे जाना चाहते हैं?")) {
+        return false;
+      }
+    }
+    if (state.quiz.timerId) clearInterval(state.quiz.timerId);
+    state.quiz = null;
+    return true;
+  }
+
+  function startQuizTimerInterval() {
+    if (!state.quiz || !state.quiz.timerOn || state.quiz.submitted) return;
+    if (state.quiz.timerId) clearInterval(state.quiz.timerId);
+    state.quiz.timerId = setInterval(() => {
+      if (!state.quiz || state.quiz.submitted) return;
+      state.quiz.remainingSec--;
+      const tEl = document.getElementById("quizTimerText");
+      if (tEl) tEl.textContent = formatTime(state.quiz.remainingSec);
+      if (state.quiz.remainingSec <= 0) submitQuiz();
+    }, 1000);
+  }
+
   function leaveSettings() {
     if (history.state && history.state.view === "settings" && lastNonSettingsSnapshot) {
       try {
@@ -1167,6 +1207,7 @@
         state.view = "quiz";
         setActiveNavTabs();
         renderSubjectTree();
+        startQuizTimerInterval();
         renderActiveQuiz(document.getElementById("mainContent"));
         return;
       }
@@ -1188,7 +1229,12 @@
       openChapter(chId, subId);
       return;
     }
+    if (!isRestoringHistory && !confirmLeaveActiveQuiz(viewName)) return;
     if (viewName === "settings" && state.view !== "settings") {
+      if (state.quiz && state.quiz.timerId) {
+        clearInterval(state.quiz.timerId);
+        state.quiz.timerId = null;
+      }
       lastNonSettingsSnapshot = {
         view: state.view || "dashboard",
         chapterId: state.view === "notes" ? state.currentChapterId : null,
@@ -1218,6 +1264,7 @@
 
   function openChapter(chapterId, subSectionId) {
     closeKebabMenu();
+    if (!isRestoringHistory && !confirmLeaveActiveQuiz("notes")) return;
     const subs = getChapterSubSections(chapterId);
     let resolvedSubId = !state.fastTrackMode && subSectionId && subs.some((s) => s.id === subSectionId)
       ? subSectionId
@@ -1310,7 +1357,7 @@
         <div class="stat-box" style="margin-bottom:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
             <strong>${item.day}: ${item.focus}</strong>
-            <div>${btns || `<button class="btn btn-sm btn-primary" data-sprint-mock="${item.day.startsWith("Y2") ? "Y2_FULL" : "FULL_MOCK"}">${IC.quiz} ${mockBtnLabel}</button>`}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">${btns || `<button class="btn btn-sm btn-primary" data-sprint-mock="${item.day.startsWith("Y2") ? "Y2_FULL" : "FULL_MOCK"}">${IC.quiz} ${mockBtnLabel}</button>`}</div>
           </div>
           <div style="font-size:0.84rem;color:var(--text-muted);margin-top:6px;">${IC.bulb} ${item.tip}</div>
         </div>
@@ -1354,21 +1401,12 @@
     `
       : "";
 
-    const userShortcuts = loadShortcuts();
-    const quickShortcutsHtml = userShortcuts
-      .map((vk) => {
-        const meta = SHORTCUT_CATALOG.find((s) => s.view === vk);
-        if (!meta) return "";
-        return `<button class="btn btn-sm" data-quick-view="${meta.view}">${meta.icon()} ${meta.shortLabel}</button>`;
-      })
-      .join("");
-
     container.innerHTML = `
       ${reminderBannerHtml}
       <section class="hero-card">
         <span class="badge badge-amber" style="margin-bottom:8px;">DGT / NCVT ITI Fitter (NSQF Level 4) — ${yrLabel}</span>
         <h1>${dashHeading}</h1>
-        <p>सरल हिंदी + अंग्रेज़ी तकनीकी शब्दावली में पूरे नोट्स, डायग्राम, आधिकारिक <strong>NIMI / AITT प्रश्न बैंक</strong>, कस्टम क्विज़ बिल्डर और ऑफ़लाइन रिवीज़न। आपकी प्रगति इसी डिवाइस पर सुरक्षित रहती है।</p>
+        <p>सरल हिंदी + अंग्रेज़ी नोट्स, डायग्राम, आधिकारिक <strong>NIMI / AITT प्रश्न बैंक</strong>, कस्टम CBT क्विज़ और ऑफ़लाइन फ्लैशकार्ड।</p>
         <div class="hero-cta-row" style="display:flex;flex-wrap:wrap;gap:10px;">
           ${primaryCtaHtml}
           ${resumeCtaHtml}
@@ -1376,11 +1414,6 @@
           <button class="btn" id="dashPyqBankBtn">${IC.library} CBT PYQ Bank (${totalPyqCount})</button>
           <button class="btn" id="dashCustomQuizBtn">${IC.sliders} Custom Quiz Builder</button>
           <button class="btn" id="dashFlashBtn">${IC.cards} Flashcards</button>
-        </div>
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-          <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">क्विक शॉर्टकट्स:</span>
-          ${quickShortcutsHtml}
-          <button class="btn btn-sm" id="dashEditShortcutsBtn" title="शॉर्टकट्स बदलें">${IC.settings} कस्टमाइज़</button>
         </div>
       </section>
 
@@ -1450,10 +1483,6 @@
     document.getElementById("dashQBankBtn").addEventListener("click", () => switchView("qbank"));
     document.getElementById("dashPyqBankBtn").addEventListener("click", () => switchView("pyqbank"));
     document.getElementById("dashCustomQuizBtn").addEventListener("click", () => switchView("quiz"));
-    document.getElementById("dashEditShortcutsBtn").addEventListener("click", () => switchView("settings"));
-    container.querySelectorAll("[data-quick-view]").forEach((b) => {
-      b.addEventListener("click", () => switchView(b.getAttribute("data-quick-view")));
-    });
     const remStartBtn = document.getElementById("remStartActionBtn");
     if (remStartBtn) {
       remStartBtn.addEventListener("click", () => {
@@ -1680,7 +1709,7 @@
                     : "";
                   return `
                     <div class="quiz-option ${cls}" style="cursor:default;flex-direction:column;gap:2px;">
-                      <div class="opt-row"><strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong><span class="opt-text">${escapeHtml(opt)}${renderOptionFigure(q, oi)}</span></div>
+                      <div class="opt-row"><strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong><span class="opt-text">${escapeHtml(opt)}${renderOptionFigure(q, oi, true)}</span></div>
                       ${reasonTxt}
                     </div>
                   `;
@@ -1690,10 +1719,9 @@
               return `
                 <div class="card">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
                       <span class="badge badge-blue">${escapeHtml(q.subject)} • ${escapeHtml(getBankDisplayTopic(q))}</span>
-                      <span class="badge badge-amber">${escapeHtml(q.examYear)}</span>
-                      <span class="badge badge-purple">${escapeHtml(q.examTag)}</span>
+                      <span class="meta-pill-muted">${escapeHtml(q.examYear)} • ${escapeHtml(q.examTag)}</span>
                     </div>
                     <span style="font-size:0.78rem;color:var(--text-muted);">#${startIdx + idx + 1}</span>
                   </div>
@@ -2164,8 +2192,7 @@
         })()
       : !state.fastTrackMode && subs.length
       ? `
-        <div class="subsection-toolbar">
-          <span style="font-size:0.84rem;color:var(--text-muted);">यह संक्षिप्त <strong>Summary</strong> है — विस्तार से समझने के लिए नीचे किसी भी टॉपिक को खोलें।</span>
+        <div class="subsection-toolbar" style="justify-content:flex-end;">
           <button type="button" class="btn btn-sm" id="shareCurrentNoteBtn">${IC.share} Share Summary</button>
         </div>
       `
@@ -2175,8 +2202,7 @@
       !isSubView && !state.fastTrackMode && subs.length
         ? `
       <div class="card subsection-cards-section">
-        <h2 style="margin-top:0;font-size:1.1rem;color:var(--primary);">📚 विस्तृत अध्ययन — Topics (Subsections)</h2>
-        <p style="margin:0 0 8px;font-size:0.86rem;color:var(--text-muted);">प्रत्येक भाग को गहराई से, उदाहरणों और प्रैक्टिकल टिप्स के साथ पढ़ने के लिए चुनें:</p>
+        <h2 style="margin-top:0;margin-bottom:10px;font-size:1.1rem;color:var(--primary);">📚 विस्तृत अध्ययन — Topics</h2>
         <div class="subsection-cards-grid">
           ${subs
             .map((sec) => {
@@ -2247,15 +2273,7 @@
             <div class="chapter-meta">
               <span class="badge badge-blue">${note.subject}</span>
               ${modeBadge}
-              ${note.notebookSynced ? `<span class="badge badge-green">Handwritten Notes Available</span>` : ""}
-              ${
-                nextRec &&
-                nextRec.id === chapterId &&
-                state.progress.hasStarted &&
-                ((!isSubView && !nextRec.subSectionId) || (isSubView && nextRec.subSectionId === activeSub.id))
-                  ? `<span class="badge badge-amber">Next Topic Ready</span>`
-                  : ""
-              }
+              ${note.notebookSynced ? `<span class="badge badge-green">Handwritten Notes</span>` : ""}
             </div>
             <h1 class="chapter-title">${isSubView ? activeSub.title : note.title}</h1>
             ${isSubView ? `<div style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;">अध्याय: ${note.title}</div>` : ""}
@@ -2518,7 +2536,7 @@
             (p, i) => `
           <div class="photo-card" role="button" tabindex="0" data-zoom-src="${escapeHtml(p)}" data-zoom-cap="${escapeHtml(title)} — पेज ${i + 1}">
             <img src="${escapeHtml(p)}" alt="Reference page ${i + 1}" loading="lazy" />
-            <span>पेज ${i + 1}: ${escapeHtml(p.split("/").pop())} (ज़ूम करने के लिए क्लिक करें)</span>
+            <span>पेज ${i + 1}: ${escapeHtml(p.split("/").pop())}</span>
           </div>
         `
           )
@@ -2697,7 +2715,7 @@
             }
             ${
               availChapters.length
-                ? `<select id="bldAddChapterSel" class="field-select" style="width:auto;min-width:210px;min-height:36px;padding:4px 10px;font-size:0.84rem;">
+                ? `<select id="bldAddChapterSel" class="field-select" style="width:auto;min-width:min(210px,100%);min-height:40px;padding:6px 10px;">
                     <option value="">+ किसी अध्याय को फ़िल्टर में जोड़ें...</option>
                     ${availChapters.map((c) => `<option value="${c.id}">${c.subjectId}: ${c.title}</option>`).join("")}
                   </select>`
@@ -3039,6 +3057,8 @@
       questions: cfg.questions,
       answers: new Array(cfg.questions.length).fill(null),
       hintShown: new Array(cfg.questions.length).fill(false),
+      inspectedOpts: new Array(cfg.questions.length).fill(null).map(() => ({})),
+      resultExpanded: {},
       idx: 0,
       submitted: false,
       timerOn: cfg.timerOn,
@@ -3048,6 +3068,7 @@
       negMarks: cfg.negMarks,
       hintsEnabled: cfg.hintsEnabled,
       instantFeedback: cfg.instantFeedback,
+      paletteOpen: cfg.questions.length <= 25,
       timerId: null
     };
 
@@ -3056,13 +3077,7 @@
     setActiveNavTabs();
 
     if (cfg.timerOn) {
-      state.quiz.timerId = setInterval(() => {
-        if (!state.quiz || state.quiz.submitted) return;
-        state.quiz.remainingSec--;
-        const tEl = document.getElementById("quizTimerText");
-        if (tEl) tEl.textContent = formatTime(state.quiz.remainingSec);
-        if (state.quiz.remainingSec <= 0) submitQuiz();
-      }, 1000);
+      startQuizTimerInterval();
     }
 
     renderActiveQuiz(document.getElementById("mainContent"));
@@ -3096,6 +3111,8 @@
     const selected = qz.answers[qz.idx];
     const answeredCount = qz.answers.filter((a) => a !== null).length;
     const showInstant = qz.instantFeedback && selected !== null;
+    if (!qz.inspectedOpts) qz.inspectedOpts = new Array(qz.questions.length).fill(null).map(() => ({}));
+    const inspectedMap = qz.inspectedOpts[qz.idx] || {};
 
     const optionsHtml = item.options
       .map((opt, i) => {
@@ -3103,14 +3120,32 @@
         if (showInstant) {
           if (i === item.ans) cls = "correct";
           else if (selected === i && i !== item.ans) cls = "wrong";
+          else if (inspectedMap[i]) cls = "inspected";
         }
+        const pickTag = showInstant
+          ? i === item.ans
+            ? `<span class="opt-pick-tag">${selected === i ? "आपका उत्तर ✓" : "सही उत्तर"}</span>`
+            : selected === i
+            ? `<span class="opt-pick-tag">आपका उत्तर</span>`
+            : ""
+          : "";
+        const isInspected = showInstant && i !== item.ans && Boolean(inspectedMap[i]);
+        const wrongText = item.wrongReasons && item.wrongReasons[i]
+          ? item.wrongReasons[i]
+          : "यह विकल्प इस प्रश्न के सही तकनीकी तथ्य/सूत्र से मेल नहीं खाता।";
+        const whyBoxHtml = isInspected
+          ? `<div class="opt-why-wrong"><strong>(${String.fromCharCode(65 + i)}) गलत क्यों है:</strong> ${escapeHtml(wrongText)}</div>`
+          : "";
+        const expAttr = showInstant && i !== item.ans ? ` aria-expanded="${isInspected ? "true" : "false"}"` : "";
         return `
-          <div class="quiz-option ${cls}" data-opt="${i}" style="flex-direction:column;">
+          <div class="quiz-option ${cls}" data-opt="${i}" role="button" tabindex="0" aria-pressed="${selected === i ? "true" : "false"}"${expAttr} style="flex-direction:column;">
             <div class="opt-row">
               <strong class="opt-letter">(${String.fromCharCode(65 + i)})</strong>
               <span class="opt-text">${escapeHtml(opt)}</span>
+              ${pickTag}
             </div>
-            ${renderOptionFigure(item, i)}
+            ${renderOptionFigure(item, i, false)}
+            ${whyBoxHtml}
           </div>
         `;
       })
@@ -3119,11 +3154,7 @@
     let instantFeedbackHtml = "";
     if (showInstant) {
       const isRight = selected === item.ans;
-      const whyWrong = !isRight && item.wrongReasons && item.wrongReasons[selected]
-        ? `<div class="wrong-reason-box"><strong>आपका चुना विकल्प (${String.fromCharCode(65 + selected)}) गलत क्यों है:</strong> ${escapeHtml(item.wrongReasons[selected])}</div>`
-        : "";
       instantFeedbackHtml = `
-        ${whyWrong}
         <div class="callout ${isRight ? "tip" : "exam"}" style="margin-top:10px;">
           <div class="callout-title">${isRight ? IC.checkCircle + " बिल्कुल सही!" : `${IC.checkCircle} सही उत्तर (${String.fromCharCode(65 + item.ans)}): ${escapeHtml(item.options[item.ans])}`}</div>
           <div>${escapeHtml(item.exp)}</div>
@@ -3154,10 +3185,9 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <span class="badge badge-blue">${item.subject} • ${item.topic}</span>
-              <span class="badge badge-purple">${item.examYear}</span>
-              <span class="badge badge-green">${markingInfo}</span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <span class="badge badge-blue">${escapeHtml(item.subject)} • ${escapeHtml(item.topic)}</span>
+              <span class="meta-pill-muted">${escapeHtml(item.examYear)} • ${markingInfo}</span>
             </div>
             <h2 style="margin:6px 0 0;font-size:1.08rem;">${qz.label} — प्रश्न ${qz.idx + 1} / ${qz.questions.length}</h2>
           </div>
@@ -3193,18 +3223,40 @@
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <strong>Question Palette (हल किए: ${answeredCount} / ${qz.questions.length})</strong>
-          <button class="btn btn-success btn-sm" id="submitQuizBtnTop">${IC.checkCircle} अभी सबमिट करें</button>
+          <button type="button" class="btn btn-sm" id="togglePaletteBtn" aria-expanded="${qz.paletteOpen ? "true" : "false"}">
+            Question Palette (${answeredCount} / ${qz.questions.length}) ${qz.paletteOpen ? IC.chevronDown : IC.chevronRight}
+          </button>
+          <button class="btn btn-success btn-sm" id="submitQuizBtnTop">${IC.checkCircle} सबमिट करें</button>
         </div>
-        <div class="q-palette">${paletteHtml}</div>
+        <div class="q-palette ${qz.paletteOpen ? "" : "hidden"}">${paletteHtml}</div>
       </div>
     `;
 
     container.querySelectorAll("[data-opt]").forEach((el) => {
-      el.addEventListener("click", () => {
-        if (qz.instantFeedback && qz.answers[qz.idx] !== null) return;
-        qz.answers[qz.idx] = Number(el.getAttribute("data-opt"));
+      const pickOpt = () => {
+        const optIdx = Number(el.getAttribute("data-opt"));
+        if (qz.instantFeedback && qz.answers[qz.idx] !== null) {
+          if (optIdx === item.ans) return;
+          if (!qz.inspectedOpts) qz.inspectedOpts = new Array(qz.questions.length).fill(null).map(() => ({}));
+          if (!qz.inspectedOpts[qz.idx]) qz.inspectedOpts[qz.idx] = {};
+          qz.inspectedOpts[qz.idx][optIdx] = !qz.inspectedOpts[qz.idx][optIdx];
+          renderActiveQuiz(container);
+          return;
+        }
+        qz.answers[qz.idx] = optIdx;
+        if (qz.instantFeedback) {
+          if (!qz.inspectedOpts) qz.inspectedOpts = new Array(qz.questions.length).fill(null).map(() => ({}));
+          if (!qz.inspectedOpts[qz.idx]) qz.inspectedOpts[qz.idx] = {};
+          if (optIdx !== item.ans) qz.inspectedOpts[qz.idx][optIdx] = true;
+        }
         renderActiveQuiz(container);
+      };
+      el.addEventListener("click", pickOpt);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          pickOpt();
+        }
       });
     });
 
@@ -3223,6 +3275,10 @@
       });
     });
 
+    document.getElementById("togglePaletteBtn")?.addEventListener("click", () => {
+      qz.paletteOpen = !qz.paletteOpen;
+      renderActiveQuiz(container);
+    });
     const pBtn = document.getElementById("prevQBtn");
     if (pBtn) pBtn.addEventListener("click", () => { if (qz.idx > 0) { qz.idx--; renderActiveQuiz(container); } });
     const nBtn = document.getElementById("nextQBtn");
@@ -3243,6 +3299,10 @@
     if (s1) s1.addEventListener("click", confirmSubmitQuiz);
     document.getElementById("submitQuizBtnTop").addEventListener("click", confirmSubmitQuiz);
     document.getElementById("quitQuizBtn").addEventListener("click", () => {
+      const hasAnswers = qz.answers.some((a) => a !== null);
+      if (hasAnswers && !window.confirm("क्विज़ अभी चल रहा है — क्या आप वाकई बाहर निकलना चाहते हैं?")) {
+        return;
+      }
       if (qz.timerId) clearInterval(qz.timerId);
       state.quiz = null;
       if (history.state && history.state.quizActive) {
@@ -3349,10 +3409,12 @@
       .map(([k, v]) => `<span class="badge badge-blue">${k}: ${v.right}/${v.total}</span>`)
       .join(" ");
 
+    if (!qz.resultExpanded) qz.resultExpanded = {};
     const reviewHtml = qz.questions
       .map((q, i) => {
         const userAns = qz.answers[i];
         const isRight = userAns === q.ans;
+        const isExpanded = Boolean(qz.resultExpanded[i]);
         const badgeText = isRight
           ? `सही (+${qz.marksCorrect})`
           : userAns === null
@@ -3363,6 +3425,36 @@
           !isRight && userAns !== null && q.wrongReasons && q.wrongReasons[userAns]
             ? `<div class="wrong-reason-box"><strong>आपका चुना विकल्प (${String.fromCharCode(65 + userAns)}) गलत क्यों है:</strong> ${escapeHtml(q.wrongReasons[userAns])}</div>`
             : "";
+
+        const allOptsHtml = isExpanded
+          ? `<div class="res-options-list">
+              ${q.options
+                .map((opt, oi) => {
+                  const isAnsOpt = oi === q.ans;
+                  const isUserWrong = userAns === oi && !isAnsOpt;
+                  const cls = isAnsOpt ? "correct" : isUserWrong ? "wrong" : "";
+                  const tag = isAnsOpt
+                    ? `<span class="opt-pick-tag">${userAns === oi ? "आपका उत्तर ✓" : "सही उत्तर"}</span>`
+                    : isUserWrong
+                    ? `<span class="opt-pick-tag">आपका उत्तर</span>`
+                    : "";
+                  const reasonTxt = q.wrongReasons && q.wrongReasons[oi]
+                    ? `<div class="opt-why-wrong" style="color:${isAnsOpt ? "var(--success)" : "var(--text-muted)"};">${escapeHtml(q.wrongReasons[oi])}</div>`
+                    : "";
+                  return `
+                    <div class="quiz-option ${cls}" style="cursor:default;flex-direction:column;gap:2px;">
+                      <div class="opt-row">
+                        <strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong>
+                        <span class="opt-text">${escapeHtml(opt)}${renderOptionFigure(q, oi, true)}</span>
+                        ${tag}
+                      </div>
+                      ${reasonTxt}
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>`
+          : "";
 
         return `
         <div class="card" style="border-left:5px solid ${isRight ? "var(--success)" : userAns === null ? "var(--text-muted)" : "var(--danger)"};">
@@ -3376,9 +3468,15 @@
           ${renderQuestionFigure(q)}
           <div style="font-size:0.9rem;">
             ${!isRight && userAns !== null ? `<div>आपका उत्तर: <span style="color:var(--danger);font-weight:700;">(${String.fromCharCode(65 + userAns)}) ${escapeHtml(q.options[userAns])}</span></div>` : ""}
-            <div>सही उत्तर: <span style="color:var(--success);font-weight:700;">(${String.fromCharCode(65 + q.ans)}) ${escapeHtml(q.options[q.ans])}</span>${renderOptionFigure(q, q.ans)}</div>
-            ${wrongWhyHtml}
+            <div>सही उत्तर: <span style="color:var(--success);font-weight:700;">(${String.fromCharCode(65 + q.ans)}) ${escapeHtml(q.options[q.ans])}</span>${renderOptionFigure(q, q.ans, true)}</div>
+            ${!isExpanded ? wrongWhyHtml : ""}
             <div style="margin-top:8px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:8px;"><strong>सही व्याख्या:</strong> ${escapeHtml(q.exp)}</div>
+            ${allOptsHtml}
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-sm" data-res-toggle="${i}" aria-expanded="${isExpanded ? "true" : "false"}">
+                ${isExpanded ? IC.eyeOff + " विकल्प छिपाएँ" : IC.eye + " सभी विकल्प व गलत कारण देखें"}
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -3420,6 +3518,14 @@
       ${reviewHtml}
     `;
 
+    container.querySelectorAll("[data-res-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-res-toggle"));
+        qz.resultExpanded[idx] = !qz.resultExpanded[idx];
+        renderQuizResult(container);
+      });
+    });
+
     const markRevBtn = document.getElementById("markNeedsRevBtn");
     if (markRevBtn && qz.chapterId) {
       markRevBtn.addEventListener("click", () => {
@@ -3459,56 +3565,505 @@
   }
 
   // ==================== FLASHCARDS ====================
-  function renderFlashcards(container) {
+  function getActiveFlashcardsDeck() {
     const yearPool = filterByYearMode(window.ITI_FLASHCARDS || [], getFlashcardYear);
+    const fcStatusMap = state.progress.flashcards || {};
+    const fcStarsMap = state.progress.flashcardStars || {};
+
+    let orderedPool = [...yearPool];
+    if (Array.isArray(state.flashcardOrderIds) && state.flashcardOrderIds.length) {
+      const byId = new Map(yearPool.map((c) => [c.id, c]));
+      const arranged = [];
+      const used = new Set();
+      state.flashcardOrderIds.forEach((id) => {
+        if (byId.has(id) && !used.has(id)) {
+          arranged.push(byId.get(id));
+          used.add(id);
+        }
+      });
+      yearPool.forEach((c) => {
+        if (!used.has(c.id)) arranged.push(c);
+      });
+      orderedPool = arranged;
+    }
+
     const tags = ["ALL", ...Array.from(new Set(yearPool.map((f) => f.tag)))];
     if (!tags.includes(state.flashcardTag)) state.flashcardTag = "ALL";
-    const allowedIds = new Set(
-      (state.flashcardTag === "ALL" ? yearPool : yearPool.filter((f) => f.tag === state.flashcardTag)).map((f) => f.id)
-    );
-    let list = state.flashcardList.filter((f) => allowedIds.has(f.id));
-    if (!list.length) {
-      list = state.flashcardTag === "ALL" ? [...yearPool] : yearPool.filter((f) => f.tag === state.flashcardTag);
-      state.flashcardList = list;
+    const tagPool = state.flashcardTag === "ALL" ? orderedPool : orderedPool.filter((f) => f.tag === state.flashcardTag);
+
+    const knownCount = yearPool.filter((c) => fcStatusMap[c.id] === "known").length;
+    const reviewCount = yearPool.filter((c) => fcStatusMap[c.id] === "review").length;
+    const starredCount = yearPool.filter((c) => Boolean(fcStarsMap[c.id])).length;
+
+    const modeCounts = {
+      all: tagPool.length,
+      due: tagPool.filter((c) => fcStatusMap[c.id] !== "known").length,
+      review: tagPool.filter((c) => fcStatusMap[c.id] === "review").length,
+      starred: tagPool.filter((c) => Boolean(fcStarsMap[c.id])).length,
+      known: tagPool.filter((c) => fcStatusMap[c.id] === "known").length
+    };
+
+    const mode = state.flashcardFilterMode || "all";
+    const list = tagPool.filter((c) => {
+      if (mode === "due") return fcStatusMap[c.id] !== "known";
+      if (mode === "review") return fcStatusMap[c.id] === "review";
+      if (mode === "starred") return Boolean(fcStarsMap[c.id]);
+      if (mode === "known") return fcStatusMap[c.id] === "known";
+      return true;
+    });
+
+    state.flashcardList = list;
+    return {
+      yearPool,
+      tags,
+      list,
+      fcStatusMap,
+      fcStarsMap,
+      stats: { total: yearPool.length, known: knownCount, review: reviewCount, starred: starredCount },
+      modeCounts
+    };
+  }
+
+  function flipFlashcardDOM() {
+    const card3d = document.getElementById("fcCard3d");
+    if (!card3d) return false;
+    state.flashcardFlipped = !state.flashcardFlipped;
+    card3d.classList.toggle("is-flipped", state.flashcardFlipped);
+    card3d.setAttribute("aria-pressed", state.flashcardFlipped ? "true" : "false");
+    const flipBtn = document.getElementById("fcFlipBtn");
+    if (flipBtn) {
+      flipBtn.innerHTML = `${IC.refresh} ${state.flashcardFlipped ? "प्रश्न देखें (Front)" : "उत्तर देखें (Flip)"}`;
     }
+    return true;
+  }
+
+  function toggleFlashcardStar(cardId, container) {
+    if (!state.progress.flashcardStars) state.progress.flashcardStars = {};
+    if (state.progress.flashcardStars[cardId]) delete state.progress.flashcardStars[cardId];
+    else state.progress.flashcardStars[cardId] = true;
+    saveProgress();
+    const isStarred = Boolean(state.progress.flashcardStars[cardId]);
+    if (state.flashcardFilterMode === "starred" && !isStarred) {
+      state.flashcardFlipped = false;
+      renderFlashcards(container);
+      return;
+    }
+    document.querySelectorAll("[data-fc-star-btn]").forEach((btn) => {
+      btn.classList.toggle("starred", isStarred);
+      btn.setAttribute("aria-pressed", isStarred ? "true" : "false");
+      btn.title = isStarred ? "Star हटाएँ" : "Star करें (Important)";
+    });
+    const starBadge = document.getElementById("fcStatStarCount");
+    if (starBadge) {
+      const { stats } = getActiveFlashcardsDeck();
+      starBadge.textContent = String(stats.starred);
+    }
+    showToast(isStarred ? "★ कार्ड बुकमार्क (Starred) किया गया" : "बुकमार्क हटाया गया");
+  }
+
+  const FLASHCARD_TAG_FALLBACK = {
+    Safety: "tt_1_safety",
+    Measuring: "tt_4_calipers",
+    Micrometer: "tt_5_micrometer",
+    Marking: "tt_6_marking",
+    Fitting: "tt_7_basic_fitting",
+    Materials: "tt_8_materials",
+    "Sheet/Weld": "tt_9_sheet_metal",
+    Drilling: "tt_11_drilling_threads",
+    Gauges: "tt_12_fits_grinding",
+    "Lathe & Maint": "tt_13_lathe_maint",
+    "Practical (PR1)": "pr_1_bench_fitting",
+    WCS: "wcs_1_math",
+    ED: "ed_1_basics",
+    ES: "es_1_comm_soft"
+  };
+
+  function getFlashcardNoteTarget(card) {
+    const ch = (card && card.ch && window.ITI_NOTES[card.ch]) ? card.ch : (FLASHCARD_TAG_FALLBACK[card && card.tag] || "tt_1_safety");
+    const sub = card && card.sub ? card.sub : null;
+    const note = window.ITI_NOTES[ch];
+    const subObj = note && sub && Array.isArray(note.subSections) ? note.subSections.find((s) => s.id === sub) : null;
+    const label = subObj ? subObj.title : (note ? note.title : "Detailed Notes");
+    return { ch, sub: subObj ? subObj.id : null, label };
+  }
+
+  function openFlashcardDetailedNotes(ch, sub) {
+    if (!ch || !window.ITI_NOTES[ch]) return;
+    const isY2 = /^(tt2|es2|wcs2|ed2|pr2)_/.test(ch);
+    if (isY2 && state.yearFilter === "y1") {
+      state.yearFilter = "mix";
+      saveYearFilter("mix");
+      document.querySelectorAll("#yearFilterSwitch .year-pill").forEach((b) => {
+        const active = b.getAttribute("data-year") === "mix";
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      syncHeaderBrandSub();
+      updateSidebarProgress();
+    }
+    openChapter(ch, sub || null);
+  }
+
+  function getFlashcardShareLink(cardId) {
+    const base =
+      location.protocol === "http:" || location.protocol === "https:"
+        ? `${location.origin}${location.pathname}`
+        : LIVE_SITE_URL;
+    return `${base}?view=flashcards&fc=${encodeURIComponent(cardId)}`;
+  }
+
+  async function copyFlashcard(card) {
+    if (!card) return;
+    const txt = `[${card.tag}] ${card.q}\nउत्तर: ${card.a}`;
+    const ok = await copyTextSafe(txt);
+    showToast(ok ? "फ्लैशकार्ड कॉपी हो गया!" : "कॉपी नहीं हो सका।");
+  }
+
+  function shareFlashcard(card) {
+    if (!card) return;
+    shareNotesText(
+      `ITI Fitter Flashcard (${card.tag})`,
+      `प्रश्न: ${card.q}\n\nउत्तर: ${card.a}`,
+      getFlashcardShareLink(card.id)
+    );
+  }
+
+  let isFcAnimating = false;
+  let fcAnimTimerId = null;
+
+  function navigateFlashcard(dir, container, customDelayMs) {
+    const { list } = getActiveFlashcardsDeck();
     if (!list.length) return;
+    if (list.length === 1) {
+      state.flashcardFlipped = false;
+      renderFlashcards(container);
+      return;
+    }
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionBox = document.getElementById("fcMotionBox");
+    const stage = motionBox ? motionBox.closest(".fc-stage") : null;
+    const stepDelta = dir === "prev" ? -1 : 1;
+
+    const commitStep = () => {
+      isFcAnimating = false;
+      fcAnimTimerId = null;
+      state.flashcardIdx = (state.flashcardIdx + stepDelta + list.length) % list.length;
+      state.flashcardFlipped = false;
+      state.flashcardEnterDir = dir;
+      renderFlashcards(container);
+    };
+
+    if (reduced || !motionBox || customDelayMs === 0) {
+      if (fcAnimTimerId) clearTimeout(fcAnimTimerId);
+      commitStep();
+      return;
+    }
+    if (isFcAnimating) return;
+    isFcAnimating = true;
+    motionBox.style.transition = "";
+    motionBox.style.transform = "";
+    motionBox.classList.remove("fc-enter-next", "fc-enter-prev");
+    motionBox.classList.add(dir === "prev" ? "fc-exit-prev" : "fc-exit-next");
+    if (stage && dir === "next") stage.classList.add("is-advancing");
+    fcAnimTimerId = setTimeout(commitStep, typeof customDelayMs === "number" ? customDelayMs : 155);
+  }
+
+  function rateCurrentFlashcard(cardId, rating, container) {
+    if (isFcAnimating) return;
+    if (!state.progress.flashcards) state.progress.flashcards = {};
+    state.progress.flashcards[cardId] = rating;
+    state.progress.hasStarted = true;
+    saveProgress();
+
+    const prevLen = state.flashcardList.length;
+    const motionBox = document.getElementById("fcMotionBox");
+    const stage = motionBox ? motionBox.closest(".fc-stage") : null;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const commitRate = () => {
+      isFcAnimating = false;
+      fcAnimTimerId = null;
+      state.flashcardFlipped = false;
+      const { list } = getActiveFlashcardsDeck();
+      if (list.length === prevLen && list.length > 0) {
+        state.flashcardIdx = (state.flashcardIdx + 1) % list.length;
+      } else if (state.flashcardIdx >= list.length) {
+        state.flashcardIdx = 0;
+      }
+      state.flashcardEnterDir = "next";
+      renderFlashcards(container);
+    };
+
+    if (reduced || !motionBox) {
+      commitRate();
+      return;
+    }
+    isFcAnimating = true;
+    motionBox.style.transition = "";
+    motionBox.style.transform = "";
+    motionBox.classList.remove("fc-enter-next", "fc-enter-prev");
+    motionBox.classList.add("fc-exit-next");
+    if (stage) stage.classList.add("is-advancing");
+    fcAnimTimerId = setTimeout(commitRate, 155);
+  }
+
+  function renderFlashcards(container) {
+    const deck = getActiveFlashcardsDeck();
+    const { yearPool, tags, list, fcStatusMap, fcStarsMap, stats, modeCounts } = deck;
+    if (!yearPool.length) return;
     if (state.flashcardIdx >= list.length) state.flashcardIdx = 0;
-    const card = list[state.flashcardIdx];
+    if (state.flashcardIdx < 0) state.flashcardIdx = 0;
+
+    const masteryPct = stats.total ? Math.round((stats.known / stats.total) * 100) : 0;
+    const modes = [
+      { id: "all", label: "सभी", count: modeCounts.all },
+      { id: "due", label: "अभ्यास बाकी", count: modeCounts.due },
+      { id: "review", label: "दोहराएँ", count: modeCounts.review },
+      { id: "starred", label: "★ Starred", count: modeCounts.starred },
+      { id: "known", label: "✓ पक्का याद", count: modeCounts.known }
+    ];
+
+    let bodyHtml = "";
+    if (state.flashcardBrowseMode) {
+      const q = (state.flashcardSearch || "").trim().toLowerCase();
+      const browseItems = q
+        ? list.filter((c) => `${c.q} ${c.a} ${c.tag}`.toLowerCase().includes(q))
+        : list;
+      bodyHtml = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong>डेक सूची (${browseItems.length} कार्ड) — किसी भी कार्ड पर क्लिक कर अभ्यास खोलें</strong>
+            <input type="search" id="fcBrowseSearchInp" class="field-input" style="max-width:280px;min-height:38px;padding:6px 12px;" value="${escapeHtml(state.flashcardSearch || "")}" placeholder="कार्ड खोजें..." />
+          </div>
+          ${
+            browseItems.length
+              ? browseItems
+                  .map((c) => {
+                    const st = fcStatusMap[c.id];
+                    const star = fcStarsMap[c.id];
+                    const stBadge =
+                      st === "known"
+                        ? `<span class="badge badge-green">✓ याद</span>`
+                        : st === "review"
+                        ? `<span class="badge badge-amber">↻ दोहराएँ</span>`
+                        : `<span class="badge badge-blue">नया</span>`;
+                    return `
+                      <div class="fc-browse-item" data-fc-jump-id="${c.id}" role="button" tabindex="0">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                            <span class="badge badge-purple">${escapeHtml(c.tag)}</span>
+                            ${stBadge}
+                          </div>
+                          ${star ? `<span style="color:#f59e0b;font-weight:800;">★</span>` : ""}
+                        </div>
+                        <div style="font-weight:700;font-size:0.94rem;margin-bottom:4px;">${escapeHtml(c.q)}</div>
+                        <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(c.a)}</div>
+                        ${(() => {
+                          const nt = getFlashcardNoteTarget(c);
+                          return `<div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="fc-icon-btn" data-fc-copy-id="${c.id}" aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
+                            <button type="button" class="fc-icon-btn" data-fc-share-id="${c.id}" aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
+                            <button type="button" class="fc-notes-link-btn" data-fc-open-notes="${escapeHtml(nt.ch)}::${escapeHtml(nt.sub || "")}" title="${escapeHtml(nt.label)}">${IC.book} विस्तृत नोट्स</button>
+                          </div>`;
+                        })()}
+                      </div>
+                    `;
+                  })
+                  .join("")
+              : `<div style="color:var(--text-muted);padding:12px 0;">इस फ़िल्टर में कोई कार्ड नहीं मिला।</div>`
+          }
+        </div>
+      `;
+    } else if (!list.length) {
+      const modeTitle =
+        state.flashcardFilterMode === "due"
+          ? "इस विषय के सभी कार्ड पक्के याद (Mastered) हो चुके हैं!"
+          : state.flashcardFilterMode === "review"
+          ? "दोहराने (Needs Revision) के लिए कोई कार्ड बाकी नहीं है!"
+          : state.flashcardFilterMode === "starred"
+          ? "अभी कोई Starred ★ कार्ड नहीं है।"
+          : "इस श्रेणी में कोई कार्ड नहीं है।";
+      bodyHtml = `
+        <div class="flashcard-wrap">
+          <div class="card" style="text-align:center;padding:28px 20px;">
+            <div style="color:var(--success);margin-bottom:8px;">${IC.award}</div>
+            <h2 style="margin:0 0 8px;font-size:1.2rem;">${modeTitle}</h2>
+            <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">आप "सभी" फ़िल्टर पर जाकर पूरा डेक दोबारा रिवाइज़ कर सकते हैं।</p>
+            <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-primary" id="fcEmptyShowAllBtn">${IC.cards} सभी कार्ड देखें (${modeCounts.all})</button>
+              ${state.flashcardTag !== "ALL" ? `<button type="button" class="btn" id="fcEmptyAllTagsBtn">सभी विषय चुनें</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const card = list[state.flashcardIdx];
+      const nextCard = list.length > 1 ? list[(state.flashcardIdx + 1) % list.length] : null;
+      const noteTarget = getFlashcardNoteTarget(card);
+      const curSt = fcStatusMap[card.id];
+      const isStarred = Boolean(fcStarsMap[card.id]);
+      const stChip =
+        curSt === "known"
+          ? `<span class="badge badge-green">✓ पक्का याद</span>`
+          : curSt === "review"
+          ? `<span class="badge badge-amber">↻ दोहराना है</span>`
+          : `<span class="badge badge-blue">नया कार्ड</span>`;
+      const posPct = list.length ? Math.round(((state.flashcardIdx + 1) / list.length) * 100) : 100;
+      const enterCls = state.flashcardEnterDir === "next" ? "fc-enter-next" : state.flashcardEnterDir === "prev" ? "fc-enter-prev" : "";
+      state.flashcardEnterDir = null;
+
+      const peekHtml = nextCard
+        ? `
+          <div class="fc-peek-next" id="fcPeekNext" role="button" tabindex="0" aria-label="अगला कार्ड खोलें: ${escapeHtml(nextCard.q)}" title="अगले कार्ड पर जाएँ">
+            <div class="fc-peek-bar">
+              <span class="fc-peek-label">Next:</span>
+              <span class="fc-peek-tag">${escapeHtml(nextCard.tag)}</span>
+              <span class="fc-peek-q">${escapeHtml(nextCard.q)}</span>
+              <span>${ICON_NEXT}</span>
+            </div>
+          </div>
+        `
+        : "";
+
+      const notesLinkHtml = `<button type="button" class="fc-notes-link-btn" data-fc-open-notes="${escapeHtml(noteTarget.ch)}::${escapeHtml(noteTarget.sub || "")}" title="${escapeHtml(noteTarget.label)}">${IC.book} विस्तृत नोट्स पढ़ें ${ICON_NEXT}</button>`;
+
+      bodyHtml = `
+        <div class="flashcard-wrap">
+          <div class="fc-stage ${list.length > 1 ? "has-stack" : ""}">
+            ${list.length > 2 ? `<div class="fc-deck-shadow back-2" aria-hidden="true"></div>` : ""}
+            ${peekHtml}
+            <div class="fc-motion-box ${enterCls}" id="fcMotionBox">
+              <div class="fc-card-3d ${state.flashcardFlipped ? "is-flipped" : ""}" id="fcCard3d" role="button" tabindex="0" aria-pressed="${state.flashcardFlipped ? "true" : "false"}" aria-label="फ्लैशकार्ड पलटें">
+              <!-- Front: Question -->
+              <div class="fc-face fc-front">
+                <div class="fc-card-top">
+                  <div class="fc-card-meta">
+                    <span class="badge badge-blue">${escapeHtml(card.tag)}</span>
+                    ${stChip}
+                  </div>
+                  <div class="fc-card-counter-wrap">
+                    <span class="fc-counter">${state.flashcardIdx + 1} / ${list.length}</span>
+                    <button type="button" class="fc-icon-btn" data-fc-copy-btn aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
+                    <button type="button" class="fc-icon-btn" data-fc-share-btn aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
+                    <button type="button" class="fc-star-btn ${isStarred ? "starred" : ""}" data-fc-star-btn aria-label="Star card" aria-pressed="${isStarred ? "true" : "false"}" title="${isStarred ? "Star हटाएँ" : "Star करें (Important)"}">
+                      ${IC.star}
+                    </button>
+                  </div>
+                </div>
+                <div class="fc-card-body">
+                  <div class="flashcard-text">${escapeHtml(card.q)}</div>
+                </div>
+                <div class="fc-card-footer">
+                  ${notesLinkHtml}
+                </div>
+              </div>
+
+              <!-- Back: Answer -->
+              <div class="fc-face fc-back">
+                <div class="fc-card-top">
+                  <div class="fc-card-meta">
+                    <span class="badge badge-green">उत्तर (Answer)</span>
+                    <span class="badge badge-purple">${escapeHtml(card.tag)}</span>
+                  </div>
+                  <div class="fc-card-counter-wrap">
+                    <span class="fc-counter">${state.flashcardIdx + 1} / ${list.length}</span>
+                    <button type="button" class="fc-icon-btn" data-fc-copy-btn aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
+                    <button type="button" class="fc-icon-btn" data-fc-share-btn aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
+                    <button type="button" class="fc-star-btn ${isStarred ? "starred" : ""}" data-fc-star-btn aria-label="Star card" aria-pressed="${isStarred ? "true" : "false"}" title="${isStarred ? "Star हटाएँ" : "Star करें (Important)"}">
+                      ${IC.star}
+                    </button>
+                  </div>
+                </div>
+                <div class="fc-card-body">
+                  <div class="fc-q-reminder">${escapeHtml(card.q)}</div>
+                  <div class="flashcard-text">${escapeHtml(card.a)}</div>
+                </div>
+                <div class="fc-card-footer">
+                  ${notesLinkHtml}
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="fc-confidence-row">
+            <button type="button" class="fc-rate-btn review ${curSt === "review" ? "active" : ""}" id="fcMarkReviewBtn">
+              ${IC.refresh} फिर से दोहराएँ
+            </button>
+            <button type="button" class="fc-rate-btn known ${curSt === "known" ? "active" : ""}" id="fcMarkKnownBtn">
+              ${IC.check} याद हो गया (Got It)
+            </button>
+          </div>
+
+          <div class="fc-actions">
+            <button type="button" class="btn" id="fcPrevBtn">${ICON_PREV} पिछला</button>
+            <button type="button" class="btn btn-primary" id="fcFlipBtn">${IC.refresh} ${state.flashcardFlipped ? "प्रश्न देखें (Front)" : "उत्तर देखें (Flip)"}</button>
+            <button type="button" class="btn" id="fcNextBtn">अगला ${ICON_NEXT}</button>
+          </div>
+
+          <div class="fc-pos-track" title="Deck position ${state.flashcardIdx + 1} of ${list.length}">
+            <div class="fc-pos-fill" style="width:${posPct}%"></div>
+          </div>
+        </div>
+      `;
+    }
 
     container.innerHTML = `
-      <div class="card">
-        <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.cards} <span>Active Recall Flashcards (${getYearModeLabel()})</span></h1>
-        <p style="color:var(--text-muted);margin-bottom:10px;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के ${yearPool.length} कार्ड — कार्ड पर टैप करके उत्तर देखें।</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <div class="card fc-hero">
+        <div class="fc-hero-top">
+          <div>
+            <h1 class="title-with-icon" style="margin:0;font-size:1.38rem;">${IC.cards} <span>Active Recall Flashcards (${getYearModeLabel()})</span></h1>
+          </div>
+          <div class="fc-hero-actions">
+            <button type="button" class="btn btn-sm" id="shuffleFcBtn">${IC.shuffle} Shuffle</button>
+            <button type="button" class="btn btn-sm ${state.flashcardBrowseMode ? "btn-primary" : ""}" id="toggleFcBrowseBtn">${IC.listCheck} ${state.flashcardBrowseMode ? "कार्ड मोड" : "सूची (List)"}</button>
+            <button type="button" class="btn btn-sm" id="resetFcProgBtn" title="इस सत्र की Flashcard प्रगति रीसेट करें">${IC.refresh} रीसेट</button>
+          </div>
+        </div>
+
+        <div class="fc-stats-row">
+          <span class="badge badge-green">✓ Mastered: ${stats.known} / ${stats.total} (${masteryPct}%)</span>
+          <span class="badge badge-amber">↻ दोहराएँ: ${stats.review}</span>
+          <span class="badge badge-purple">★ Starred:&nbsp;<span id="fcStatStarCount">${stats.starred}</span></span>
+        </div>
+        <div class="fc-mastery-track">
+          <div class="fc-mastery-fill" style="width:${masteryPct}%"></div>
+        </div>
+
+        <div class="fc-mode-tabs" role="tablist" aria-label="Flashcard Study Mode">
+          ${modes
+            .map(
+              (m) => `<button type="button" class="fc-mode-pill ${state.flashcardFilterMode === m.id ? "active" : ""}" data-fc-mode="${m.id}">${m.label} (${m.count})</button>`
+            )
+            .join("")}
+        </div>
+
+        <div class="fc-tag-strip" role="group" aria-label="Topic Filter">
           ${tags
             .map((t) => {
               const cnt = t === "ALL" ? yearPool.length : yearPool.filter((f) => f.tag === t).length;
-              return `<button class="btn btn-sm ${state.flashcardTag === t ? "btn-primary" : ""}" data-fc-tag="${t}">${t} (${cnt})</button>`;
+              return `<button type="button" class="fc-tag-pill ${state.flashcardTag === t ? "active" : ""}" data-fc-tag="${escapeHtml(t)}">${escapeHtml(t)} (${cnt})</button>`;
             })
             .join("")}
-          <button class="btn btn-sm" id="shuffleFcBtn">${IC.shuffle} Shuffle</button>
         </div>
       </div>
 
-      <div class="flashcard-wrap">
-        <div class="flashcard" id="flashcardBox" role="button" tabindex="0" aria-label="Flip flashcard">
-          <div class="flashcard-side">${card.tag} • कार्ड ${state.flashcardIdx + 1} / ${list.length} (${state.flashcardFlipped ? "उत्तर (Answer)" : "प्रश्न (Question)"})</div>
-          <div class="flashcard-text">${state.flashcardFlipped ? card.a : card.q}</div>
-          <div class="flashcard-sub">${state.flashcardFlipped ? "अगले कार्ड के लिए नीचे बटन दबाएँ" : "उत्तर देखने के लिए कार्ड पर क्लिक/टैप करें"}</div>
-        </div>
-        <div class="fc-actions">
-          <button class="btn" id="fcPrevBtn">${ICON_PREV} पिछला</button>
-          <button class="btn btn-primary" id="fcFlipBtn">${IC.refresh} पलटें (Flip)</button>
-          <button class="btn" id="fcNextBtn">अगला ${ICON_NEXT}</button>
-        </div>
-      </div>
+      ${bodyHtml}
     `;
+
+    // Mode, Tag & Header Actions
+    container.querySelectorAll("[data-fc-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.flashcardFilterMode = b.getAttribute("data-fc-mode");
+        state.flashcardIdx = 0;
+        state.flashcardFlipped = false;
+        renderFlashcards(container);
+      });
+    });
 
     container.querySelectorAll("[data-fc-tag]").forEach((b) => {
       b.addEventListener("click", () => {
-        const t = b.getAttribute("data-fc-tag");
-        state.flashcardTag = t;
-        state.flashcardList = t === "ALL" ? [...yearPool] : yearPool.filter((f) => f.tag === t);
+        state.flashcardTag = b.getAttribute("data-fc-tag");
         state.flashcardIdx = 0;
         state.flashcardFlipped = false;
         renderFlashcards(container);
@@ -3516,35 +4071,221 @@
     });
 
     document.getElementById("shuffleFcBtn").addEventListener("click", () => {
-      state.flashcardList = shuffle(list);
+      const shuffled = shuffle(yearPool);
+      state.flashcardOrderIds = shuffled.map((c) => c.id);
       state.flashcardIdx = 0;
       state.flashcardFlipped = false;
       renderFlashcards(container);
+      showToast("कार्ड्स शफ़ल (Shuffle) किए गए!");
     });
 
-    const flip = () => {
-      state.flashcardFlipped = !state.flashcardFlipped;
+    document.getElementById("toggleFcBrowseBtn").addEventListener("click", () => {
+      state.flashcardBrowseMode = !state.flashcardBrowseMode;
       renderFlashcards(container);
-    };
-    const fcBox = document.getElementById("flashcardBox");
-    fcBox.addEventListener("click", flip);
-    fcBox.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        flip();
+    });
+
+    document.getElementById("resetFcProgBtn").addEventListener("click", () => {
+      if (!window.confirm("क्या आप इन फ्लैशकार्ड्स की Mastered/Revise प्रगति रीसेट करना चाहते हैं?")) return;
+      yearPool.forEach((c) => {
+        if (state.progress.flashcards) delete state.progress.flashcards[c.id];
+      });
+      state.flashcardOrderIds = null;
+      state.flashcardIdx = 0;
+      state.flashcardFlipped = false;
+      saveProgress();
+      renderFlashcards(container);
+      showToast("फ्लैशकार्ड प्रगति रीसेट हो गई।");
+    });
+
+    if (state.flashcardBrowseMode) {
+      const bSearch = document.getElementById("fcBrowseSearchInp");
+      if (bSearch) {
+        bSearch.addEventListener("input", (e) => {
+          state.flashcardSearch = e.target.value;
+          const pos = bSearch.selectionStart;
+          renderFlashcards(container);
+          const reInp = document.getElementById("fcBrowseSearchInp");
+          if (reInp) {
+            reInp.focus();
+            try { reInp.setSelectionRange(pos, pos); } catch {}
+          }
+        });
       }
+      container.querySelectorAll("[data-fc-copy-id]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cid = Number(btn.getAttribute("data-fc-copy-id"));
+          const cObj = (window.ITI_FLASHCARDS || []).find((x) => x.id === cid);
+          copyFlashcard(cObj);
+        });
+      });
+      container.querySelectorAll("[data-fc-share-id]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cid = Number(btn.getAttribute("data-fc-share-id"));
+          const cObj = (window.ITI_FLASHCARDS || []).find((x) => x.id === cid);
+          shareFlashcard(cObj);
+        });
+      });
+      container.querySelectorAll("[data-fc-open-notes]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const [ch, sub] = (btn.getAttribute("data-fc-open-notes") || "").split("::");
+          openFlashcardDetailedNotes(ch, sub || null);
+        });
+      });
+      container.querySelectorAll("[data-fc-jump-id]").forEach((el) => {
+        const jump = (e) => {
+          if (e && e.target && e.target.closest && e.target.closest("[data-fc-open-notes], [data-fc-copy-id], [data-fc-share-id]")) return;
+          const id = Number(el.getAttribute("data-fc-jump-id"));
+          const idx = list.findIndex((c) => c.id === id);
+          if (idx >= 0) state.flashcardIdx = idx;
+          state.flashcardBrowseMode = false;
+          state.flashcardFlipped = false;
+          renderFlashcards(container);
+        };
+        el.addEventListener("click", jump);
+        el.addEventListener("keydown", (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest("[data-fc-open-notes], [data-fc-copy-id], [data-fc-share-id]")) return;
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            jump(ev);
+          }
+        });
+      });
+      return;
+    }
+
+    if (!list.length) {
+      document.getElementById("fcEmptyShowAllBtn")?.addEventListener("click", () => {
+        state.flashcardFilterMode = "all";
+        state.flashcardIdx = 0;
+        state.flashcardFlipped = false;
+        renderFlashcards(container);
+      });
+      document.getElementById("fcEmptyAllTagsBtn")?.addEventListener("click", () => {
+        state.flashcardTag = "ALL";
+        state.flashcardFilterMode = "all";
+        state.flashcardIdx = 0;
+        state.flashcardFlipped = false;
+        renderFlashcards(container);
+      });
+      return;
+    }
+
+    const activeCard = list[state.flashcardIdx];
+    const motionBox = document.getElementById("fcMotionBox");
+    const card3d = document.getElementById("fcCard3d");
+    let suppressNextClick = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    if (motionBox) {
+      motionBox.addEventListener("animationend", () => {
+        motionBox.classList.remove("fc-enter-next", "fc-enter-prev");
+      }, { once: true });
+    }
+
+    if (card3d) {
+      card3d.addEventListener("click", (e) => {
+        if (e.target.closest("[data-fc-star-btn], [data-fc-copy-btn], [data-fc-share-btn], [data-fc-open-notes]")) return;
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        flipFlashcardDOM();
+      });
+      card3d.addEventListener("keydown", (e) => {
+        if (e.target.closest("[data-fc-star-btn], [data-fc-copy-btn], [data-fc-share-btn], [data-fc-open-notes]")) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipFlashcardDOM();
+        }
+      });
+
+      card3d.addEventListener("touchstart", (e) => {
+        if (isFcAnimating || !e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isSwiping = false;
+      }, { passive: true });
+
+      card3d.addEventListener("touchmove", (e) => {
+        if (isFcAnimating || !motionBox || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (!isSwiping && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          isSwiping = true;
+          motionBox.style.transition = "none";
+        }
+        if (isSwiping) {
+          motionBox.style.transform = `translateX(${dx * 0.48}px) rotateZ(${dx * 0.035}deg)`;
+        }
+      }, { passive: true });
+
+      card3d.addEventListener("touchend", (e) => {
+        if (!isSwiping || !motionBox) return;
+        const endX = (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchStartX);
+        const dx = endX - touchStartX;
+        motionBox.style.transition = "";
+        motionBox.style.transform = "";
+        isSwiping = false;
+        suppressNextClick = true;
+        setTimeout(() => { suppressNextClick = false; }, 120);
+        if (dx < -55) {
+          navigateFlashcard("next", container, 110);
+        } else if (dx > 55) {
+          navigateFlashcard("prev", container, 110);
+        }
+      });
+    }
+
+    container.querySelectorAll("[data-fc-star-btn]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFlashcardStar(activeCard.id, container);
+      });
     });
-    document.getElementById("fcFlipBtn").addEventListener("click", flip);
-    document.getElementById("fcPrevBtn").addEventListener("click", () => {
-      state.flashcardIdx = (state.flashcardIdx - 1 + list.length) % list.length;
-      state.flashcardFlipped = false;
-      renderFlashcards(container);
+
+    container.querySelectorAll("[data-fc-copy-btn]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyFlashcard(activeCard);
+      });
     });
-    document.getElementById("fcNextBtn").addEventListener("click", () => {
-      state.flashcardIdx = (state.flashcardIdx + 1) % list.length;
-      state.flashcardFlipped = false;
-      renderFlashcards(container);
+
+    container.querySelectorAll("[data-fc-share-btn]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        shareFlashcard(activeCard);
+      });
     });
+
+    container.querySelectorAll("[data-fc-open-notes]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const [ch, sub] = (btn.getAttribute("data-fc-open-notes") || "").split("::");
+        openFlashcardDetailedNotes(ch, sub || null);
+      });
+    });
+
+    const peekNextEl = document.getElementById("fcPeekNext");
+    if (peekNextEl) {
+      peekNextEl.addEventListener("click", () => navigateFlashcard("next", container));
+      peekNextEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          navigateFlashcard("next", container);
+        }
+      });
+    }
+
+    document.getElementById("fcMarkReviewBtn")?.addEventListener("click", () => rateCurrentFlashcard(activeCard.id, "review", container));
+    document.getElementById("fcMarkKnownBtn")?.addEventListener("click", () => rateCurrentFlashcard(activeCard.id, "known", container));
+    document.getElementById("fcFlipBtn")?.addEventListener("click", flipFlashcardDOM);
+    document.getElementById("fcPrevBtn")?.addEventListener("click", () => navigateFlashcard("prev", container));
+    document.getElementById("fcNextBtn")?.addEventListener("click", () => navigateFlashcard("next", container));
   }
 
   // ==================== MASTER FORMULA CHEAT SHEET ====================
@@ -3741,6 +4482,8 @@
       lastSubSectionId: parsed.lastSubSectionId || null,
       chapters: { ...def.chapters, ...(parsed.chapters || {}) },
       subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
+      flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
+      flashcardStars: parsed.flashcardStars && typeof parsed.flashcardStars === "object" ? parsed.flashcardStars : {},
       lastScore: parsed.lastScore || null,
       quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
       checklistChecks: parsed.checklistChecks && typeof parsed.checklistChecks === "object" ? parsed.checklistChecks : {}
@@ -3888,7 +4631,7 @@
       <!-- Customizable Shortcuts -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.sliders} <span>शॉर्टकट्स कस्टमाइज़ करें (Mobile Bar &amp; Dashboard)</span></h2>
+          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.sliders} <span>मोबाइल बॉटम बार कस्टमाइज़ करें (Mobile Bottom Bar)</span></h2>
           <button class="btn btn-sm" id="resetShortcutsBtn">${IC.refresh} डिफ़ॉल्ट करें</button>
         </div>
         <p style="font-size:0.84rem;color:var(--text-muted);">1st से 5th स्लॉट चुनें (duplicate होने पर स्लॉट अपने-आप swap हो जाता है):</p>
@@ -4299,6 +5042,11 @@
     if (openMobBtn && box) {
       openMobBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        closeKebabMenu();
+        const sidebar = document.getElementById("sidebar");
+        if (sidebar && sidebar.classList.contains("open")) {
+          closeMobileSidebar(false);
+        }
         const isOpen = box.classList.toggle("mobile-open");
         if (isOpen) {
           pushNavHistory({ view: state.view, chapterId: state.currentChapterId, quizActive: Boolean(state.quiz), overlay: "search" });
@@ -4556,6 +5304,12 @@
   }
 
   function openMobileSidebar() {
+    closeKebabMenu();
+    const searchBox = document.getElementById("topbarSearchBox");
+    if (searchBox && searchBox.classList.contains("mobile-open")) {
+      searchBox.classList.remove("mobile-open");
+      document.getElementById("searchResultsDropdown")?.classList.add("hidden");
+    }
     document.getElementById("sidebar").classList.add("open");
     document.getElementById("sidebarBackdrop").classList.remove("hidden");
     setMenuToggleUI(true);
@@ -4564,6 +5318,7 @@
   }
 
   function closeMobileSidebar(popHistory) {
+    closeKebabMenu();
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("sidebarBackdrop").classList.add("hidden");
     setMenuToggleUI(false);
@@ -4608,8 +5363,7 @@
 
       // Priority 1: Close any open UI overlay without changing main screen
       if (modal && !modal.classList.contains("hidden")) {
-        modal.classList.add("hidden");
-        syncOverlayLock();
+        closePhotoModal(false);
         return;
       }
       if (searchBox && searchBox.classList.contains("mobile-open")) {
@@ -4649,6 +5403,7 @@
           state.view = "quiz";
           setActiveNavTabs();
           renderSubjectTree();
+          startQuizTimerInterval();
           renderActiveQuiz(document.getElementById("mainContent"));
         } else {
           switchView(target.view || "dashboard");
@@ -4769,7 +5524,8 @@
           return;
         }
       }
-      if (state.view === "quiz" && state.quiz && !state.quiz.submitted && (!modal || modal.classList.contains("hidden")) && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("input, textarea, select")) {
+      const isFormTarget = e.target instanceof Element && Boolean(e.target.closest("input, textarea, select"));
+      if (state.view === "quiz" && state.quiz && !state.quiz.submitted && (!modal || modal.classList.contains("hidden")) && !e.altKey && !e.ctrlKey && !e.metaKey && !isFormTarget) {
         if (e.key === "ArrowLeft" && state.quiz.idx > 0) {
           e.preventDefault();
           state.quiz.idx--;
@@ -4781,17 +5537,37 @@
         }
         return;
       }
-      if (state.view === "flashcards" && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.closest("input, textarea, select")) {
-        const list = state.flashcardList;
+      if (state.view === "flashcards" && (!modal || modal.classList.contains("hidden")) && !e.altKey && !e.ctrlKey && !e.metaKey && !isFormTarget) {
+        if (state.flashcardBrowseMode) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            state.flashcardBrowseMode = false;
+            renderFlashcards(document.getElementById("mainContent"));
+          }
+          return;
+        }
+        const { list } = getActiveFlashcardsDeck();
         if (!list.length) return;
+        const mainEl = document.getElementById("mainContent");
+        const activeCard = list[state.flashcardIdx] || list[0];
         if (e.key === "ArrowLeft") {
-          state.flashcardIdx = (state.flashcardIdx - 1 + list.length) % list.length;
-          state.flashcardFlipped = false;
-          renderFlashcards(document.getElementById("mainContent"));
+          e.preventDefault();
+          navigateFlashcard("prev", mainEl);
         } else if (e.key === "ArrowRight") {
-          state.flashcardIdx = (state.flashcardIdx + 1) % list.length;
-          state.flashcardFlipped = false;
-          renderFlashcards(document.getElementById("mainContent"));
+          e.preventDefault();
+          navigateFlashcard("next", mainEl);
+        } else if ((e.key === " " || e.key === "ArrowUp" || e.key === "ArrowDown") && !(e.target instanceof Element && e.target.closest("button"))) {
+          e.preventDefault();
+          flipFlashcardDOM();
+        } else if (e.key === "1" && activeCard) {
+          e.preventDefault();
+          rateCurrentFlashcard(activeCard.id, "review", mainEl);
+        } else if (e.key === "2" && activeCard) {
+          e.preventDefault();
+          rateCurrentFlashcard(activeCard.id, "known", mainEl);
+        } else if ((e.key === "s" || e.key === "S") && activeCard) {
+          e.preventDefault();
+          toggleFlashcardStar(activeCard.id, mainEl);
         }
       }
     });
@@ -4821,6 +5597,9 @@
           state.yearFilter = nextY;
           saveYearFilter(nextY);
           state.flashcardTag = "ALL";
+          state.flashcardFilterMode = "all";
+          state.flashcardBrowseMode = false;
+          state.flashcardOrderIds = null;
           state.flashcardIdx = 0;
           state.flashcardFlipped = false;
           state.flashcardList = filterByYearMode(window.ITI_FLASHCARDS || [], getFlashcardYear);
@@ -4860,12 +5639,38 @@
     const initialPreset = params.get("preset");
     const initialCh = params.get("ch");
     const initialSub = params.get("sub");
+    const initialFc = params.get("fc");
     const validViews = new Set(["dashboard", "qbank", "pyqbank", "quiz", "flashcards", "cheatsheet", "syllabus", "settings", "notes-current"]);
 
     if (initialPreset === "FULL_MOCK") {
       startPresetQuiz("FULL_MOCK");
     } else if (initialCh && window.ITI_NOTES[initialCh]) {
       openChapter(initialCh, initialSub || null);
+    } else if (initialFc) {
+      const targetId = Number(initialFc);
+      const fcObj = (window.ITI_FLASHCARDS || []).find((f) => f.id === targetId);
+      if (fcObj) {
+        const fcYr = getFlashcardYear(fcObj);
+        if ((fcYr === 2 && state.yearFilter === "y1") || (fcYr === 1 && state.yearFilter === "y2")) {
+          state.yearFilter = "mix";
+          saveYearFilter("mix");
+          document.querySelectorAll("#yearFilterSwitch .year-pill").forEach((b) => {
+            const active = b.getAttribute("data-year") === "mix";
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          syncHeaderBrandSub();
+          renderSubjectTree();
+          updateSidebarProgress();
+        }
+        state.flashcardTag = "ALL";
+        state.flashcardFilterMode = "all";
+        state.flashcardBrowseMode = false;
+        const { list } = getActiveFlashcardsDeck();
+        const foundIdx = list.findIndex((f) => f.id === targetId);
+        state.flashcardIdx = foundIdx >= 0 ? foundIdx : 0;
+      }
+      switchView("flashcards");
     } else if (initialView && validViews.has(initialView)) {
       switchView(initialView);
     } else {

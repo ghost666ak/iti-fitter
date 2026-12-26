@@ -5,7 +5,7 @@ window.ITI_DIAGRAMS = {
     return `
       <div class="diagram-card">
         <img class="diagram-img" src="${src}" alt="${caption}" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('${src}', '${caption.replace(/'/g, "\\'")}')" />
-        <div class="diagram-caption">${caption} (बड़ा देखने के लिए चित्र पर क्लिक करें)</div>
+        <div class="diagram-caption">${caption}</div>
       </div>
     `;
   },
@@ -300,8 +300,8 @@ window.ITI_DIAGRAMS = {
           <!-- Circles on right -->
           <circle cx="25" cy="0" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
           <circle cx="25" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <line x1="-100" y1="0" x2="65" y2="0" stroke="#dc2626" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
-          <line x1="25" y1="-38" x2="25" y2="38" stroke="#dc2626" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
+          <line x1="-100" y1="0" x2="65" y2="0" stroke="var(--danger)" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
+          <line x1="25" y1="-38" x2="25" y2="38" stroke="var(--danger)" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
           <text x="-15" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">1st Angle Projection (भारत / BIS मानक)</text>
         </g>
         <!-- Third Angle -->
@@ -311,8 +311,8 @@ window.ITI_DIAGRAMS = {
           <circle cx="-45" cy="0" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
           <!-- Frustum on right -->
           <polygon points="15,-14 65,-28 65,28 15,14" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <line x1="-85" y1="0" x2="80" y2="0" stroke="#2563eb" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
-          <line x1="-45" y1="-38" x2="-45" y2="38" stroke="#2563eb" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
+          <line x1="-85" y1="0" x2="80" y2="0" stroke="var(--primary)" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
+          <line x1="-45" y1="-38" x2="-45" y2="38" stroke="var(--primary)" stroke-dasharray="10,4,2,4" stroke-width="1.3"/>
           <text x="-5" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">3rd Angle Projection (USA मानक)</text>
         </g>
       </svg>
@@ -354,30 +354,30 @@ window.ITI_DIAGRAMS = {
       <svg viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three Orders of Levers and Series/Parallel Circuits">
         <!-- Lever 1: E - F - L -->
         <g transform="translate(20,25)">
-          <text x="115" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">1st Order (F बीच में)</text>
-          <line x1="20" y1="45" x2="210" y2="45" stroke="#334155" stroke-width="4"/>
-          <polygon points="115,47 103,67 127,67" fill="#dc2626"/>
-          <text x="115" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F (Fulcrum)</text>
+          <text x="115" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">1st Order (F बीच में)</text>
+          <line x1="20" y1="45" x2="210" y2="45" stroke="currentColor" stroke-width="4"/>
+          <polygon points="115,47 103,67 127,67" fill="var(--danger)"/>
+          <text x="115" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">F (Fulcrum)</text>
           <text x="25" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">L (Load)</text>
           <text x="205" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">E (Effort)</text>
         </g>
         <!-- Lever 2: F - L - E -->
         <g transform="translate(255,25)">
-          <text x="115" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">2nd Order (L बीच में)</text>
-          <line x1="20" y1="45" x2="210" y2="45" stroke="#334155" stroke-width="4"/>
-          <polygon points="28,47 16,67 40,67" fill="#dc2626"/>
-          <text x="28" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F</text>
+          <text x="115" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">2nd Order (L बीच में)</text>
+          <line x1="20" y1="45" x2="210" y2="45" stroke="currentColor" stroke-width="4"/>
+          <polygon points="28,47 16,67 40,67" fill="var(--danger)"/>
+          <text x="28" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">F</text>
           <rect x="98" y="25" width="34" height="18" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
           <text x="115" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Load</text>
           <text x="200" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">E (Effort ↑)</text>
         </g>
         <!-- Lever 3: F - E - L -->
         <g transform="translate(490,25)">
-          <text x="110" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="#9333ea">3rd Order (E बीच में)</text>
-          <line x1="15" y1="45" x2="205" y2="45" stroke="#334155" stroke-width="4"/>
-          <polygon points="25,47 13,67 37,67" fill="#dc2626"/>
-          <text x="25" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">F</text>
-          <text x="110" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#9333ea">E (Effort ↑)</text>
+          <text x="110" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="var(--purple)">3rd Order (E बीच में)</text>
+          <line x1="15" y1="45" x2="205" y2="45" stroke="currentColor" stroke-width="4"/>
+          <polygon points="25,47 13,67 37,67" fill="var(--danger)"/>
+          <text x="25" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">F</text>
+          <text x="110" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--purple)">E (Effort ↑)</text>
           <rect x="172" y="25" width="34" height="18" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
           <text x="189" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Load</text>
         </g>
@@ -559,7 +559,7 @@ window.ITI_DIAGRAMS = {
           <line x1="100" y1="25" x2="100" y2="42" stroke="#0f172a" stroke-width="2"/>
           <line x1="140" y1="25" x2="140" y2="38" stroke="#0f172a" stroke-width="1.5"/>
           <line x1="180" y1="25" x2="180" y2="42" stroke="#0f172a" stroke-width="2"/>
-          <text x="200" y="16" font-size="11" font-weight="700" fill="#1d4ed8">British Side: 1/8", 1/16", 1/32", 1/64" (LC = 1/64")</text>
+          <text x="200" y="16" font-size="11" font-weight="700" fill="var(--primary)">British Side: 1/8", 1/16", 1/32", 1/64" (LC = 1/64")</text>
           <!-- Bottom Metric edge -->
           <line x1="20" y1="95" x2="20" y2="78" stroke="#0f172a" stroke-width="2"/>
           <line x1="35" y1="95" x2="35" y2="85" stroke="#dc2626" stroke-width="1.2"/>
@@ -567,7 +567,7 @@ window.ITI_DIAGRAMS = {
           <line x1="65" y1="95" x2="65" y2="85" stroke="#dc2626" stroke-width="1.2"/>
           <line x1="80" y1="95" x2="80" y2="81" stroke="#0f172a" stroke-width="1.5"/>
           <line x1="110" y1="95" x2="110" y2="78" stroke="#0f172a" stroke-width="2"/>
-          <text x="195" y="116" font-size="11" font-weight="700" fill="#dc2626">Metric Side: 1 mm व 0.5 mm (LC = 0.5 mm)</text>
+          <text x="195" y="116" font-size="11" font-weight="700" fill="var(--danger)">Metric Side: 1 mm व 0.5 mm (LC = 0.5 mm)</text>
         </g>
         <!-- Right: Parallax Error -->
         <g transform="translate(475,20)">
@@ -693,9 +693,9 @@ window.ITI_DIAGRAMS = {
           <line x1="35" y1="100" x2="60" y2="100" stroke="#1d4ed8" stroke-width="2"/>
           <text x="90" y="106" font-size="11" font-weight="700" fill="#1d4ed8">Machining (मशीनिंग अनिवार्य)</text>
           <!-- Machining prohibited -->
-          <polyline points="195,126 207,143 226,113" fill="none" stroke="#dc2626" stroke-width="1.8"/>
-          <circle cx="207" cy="130" r="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
-          <text x="115" y="138" text-anchor="middle" font-size="10.5" fill="#dc2626">गोला = मशीनिंग वर्जित (As-cast)</text>
+          <polyline points="35,127 47,143 68,116" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+          <circle cx="47" cy="130" r="6" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="90" y="137" font-size="10.5" fill="#dc2626">गोला = मशीनिंग वर्जित (As-cast)</text>
         </g>
 
         <!-- 2. Pipe & Thread Conventions -->
