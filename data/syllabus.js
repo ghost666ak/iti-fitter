@@ -32,15 +32,15 @@ window.ITI_SYLLABUS = {
   fastTrackPlan: [
     {
       day: "Day 1",
-      focus: "Safety + Precision Measuring (Steel Rule, Calipers & Micrometer)",
-      targets: ["tt_1_safety", "tt_5_micrometer"],
-      tip: "Safety से हर परीक्षा में 4-6 प्रश्न पक्के आते हैं। Micrometer का Least Count (0.01 mm) और रीडिंग फॉर्मूला याद करें।"
+      focus: "Safety + Fitter Tools Overview + All Measuring Tools",
+      targets: ["tt_1_safety", "tt_2_tools_overview", "tt_3_steel_rule", "tt_4_calipers", "tt_5_micrometer"],
+      tip: "Safety से 4-6 प्रश्न पक्के आते हैं। Steel Rule (0.5 mm), Vernier (0.02 mm) और Micrometer (0.01 mm) के Least Count व रीडिंग रट लें।"
     },
     {
       day: "Day 2",
-      focus: "Marking Tools + Basic Fitting (Files, Hacksaw, Chisel, Hammer)",
-      targets: ["tt_6_marking", "tt_7_basic_fitting"],
-      tip: "Punch के कोण (30°/60°/90°), File के Cut/Grade और Hacksaw की Pitch (TPI) रट लें।"
+      focus: "Marking Tools, Basic Fitting & Practical Bench Work (Jobs 1–5)",
+      targets: ["tt_6_marking", "tt_7_basic_fitting", "pr_1_bench_fitting"],
+      tip: "Punch के कोण (30°/60°/90°), File के Cut/Grade, Hacksaw Pitch (TPI) और Bench Vice/Try Square प्रैक्टिकल पर फोकस करें।"
     },
     {
       day: "Day 3",
@@ -50,15 +50,15 @@ window.ITI_SYLLABUS = {
     },
     {
       day: "Day 4",
-      focus: "Drilling, Threads, Sheet Metal & Welding",
+      focus: "Sheet Metal, Welding, Drilling & Threads",
       targets: ["tt_9_sheet_metal", "tt_10_welding", "tt_11_drilling_threads"],
       tip: "Drill Point Angle (118°), Tap Drill Size (D-P), Oxy-Acetylene Flames और Soldering vs Brazing पर फोकस करें।"
     },
     {
       day: "Day 5",
-      focus: "Materials, Limits/Fits, Gauges & Lathe Basics",
-      targets: ["tt_8_materials", "tt_12_fits_grinding", "tt_13_lathe_maint"],
-      tip: "HSS (18-4-1), 3 प्रकार के Fits, Slip Gauges और Lathe के Chuck/Parts याद करें।"
+      focus: "Materials, Fits/Gauges, Lathe & Practical Jobs 6–10",
+      targets: ["tt_8_materials", "tt_12_fits_grinding", "tt_13_lathe_maint", "pr_2_sheet_weld_lathe"],
+      tip: "HSS (18-4-1), 3 प्रकार के Fits, Slip Gauges, Lathe के Chuck/Parts और Riveting/Welding/Lathe प्रैक्टिकल पढ़ें।"
     },
     {
       day: "Day 6",

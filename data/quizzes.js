@@ -2505,7 +2505,7 @@ window.ITI_QUIZZES = [
     ]
   },
   {
-    id: "ed16", subject: "ED", topic: "Projections",
+    id: "ed16", subject: "ED", year: 2, chapterId: "ed2_1_fasteners_joints", topic: "Year 2 ED",
     examTag: "NCVT CBT • ED", examYear: "2024 CBT",
     q: "Hexagonal Nut की मानक ड्राइंग में शैंक व्यास 'd' के मुकाबले नट की मोटाई (Thickness) और Width Across Corners क्रमशः क्या होती है?",
     options: ["0.5d और 1.5d", "d और 2d", "2d और d", "1.5d और 3d"],
@@ -2520,7 +2520,7 @@ window.ITI_QUIZZES = [
     ]
   },
   {
-    id: "ed17", subject: "ED", topic: "Material Symbols",
+    id: "ed17", subject: "ED", year: 2, chapterId: "ed2_2_pipes_assemblies", topic: "Year 2 ED",
     examTag: "NCVT CBT • ED", examYear: "2024 CBT",
     q: "वेल्डिंग ड्राइंग में चारों ओर (All-Around) वेल्ड करने को दर्शाने के लिए Reference Line और Arrow Line के जोड़ पर कौन-सा प्रतीक चिह्न बनाते हैं?",
     options: ["त्रिभुज (Δ)", "छोटा गोला (○)", "क्रॉस (×)", "वर्ग (□)"],
@@ -2535,7 +2535,7 @@ window.ITI_QUIZZES = [
     ]
   },
   {
-    id: "ed18", subject: "ED", topic: "Engineering Drawing",
+    id: "ed18", subject: "ED", year: 2, chapterId: "ed2_1_fasteners_joints", topic: "Year 2 ED",
     examTag: "NCVT CBT • ED", examYear: "2024 CBT",
     q: "भारी मशीनों को कंक्रीट के फर्श में स्थायी रूप से कसने के लिए किस प्रकार के बोल्ट का प्रयोग किया जाता है?",
     options: ["Carriage Bolt", "Foundation Bolt (Rag/Lewis/Eye)", "T-Bolt", "Stud Bolt"],
@@ -2642,6 +2642,534 @@ window.ITI_QUIZZES = [
       "सही: इसे Bill of Materials (BOM) कहते हैं।",
       "Tolerance Table केवल माप सीमाएँ दर्शाती है।",
       "Flow Chart प्रक्रिया चरण दिखाती है।"
+    ]
+  },
+
+  // ==================== YEAR 1 TT CHAPTER-SPECIFIC ADDITIONS (Ch 2, Ch 3, Ch 7) ====================
+  {
+    id: "tt79", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "फ़िटर के कटिंग टूल्स (File, Chisel, Hacksaw, Punch) मुख्यतः किस धातु (Material) से बनाए जाते हैं?",
+    options: ["Mild Steel", "High Carbon Steel (HCS)", "Cast Iron", "Brass"],
+    ans: 1,
+    hint: "जिस धातु को आसानी से Hardening और Tempering किया जा सके।",
+    exp: "File, Chisel, Hacksaw Blade, Scriber और Punch जैसे कटिंग व मार्किंग टूल्स High Carbon Steel (HCS / Tool Steel) से बनते हैं ताकि धार तेज व कठोर रहे।",
+    wrongReasons: [
+      "Mild Steel बहुत नरम होता है और सीधे Harden नहीं होता।",
+      "सही: High Carbon Steel (HCS) में 0.7%–1.5% कार्बन होने से धार तेज रहती है।",
+      "Cast Iron भंगुर होने से कटिंग टूल नहीं, बल्कि Bench Vice Body व Surface Plate में प्रयोग होता है।",
+      "Brass नरम अलौह मिश्र धातु है।"
+    ]
+  },
+  {
+    id: "tt80", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "Spanners, Wrenches और Allen Key अधिक Torque झेलने के लिए किस धातु (Drop-forged) से बनाए जाते हैं?",
+    options: ["Cast Iron", "Chrome Vanadium Steel", "Wrought Iron", "High Speed Steel"],
+    ans: 1,
+    hint: "यह मिश्र धातु मुड़ती या चटकती नहीं है।",
+    exp: "Spanners, Ring Wrenches और Allen Keys को Chrome Vanadium Steel से Drop-forge किया जाता है ताकि भारी टॉर्क लगाने पर भी न चटकें।",
+    wrongReasons: [
+      "Cast Iron झटका लगने पर टूट जाता है।",
+      "सही: Chrome Vanadium Steel उच्च टॉर्क व शॉक सहती है।",
+      "Wrought Iron क्रेन हुक/चेन हेतु बहुत तन्य होता है।",
+      "HSS 18-4-1 कटिंग बिट व ड्रिल के लिए होता है।"
+    ]
+  },
+  {
+    id: "tt81", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "निम्न में से कौन-सा 'Indirect Measuring Tool' (अप्रत्यक्ष मापी औज़ार) है जिस पर खुद कोई स्केल नहीं छपा होता?",
+    options: ["Steel Rule", "Vernier Caliper", "Outside Micrometer", "Spring Joint Outside Caliper"],
+    ans: 3,
+    hint: "इससे माप उठाकर पहले Steel Rule पर रखकर पढ़नी पड़ती है।",
+    exp: "साधारण Outside/Inside Calipers पर कोई ग्रेजुएशन नहीं होता; ये केवल जॉब का साइज टाँगों में उठाकर Steel Rule पर ट्रांसफर करते हैं।",
+    wrongReasons: [
+      "Steel Rule एक Direct Measuring Tool है।",
+      "Vernier Caliper पर खुद Main व Vernier Scale छपा होता है।",
+      "Micrometer एक Direct Precision Tool है।",
+      "सही: Outside Caliper एक Indirect / Transfer Measuring Tool है।"
+    ]
+  },
+  {
+    id: "tt82", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "कटिंग टूल्स को Hardening के तुरंत बाद Tempering क्यों किया जाता है?",
+    options: [
+      "वजन हल्का करने के लिए",
+      "भंगुरता (Brittleness) कम करने ताकि झटके से टूटे नहीं",
+      "जंग लगाने के लिए",
+      "धातु को पूरी तरह मुलायम बनाने के लिए"
+    ],
+    ans: 1,
+    hint: "सिर्फ Hardening करने से स्टील काँच जैसा नाजुक हो जाता है।",
+    exp: "Hardening से कठोरता बढ़ती है पर टूल भंगुर हो जाता है; Tempering से भंगुरता घटती है और Toughness बढ़ती है।",
+    wrongReasons: [
+      "Tempering से वजन नहीं बदलता।",
+      "सही: Tempering झटका सहने की क्षमता (Toughness) बढ़ाकर टूटने से बचाती है।",
+      "इसका जंग से संबंध नहीं है।",
+      "पूरी तरह मुलायम बनाना Annealing कहलाता है।"
+    ]
+  },
+  {
+    id: "tt83", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "फिटर वर्कशॉप में काम पूरा होने के बाद Micrometer और Precision Tools को लंबे समय तक सुरक्षित रखने के लिए उन पर क्या लगाना चाहिए?",
+    options: ["काला भारी ग्रीस", "हल्का Acid-free Oil या Vaseline", "नमक का पानी", "केवल रेत/चॉक"],
+    ans: 1,
+    hint: "जो नमी व जंग से बचाए और धूल न चिपकाए।",
+    exp: "Precision Measuring Tools को कपड़े से पोंछकर हल्का Acid-free Oil या Petroleum Jelly (Vaseline) लगाकर अलग केस में रखते हैं।",
+    wrongReasons: [
+      "भारी ग्रीस धूल-कण चिपकाती है जिससे स्क्रू/जबड़े जाम हो सकते हैं।",
+      "सही: हल्का Acid-free Oil / Vaseline जंग से सुरक्षित रखता है।",
+      "नमक पानी (Brine) तेजी से जंग लगाता है।",
+      "रेत/चॉक खरोंच डाल सकते हैं।"
+    ]
+  },
+  {
+    id: "tt84", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "Spanner या Allen Key की ताकत बढ़ाने के लिए पीछे पाइप फँसाकर (Cheater Bar लगाकर) क्यों नहीं खींचना चाहिए?",
+    options: [
+      "स्पैनर बहुत भारी हो जाता है",
+      "अतिरिक्त टॉर्क से टूल टूट सकता है या नट स्लिप होकर चोट लग सकती है",
+      "नट और ज्यादा चमकने लगता है",
+      "पाइप में जंग लग जाता है"
+    ],
+    ans: 1,
+    hint: "हर स्पैनर अपने साइज के अनुसार ही सुरक्षित बल सहने हेतु बना है।",
+    exp: "Spanner में पाइप (Cheater Bar) फँसाने से अत्यधिक टॉर्क पैदा होता है जिससे स्पैनर का मुँह फैलकर टूट सकता है या हाथ में चोट लग सकती है।",
+    wrongReasons: [
+      "वजन मुख्य समस्या नहीं है।",
+      "सही: टूल टूटने व नट स्लिप होकर दुर्घटना होने का खतरा रहता है।",
+      "यह गलत है।",
+      "यह कारण नहीं है।"
+    ]
+  },
+  {
+    id: "tt85", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "फ़िटर कार्य के 5 Tool Families में Bench Vice, Pipe Vice, C-Clamp और V-Block किस श्रेणी में आते हैं?",
+    options: ["Measuring & Marking", "Holding & Supporting", "Cutting & Finishing", "Striking & Fastening"],
+    ans: 1,
+    hint: "ये काम के दौरान जॉब को हिलने से रोकते और सहारा देते हैं।",
+    exp: "Bench Vice, Pipe Vice, Hand Vice, Pin Vice, C-Clamp और V-Block 'Holding & Supporting Tools' श्रेणी में आते हैं।",
+    wrongReasons: [
+      "Measuring & Marking में Steel Rule, Try Square, Scriber आदि आते हैं।",
+      "सही: ये सभी Holding & Supporting Tools हैं।",
+      "Cutting & Finishing में File, Hacksaw, Chisel, Drill आते हैं।",
+      "Striking & Fastening में Hammer, Mallet, Spanner आते हैं।"
+    ]
+  },
+  {
+    id: "tt86", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "हथौड़े का उपयोग करने से पहले उसके हैंडल में क्या जांचना सबसे आवश्यक है?",
+    options: [
+      "हैंडल पर ग्रीस लगी हो",
+      "हैंडल में लोहे की Wedge (फन्नी) कसी हो और तेल न लगा हो",
+      "हैंडल बिल्कुल गोल चिकना लोहे का हो",
+      "हेड हैंडल से थोड़ा ढीला घूमता रहे"
+    ],
+    ans: 1,
+    hint: "स्विंग करते समय हैमर का हेड बाहर न निकल जाए।",
+    exp: "हथौड़े के हैंडल में लोहे की Wedge हमेशा मजबूती से कसी होनी चाहिए और हैंडल पर तेल/ग्रीस नहीं होना चाहिए वरना हाथ से फिसल सकता है।",
+    wrongReasons: [
+      "ग्रीस होने से हथौड़ा हाथ से फिसलकर चोट मार सकता है।",
+      "सही: Wedge कसी होनी चाहिए और हैंडल सूखा/साफ हो।",
+      "लकड़ी (Hickory/Ash) का अंडाकार हैंडल झटका सोखने हेतु होता है।",
+      "ढीला हेड बेहद खतरनाक दुर्घटना कर सकता है।"
+    ]
+  },
+  {
+    id: "tt87", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "Grinder पर High Carbon Steel (HCS) की छेनी या स्क्राइबर को तेज करते समय बार-बार पानी में क्यों डुबोते (Quench) हैं?",
+    options: [
+      "धार पर जंग लगाने के लिए",
+      "अधिक गर्म होकर उसका Temper (कठोरता) उड़ने से बचाने के लिए",
+      "व्हील को साफ करने के लिए",
+      "उसका वजन बढ़ाने के लिए"
+    ],
+    ans: 1,
+    hint: "ज्यादा गर्म होकर नीला पड़ते ही धार नरम (कुंद) हो जाती है।",
+    exp: "HCS टूल को ग्राइंडिंग पर लगातार घिसने से नीला रंग आते ही उसका Temper खत्म हो जाता है, इसलिए बार-बार पानी में ठंडा करते हैं।",
+    wrongReasons: [
+      "पानी केवल कूलिंग के लिए होता है।",
+      "सही: इससे कटिंग एज ओवरहीट होकर नरम नहीं पड़ती।",
+      "यह व्हील ड्रेसिंग नहीं है।",
+      "वजन पर कोई असर नहीं पड़ता।"
+    ]
+  },
+  {
+    id: "tt88", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "Measuring Tools (Steel Rule, Vernier, Micrometer) को कभी File और Hammer के साथ एक ही ढेर में क्यों नहीं रखना चाहिए?",
+    options: [
+      "वे भारी हो जाते हैं",
+      "धातु की खरोंच व टकराव से स्केल मिट जाता है और शुद्धता (Accuracy) खत्म होती है",
+      "फाइल पर तेल लग जाता है",
+      "हथौड़ा नरम हो जाता है"
+    ],
+    ans: 1,
+    hint: "Separate Storage नियम हमेशा याद रखें।",
+    exp: "Cutting व Striking टूल्स के ढेर में रखने से Precision Measuring Tools के किनारों पर खरोंच/डेंट आता है और माप अशुद्ध हो जाती है।",
+    wrongReasons: [
+      "वजन नहीं बढ़ता।",
+      "सही: खरोंच व चोट से Zero Error और स्केल खराब होता है।",
+      "मुख्य नुकसान Measuring Tool का होता है।",
+      "गलत विकल्प।"
+    ]
+  },
+  {
+    id: "tt89", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "एक फ़िटर के काम करने का सही 3-चरणीय क्रम (Workshop Workflow) क्या है?",
+    options: [
+      "Cut → Measure → Discard",
+      "Measure & Mark → Hold & Cut → Check & Assemble",
+      "Assemble → File → Mark",
+      "Drill → Grind → Measure"
+    ],
+    ans: 1,
+    hint: "पहले माप और निशान, फिर कटिंग, अंत में जाँच व फिटिंग।",
+    exp: "फ़िटर कार्य 3 चरणों में चलता है: 1. Measure & Mark → 2. Hold & Cut/File → 3. Check & Assemble।",
+    wrongReasons: [
+      "बिना मापे काटने से जॉब स्क्रैप हो जाएगा।",
+      "सही: Measure & Mark के बाद Hold & Cut और अंत में Check & Assemble होता है।",
+      "असेंबली अंत में होती है, शुरुआत में नहीं।",
+      "बिना मार्किंग के ड्रिलिंग गलत है।"
+    ]
+  },
+  {
+    id: "tt90", subject: "TT", topic: "Fitter Tools Overview", chapterId: "tt_2_tools_overview", year: 1,
+    examTag: "NIMI Ch 2 • Tools Overview", examYear: "2024 CBT",
+    q: "Bench Vice Body और Surface Plate किस धातु से बनाए जाते हैं ताकि वे कंपन (Vibration) सोख सकें और आकार न बदलें?",
+    options: ["Aluminium", "Cast Iron (ढलवाँ लोहा)", "Copper", "Brass"],
+    ans: 1,
+    hint: "इसमें ग्रेफाइट फ्लेक्स होने से बेहतरीन Damping Capacity होती है।",
+    exp: "Bench Vice Body, Surface Plate, Angle Plate और Lathe Bed अधिकतर Close-grained Cast Iron से बनाए जाते हैं।",
+    wrongReasons: [
+      "Aluminium हल्का और नरम होता है।",
+      "सही: Cast Iron की Compressive Strength व Vibration Damping क्षमता उत्तम होती है।",
+      "Copper अत्यधिक तन्य और महंगा है।",
+      "Brass बुश व फिटिंग हेतु होता है।"
+    ]
+  },
+  {
+    id: "tt91", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "Steel Rule मुख्यतः किस धातु से बनाया जाता है?",
+    options: ["Cast Iron", "Spring Steel या Stainless Steel", "Mild Steel", "Brass"],
+    ans: 1,
+    hint: "लचीलापन व जंग-रोधक क्षमता देने वाली धातुएँ।",
+    exp: "Steel Rule को Spring Steel (लचीलेपन हेतु) या Stainless Steel (हाथ के पसीने से जंग बचाने हेतु) से बनाया जाता है।",
+    wrongReasons: [
+      "Cast Iron अत्यंत भंगुर होने से टूट जाएगा।",
+      "सही: Spring Steel / Stainless Steel उपयोग होता है।",
+      "Mild Steel पर जल्दी जंग लगता है और वह मुड़कर सीधा नहीं होता।",
+      "Brass जल्दी घिस जाता है।"
+    ]
+  },
+  {
+    id: "tt92", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "British (Inch) प्रणाली में Steel Rule का अल्पतमांक (Least Count) कितना होता है?",
+    options: ["1/16 inch", "1/32 inch", "1/64 inch", "0.001 inch"],
+    ans: 2,
+    hint: "एक इंच को अधिकतम कितने बराबर भागों में बाँटा जाता है?",
+    exp: "British Steel Rule में 1 इंच को अधिकतम 64 बराबर भागों में विभाजित किया जाता है, इसलिए LC = 1/64 inch होता है।",
+    wrongReasons: [
+      "1/16 inch बड़े हिस्से होते हैं।",
+      "1/32 से भी छोटा निशान 1/64 होता है।",
+      "सही: British Steel Rule LC = 1/64 inch (Metric = 0.5 mm)।",
+      "0.001 inch ब्रिटिश Vernier/Micrometer का LC है।"
+    ]
+  },
+  {
+    id: "tt93", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "संकरी नालियों, Keyways या छोटे खाँचों (Slots) के अंदर घुसकर मापने के लिए प्रयुक्त Narrow Rule की मानक चौड़ाई कितनी होती है?",
+    options: ["20 mm", "15 mm", "5 mm", "25 mm"],
+    ans: 2,
+    hint: "यह पतली स्लॉट में घुसने के लिए बेहद संकरा होता है।",
+    exp: "Narrow Rule लगभग 5 mm चौड़ा होता है ताकि संकरे Keyways व छिद्रों की गहराई आसानी से मापी जा सके।",
+    wrongReasons: [
+      "20–25 mm Standard Steel Rule की चौड़ाई के करीब है।",
+      "15 mm संकरे स्लॉट के लिए चौड़ा है।",
+      "सही: Narrow Rule की चौड़ाई ~5 mm होती है।",
+      "गलत विकल्प।"
+    ]
+  },
+  {
+    id: "tt94", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "Steel Rule की सतह पर 'Satin Chrome Finish' क्यों की जाती है?",
+    options: [
+      "स्केल को मोटा बनाने के लिए",
+      "वर्कशॉप की लाइट की चमक (Glare) रोकने व निशान साफ दिखाने के लिए",
+      "मैग्नेटिक बनाने के लिए",
+      "धातु काटने के लिए"
+    ],
+    ans: 1,
+    hint: "मैट (चमक-रहित) सतह आंखों पर जोर नहीं पड़ने देती।",
+    exp: "Satin Chrome Finish एक मैट कोटिंग है जो लाइट रिफ्लेक्शन (Glare) कम करती है जिससे बारीक ग्रेजुएशन साफ दिखते हैं।",
+    wrongReasons: [
+      "यह बहुत पतली कोटिंग है।",
+      "सही: चमक रोककर रीडिंग स्पष्ट दिखाना मुख्य उद्देश्य है।",
+      "यह चुंबकत्व के लिए नहीं है।",
+      "Steel Rule काटने का औज़ार नहीं है।"
+    ]
+  },
+  {
+    id: "tt95", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "Steel Rule से माप पढ़ते समय आँख की स्थिति निशान के ठीक ऊपर 90° लंबवत न रखने से कौन-सी त्रुटि होती है?",
+    options: ["Zero Error", "Parallax Error (लंबन त्रुटि)", "Backlash Error", "Pitch Error"],
+    ans: 1,
+    hint: "तिरछा देखने पर निशान दाएँ या बाएँ खिसका दिखाई देता है।",
+    exp: "तिरछी नज़र से देखने पर रीडिंग अपनी वास्तविक स्थिति से हटकर दिखती है — इसे Parallax Error (लंबन त्रुटि) कहते हैं।",
+    wrongReasons: [
+      "Zero Error जबड़े/स्पिंडल न मिलने पर होती है।",
+      "सही: तिरछा देखने से Parallax Error आती है।",
+      "Backlash Error लीड स्क्रू या नट-बोल्ट के प्ले से होती है।",
+      "Pitch Error थ्रेड के पिच अंतर से संबंधित है।"
+    ]
+  },
+  {
+    id: "tt96", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "यदि पुराने Steel Rule का '0' सिरा घिस गया हो, तो 10 mm के निशान को जॉब के बाएँ किनारे से मिलाकर दायाँ किनारा 56.5 mm पर आया — जॉब की सही लंबाई क्या होगी?",
+    options: ["56.5 mm", "66.5 mm", "46.5 mm", "45.5 mm"],
+    ans: 2,
+    hint: "पढ़ी गई रीडिंग से शुरुआती Datum (10 mm) घटाएँ।",
+    exp: "Datum Shift विधि से सही लंबाई = 56.5 − 10.0 = 46.5 mm होगी।",
+    wrongReasons: [
+      "इसमें शुरुआती 10 mm घटाया नहीं गया।",
+      "जोड़ना गलत है, घटाना होगा।",
+      "सही: 56.5 − 10.0 = 46.5 mm।",
+      "गणना त्रुटि।"
+    ]
+  },
+  {
+    id: "tt97", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "गोल बेलनाकार शाफ्ट पर लंबाई के समानांतर (Keyway मार्किंग हेतु) सीधी रेखा खींचने के लिए किस विशेष रूल का प्रयोग होता है?",
+    options: ["Shrink Rule", "Flexible Rule", "Keyway Seat Rule (Box Section Rule)", "Short Rule"],
+    ans: 2,
+    hint: "इसके L-आकार के दो 90° किनारे शाफ्ट पर खुद टिक जाते हैं।",
+    exp: "Keyway Seat Rule के दो समकोण किनारे गोल शाफ्ट पर सीधे बैठकर अक्ष के समानांतर लाइन खींचने में मदद करते हैं।",
+    wrongReasons: [
+      "Shrink Rule पैटर्न मेकिंग (Foundry) के लिए है।",
+      "Flexible Rule घुमावदार सतह मापने हेतु है।",
+      "सही: Keyway Seat Rule गोल शाफ्ट पर समानांतर लाइन खींचता है।",
+      "Short Rule संकरे स्लॉट के लिए है।"
+    ]
+  },
+  {
+    id: "tt98", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "Steel Rule पर '4 cm' के बाद '7 छोटे mm खाने' और 'एक 0.5 mm का निशान' दिखे, तो मिलीमीटर (mm) में कुल रीडिंग क्या होगी?",
+    options: ["11.5 mm", "47.5 mm", "40.75 mm", "74.5 mm"],
+    ans: 1,
+    hint: "1 cm = 10 mm होता है, इसलिए 4 cm = 40 mm।",
+    exp: "कुल रीडिंग = (4 × 10) + 7 + 0.5 = 47.5 mm।",
+    wrongReasons: [
+      "cm को mm में नहीं बदला गया।",
+      "सही: 40 + 7 + 0.5 = 47.5 mm।",
+      "दशमलव स्थान गलत है।",
+      "अंक पलट गए हैं।"
+    ]
+  },
+  {
+    id: "tt99", subject: "TT", topic: "Steel Rule", chapterId: "tt_3_steel_rule", year: 1,
+    examTag: "NIMI Ch 3 • Steel Rule", examYear: "2024 CBT",
+    q: "अंदर छुपे किनारे या पाइप के अंदरूनी सिरे से 0 टिकाकर माप लेने के लिए किस Steel Rule का प्रयोग होता है?",
+    options: ["Hook Rule", "Shrink Rule", "Flexible Rule", "Circumference Rule"],
+    ans: 0,
+    hint: "इसके 0 सिरे पर 90° मुड़ा हुआ हुक लगा होता है।",
+    exp: "Hook Rule के शून्य सिरे पर 90° हुक होता है जो छुपे या अंदरूनी किनारे पर अटककर सटीक माप लेने देता है।",
+    wrongReasons: [
+      "सही: Hook Rule अंदरूनी या छुपे किनारे से मापने हेतु उपयुक्त है।",
+      "Shrink Rule ढलाई के पैटर्न के लिए होता है।",
+      "Flexible Rule गोलाई पर मोड़कर मापने हेतु है।",
+      "Circumference Rule परिधि सीधे पढ़ने हेतु है।"
+    ]
+  },
+  {
+    id: "tt100", subject: "TT", topic: "Basic Fitting", chapterId: "tt_7_basic_fitting", year: 1,
+    examTag: "NIMI Ch 7 • Basic Fitting", examYear: "2024 CBT",
+    q: "फ़िटर वर्कशॉप में Bench Vice का Box Nut सामान्यतः किस धातु का बनाया जाता है ताकि महंगा स्पिंडल घिसने से बचा रहे?",
+    options: ["High Speed Steel", "Phosphor Bronze", "Tungsten Carbide", "Mild Steel"],
+    ans: 1,
+    hint: "यह स्पिंडल से नरम और कम घर्षण वाली अलौह मिश्र धातु है।",
+    exp: "Box Nut Phosphor Bronze (या Cast Iron) का बनता है जो स्पिंडल से नरम होता है — घिसाव सस्ते नट में होता है और घर्षण भी कम रहता है।",
+    wrongReasons: [
+      "HSS बहुत कठोर है और स्पिंडल की थ्रेड घिस देगा।",
+      "सही: Phosphor Bronze कम घर्षण व स्पिंडल सुरक्षा के लिए प्रयुक्त होता है।",
+      "Carbide भंगुर व अति महंगा है।",
+      "Spindle खुद Mild Steel का बनता है।"
+    ]
+  },
+  {
+    id: "tt101", subject: "TT", topic: "Basic Fitting", chapterId: "tt_7_basic_fitting", year: 1,
+    examTag: "NIMI Ch 7 • Basic Fitting", examYear: "2024 CBT",
+    q: "फाइलिंग करने के बाद सतह को शीशे जैसी चिकनी (High Finish) बनाने के लिए दोनों हाथों से फाइल को 90° आड़ा पकड़कर चलाने की विधि क्या कहलाती है?",
+    options: ["Cross Filing", "Draw Filing", "Straight Filing", "Convex Filing"],
+    ans: 1,
+    hint: "इसमें फाइल को जॉब पर आड़ा रखकर आगे-पीछे खींचते हैं।",
+    exp: "Draw Filing में दोनों हाथों से फाइल को 90° पकड़कर धीरे-धीरे खींचते हैं जिससे बारीक और शीशे जैसी चिकनी फिनिश मिलती है।",
+    wrongReasons: [
+      "Cross Filing 45° तिरछी होती है और तेज धातु हटाती है।",
+      "सही: Draw Filing अंतिम चिकनी फिनिश के लिए होती है।",
+      "Straight Filing सीधी सामान्य फाइलिंग है।",
+      "Convexity फाइल की बनावट का गुण है, विधि नहीं।"
+    ]
+  },
+  {
+    id: "tt102", subject: "TT", topic: "Basic Fitting", chapterId: "tt_7_basic_fitting", year: 1,
+    examTag: "NIMI Ch 7 • Basic Fitting", examYear: "2024 CBT",
+    q: "हैकसॉ ब्लेड टूटने पर पुराने अधूरे कट में नया ब्लेड सीधे क्यों नहीं चलाना चाहिए?",
+    options: [
+      "पुराने कट में जंग लग जाता है",
+      "नया ब्लेड पुराने घिसे कट से थोड़ा मोटा होने के कारण कट में फँसकर टूट जाता है",
+      "नए ब्लेड के दाँते उल्टे होते हैं",
+      "फ्रेम हल्का हो जाता है"
+    ],
+    ans: 1,
+    hint: "घिसे हुए पुराने ब्लेड का कट संकरा हो चुका होता है।",
+    exp: "पुराने ब्लेड के दाँतों का सेट घिसने से कट संकरा होता है; नया ब्लेड मोटा होने से उसमें फँसकर तुरंत टूट जाता है।",
+    wrongReasons: [
+      "जंग तुरंत नहीं लगता।",
+      "सही: नए ब्लेड का सेट चौड़ा होने से वह संकरे कट में फँसकर टूटता है।",
+      "दाँते आगे की ओर ही लगाए जाते हैं।",
+      "फ्रेम पर असर नहीं पड़ता।"
+    ]
+  },
+  {
+    id: "tt103", subject: "TT", topic: "Basic Fitting", chapterId: "tt_7_basic_fitting", year: 1,
+    examTag: "NIMI Ch 7 • Basic Fitting", examYear: "2024 CBT",
+    q: "हैंडल के अक्ष के 90° (आड़े) बने Peen वाले Hammer का उपयोग कहाँ होता है (Cross Peen Hammer)?",
+    options: [
+      "रिवेट हेड बनाने हेतु",
+      "धातु को केवल एक दिशा में फैलाने व नालियों/चैनल में ठोकने हेतु",
+      "शीट मेटल पर बिना निशान मोड़ने हेतु",
+      "भारी लोहार फोर्जिंग में 10 kg वजन हेतु"
+    ],
+    ans: 1,
+    hint: "Cross Peen धातु को लंबाई या चौड़ाई की एक दिशा में खींचता है।",
+    exp: "Cross Peen Hammer का Peen हैंडल के 90° पर होता है और इसका उपयोग धातु को एक दिशा में फैलाने (Drawing out) व किनारों में ठोकने हेतु होता है।",
+    wrongReasons: [
+      "रिवेट हेड के लिए Ball Peen Hammer होता है।",
+      "सही: Cross Peen धातु को एक दिशा में फैलाने के लिए प्रयुक्त होता है।",
+      "शीट मेटल बिना निशान के लिए Mallet होता है।",
+      "भारी फोर्जिंग हेतु Sledge Hammer होता है।"
+    ]
+  },
+  // ==================== YEAR-1 ES CHAPTER-3 SYNC QUESTIONS ====================
+  {
+    id: "es_y1_ch3_q1", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Financial Literacy",
+    examTag: "Chapter Sync • Financial Literacy", examYear: "DGT ES Module 9",
+    q: "NEFT (National Electronic Funds Transfer) द्वारा पैसे भेजने के लिए बैंक खाते के साथ किस 11-अक्षरीय अल्फ़ान्यूमेरिक कोड की आवश्यकता होती है?",
+    options: ["PIN Code", "IFSC Code", "CVV Code", "MICR Code"],
+    ans: 1,
+    hint: "प्रत्येक बैंक शाखा की विशिष्ट पहचान के लिए RBI द्वारा दिया गया 11-character कोड।",
+    exp: "<b>IFSC (Indian Financial System Code)</b> 11 अक्षरों का कोड होता है (जैसे SBIN0001234) जिसमें पहले 4 अक्षर बैंक, 5वां '0' और अंतिम 6 शाखा दर्शाते हैं।",
+    wrongReasons: [
+      "PIN एटीएम या UPI सुरक्षा के लिए होता है।",
+      "सही: NEFT/RTGS/IMPS ट्रांसफर के लिए IFSC अनिवार्य है।",
+      "CVV कार्ड के पीछे 3 अंकों का सुरक्षा कोड है।",
+      "MICR 9 अंकों का कोड चेक क्लियरिंग में प्रयोग होता है।"
+    ]
+  },
+  {
+    id: "es_y1_ch3_q2", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Financial Literacy",
+    examTag: "Chapter Sync • Financial Literacy", examYear: "DGT ES Module 9",
+    q: "IMPS (Immediate Payment Service) और RTGS में से तुरंत छोटे से मध्यम लेनदेन (24×7, ₹1 से ₹5 लाख तक) के लिए कौन-सी सेवा प्रयुक्त होती है?",
+    options: ["केवल डिमांड ड्राफ्ट", "IMPS", "RTGS (केवल ₹2 लाख से अधिक)", "केवल पोस्टल ऑर्डर"],
+    ans: 1,
+    hint: "Mobile/Internet Banking से बिना ₹2 लाख की न्यूनतम सीमा के तुरंत पैसे भेजने वाली सेवा।",
+    exp: "<b>IMPS</b> से 24×7 तुरंत ₹1 से ₹5 लाख तक भेजे जा सकते हैं, जबकि RTGS की न्यूनतम सीमा ₹2 लाख होती है।",
+    wrongReasons: [
+      "DD ऑफलाइन कागजी माध्यम है।",
+      "सही: IMPS छोटे व तत्काल ट्रांसफर के लिए 24×7 उपलब्ध है।",
+      "RTGS बड़े लेनदेन (₹2 लाख+) के लिए होता है।",
+      "पोस्टल ऑर्डर डिजिटल बैंकिंग सेवा नहीं है।"
+    ]
+  },
+  {
+    id: "es_y1_ch3_q3", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Financial Literacy",
+    examTag: "Chapter Sync • Tax & GST", examYear: "DGT ES Module 9",
+    q: "भारत में 'One Nation, One Tax' के अंतर्गत वस्तुओं और सेवाओं पर लगने वाला अप्रत्यक्ष कर (Indirect Tax) कौन-सा है?",
+    options: ["Income Tax", "GST (Goods and Services Tax)", "Wealth Tax", "Road Tax"],
+    ans: 1,
+    hint: "1 जुलाई 2017 को लागू 0%, 5%, 12%, 18%, 28% स्लैब वाला कर।",
+    exp: "<b>GST (Goods and Services Tax)</b> एक व्यापक अप्रत्यक्ष कर है जिसने VAT, Service Tax और Excise जैसे कई करों की जगह ली है।",
+    wrongReasons: [
+      "Income Tax एक प्रत्यक्ष कर (Direct Tax) है।",
+      "सही: GST 'One Nation, One Tax' अप्रत्यक्ष कर प्रणाली है।",
+      "Wealth Tax भी प्रत्यक्ष कर की श्रेणी में था।",
+      "Road Tax राज्य परिवहन कर है।"
+    ]
+  },
+  {
+    id: "es_y1_ch3_q4", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Financial Literacy",
+    examTag: "Chapter Sync • Credit & Savings", examYear: "DGT ES Module 9",
+    q: "ऋण (Loan) लेते समय बैंक ग्राहक की साख और समय पर EMI चुकाने का रिकॉर्ड किस 3-अंकीय स्कोर (300–900) से जाँचता है?",
+    options: ["IFSC Score", "CIBIL / Credit Score", "TAN Score", "IFMS Score"],
+    ans: 1,
+    hint: "750 से ऊपर होने पर लोन आसानी से और कम ब्याज पर मिलता है।",
+    exp: "<b>CIBIL (Credit Information Bureau India Ltd.) Score</b> 300 से 900 के बीच होता है; 750+ अच्छा क्रेडिट स्कोर माना जाता है।",
+    wrongReasons: [
+      "IFSC बैंक शाखा का कोड है, क्रेडिट स्कोर नहीं।",
+      "सही: CIBIL स्कोर 300–900 ग्राहक की ऋण चुकाने की विश्वसनीयता बताता है।",
+      "TAN कर कटौती खाता संख्या है।",
+      "IFMS सरकारी वित्तीय प्रबंधन प्रणाली है।"
+    ]
+  },
+  {
+    id: "es_y1_ch3_q5", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Legal Literacy",
+    examTag: "Chapter Sync • Legal Literacy", examYear: "DGT ES Module 8",
+    q: "Minimum Wages Act, 1948 का मुख्य उद्देश्य क्या है?",
+    options: ["केवल सरकारी कर्मचारियों को बोनस देना", "असंगठित व संगठित श्रमिकों को न्यूनतम जीवन-निर्वाह मजदूरी सुनिश्चित कर शोषण रोकना", "कारखानों का निर्यात बढ़ाना", "पेंशन योजना बंद करना"],
+    ans: 1,
+    hint: "Skilled, Semi-skilled और Unskilled श्रमिकों के लिए तय न्यूनतम वेतन कानून।",
+    exp: "<b>Minimum Wages Act, 1948</b> सरकार को कुशल, अर्ध-कुशल और अकुशल श्रमिकों के लिए न्यूनतम मजदूरी तय करने का अधिकार देता है ताकि आर्थिक शोषण न हो।",
+    wrongReasons: [
+      "यह केवल बोनस का कानून नहीं (उसके लिए Payment of Bonus Act है)।",
+      "सही: यह श्रमिकों को न्यूनतम निर्धारित मजदूरी दिलाने का कानून है।",
+      "इसका संबंध निर्यात नीति से नहीं है।",
+      "यह पेंशन बंद करने से संबंधित नहीं है।"
+    ]
+  },
+  {
+    id: "es_y1_ch3_q6", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Legal Literacy",
+    examTag: "Chapter Sync • Legal Literacy", examYear: "DGT ES Module 8",
+    q: "कार्यस्थल पर किसी कर्मचारी या परिवार को बीमारी, चोट या मातृत्व के दौरान चिकित्सा व नकद लाभ किस कानून के तहत मिलता है?",
+    options: ["ESI Act, 1948 (Employees' State Insurance)", "Motor Vehicles Act", "Copyright Act", "Competition Act"],
+    ans: 0,
+    hint: "कर्मचारी राज्य बीमा निगम (ESIC) से जुड़ा 1948 का सामाजिक सुरक्षा अधिनियम।",
+    exp: "<b>ESI Act, 1948</b> औद्योगिक श्रमिकों को बीमारी, दुर्घटना, विकलांगता और मातृत्व की स्थिति में मुफ्त इलाज व आर्थिक सहायता प्रदान करता है।",
+    wrongReasons: [
+      "सही: ESI Act, 1948 श्रमिकों की स्वास्थ्य व दुर्घटना सुरक्षा बीमा योजना है।",
+      "Motor Vehicles Act सड़क यातायात से संबंधित है।",
+      "Copyright Act बौद्धिक संपदा सुरक्षा हेतु है।",
+      "Competition Act बाजार प्रतिस्पर्धा से जुड़ा है।"
+    ]
+  },
+  {
+    id: "es_y1_ch3_q7", subject: "ES", chapterId: "es_3_finance_career", year: 1, topic: "Legal Literacy",
+    examTag: "Chapter Sync • Legal Literacy", examYear: "DGT ES Module 8",
+    q: "10 या उससे अधिक कर्मचारियों वाले प्रत्येक कार्यालय/कारखाने में POSH Act, 2013 के अंतर्गत शिकायत सुनने के लिए कौन-सी समिति बनाना अनिवार्य है?",
+    options: ["Audit Committee", "Internal Complaints Committee (ICC)", "Purchase Committee", "Sports Committee"],
+    ans: 1,
+    hint: "कार्यस्थल पर महिलाओं के यौन उत्पीड़न की शिकायत जाँचने वाली आंतरिक समिति।",
+    exp: "<b>POSH Act, 2013</b> के अनुसार 10+ कर्मचारियों वाले हर संस्थान में <b>Internal Complaints Committee (ICC)</b> का गठन अनिवार्य है।",
+    wrongReasons: [
+      "Audit Committee लेखा जाँच हेतु होती है।",
+      "सही: POSH Act के तहत ICC (आंतरिक शिकायत समिति) बनाना अनिवार्य है।",
+      "Purchase Committee खरीद प्रक्रिया देखती है।",
+      "Sports Committee खेल गतिविधियों के लिए होती है।"
     ]
   }
 ];

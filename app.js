@@ -1522,15 +1522,69 @@
     });
   }
 
+  const BANK_TOPIC_LABELS = {
+    tt_1_safety: "01. Safety & Occupational Health",
+    tt_2_tools_overview: "02. Fitter Tools Overview",
+    tt_3_steel_rule: "03. Measuring: Steel Rule",
+    tt_4_calipers: "04. Measuring: Calipers",
+    tt_5_micrometer: "05. Measuring: Micrometer",
+    tt_6_marking: "06. Marking & Angular Tools",
+    tt_7_basic_fitting: "07. Basic Fitting (Vice, File, Hacksaw, Chisel)",
+    tt_8_materials: "08. Materials & Heat Treatment",
+    tt_9_sheet_metal: "09. Sheet Metal, Soldering & Brazing",
+    tt_10_welding: "10. Arc & Gas Welding",
+    tt_11_drilling_threads: "11. Drilling, Reaming & Threads",
+    tt_12_fits_grinding: "12. Fits, Gauges, Grinding & Scraping",
+    tt_13_lathe_maint: "13. Lathe Turning & Maintenance",
+    es_1_comm_soft: "01. Intro to ES, Comm & English",
+    es_2_digital_ai: "02. Essential Digital Skills & AI",
+    es_3_finance_career: "03. Financial & Legal Literacy",
+    es_4_values_diversity: "04. Values, Diversity & 21st C. Skills",
+    es_5_entrepreneur_customer: "05. Entrepreneurship & Customer Service",
+    es_6_career_apprenticeship: "06. Career, NAPS & Job Readiness",
+    wcs_1_math: "01. Units, Ratio, Trig & Mensuration",
+    wcs_2_science: "02. Mass, Heat, Electricity & Levers",
+    ed_1_basics: "01. Drawing Instruments, Sheets & Lines",
+    ed_2_projections: "02. Scales, Polygons & Projections"
+  };
+
+  function getBankDisplayTopic(q) {
+    if (q && getQuestionYear(q) === 1) {
+      let cid = null;
+      if (q.subject === "TT") cid = getStrictTTChapterId(q);
+      else if (q.subject === "ES") cid = getStrictESChapterId(q);
+      else if (q.subject === "WCS") cid = getStrictWCSChapterId(q);
+      else if (q.subject === "ED") cid = getStrictEDChapterId(q);
+      if (cid && BANK_TOPIC_LABELS[cid]) return BANK_TOPIC_LABELS[cid];
+    }
+    return (q && q.topic) || "General";
+  }
+
   function renderBankView(container, cfg) {
     const bank = cfg.bank;
     const f = cfg.filterState;
     const PAGE_SIZE = 50;
 
     const subjects = ["ALL", "TT", "ES", "WCS", "ED"];
+    const subOrder = { TT: 1, ES: 2, WCS: 3, ED: 4 };
     const years = ["ALL", ...Array.from(new Set(bank.map((q) => q.examYear)))];
     const topicsPool = f.subject === "ALL" ? bank : bank.filter((q) => q.subject === f.subject);
-    const topics = ["ALL", ...Array.from(new Set(topicsPool.map((q) => q.topic)))];
+    const topicRankMap = new Map();
+    topicsPool.forEach((q) => {
+      const lbl = getBankDisplayTopic(q);
+      if (!topicRankMap.has(lbl)) {
+        const sRank = subOrder[q.subject] || 9;
+        const yrRank = getQuestionYear(q) === 2 ? 500 : 0;
+        const numMatch = lbl.match(/^(\d+)\./);
+        const chNum = numMatch ? Number(numMatch[1]) : 99;
+        topicRankMap.set(lbl, sRank * 1000 + yrRank + chNum);
+      }
+    });
+    const sortedTopics = Array.from(topicRankMap.keys()).sort((a, b) => {
+      const diff = topicRankMap.get(a) - topicRankMap.get(b);
+      return diff !== 0 ? diff : a.localeCompare(b);
+    });
+    const topics = ["ALL", ...sortedTopics];
     if (!topics.includes(f.topic)) f.topic = "ALL";
     if (!years.includes(f.year)) f.year = "ALL";
 
@@ -1538,10 +1592,11 @@
       const s = f.search.trim().toLowerCase();
       return bank.filter((q) => {
         if (f.subject !== "ALL" && q.subject !== f.subject) return false;
-        if (f.topic !== "ALL" && q.topic !== f.topic) return false;
+        const dispTopic = getBankDisplayTopic(q);
+        if (f.topic !== "ALL" && dispTopic !== f.topic) return false;
         if (f.year !== "ALL" && q.examYear !== f.year) return false;
         if (s) {
-          const hay = `${q.q} ${q.topic} ${q.examTag} ${q.options.join(" ")} ${q.exp}`.toLowerCase();
+          const hay = `${q.q} ${q.topic} ${dispTopic} ${q.examTag} ${q.options.join(" ")} ${q.exp}`.toLowerCase();
           if (!hay.includes(s)) return false;
         }
         return true;
@@ -1636,7 +1691,7 @@
                 <div class="card">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
                     <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                      <span class="badge badge-blue">${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
+                      <span class="badge badge-blue">${escapeHtml(q.subject)} • ${escapeHtml(getBankDisplayTopic(q))}</span>
                       <span class="badge badge-amber">${escapeHtml(q.examYear)}</span>
                       <span class="badge badge-purple">${escapeHtml(q.examTag)}</span>
                     </div>
@@ -1791,7 +1846,229 @@
     pr2_2_jigs_power_erection: { sub: "TT", topics: ["Year 2 Pipes & Jigs", "Year 2 Power & Hydraulics", "Year 2 Maintenance & CNC"], kw: /jig|bush|pulley|coupling|pneumatic|frl|spirit level|mandrel|foundation|grout|जिग|पुल्ली|फाउंडेशन/i }
   };
 
+  const CHAPTER_QUIZ_MAX_QS = 20;
+
+  const STRICT_TT_ID_MAP = {
+    aitt_s1_q4: "tt_7_basic_fitting",
+    aitt_s1_q21: "tt_1_safety",
+    aitt_s1_q36: "tt_4_calipers",
+    aitt_s2_q26: "tt_13_lathe_maint",
+    aitt_s2_q30: "tt_5_micrometer",
+    aitt_s2_q32: "tt_11_drilling_threads",
+    aitt_s2_q33: "tt_6_marking",
+    aitt_s3_q1: "tt_5_micrometer",
+    aitt_s3_q6: "tt_9_sheet_metal",
+    aitt_s3_q12: "tt_9_sheet_metal",
+    aitt_s3_q13: "tt_9_sheet_metal",
+    aitt_s3_q21: "tt_9_sheet_metal",
+    aitt_s3_q26: "tt_9_sheet_metal",
+    aitt_s3_q28: "tt_6_marking",
+    aitt_s2_q25: "tt_8_materials",
+    pyq_tt_q1: "tt_11_drilling_threads",
+    pyq_tt_q2: "tt_10_welding",
+    pyq_tt_q5: "tt_13_lathe_maint",
+    pyq_tt_q10: "tt_11_drilling_threads",
+    pyq_tt_q11: "tt_13_lathe_maint",
+    pyq_tt_q21: "tt_13_lathe_maint",
+    pyq_tt_q25: "tt_12_fits_grinding",
+    pyq_tt_q27: "tt_9_sheet_metal",
+    pyq_tt_q37: "tt_9_sheet_metal",
+    pyq_tt_q49: "tt_13_lathe_maint",
+    pyq_tt_q50: "tt_13_lathe_maint",
+    pyq_tt_q53: "tt_7_basic_fitting",
+    pyq_tt_q72: "tt_10_welding",
+    pyq_tt_q73: "tt_13_lathe_maint",
+    pyq_tt_q75: "tt_13_lathe_maint",
+    pyq_tt_q82: "tt_4_calipers",
+    pyq_tt_q88: "tt_9_sheet_metal",
+    pyq_tt_q89: "tt_13_lathe_maint",
+    pyq_tt_q93: "tt_5_micrometer",
+    pyq_tt_q103: "tt_12_fits_grinding",
+    pyq_tt_q105: "tt_10_welding",
+    pyq_tt_q106: "tt_13_lathe_maint",
+    pyq_tt_q110: "tt_8_materials",
+    pyq_tt_q119: "tt_9_sheet_metal",
+    pyq_tt_q122: "tt_6_marking",
+    pyq_tt_q127: "tt_13_lathe_maint",
+    pyq_tt_q128: "tt_5_micrometer",
+    pyq_tt_q135: "tt_12_fits_grinding",
+    pyq_tt_q145: "tt_12_fits_grinding",
+    pyq_tt_q153: "tt_9_sheet_metal",
+    pyq_tt_q162: "tt_13_lathe_maint",
+    pyq_tt_q176: "tt_7_basic_fitting",
+    pyq_tt_q195: "tt_6_marking",
+    pyq_tt_q199: "tt_13_lathe_maint",
+    pyq_tt_q204: "tt_8_materials",
+    pyq_tt_q205: "tt_11_drilling_threads",
+    pyq_tt_q208: "tt_9_sheet_metal",
+    pyq_tt_q209: "tt_5_micrometer",
+    pyq_tt_q211: "tt_10_welding",
+    pyq_tt_q219: "tt_13_lathe_maint",
+    pyq_tt_q222: "tt_13_lathe_maint",
+    pyq_tt_q225: "tt_5_micrometer",
+    pyq_tt_q226: "tt_9_sheet_metal",
+    pyq_tt_q227: "tt_13_lathe_maint",
+    pyq_tt_q235: "tt_6_marking"
+  };
+
+  function getStrictTTChapterId(q) {
+    if (!q || q.subject !== "TT") return null;
+    if (q.chapterId) return q.chapterId;
+    if (getQuestionYear(q) !== 1) return null;
+    if (q.id && STRICT_TT_ID_MAP[q.id]) return STRICT_TT_ID_MAP[q.id];
+
+    const qt = String(q.q || "");
+    const tp = String(q.topic || "");
+    if (/soft skill|सॉफ्ट स्किल/i.test(qt)) return "NON_TT";
+
+    // Exact custom topic mappings from quizzes.js
+    if (tp === "Safety") return "tt_1_safety";
+    if (tp === "Fitter Tools Overview") return "tt_2_tools_overview";
+    if (tp === "Steel Rule") return "tt_3_steel_rule";
+    if (tp === "Steel Rule & Calipers") return /steel rule|स्टील रूल/i.test(qt) ? "tt_3_steel_rule" : "tt_4_calipers";
+    if (tp === "Micrometer") return "tt_5_micrometer";
+    if (tp === "Marking Tools") return "tt_6_marking";
+    if (tp === "Materials") return "tt_8_materials";
+    if (tp === "Sheet Metal") return "tt_9_sheet_metal";
+    if (tp === "Welding") return "tt_10_welding";
+    if (tp === "Drilling & Threads") return "tt_11_drilling_threads";
+    if (tp === "Fits & Gauges") return "tt_12_fits_grinding";
+    if (tp === "Lathe") return "tt_13_lathe_maint";
+
+    // Strict question-stem classification for broad AITT / PYQ buckets (avoids wrong-option & explanation leaks)
+    if (/fire|extinguisher|safety sign|mandatory|prohibition|warning sign|first aid|abc of|golden hour|bleeding|5s|seiri|seiton|seiso|loto|waste|bin colour|personal safety|accident|hazard|composting|life-saving|safety apparel|अग्नि|सुरक्षा|प्राथमिक चिकित्सा|अपशिष्ट/i.test(qt)) return "tt_1_safety";
+    if (/steel rule|shrink rule|hook rule|narrow rule|keyway seat|स्टील रूल|श्रिंक रूल/i.test(qt)) return "tt_3_steel_rule";
+    if (/vernier caliper|dial caliper|digital caliper|outside caliper|inside caliper|odd.?leg|jenny|hermaphrodite|ordinary caliper|which caliper|कैलीपर|वर्नियर कैलीपर/i.test(qt)) return "tt_4_calipers";
+    if (/micrometer|thimble|ratchet|माइक्रोमीटर|थिम्बल|रैचेट/i.test(qt)) return "tt_5_micrometer";
+    if (/surface plate|angle plate|parallel block|v.?block|vee.?block|“v” block|‘v’ block|"v" block|'v' block|marking media|prussian blue|whitewash|copper sulphate|scriber|prick punch|dot punch|centre punch|witness mark|try square|divider|trammel|surface gauge|height gauge|fine adjusting slide|bevel protractor|bevel gauge|angular measuring instrument|combination set|sine bar|dial test indicator|stylus|सरफेस प्लेट|एंगल प्लेट|वी-ब्लॉक|ट्राई स्क्वायर|स्क्राइबर|पंच|डिवाइडर|बेवल|प्रोट्रैक्टर|मार्किंग मीडिया|सरफेस गेज/i.test(qt)) return "tt_6_marking";
+    if (/bench vice|pipe vice|hand vice|pin vice|which vice|chisel|hacksaw|metal.?cutting saw|file\b|files|filing|pinning of file|hammer|peen|mallet|oil grooves|vee groove|वाइस|रेती|फाइल|हैकसॉ|छेनी|हथौड़ा|कटिंग सॉ/i.test(qt)) return "tt_7_basic_fitting";
+    if (/weld|arc length|electrode|acetylene|oxygen cylinder|oxidizing|neutral flame|carburizing|flashback|backfire|slag|undercut|porosity|spatter|polarity|dcen|dcep|वेल्ड|इलेक्ट्रोड|एसिटिलीन|ज्वाला/i.test(qt)) return "tt_10_welding";
+    if (/drill|reamer|reaming|tap drill|tapping|bottoming tap|taper tap|die\b|diestock|die nut|counterbor|countersink|spot fac|enlarges the hole|broken stud|three wire|screw thread|metric.*thread|bsw|acme|buttress|ड्रिल|टैप|रीमर|डाई|थ्रेड|स्टड/i.test(qt)) return "tt_11_drilling_threads";
+    if (/grind|abrasive|silicon carbide|aluminium oxide|glazing|loading|dressing|truing|scrap(?:e|ing)|high spots|limit gauge|plug gauge|snap gauge|ring gauge|feeler gauge|radius gauge|pitch gauge|telescopic|slip gauge|wringing|taylor|tolerance|maximum limit|lower limit|deviation|basic size|mass production|mating parts|fit\b|ग्राइंड|स्क्रैप|गेज|टॉलरेंस|फिट\b/i.test(qt)) return "tt_12_fits_grinding";
+    if (/lathe|chuck|tailstock|carriage|apron|compound rest|knurling|facing|parting|turning operation|rake angle|cutting fluid|soluble oil|sulphurized oil|preventive maintenance|breakdown maintenance|autonomous maintenance|overhauling|maintenance record|availability percentage|oiling symbol|v-belt|dowel|woodruff|feather key|gib-head|castle nut|cotter pin|bolt with clearance|ball bearing|roller bearing|लेथ|चक|टेलस्टॉक|नर्लिंग|बेयरिंग|मेंटेनेंस|टर्निंग|ओवरहॉलिंग/i.test(qt)) return "tt_13_lathe_maint";
+    if (/sheet metal|shearing machine|guillotine|snip|upper blade|lower blade|stake\b|groover|seam\b|hem\b|notch\b|rivet|semi-permanent fastener|dolly|solder|braz|spelter|borax|flux|swg|tinman|wing compass|pattern development|zinc coated|galvanized|acid tank|lead sheet|thin sheets|शीट मेटल|शीट|स्निप्स|स्टेक|रिवेट|सोल्डर|ब्रेज|चादर|शियरिंग/i.test(qt)) return "tt_9_sheet_metal";
+    if (/hss|18-4-1|high carbon steel|mild steel|wrought iron|cast iron|pig iron|purest form of an iron|blast furnace|cupola|puddling|tuyeres|carbides|powder metallurgy|ore\b|brass|bronze|gun metal|babbitt|duralumin|stainless steel|annealing|normalizing|hardening|tempering|case hardening|carburizing|nitriding|metal property|mechanical property|ductility|malleability|brittleness|toughness|elasticity|fusibility|melting|specific gravity|wear and abrasion|conductor of heat|raw material|इस्पात|धातु|ताँबा|पीतल|ऊष्मा उपचार|हार्डनिंग|एनीलिंग|एल्यूमीनियम/i.test(qt)) return "tt_8_materials";
+    return null;
+  }
+
+  const STRICT_ES_ID_MAP = {
+    aitt_s1_q51: "es_6_career_apprenticeship", pyq_es_q22: "es_6_career_apprenticeship",
+    aitt_s1_q54: "es_6_career_apprenticeship", pyq_es_q31: "es_6_career_apprenticeship",
+    aitt_s1_q57: "es_4_values_diversity", pyq_es_q131: "es_4_values_diversity",
+    aitt_s1_q58: "es_4_values_diversity", pyq_es_q47: "es_4_values_diversity",
+    aitt_s1_q60: "es_6_career_apprenticeship", pyq_es_q156: "es_6_career_apprenticeship",
+    aitt_s1_q61: "es_6_career_apprenticeship", pyq_es_q90: "es_6_career_apprenticeship",
+    aitt_s1_q63: "es_4_values_diversity", pyq_es_q109: "es_4_values_diversity",
+    aitt_s1_q66: "es_6_career_apprenticeship", pyq_es_q36: "es_6_career_apprenticeship",
+    aitt_s1_q70: "es_1_comm_soft", pyq_es_q39: "es_1_comm_soft",
+    aitt_s1_q73: "es_6_career_apprenticeship", pyq_es_q114: "es_6_career_apprenticeship",
+    aitt_s2_q51: "es_1_comm_soft", pyq_es_q173: "es_1_comm_soft",
+    aitt_s2_q59: "es_1_comm_soft", pyq_es_q191: "es_1_comm_soft",
+    aitt_s2_q64: "es_1_comm_soft", pyq_es_q146: "es_1_comm_soft",
+    aitt_s2_q69: "es_2_digital_ai",
+    aitt_s3_q53: "es_1_comm_soft", pyq_es_q165: "es_1_comm_soft",
+    aitt_s3_q58: "es_1_comm_soft", pyq_es_q15: "es_1_comm_soft",
+    aitt_s3_q59: "es_1_comm_soft", pyq_es_q38: "es_1_comm_soft",
+    aitt_s3_q60: "es_1_comm_soft", pyq_es_q206: "es_1_comm_soft",
+    aitt_s3_q62: "es_1_comm_soft", pyq_es_q138: "es_1_comm_soft",
+    aitt_s3_q64: "es_4_values_diversity", aitt_s3_q65: "es_4_values_diversity", pyq_es_q178: "es_4_values_diversity",
+    pyq_es_q1: "es_2_digital_ai", pyq_es_q4: "es_4_values_diversity", pyq_es_q6: "es_2_digital_ai",
+    pyq_es_q17: "es_3_finance_career", pyq_es_q141: "es_3_finance_career",
+    pyq_es_q20: "es_4_values_diversity", pyq_es_q130: "es_4_values_diversity", pyq_es_q202: "es_4_values_diversity",
+    pyq_es_q24: "es_5_entrepreneur_customer", pyq_es_q26: "es_3_finance_career", pyq_es_q67: "es_3_finance_career",
+    pyq_es_q127: "es_1_comm_soft", pyq_es_q132: "es_2_digital_ai", pyq_es_q169: "es_4_values_diversity", pyq_es_q181: "es_3_finance_career",
+    pyq_es_q33: "es_2_digital_ai", pyq_es_q76: "es_2_digital_ai", pyq_es_q41: "es_4_values_diversity",
+    pyq_es_q51: "es_4_values_diversity", pyq_es_q69: "es_6_career_apprenticeship", pyq_es_q83: "es_4_values_diversity",
+    pyq_es_q91: "es_5_entrepreneur_customer", pyq_es_q95: "es_2_digital_ai", pyq_es_q103: "es_4_values_diversity", pyq_es_q113: "es_2_digital_ai",
+    pyq_es_q123: "es_5_entrepreneur_customer", pyq_es_q135: "es_2_digital_ai", pyq_es_q150: "es_6_career_apprenticeship",
+    pyq_es_q151: "es_1_comm_soft", pyq_es_q158: "es_2_digital_ai", pyq_es_q160: "es_4_values_diversity", pyq_es_q161: "es_5_entrepreneur_customer",
+    pyq_es_q171: "es_3_finance_career", pyq_es_q172: "es_4_values_diversity", pyq_es_q177: "es_4_values_diversity",
+    pyq_es_q179: "es_4_values_diversity", pyq_es_q180: "es_4_values_diversity", pyq_es_q185: "es_3_finance_career",
+    pyq_es_q189: "es_4_values_diversity", pyq_es_q190: "es_4_values_diversity", pyq_es_q199: "es_2_digital_ai",
+    pyq_es_q204: "es_4_values_diversity", pyq_es_q207: "es_4_values_diversity"
+  };
+
+  function getStrictESChapterId(q) {
+    if (!q || q.subject !== "ES" || getQuestionYear(q) !== 1) return null;
+    if (q.chapterId && /^es_\d+_/.test(q.chapterId)) return q.chapterId;
+    if (q.id && STRICT_ES_ID_MAP[q.id]) return STRICT_ES_ID_MAP[q.id];
+    const t = String(q.topic || "");
+    if (["Intro to ES", "Communication", "Basic English", "English & Communication"].includes(t)) return "es_1_comm_soft";
+    if (["ICT & Digital", "ICT & AI"].includes(t)) return "es_2_digital_ai";
+    if (["Financial Literacy", "Legal Literacy"].includes(t)) return "es_3_finance_career";
+    if (["Self-Management", "Workplace Ethics", "Ethics & Etiquette", "Environment"].includes(t)) return "es_4_values_diversity";
+    if (t === "Entrepreneurship") return "es_5_entrepreneur_customer";
+    if (["Career & Resume", "Career & Interview"].includes(t)) return "es_6_career_apprenticeship";
+
+    const s = String(q.q || "");
+    if (/cyber|phishing|password|\botp\b|information security|online payment|digilocker|excel|ms-?word|ms paint|powerpoint|spreadsheet|worksheet|workbook|\bcell\b|formula|shortcut key|ctrl\s*\+|function key|\bcpu\b|\bram\b|\brom\b|\bbyte\b|\bbit\b|hardware|software|low level language|input device|output device|storage device|printer|joystick|modem|telephone line to a pc|network|\blan\b|\bwan\b|wi-?fi|bluetooth|internet|web browser|search engine|social networking|e-?mail|email|attachment|\bcc\b|\bbcc\b|windows|folder|deleted files|recycle bin|machine language|virus|thesaurus|computer|\bdigital\b/i.test(s)) return "es_2_digital_ai";
+    if (/resume|\bcv\b|curriculum vitae|interview|\bnaps\b|\bncs\b|apprentice|job search|online job|finding jobs|entry level|career|wage employ|gets paid|migration|better jobs|21st century workplace|hard skill/i.test(s)) return "es_6_career_apprenticeship";
+    if (/entrepreneur|business|small scale|large scale|enterprise|\bmsme\b|\bsido\b|\bgdp\b|working capital|joint venture|foreign markets|sales pitch|4ps|4ms|customer|probing|marketers/i.test(s)) return "es_5_entrepreneur_customer";
+    if (/bank|\batm\b|debit card|credit|kyc|\bupi\b|\bneft\b|\brtgs\b|\bimps\b|\bpin\b|financial literacy|money is saved|\brti\b|\bposh\b|factories act|wage|salary|budget|expense|saving|tax|\bgst\b/i.test(s)) return "es_3_finance_career";
+    if (/constitution|preamble|secular|discrimination|treated differently|equality|gender stereotype|\bswot\b|\bsmart\b|growth mindset|self awareness|weakness|strength|stress|mindfulness|habit|motivation|ethics|right and wrong|values|attitude|time management|goal|achieve success|decision|problem solving|quality tool|green house|global warming|environment|pollution|\b5s\b|kaizen/i.test(s)) return "es_4_values_diversity";
+    if (/communicat|oral|verbal|non.?verbal|listening|speaking|speak to a person|pitch of voice|pronunciation|vowel|consonant|silent letter|article|conjunction|preposition|pronoun|adjective|describing word|tense|active voice|passive voice|exclamatory|punctuation|capital letter|homophone|re-arrange|greeting|greet|thank you|discussion|public speaking|3p's|role playing|body language|gesture|tone of voice|feedback|barrier|noise.*discomfort|telephone call|fill in the blank|question word|asking questions|word 'when'|suitable|response|welder|odd word/i.test(s)) return "es_1_comm_soft";
+    return null;
+  }
+
+  const STRICT_WCS_ID_MAP = {
+    aitt_s2_q39: "wcs_2_science", aitt_s2_q40: "wcs_2_science", aitt_s2_q41: "wcs_2_science",
+    aitt_s2_q43: "wcs_2_science", aitt_s2_q44: "wcs_2_science", aitt_s3_q40: "wcs_2_science",
+    pyq_wcs_q2: "wcs_2_science", pyq_wcs_q9: "wcs_2_science", pyq_wcs_q25: "wcs_2_science",
+    pyq_wcs_q28: "wcs_2_science", pyq_wcs_q33: "wcs_2_science"
+  };
+
+  function getStrictWCSChapterId(q) {
+    if (!q || q.subject !== "WCS" || getQuestionYear(q) !== 1) return null;
+    if (q.chapterId && /^wcs_\d+_/.test(q.chapterId)) return q.chapterId;
+    if (q.id && STRICT_WCS_ID_MAP[q.id]) return STRICT_WCS_ID_MAP[q.id];
+    const t = String(q.topic || "");
+    if (["Units", "Units & Fractions", "Square Root", "Pythagoras", "Mensuration", "Mensuration & Trig", "Maths & Mensuration", "HCF & LCM", "Ratio & Percentage", "Trigonometry"].includes(t)) return "wcs_1_math";
+    if (["Power", "Heat", "Electricity", "Density", "Levers", "Work, Power & Machines", "Heat & Electricity", "Simple Machines & Metals", "Speed & Velocity", "Pressure & Friction"].includes(t)) return "wcs_2_science";
+    return null;
+  }
+
+  const STRICT_ED_ID_MAP = {
+    aitt_s1_q47: "ed_1_basics", aitt_s1_q48: "ed_1_basics", aitt_s1_q49: "ed_1_basics", aitt_s1_q50: "ed_1_basics",
+    aitt_s2_q48: "ed_1_basics", aitt_s2_q49: "ed_1_basics", aitt_s2_q50: "ed_2_projections",
+    aitt_s3_q45: "ed_1_basics", aitt_s3_q46: "ed_1_basics", aitt_s3_q47: "ed_1_basics",
+    aitt_s3_q48: "ed_1_basics", aitt_s3_q49: "ed_1_basics", aitt_s3_q50: "ed_1_basics",
+    pyq_ed_q5: "ed_1_basics", pyq_ed_q6: "ed_1_basics", pyq_ed_q8: "ed_1_basics", pyq_ed_q9: "ed_2_projections",
+    pyq_ed_q11: "ed_2_projections", pyq_ed_q12: "ed_2_projections", pyq_ed_q13: "ed_1_basics", pyq_ed_q14: "ed_1_basics",
+    pyq_ed_q15: "ed_1_basics", pyq_ed_q16: "ed_1_basics", pyq_ed_q17: "ed_2_projections", pyq_ed_q18: "ed_1_basics",
+    pyq_ed_q19: "ed_2_projections", pyq_ed_q21: "ed_1_basics", pyq_ed_q24: "ed_1_basics"
+  };
+
+  function getStrictEDChapterId(q) {
+    if (!q || q.subject !== "ED" || getQuestionYear(q) !== 1) return null;
+    if (q.chapterId && /^ed_\d+_/.test(q.chapterId)) return q.chapterId;
+    if (q.id && STRICT_ED_ID_MAP[q.id]) return STRICT_ED_ID_MAP[q.id];
+    const t = String(q.topic || "");
+    if (["Sheets", "Title Block", "Lines", "Dimensioning", "Instruments", "Sheets & Dimensioning"].includes(t)) return "ed_1_basics";
+    if (["Projections", "Isometric", "Polygons", "Material Symbols", "Projections & Geometry"].includes(t)) return "ed_2_projections";
+    return null;
+  }
+
   function matchesChapterFilter(q, chapterId) {
+    if (/^tt_\d+_/.test(chapterId)) {
+      return getStrictTTChapterId(q) === chapterId;
+    }
+    if (/^es_\d+_/.test(chapterId)) {
+      return getStrictESChapterId(q) === chapterId;
+    }
+    if (/^wcs_\d+_/.test(chapterId)) {
+      return getStrictWCSChapterId(q) === chapterId;
+    }
+    if (/^ed_\d+_/.test(chapterId)) {
+      return getStrictEDChapterId(q) === chapterId;
+    }
+    if (chapterId === "pr_1_bench_fitting") {
+      if (q.chapterId === "pr_1_bench_fitting") return true;
+      return ["tt_6_marking", "tt_7_basic_fitting", "tt_11_drilling_threads"].includes(getStrictTTChapterId(q));
+    }
+    if (chapterId === "pr_2_sheet_weld_lathe") {
+      if (q.chapterId === "pr_2_sheet_weld_lathe") return true;
+      return ["tt_9_sheet_metal", "tt_10_welding", "tt_13_lathe_maint"].includes(getStrictTTChapterId(q));
+    }
     const cfg = CHAPTER_QUIZ_MAP[chapterId];
     if (!cfg) return true;
     if (q.subject !== cfg.sub) return false;
@@ -1803,7 +2080,7 @@
   }
 
   function getChapterQuizQuestions(chapterId, customBank) {
-    const bank = customBank || getQuestionBank();
+    const bank = customBank || dedupeQuestions([...getQuestionBank(), ...getPyqBank()]);
     const cfg = CHAPTER_QUIZ_MAP[chapterId];
     if (!cfg) return bank;
     const subPool = bank.filter((q) => q.subject === cfg.sub);
@@ -1837,7 +2114,8 @@
     const curStatus = state.progress.chapters[chapterId] || "not_started";
     const nextRec = getNextTopicRecommendation();
     const subCode = /^es2?_/.test(chapterId) ? "ES" : /^wcs2?_/.test(chapterId) ? "WCS" : /^ed2?_/.test(chapterId) ? "ED" : "TT";
-    const chapterQs = getChapterQuizQuestions(chapterId);
+    const chapterPool = getChapterQuizQuestions(chapterId);
+    const chapterQuizCount = Math.min(CHAPTER_QUIZ_MAX_QS, chapterPool.length);
 
     const statusOptions = Object.entries(STATUS_LABELS)
       .map(([k, v]) => `<option value="${k}" ${k === curStatus ? "selected" : ""}>${v}</option>`)
@@ -2009,10 +2287,10 @@
           ? `
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <strong>पूरा अध्याय अभ्यास (Complete Chapter Test):</strong> पूरे अध्याय (${chapterQs.length} प्रश्न) या पूरे विषय के CBT प्रश्न हल करें।
+          <strong>पूरा अध्याय अभ्यास (Complete Chapter Test):</strong> ${chapterPool.length > chapterQuizCount ? `इस अध्याय के ${chapterPool.length} उपलब्ध प्रश्नों में से ${chapterQuizCount} प्रश्नों का चैप्टर टेस्ट या Custom Test में पूरा बैंक हल करें।` : `पूरे अध्याय (${chapterQuizCount} प्रश्न) या पूरे विषय के CBT प्रश्न हल करें।`}
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-primary btn-sm" id="chapterQuizBtn">${IC.quiz} इस अध्याय का क्विज़ (${chapterQs.length} प्रश्न)</button>
+          <button class="btn btn-primary btn-sm" id="chapterQuizBtn">${IC.quiz} इस अध्याय का क्विज़ (${chapterQuizCount} प्रश्न)</button>
           <button class="btn btn-sm" id="chapterBuilderBtn">${IC.sliders} Custom Test में खोलें</button>
           <button class="btn btn-sm" id="subjectQuizBtn">पूरा ${subCode} क्विज़</button>
           <button class="btn btn-sm" onclick="window.print()">${IC.print} Print Notes</button>
@@ -2071,12 +2349,13 @@
     });
 
     document.getElementById("chapterQuizBtn")?.addEventListener("click", () => {
+      const quizSubset = shuffle(chapterPool).slice(0, CHAPTER_QUIZ_MAX_QS);
       launchQuizWithConfig({
-        questions: shuffle(chapterQs),
+        questions: quizSubset,
         label: `${note.title} — Chapter Quiz`,
         chapterId,
         timerOn: true,
-        timerMin: Math.max(10, chapterQs.length),
+        timerMin: Math.max(10, quizSubset.length),
         marksCorrect: 2,
         negMarks: 0,
         hintsEnabled: true,
@@ -2093,7 +2372,7 @@
       if (isY2Chapter) {
         startPresetQuiz(subCode === "ES" ? "Y2_ES" : subCode === "WCS" || subCode === "ED" ? "Y2_WCS" : "Y2_TT");
       } else {
-        startPresetQuiz(subCode);
+        startPresetQuiz(`Y1_${subCode}`);
       }
     });
 
@@ -2719,6 +2998,15 @@
       questions = bank.filter((q) => q.examYear === `AITT Set-${sn}`);
       label = `Official AITT Paper Set-${sn} (75 Qs)`;
       timerMin = 120;
+    } else if (mode === "Y1_TT" || mode === "Y1_ES" || mode === "Y1_WCS" || mode === "Y1_ED") {
+      const targetSub = mode.slice(3);
+      const y1SubPool = dedupeQuestions([...bank, ...pyq]).filter(
+        (q) => getQuestionYear(q) === 1 && q.subject === targetSub && !(targetSub === "TT" && getStrictTTChapterId(q) === "NON_TT")
+      );
+      const cap = targetSub === "TT" ? 38 : 25;
+      questions = shuffle(y1SubPool).slice(0, Math.min(cap, y1SubPool.length));
+      label = `Year 1 — ${targetSub} Quiz (${questions.length} Qs)`;
+      timerMin = Math.max(20, questions.length);
     } else if (mode === "WCS") {
       questions = shuffle(filterByYearMode(bank, getQuestionYear).filter((q) => q.subject === "WCS" || q.subject === "ED"));
       label = `WCS + Engineering Drawing (${getYearModeLabel()})`;
