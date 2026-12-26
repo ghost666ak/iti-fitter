@@ -575,21 +575,37 @@ window.ITI_NOTES["tt_2_tools_overview"] = {
       summary: "फिटर ट्रेड में Hand Tools की भूमिका, सही टूल चयन का सिद्धांत, Heat Treatment व प्रत्येक टूल की धातु।",
       sections: [
         {
-          heading: "फिटर वर्कशॉप में Hand Tools का महत्व",
+          heading: "फिटर वर्कशॉप में Hand Tools का महत्व — क्या और क्यों?",
           html: `
-            <p>फ़िटर (Fitter) का अर्थ है — धातु के पुर्जों को सही माप में काटकर, घिसकर और ड्रिल करके आपस में सटीकता से <strong>Fit (जोड़ना)</strong> करना। भले ही उद्योग में बड़ी CNC या लेथ मशीनें आ गई हों, लेकिन असेंबली, मार्किंग, फाइलिंग, स्क्रैपिंग और मेंटेनेंस के लगभग <strong>75% काम</strong> आज भी हस्त औज़ारों (Hand Tools) से ही होते हैं।</p>
+            <p><strong>Fitter (फ़िटर)</strong> का मूल काम है — धातु के पुर्जों को सही माप में काटकर, घिसकर (Filing), ड्रिल करके और थ्रेड काटकर आपस में सटीकता से <strong>Fit (जोड़ना)</strong> करना। आज भले ही उद्योगों में CNC और रोबोटिक मशीनें आ गई हों, लेकिन पार्ट्स की <strong>Marking, Assembly, Maintenance और Repair</strong> के लगभग <strong>75% काम</strong> आज भी हस्त औज़ारों (Hand Tools) से ही किए जाते हैं।</p>
             <ul>
-              <li><strong>सही टूल का नियम:</strong> हर काम के लिए एक विशेष औज़ार बना है। यदि आप नट खोलने के लिए Spanner की जगह Plier लगाएंगे तो नट के कोने गोल हो जाएंगे; यदि Screwdriver को Chisel बना देंगे तो उसकी टिप टूट जाएगी।</li>
-              <li><strong>Heat Treatment क्यों जरूरी है?</strong> कटिंग टूल्स (File, Chisel, Drill) को पहले <strong>Hardening</strong> (कठोर बनाना ताकि घिसे नहीं) और फिर <strong>Tempering</strong> (ताकि झटका लगने पर टूटे नहीं) किया जाता है।</li>
+              <li><strong>सही टूल = सुरक्षित काम और सही माप:</strong> हर काम के लिए एक विशेष औज़ार बना है। यदि आप नट खोलने के लिए <em>Spanner</em> की जगह <em>Plier</em> लगाएंगे तो नट के कोने गोल हो जाएंगे (Slipping); यदि <em>Screwdriver</em> को <em>Chisel</em> की तरह ठोकेंगे तो उसका हैंडल और टिप दोनों टूट जाएंगे।</li>
+              <li><strong>Cutting Tool कैसे काम करता है?</strong> फाइल, छेनी और ड्रिल जैसी चीज़ें धातु को तभी काट सकती हैं जब वे जॉब (Workpiece) की धातु से अधिक कठोर हों। इसलिए इन्हें पहले <strong>Hardening</strong> (गर्म करके अचानक ठंडा करना ताकि कठोरता बढ़े) और फिर <strong>Tempering</strong> (ताकि भंगुरता घटे और झटका लगने पर न टूटे) किया जाता है।</li>
             </ul>
-            <div class="callout exam">
-              <div class="callout-title">🎯 धातु पहचान तालिका (Material Chart — हर परीक्षा में आता है!)</div>
-              <ul>
-                <li><strong>Cutting &amp; Marking Tools (File, Chisel, Hacksaw, Scriber, Punch):</strong> <strong>High Carbon Steel (HCS)</strong> / Tool Steel</li>
-                <li><strong>Twist Drill, Reamer, Lathe Tool Bit:</strong> <strong>High Speed Steel (HSS 18-4-1)</strong></li>
-                <li><strong>Spanners, Wrenches, Allen Key:</strong> <strong>Chrome Vanadium Steel</strong> (Drop-forged)</li>
-                <li><strong>Bench Vice Body, Surface Plate, Angle Plate:</strong> <strong>Cast Iron (ढलवाँ लोहा)</strong></li>
-              </ul>
+            <div class="callout tip">
+              <div class="callout-title">💡 शुरुआती छात्र की समझ (Beginner Rule)</div>
+              <p>फ़िटर का काम 3 चरणों में चलता है: <strong>1. Measure &amp; Mark</strong> (मापो और निशान लगाओ) → <strong>2. Hold &amp; Cut</strong> (जॉब पकड़ो और काटो/घिसो) → <strong>3. Check &amp; Assemble</strong> (दोबारा जाँचो और जोड़ो)। यदि पहला चरण गलत हुआ, तो पूरी मेहनत बेकार हो जाती है।</p>
+            </div>
+          `
+        },
+        {
+          heading: "टूल की धातु पहचान और Common गलतियाँ",
+          html: `
+            <p>इंटरव्यू और CBT परीक्षा में यह सवाल बार-बार आता है कि कौन-सा औज़ार किस धातु (Material) से बना होता है — क्योंकि हर काम के लिए अलग मजबूती और कठोरता चाहिए:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>औज़ार (Tool)</th><th>धातु (Material)</th><th>क्यों यही धातु?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>File, Chisel, Hacksaw Blade, Scriber, Punch</strong></td><td><strong>High Carbon Steel (HCS)</strong> / Tool Steel</td><td>धार तेज़ रहती है और आसानी से Harden/Temper हो जाती है</td></tr>
+                  <tr><td><strong>Twist Drill, Reamer, Lathe Tool Bit</strong></td><td><strong>High Speed Steel (HSS 18-4-1)</strong></td><td>तेज़ घूमने से पैदा होने वाली 600°C गर्मी में भी धार नरम नहीं पड़ती</td></tr>
+                  <tr><td><strong>Spanners, Wrenches, Allen Key</strong></td><td><strong>Chrome Vanadium Steel</strong></td><td>ज़्यादा Torque झेलती है, मुड़ती या चटकती नहीं (Drop-forged)</td></tr>
+                  <tr><td><strong>Bench Vice Body, Surface Plate, Angle Plate</strong></td><td><strong>Cast Iron (ढलवाँ लोहा)</strong></td><td>कंपन (Vibration) सोखती है और भारी दबाव में आकार नहीं बदलती</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलती (Common Mistake)</div>
+              <p>कभी भी <strong>High Carbon Steel (HCS)</strong> की फ़ाइल या छेनी को ज़्यादा गर्म ग्राइंडिंग व्हील पर बिना पानी में ठंडा किए (Quenching) न घिसें — नीला पड़ते ही उसका <strong>Temper उड़ जाता है</strong> और वह तुरंत कुंद (Blunt) हो जाती है।</p>
             </div>
           `
         }
@@ -601,20 +617,34 @@ window.ITI_NOTES["tt_2_tools_overview"] = {
       summary: "Measuring, Holding, Cutting, Striking/Fastening व Precision Tools की पूरी समझ।",
       sections: [
         {
-          heading: "फिटर औज़ारों का वर्गीकरण (Classification)",
+          heading: "फिटर औज़ारों का वर्गीकरण (5 Tool Families)",
           html: `
-            <p>शुरुआती छात्र अक्सर टूल्स के नाम याद करने में उलझ जाते हैं। इन्हें काम के अनुसार <strong>5 परिवारों</strong> में बाँटकर समझना सबसे आसान है:</p>
+            <p>वर्कशॉप में सैकड़ों छोटे-बड़े औज़ार होते हैं। शुरुआती छात्र अक्सर इनके नाम याद करने में उलझ जाते हैं। इन्हें काम के अनुसार <strong>5 परिवारों (Families)</strong> में बाँटकर समझना सबसे आसान है:</p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>श्रेणी</th><th>क्या काम करती है?</th><th>प्रमुख औज़ार</th></tr></thead>
+                <thead><tr><th>श्रेणी (Family)</th><th>क्या काम करती है?</th><th>प्रमुख उदाहरण (Examples)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Measuring &amp; Marking</strong></td><td>लंबाई मापना, समकोण जाँचना, धातु पर लाइन खींचना</td><td>Steel Rule, Calipers, Try Square, Scriber, Punch, Divider</td></tr>
-                  <tr><td><strong>2. Holding &amp; Supporting</strong></td><td>काम करते समय जॉब को हिलने से रोकना व सहारा देना</td><td>Bench Vice, Pipe Vice, Hand Vice, Pin Vice, C-Clamp, V-Block</td></tr>
+                  <tr><td><strong>1. Measuring &amp; Marking</strong></td><td>लंबाई मापना, समकोण (90°) जाँचना, धातु पर लाइन खींचना</td><td>Steel Rule, Calipers, Try Square, Scriber, Punch, Divider</td></tr>
+                  <tr><td><strong>2. Holding &amp; Supporting</strong></td><td>काम करते समय जॉब को मज़बूती से पकड़ना व सहारा देना</td><td>Bench Vice, Pipe Vice, Hand Vice, Pin Vice, C-Clamp, V-Block</td></tr>
                   <tr><td><strong>3. Cutting &amp; Finishing</strong></td><td>धातु को काटना, छीलना, छेद बनाना और चिकना करना</td><td>Hacksaw, File, Chisel, Twist Drill, Reamer, Tap, Die, Scraper</td></tr>
                   <tr><td><strong>4. Striking &amp; Fastening</strong></td><td>चोट मारना व नट-बोल्ट/स्क्रू कसना-खोलना</td><td>Ball Peen Hammer, Mallet, Spanners, Pliers, Screwdriver, Allen Key</td></tr>
-                  <tr><td><strong>5. Precision Instruments</strong></td><td>0.02 mm से 0.001 mm तक सूक्ष्म माप व जाँच</td><td>Vernier Caliper, Micrometer, Bevel Protractor, Dial Indicator</td></tr>
+                  <tr><td><strong>5. Precision Instruments</strong></td><td>0.02 mm से 0.001 mm तक सूक्ष्म (Micro) माप व जाँच</td><td>Vernier Caliper, Micrometer, Bevel Protractor, Dial Indicator</td></tr>
                 </tbody>
               </table>
+            </div>
+          `
+        },
+        {
+          heading: "Direct vs Indirect Measuring Tools (अंतर समझें)",
+          html: `
+            <p>मापने वाले औज़ारों को भी <strong>2 समूहों</strong> में बाँटा जाता है, जिस पर परीक्षा में सीधा प्रश्न आता है:</p>
+            <ul>
+              <li><strong>Direct Measuring Tools (प्रत्यक्ष मापी):</strong> जिन पर खुद स्केल (Graduations) छपा होता है और माप सीधे पढ़ी जा सकती है — जैसे <em>Steel Rule, Vernier Caliper, Outside Micrometer</em>।</li>
+              <li><strong>Indirect Measuring Tools (अप्रत्यक्ष मापी):</strong> जिन पर कोई स्केल नहीं होता। ये पहले जॉब का साइज अपनी टाँगों (Legs) में उठाते हैं, फिर उस साइज को Steel Rule पर रखकर पढ़ते हैं — जैसे <em>Outside Caliper, Inside Caliper, Odd-leg Caliper</em>।</li>
+            </ul>
+            <div class="callout exam">
+              <div class="callout-title">🎯 परीक्षा व Viva प्रश्न</div>
+              <p><strong>प्रश्न:</strong> <em>Odd-leg (Jenny) Caliper</em> किस काम आता है? → यह गोल छड़ का <strong>Centre निकालने</strong> और किसी किनारे के समानांतर (Parallel) लाइन खींचने के काम आता है, जबकि सामान्य Inside/Outside Caliper से सिर्फ तुलनात्मक माप ली जाती है।</p>
             </div>
           `
         }
@@ -668,13 +698,33 @@ window.ITI_NOTES["tt_2_tools_overview"] = {
         {
           heading: "औज़ारों की उम्र बढ़ाने के 5 सुनहरे नियम",
           html: `
+            <p>एक अच्छे फ़िटर की पहचान उसके काम से पहले उसके <strong>Tool Box की व्यवस्था</strong> से होती है। सही देखभाल न केवल औज़ार को खराब होने से बचाती है, बल्कि दुर्घटनाओं को भी रोकती है:</p>
             <ol>
-              <li><strong>Separate Storage:</strong> Measuring Tools (Steel Rule, Vernier, Micrometer) को कभी File, Hammer या Hacksaw के ढेर में न रखें — खरोंच से स्केल मिट जाता है।</li>
-              <li><strong>Clean &amp; Oil:</strong> काम पूरा होते ही पसीना व धातु के कण कपड़े से पोंछकर हल्का मशीन ऑयल/वैसलीन लगा दें ताकि जंग (Rust) न लगे।</li>
-              <li><strong>No Cheater Bar:</strong> Spanner या Allen Key को बढ़ाने के लिए पीछे पाइप फँसाकर न खींचें — इससे टूल टूटता है या नट स्लिप होता है।</li>
-              <li><strong>Check Hammer Wedge:</strong> हथौड़े के हैंडल में लोहे की <strong>Wedge (फन्नी)</strong> हमेशा कसी होनी चाहिए वरना स्विंग करते समय हेड निकलकर किसी को लग सकता है।</li>
-              <li><strong>File Card Cleaning:</strong> फाइल में चिपके कण हमेशा Wire Brush (File Card) से साफ करके लटकाकर या अलग खाँचे में रखें।</li>
+              <li><strong>Separate Storage (अलग भंडारण):</strong> Measuring व Precision Tools (Steel Rule, Vernier, Micrometer) को कभी File, Hammer या Hacksaw के ढेर में न रखें — धातु की खरोंच से स्केल मिट जाता है और शुद्धता खत्म हो जाती है।</li>
+              <li><strong>Clean &amp; Oil (सफाई और तेल):</strong> काम पूरा होते ही हाथों का पसीना (जिसमें नमक होता है) और धातु के कण सूखे कपड़े से पोंछकर हल्का मशीन ऑयल या वैसलीन लगा दें ताकि जंग (Rust) न लगे।</li>
+              <li><strong>No Cheater Bar (पाइप न फँसाएँ):</strong> Spanner या Allen Key का लीवर बढ़ाने के लिए पीछे पाइप फँसाकर न खींचें — इससे टूल टूट सकता है या झटके से नट स्लिप होकर हाथ चोटिल कर सकता है।</li>
+              <li><strong>Check Hammer Wedge (फन्नी जाँचें):</strong> हथौड़े के हैंडल में लोहे की <strong>Wedge (फन्नी)</strong> हमेशा कसी होनी चाहिए, और हैंडल पर तेल/ग्रीस नहीं लगा होना चाहिए वरना स्विंग करते समय हेड निकलकर किसी को लग सकता है।</li>
+              <li><strong>File Card Cleaning:</strong> फाइल के दाँतों में फँसी धातु (Pinning) हमेशा <strong>File Card (Wire Brush)</strong> से साफ करें और फाइल को कभी एक के ऊपर एक न रगड़ें।</li>
             </ol>
+          `
+        },
+        {
+          heading: "टूल स्टोरेज व गलत उपयोग से बचाव (Quick Checklist)",
+          html: `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>क्या न करें (Don't)</th><th>क्या नुकसान होता है?</th><th>सही तरीका (Do)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Vernier/Micrometer के Jaws कसकर बंद करना</strong></td><td>थर्मल एक्सपेंशन व धूल से Zero Error व तनाव</td><td>Jaws के बीच हल्का गैप छोड़कर केस में रखें</td></tr>
+                  <tr><td><strong>File को बिना हैंडल चलाना</strong></td><td>अचानक अटकने पर नोंकदार Tang हथेली में घुस सकती है</td><td>हमेशा सही साइज का Wooden Handle लगाकर काम करें</td></tr>
+                  <tr><td><strong>Mushroom Head Chisel चलाना</strong></td><td>हथौड़े की चोट से ऊपरी उभरा किनारा टूटकर आँख में लग सकता है</td><td>Chisel के ऊपरी सिर को Grinder से Chamfer कर लें</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 परीक्षा प्रश्न</div>
+              <p>फिटर वर्कशॉप में <strong>Micrometer</strong> को लंबे समय तक स्टोर करते समय उस पर कौन-सा तेल लगाया जाता है? → <strong>हल्का Acid-free Oil या Petroleum Jelly (Vaseline)</strong>। ग्रीस नहीं लगाते क्योंकि वह धूल चिपकाती है।</p>
+            </div>
           `
         }
       ]
@@ -768,17 +818,36 @@ window.ITI_NOTES["tt_3_steel_rule"] = {
           heading: "Direct Line Measuring Tool — बुनियादी समझ",
           html: `
             ${window.ITI_DIAGRAMS.tt_steel_rule}
-            <p><strong>Steel Rule</strong> फिटर के हाथ का सबसे पहला मापने वाला औज़ार है। इसे <strong>Direct Measuring Tool</strong> कहते हैं क्योंकि आप इस पर सीधे आँखों से माप (mm या inch में) पढ़ सकते हैं।</p>
+            <p><strong>Steel Rule</strong> फिटर के हाथ का सबसे पहला मापने वाला औज़ार है। इसे <strong>Direct Line Measuring Tool</strong> कहते हैं क्योंकि बिना किसी दूसरे औज़ार की मदद लिए आप इस पर सीधे आँखों से लंबाई पढ़ सकते हैं।</p>
             <ul>
-              <li><strong>धातु (Material):</strong> यह <strong>Spring Steel</strong> या <strong>Stainless Steel</strong> से बनाया जाता है — Spring Steel लचीला होता है (हल्का मुड़ने पर भी वापस सीधा हो जाता है) और Stainless Steel पर हाथ के पसीने से जंग नहीं लगता।</li>
-              <li><strong>Satin Chrome Finish:</strong> सतह को हल्का मैट (चमक-रहित) बनाया जाता है ताकि वर्कशॉप की लाइट चमककर आँखों में न लगे और बारीक निशान साफ दिखें।</li>
+              <li><strong>धातु (Material):</strong> यह <strong>Spring Steel</strong> या <strong>Stainless Steel</strong> से बनाया जाता है — Spring Steel लचीला होता है (हल्का मुड़ने पर भी टूटता नहीं) और Stainless Steel पर हाथ के पसीने से जंग (Rust) नहीं लगता।</li>
+              <li><strong>Satin Chrome Finish:</strong> इसकी सतह को हल्का मैट (चमक-रहित) बनाया जाता है ताकि वर्कशॉप की तेज़ लाइट चमककर आँखों में न लगे (No Glare) और बारीक निशान साफ दिखें।</li>
               <li><strong>स्केल कैसे पढ़ें (Graduations)?</strong>
                 <ul>
-                  <li><em>Metric Side:</em> ऊपर की तरफ 1 mm के बड़े निशान (10 mm = 1 cm) और नीचे की तरफ हर mm के बीच आधा निशान यानी <strong>0.5 mm</strong> होता है। इसलिए Metric <strong>Least Count = 0.5 mm</strong>।</li>
-                  <li><em>British (Inch) Side:</em> 1 इंच को 8, 16, 32 या <strong>64 बराबर भागों</strong> में बाँटा जाता है ⇒ <strong>Least Count = 1/64 inch</strong>।</li>
+                  <li><em>Metric Side:</em> ऊपर की तरफ <strong>1 mm</strong> के निशान (10 mm = 1 cm) और नीचे की तरफ हर mm के बीच आधा निशान यानी <strong>0.5 mm</strong> होता है। इसलिए Metric <strong>Least Count = 0.5 mm</strong>।</li>
+                  <li><em>British (Inch) Side:</em> 1 इंच को 8, 16, 32 या सबसे बारीक <strong>64 बराबर भागों</strong> में बाँटा जाता है ⇒ <strong>Least Count = 1/64 inch</strong>।</li>
                 </ul>
               </li>
             </ul>
+          `
+        },
+        {
+          heading: "स्केल पढ़ने का अभ्यास (Reading Example) व मानक साइज",
+          html: `
+            <p>इंजीनियरिंग ड्रॉइंग व फ़िटर वर्कशॉप में माप हमेशा <strong>mm (मिलीमीटर)</strong> में ली जाती है, सेंटीमीटर में नहीं!</p>
+            <div class="callout tip">
+              <div class="callout-title">🧮 उदाहरण: स्केल पर 4 cm के बाद 7 छोटे खाने और एक आधा निशान दिखे तो रीडिंग?</div>
+              <ol>
+                <li>सबसे पहले सेंटीमीटर को mm में बदलें: <code>4 cm × 10 = 40 mm</code></li>
+                <li>उसके आगे पूरे mm के निशान गिनें: <code>+ 7 mm = 47 mm</code></li>
+                <li>आधा निशान (0.5 mm वाला) जोड़ें: <code>47 + 0.5 = <strong>47.5 mm</strong></code></li>
+              </ol>
+              <p><strong>मानक लंबाई (Standard Lengths):</strong> वर्कशॉप में मुख्यतः <strong>150 mm (6")</strong>, <strong>300 mm (12")</strong>, <strong>600 mm (24")</strong> और <strong>1000 mm (1 m)</strong> के Steel Rule मिलते हैं। जेब के लिए 150 mm (6 इंच) सबसे प्रचलित है।</p>
+            </div>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ शुरुआती गलती: cm को mm समझ लेना</div>
+              <p>Steel Rule पर <code>1, 2, 3...</code> अंक <strong>cm</strong> दिखाते हैं, जबकि फिटर की ड्रॉइंग में <code>50</code> का मतलब <strong>50 mm (यानी स्केल पर 5 का निशान)</strong> होता है — 50 cm नहीं!</p>
+            </div>
           `
         }
       ]
@@ -789,20 +858,35 @@ window.ITI_NOTES["tt_3_steel_rule"] = {
       summary: "Standard, Flexible, Hook, Narrow, Short Rule Set और Shrink Rule (Foundry) का अंतर।",
       sections: [
         {
-          heading: "हर काम के लिए अलग Steel Rule",
+          heading: "हर काम के लिए एक ही रूल क्यों नहीं चलता?",
           html: `
+            <p>सीधी फ्लैट प्लेट को आप <em>Standard Steel Rule</em> से आसानी से माप लेते हैं, लेकिन अगर किसी गोल पाइप की गोलाई मापनी हो, या किसी मशीन के अंदर 8 mm चौड़े गहरे खाँचे (Keyway) की गहराई देखनी हो, या ढलाई (Foundry) के लिए साँचा बनाना हो — तो वहाँ साधारण स्केल फेल हो जाता है। इसलिए काम के अनुसार विशेष रूप से 6 प्रकार के Steel Rule बनाए गए हैं:</p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>प्रकार</th><th>बनावट व खास उपयोग (उदाहरण सहित)</th></tr></thead>
+                <thead><tr><th>प्रकार</th><th>खास बनावट</th><th>कब और कहाँ उपयोग करें (उदाहरण)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Standard Engineer's Rule</strong></td><td>सबसे आम 150 mm / 300 mm स्केल — साधारण लंबाई व Caliper से माप ट्रांसफर करने हेतु।</td></tr>
-                  <tr><td><strong>2. Flexible Rule</strong></td><td>बहुत पतली Spring Steel पत्ती — गोल पाइप की परिधि या मुड़ी हुई (Curved) सतह मापने हेतु।</td></tr>
-                  <tr><td><strong>3. Hook Rule</strong></td><td>0 सिरे पर 90° हुक लगा होता है — जब किनारा अंदर छिपा हो या पाइप के अंदरूनी सिरे से माप लेनी हो।</td></tr>
-                  <tr><td><strong>4. Narrow Rule</strong></td><td>सिर्फ <strong>5 mm चौड़ा</strong> — पतले खाँचे (Keyways/Slots) या छोटे सुराख के अंदर घुसकर मापने के लिए।</td></tr>
-                  <tr><td><strong>5. Short Rule Set</strong></td><td>एक होल्डर के साथ 5 छोटे ब्लेड (1/4" से 1") — बहुत संकरी डाई या मशीन स्लॉट में जहाँ लंबा स्केल न जाए।</td></tr>
-                  <tr><td><strong>6. Shrink Rule</strong></td><td><strong>Foundry / Pattern Making</strong> में उपयोग — पिघली धातु ठंडी होकर सिकुड़ती है, इसलिए इसके mm/inch के निशान सामान्य से थोड़े बड़े होते हैं (जैसे 1%–2% अधिक)।</td></tr>
+                  <tr><td><strong>1. Standard Engineer's Rule</strong></td><td>मजबूत Spring Steel (150/300 mm)</td><td>सीधी प्लेट की लंबाई मापने व Caliper/Divider से साइज सेट करने हेतु</td></tr>
+                  <tr><td><strong>2. Flexible Rule</strong></td><td>बहुत पतली लचीली पत्ती</td><td>गोल पाइप या मुड़ी हुई (Curved) सतह पर मोड़कर माप लेने हेतु</td></tr>
+                  <tr><td><strong>3. Hook Rule</strong></td><td>0 सिरे पर 90° मुड़ा हुआ हुक</td><td>जब किनारा अंदर छिपा हो या फ्लैंज/पाइप के अंदरूनी सिरे से 0 टिकाना हो</td></tr>
+                  <tr><td><strong>4. Narrow Rule</strong></td><td>चौड़ाई सिर्फ <strong>5 mm</strong></td><td>पतले खाँचे (Keyways/Slots) या छोटे सुराख के अंदर घुसाकर मापने हेतु</td></tr>
+                  <tr><td><strong>5. Short Rule Set</strong></td><td>होल्डर में 5 छोटे ब्लेड (1/4" से 1")</td><td>संकरी डाई या स्लॉट में जहाँ लंबा स्केल अंदर जा ही नहीं सकता</td></tr>
+                  <tr><td><strong>6. Shrink Rule</strong></td><td>निशान सामान्य से 1%–2% बड़े</td><td><strong>Foundry / Pattern Making</strong> — पिघली धातु ठंडी होकर सिकुड़ने के बाद भी सही साइज मिले</td></tr>
                 </tbody>
               </table>
+            </div>
+          `
+        },
+        {
+          heading: "सही Rule कैसे चुनें? (Decision Guide & Exam Points)",
+          html: `
+            <ul>
+              <li><strong>स्थिति A:</strong> कास्ट आयरन की ढलाई के लिए लकड़ी का पैटर्न बनाना है, जिसका अंतिम साइज 100 mm चाहिए → <strong>Shrink Rule</strong> चुनें (ताकि पैटर्न अपने आप थोड़ा बड़ा बने और ठंडा होने पर 100 mm रहे)।</li>
+              <li><strong>स्थिति B:</strong> 6 mm चौड़े Keyway की गहराई और अंदर से दूरी मापनी है → <strong>Narrow Rule</strong> (5 mm चौड़ा) आसानी से अंदर घुस जाएगा।</li>
+              <li><strong>स्थिति C:</strong> बेल्डिंग या फ्लैंज के पीछे छुपे किनारे से माप लेनी है जहाँ उँगली न पहुँचे → <strong>Hook Rule</strong> का हुक किनारे पर अटका दें।</li>
+            </ul>
+            <div class="callout exam">
+              <div class="callout-title">🎯 परीक्षा में पूछे जाने वाले मुख्य तथ्य</div>
+              <p><strong>1.</strong> Narrow Rule की मानक चौड़ाई ≈ <strong>5 mm</strong> होती है। &nbsp;|&nbsp; <strong>2.</strong> Foundry में हमेशा <strong>Shrink Rule</strong> का उपयोग होता है। &nbsp;|&nbsp; <strong>3.</strong> <em>Short Rule Set</em> में ब्लेड को होल्डर से 30°, 45°, 60° या 90° पर सेट किया जा सकता है।</p>
             </div>
           `
         }
@@ -814,16 +898,31 @@ window.ITI_NOTES["tt_3_steel_rule"] = {
       summary: "Parallax Error (लंबन त्रुटि) क्या है, Edgewise रखने का नियम व घिसे हुए 0 सिरे से सही माप कैसे लें।",
       sections: [
         {
-          heading: "रीडिंग गलत होने से कैसे बचाएँ?",
+          heading: "माप लेते समय 3 तकनीकी नियम (Zero Mistake Technique)",
           html: `
+            <p>एक ही स्केल से दो छात्र अलग-अलग रीडिंग निकाल सकते हैं अगर उन्हें देखने और रखने का सही तरीका न पता हो:</p>
             <ul>
-              <li><strong>Parallax Error (लंबन त्रुटि):</strong> अगर आप स्केल को तिरछी नज़र से देखेंगे तो निशान अपनी जगह से दाएँ या बाएँ खिसका दिखेगा। हमेशा आँख को माप के <strong>ठीक ऊपर 90° लंबवत</strong> रखें।</li>
-              <li><strong>Edgewise (खड़ा) रखना:</strong> स्केल को चपटा (Flat) रखने के बजाय किनारे पर खड़ा रखें — इससे ग्रेजुएशन के निशान सीधे जॉब की सतह को छूते हैं और रीडिंग सटीक आती है।</li>
-              <li><strong>अगर 0 वाला किनारा घिस जाए तो?</strong> यदि पुराना स्केल आगे से घिस गया हो, तो <code>0</code> के बजाय <code>10 mm</code> (1 cm) निशान को जॉब के किनारे पर रखें और पढ़ी गई रीडिंग से <code>10 mm</code> घटा दें!</li>
+              <li><strong>1. Parallax Error (लंबन त्रुटि) से बचें:</strong> जब आप किसी मोटी चीज़ (जैसे बाइक का स्पीडोमीटर या Steel Rule) को दाएँ या बाएँ से तिरछा देखते हैं, तो निशान अपनी वास्तविक जगह से 0.5–1 mm खिसका हुआ दिखता है। सही माप के लिए आँख हमेशा माप के निशान के <strong>ठीक ऊपर 90° लंबवत (Perpendicular)</strong> होनी चाहिए।</li>
+              <li><strong>2. Edgewise (किनारे पर खड़ा) रखें:</strong> यदि स्केल को जॉब पर चपटा (Flat) रखा जाए तो स्केल की मोटाई के कारण निशान जॉब से थोड़ा ऊपर रहते हैं और छाया/कोण से गलती होती है। स्केल को <strong>किनारे पर खड़ा (Edgewise)</strong> रखने से ग्रेजुएशन के निशान सीधे जॉब की सतह को छूते हैं।</li>
+              <li><strong>3. घिसे हुए Zero सिरे का इलाज (Datum Shift Method):</strong> वर्कशॉप में पुराना Steel Rule अक्सर <code>0</code> वाले सिरे से घिसकर या टकराकर थोड़ा छोटा हो जाता है। ऐसे में <code>0</code> के बजाय <code>10 mm (1 cm)</code> के साफ निशान को जॉब के किनारे से मिलाएँ और अंतिम रीडिंग से <code>10 mm</code> घटा दें।</li>
             </ul>
+            <div class="callout tip">
+              <div class="callout-title">🧮 उदाहरण (घिसा हुआ किनारा)</div>
+              <p>यदि आपने जॉब का बायाँ किनारा <code>10 mm (1 cm)</code> पर रखा और दायाँ किनारा <code>56.5 mm</code> पर मिला, तो सही लंबाई = <code>56.5 - 10.0 = <strong>46.5 mm</strong></code> होगी।</p>
+            </div>
+          `
+        },
+        {
+          heading: "Steel Rule के Do's & Don'ts (सुरक्षा और देखभाल)",
+          html: `
             <div class="callout warn">
-              <div class="callout-title">⚠️ क्या कभी न करें?</div>
-              Steel Rule से कभी भी स्क्रू न कसें, चिप्स न खुरचें और न ही इसे Scriber की जगह चलाएँ — इसके किनारे मुड़ गए तो सटीकता खत्म हो जाती है।
+              <div class="callout-title">⚠️ ये 4 गलतियाँ Steel Rule को बर्बाद कर देती हैं</div>
+              <ul>
+                <li>कभी भी Steel Rule से पेच न कसें (Screwdriver न बनाएँ) — इसका कोना मुड़ते ही Zero सिरा खराब हो जाएगा।</li>
+                <li>मशीन टेबल से लोहे के चिप्स (Burrs) या ग्रीस खुरचने के लिए इसका उपयोग न करें।</li>
+                <li>इसे कभी फाइल या हैमर के ऊपर न रखें; पसीना पोंछकर अलग खाँचे में रखें।</li>
+                <li>चलती मशीन (Lathe/Drill) के पास माप लेने की कोशिश कभी न करें — स्पिंडल बंद होने पर ही मापें।</li>
+              </ul>
             </div>
           `
         }
@@ -832,21 +931,34 @@ window.ITI_NOTES["tt_3_steel_rule"] = {
     {
       id: "3.4",
       title: "3.4 Keyway Seat Rule, Steel Tape व Viva Points",
-      summary: "Keyway Seat Rule (Box Section) से शाफ्ट पर समानांतर लाइन खींचना व परीक्षा के 4 पक्के प्रश्न।",
+      summary: "Keyway Seat Rule (Box Section) से शाफ्ट पर समानांतर लाइन खींचना, Steel Tape का Secret व Viva अभ्यास।",
       sections: [
         {
-          heading: "संबद्ध मापन औज़ार व Viva अभ्यास",
+          heading: "विशेष रेखीय मापन औज़ार (Keyway Rule & Steel Tape)",
           html: `
+            <p>जब जॉब सपाट न होकर गोल (Cylindrical Shaft) हो या लंबाई 1 मीटर से ज़्यादा हो, तो सामान्य Steel Rule से काम नहीं चलता:</p>
             <ul>
-              <li><strong>Keyway Seat Rule (Box Section Rule):</strong> यह L-आकार के दो समकोण किनारों वाला रूल है। जब किसी गोल शाफ्ट पर लंबाई के समानांतर (Parallel) सीधी लाइन खींचनी हो (Keyway काटने के लिए), तो इसे शाफ्ट पर टिकाकर लाइन खींचते हैं।</li>
-              <li><strong>Steel Measuring Tape:</strong> बड़ी शीट मेटल या वर्कशॉप लेआउट (2 मीटर से 5 मीटर) मापने के लिए स्प्रिंग टेप।</li>
+              <li><strong>Keyway Seat Rule (Box Section Rule):</strong> यह L-आकार के दो 90° किनारों वाला रूल होता है। जब किसी गोल शाफ्ट पर चाबी का खाँचा (Keyway) काटने के लिए उसकी लंबाई के समानांतर (Parallel) सीधी लाइन खींचनी होती है, तो इसके दोनों किनारे शाफ्ट पर खुद-ब-खुद टिक जाते हैं और Scriber से बिल्कुल सीधी अक्षीय लाइन खिंच जाती है।</li>
+              <li><strong>Steel Measuring Tape (2 m – 5 m):</strong> बड़ी शीट मेटल, पाइपलाइन या वर्कशॉप लेआउट मापने के लिए स्प्रिंग रिट्रैक्टेबल टेप।</li>
+              <li><strong>Circumference Rule:</strong> इसके एक तरफ साधारण लंबाई और दूसरी तरफ सीधे Diameter से जुड़ी परिधि (πD) लिखी होती है (शीट मेटल में बेलनाकार जॉब बनाते समय उपयोगी)।</li>
             </ul>
+            <div class="callout tip">
+              <div class="callout-title">💡 वर्कशॉप का Secret: Steel Tape का हुक ढीला क्यों होता है?</div>
+              <p>कई छात्रों को लगता है कि टेप का आगे वाला हुक टूटकर ढीला हो गया है — जबकि यह जानबूझकर हुक की मोटाई (~1 mm) जितना आगे-पीछे खिसकने लायक बनाया जाता है! जब आप <strong>बाहरी किनारा फँसाकर</strong> खींचते हैं तो हुक की मोटाई जुड़ती है, और जब <strong>अंदरूनी दीवार से सटाकर</strong> दबाते हैं तो हुक अंदर खिसककर अपनी मोटाई घटा देता है — इससे दोनों बार माप एकदम सही आती है!</p>
+            </div>
+          `
+        },
+        {
+          heading: "Exam & Viva Quick Check (पूरा अध्याय एक नज़र में)",
+          html: `
             <div class="callout exam">
-              <div class="callout-title">🎯 Exam &amp; Viva Quick Check</div>
+              <div class="callout-title">🎯 Viva & CBT के 5 पक्के प्रश्न</div>
               <ul>
-                <li>Q: Steel Rule किस धातु का बनता है? → <strong>Spring Steel / Stainless Steel</strong></li>
-                <li>Q: Metric व British LC? → <strong>0.5 mm</strong> और <strong>1/64 inch</strong></li>
-                <li>Q: पैटर्न मेकिंग में कौन सा रूल? → <strong>Shrink Rule</strong></li>
+                <li><strong>Q1:</strong> Steel Rule किस धातु का बनता है? → <strong>Spring Steel / Stainless Steel</strong></li>
+                <li><strong>Q2:</strong> Metric व British Least Count क्या है? → <strong>0.5 mm</strong> और <strong>1/64 inch</strong></li>
+                <li><strong>Q3:</strong> गोल शाफ्ट पर अक्ष के समानांतर लाइन किससे खींचते हैं? → <strong>Keyway Seat Rule</strong></li>
+                <li><strong>Q4:</strong> पैटर्न मेकिंग (Foundry) में कौन-सा रूल इस्तेमाल होता है? → <strong>Shrink Rule</strong></li>
+                <li><strong>Q5:</strong> स्केल तिरछा देखने पर कौन-सी त्रुटि होती है? → <strong>Parallax Error</strong> (सही कोण: 90°)</li>
               </ul>
             </div>
           `
@@ -967,22 +1079,33 @@ window.ITI_NOTES["tt_4_calipers"] = {
       summary: "Firm Joint vs Spring Joint, Outside/Inside/Jenny (Odd-leg) Caliper, साइज मापने व Steel Rule पर ट्रांसफर का तरीका।",
       sections: [
         {
-          heading: "Indirect Measuring Tool क्या होता है?",
+          heading: "Indirect Measuring Tool क्या और क्यों ज़रूरी है?",
           html: `
-            <p>साधारण कैलीपर पर कोई नंबर या लाइन नहीं लिखी होती — इसलिए इससे अकेले माप नहीं पढ़ी जा सकती। पहले आप इसकी टाँगों को जॉब पर सेट करते हैं, फिर इसे <strong>Steel Rule</strong> पर रखकर लंबाई पढ़ते हैं (इसीलिए इसे <strong>Indirect / Transfer Tool</strong> कहते हैं)।</p>
+            <p>साधारण कैलीपर (Ordinary Caliper) पर कोई नंबर या ग्रेजुएशन नहीं लिखा होता — इसलिए इससे अकेले माप नहीं पढ़ी जा सकती। पहले आप इसकी टाँगों को जॉब के साइज पर सेट करते हैं, फिर इसे <strong>Steel Rule</strong> पर रखकर लंबाई पढ़ते हैं (इसीलिए इसे <strong>Indirect / Transfer Tool</strong> कहते हैं)।</p>
+            <p><em>सवाल: जब हमारे पास Vernier Caliper है तो साधारण Caliper क्यों सीखते हैं?</em> → रफ फ़ाइलिंग, फ़ोर्जिंग (गर्म लोहा) या लेथ मशीन पर मोटाई की बार-बार तुलना (Comparison) करते समय साधारण कैलीपर तेज़, मज़बूत और सस्ता होता है — इससे महंगा Vernier खराब होने से बचता है।</p>
             <ul>
-              <li><strong>साइज कैसे तय होता है?</strong> कैलीपर के <strong>रिवेट/पिवट के केंद्र से टाँग की नोक</strong> तक की सीधी दूरी ही उसका साइज है (जैसे 150 mm, 200 mm)।</li>
-              <li><strong>Firm Joint vs Spring Joint:</strong> Firm Joint में टाँगें केवल रिवेट के घर्षण से टिकती हैं (गिरने पर माप बदल सकती है), जबकि <strong>Spring Joint Caliper</strong> में ऊपर स्प्रिंग व थ्रेडेड स्क्रू-नट होता है — जिससे बारीक सेटिंग आसान और स्थिर रहती है।</li>
+              <li><strong>धातु (Material):</strong> High Carbon Steel या Mild Steel (जिसके मापने वाले सिरों को घिसने से बचाने के लिए <strong>Case Hardened</strong> किया जाता है)।</li>
+              <li><strong>साइज (Specification):</strong> कैलीपर का साइज उसके <strong>रिवेट या पिवट के केंद्र (Center of Pivot/Rivet) से टाँग की नोक (Point of Leg)</strong> तक की सीधी दूरी से तय होता है (जैसे 100, 150, 200, 300 mm)।</li>
+              <li><strong>Firm Joint vs Spring Joint:</strong> Firm Joint में टाँगें केवल रिवेट के घर्षण से टिकती हैं (हल्का झटका लगने पर माप खिसक सकती है), जबकि <strong>Spring Joint Caliper</strong> में ऊपर स्प्रिंग व थ्रेडेड स्क्रू-नट होता है — जिससे बारीक सेटिंग आसान और माप स्थिर रहती है।</li>
             </ul>
+          `
+        },
+        {
+          heading: "तीनों प्रकार, माप ट्रांसफर विधि और Jenny Caliper",
+          html: `
             <div class="table-wrap">
               <table>
-                <thead><tr><th>प्रकार</th><th>टाँगों की बनावट</th><th>उपयोग व ट्रांसफर विधि</th></tr></thead>
+                <thead><tr><th>प्रकार</th><th>टाँगों की बनावट</th><th>उपयोग व Steel Rule पर पढ़ने का सही तरीका</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Outside Caliper</strong></td><td>दोनों टाँगें अंदर की ओर मुड़ी</td><td>गोल छड़ का बाहरी व्यास व मोटाई। Steel Rule के 0 सिरे पर एक उँगली टिकाकर पढ़ते हैं।</td></tr>
-                  <tr><td><strong>Inside Caliper</strong></td><td>दोनों टाँगें बाहर की ओर मुड़ी</td><td>छेद का अंदरूनी व्यास व स्लॉट चौड़ाई। Steel Rule का 0 सिरा <strong>Surface Plate</strong> से सटाकर पढ़ते हैं।</td></tr>
-                  <tr><td><strong>Jenny / Odd-Leg / Hermaphrodite</strong></td><td>एक टाँग सीधी नुकीली, दूसरी <strong>45°</strong> पर अंदर मुड़ी (Heel)</td><td>यह <strong>Marking Tool</strong> है! किनारे के समानांतर लाइन खींचने और गोल छड़ का <strong>Center निकालने</strong> हेतु।</td></tr>
+                  <tr><td><strong>Outside Caliper</strong></td><td>दोनों टाँगें अंदर (Inward) मुड़ी</td><td>गोल छड़ का बाहरी व्यास व मोटाई। एक टाँग Steel Rule के <code>0</code> किनारे पर उँगली के सहारे टिकाकर दूसरी टाँग से रीडिंग पढ़ते हैं।</td></tr>
+                  <tr><td><strong>Inside Caliper</strong></td><td>दोनों टाँगें बाहर (Outward) मुड़ी</td><td>छेद का अंदरूनी व्यास व स्लॉट। Steel Rule का <code>0</code> सिरा समतल <strong>Surface Plate / Angle Plate</strong> से सटाकर अंदरूनी माप पढ़ते हैं।</td></tr>
+                  <tr><td><strong>Jenny / Odd-Leg / Hermaphrodite</strong></td><td>एक टाँग सीधी नुकीली, दूसरी <strong>45°</strong> पर अंदर मुड़ी (Heel)</td><td>यह मुख्यतः <strong>Marking Tool</strong> है! किनारे के समानांतर लाइन खींचने और गोल छड़ का <strong>Center निकालने</strong> हेतु।</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 परीक्षा में बार-बार आने वाले बिंदु</div>
+              <p><strong>1.</strong> Jenny Caliper के दूसरे नाम: <em>Odd-leg Caliper</em> या <em>Hermaphrodite Caliper</em>। &nbsp;|&nbsp; <strong>2.</strong> माप सेट करते समय कैलीपर जॉब पर बहुत ढीला या ज़बरदस्ती टाइट नहीं होना चाहिए — हल्का "Feel" (स्लिप फिट) आना चाहिए।</p>
             </div>
           `
         }
@@ -1036,24 +1159,32 @@ window.ITI_NOTES["tt_4_calipers"] = {
     {
       id: "4.3",
       title: "4.3 Zero Error (शून्य त्रुटि) व मापन सावधानियाँ",
-      summary: "Positive vs Negative Zero Error सुधार का हल उदाहरण, जॉब प्रेशर व देखभाल नियम।",
+      summary: "Positive vs Negative Zero Error पहचानना, मान निकालना, सुधार उदाहरण व जॉब प्रेशर सावधानियाँ।",
       sections: [
         {
-          heading: "Zero Error कैसे पहचानें और सही करें?",
+          heading: "Zero Error कैसे पहचानें, गिनें और सही करें?",
           html: `
-            <p>जब दोनों बाहरी जबड़ों को हल्के से मिलाया जाए (बीच में कोई धूल/कण न हो), तो Main Scale का <code>0</code> और Vernier Scale का <code>0</code> बिल्कुल एक सीध में होना चाहिए।</p>
+            <p>लगातार उपयोग से, गिरने से या जबड़ों के बीच धूल फँसने से Vernier के जबड़े मिलाने पर भी Main Scale का <code>0</code> और Vernier Scale का <code>0</code> सीध में नहीं मिलते — इसी को <strong>Zero Error (शून्य त्रुटि)</strong> कहते हैं।</p>
             <ul>
-              <li><strong>Positive Zero Error (+):</strong> यदि Vernier का <code>0</code>, Main Scale के <code>0</code> से <strong>दाईं ओर (आगे)</strong> हो — इसका मतलब कैलीपर पहले से ही कुछ ज्यादा पढ़ रहा है ⇒ <strong>अंतिम Reading में से घटाएँ (−)</strong>।<br/>
-              <em>उदाहरण:</em> मान लें +0.04 mm त्रुटि है और माप 25.40 mm आई ⇒ <code>सही माप = 25.40 − 0.04 = <strong>25.36 mm</strong></code>।</li>
-              <li><strong>Negative Zero Error (−):</strong> यदि Vernier का <code>0</code>, Main Scale के <code>0</code> से <strong>बाईं ओर (पीछे)</strong> हो ⇒ <strong>अंतिम Reading में जोड़ें (+)</strong>।<br/>
-              <em>उदाहरण:</em> मान लें −0.04 mm त्रुटि है और माप 25.40 mm आई ⇒ <code>सही माप = 25.40 + 0.04 = <strong>25.44 mm</strong></code>।</li>
+              <li><strong>Positive Zero Error (+):</strong> जब दोनों बाहरी जबड़े सटाने पर Vernier का <code>0</code>, Main Scale के <code>0</code> से <strong>दाईं ओर (आगे)</strong> हो। इसका मतलब जॉब लगाने से पहले ही स्केल कुछ आगे बढ़ा हुआ है ⇒ <strong>अंतिम Reading में से घटाएँ (−)</strong>।<br/>
+              <em>हल उदाहरण:</em> यदि जबड़े सटाने पर Vernier आगे है और <strong>3री रेखा</strong> सीध में है, तो Zero Error = <code>+3 × 0.02 = +0.06 mm</code>। यदि जॉब की माप <code>25.40 mm</code> आई, तो:<br/>
+              <code>सही माप = 25.40 − 0.06 = <strong>25.34 mm</strong></code>।</li>
+              <li><strong>Negative Zero Error (−):</strong> जब दोनों बाहरी जबड़े सटाने पर Vernier का <code>0</code>, Main Scale के <code>0</code> से <strong>बाईं ओर (पीछे)</strong> रह जाए। इसका मतलब स्केल कम पढ़ रहा है ⇒ <strong>अंतिम Reading में जोड़ें (+)</strong>।<br/>
+              <em>हल उदाहरण:</em> यदि Vernier पीछे है और 50-भाग स्केल पर <strong>48वीं रेखा</strong> सीध में है, तो Error = <code>−(50 − 48) × 0.02 = −0.04 mm</code>। यदि जॉब की माप <code>25.40 mm</code> आई, तो:<br/>
+              <code>सही माप = 25.40 + 0.04 = <strong>25.44 mm</strong></code>।</li>
             </ul>
+          `
+        },
+        {
+          heading: "मापन की सावधानियाँ व आम गलतियाँ (Workshop Discipline)",
+          html: `
             <div class="callout warn">
-              <div class="callout-title">⚠️ आम गलतियाँ जो छात्र करते हैं</div>
+              <div class="callout-title">⚠️ ये गलतियाँ माप गलत कर देती हैं</div>
               <ul>
-                <li>जबड़ों को जॉब पर बहुत ज़ोर से दबाना — इससे जबड़े मुड़ सकते हैं और माप 0.05–0.10 mm तक गलत आती है।</li>
-                <li>चलती मशीन/घूमते जॉब पर कभी कैलीपर न लगाएँ।</li>
-                <li>रखते समय जबड़ों को पूरा सटाकर न रखें — हल्का-सा (1–2 mm) गैप छोड़कर बॉक्स में रखें।</li>
+                <li><strong>अधिक दबाव (Excessive Pressure):</strong> जबड़ों को जॉब पर बहुत ज़ोर से दबाने से स्लाइडर मुड़ता है और माप 0.05–0.10 mm तक कम आ सकती है। हमेशा <em>Fine Adjustment Screw</em> से हल्का संपर्क लें।</li>
+                <li><strong>तिरछा रखना (Tilting):</strong> लंबाई/व्यास मापते समय जबड़ों को जॉब के ठीक समानांतर रखें — थोड़ा भी तिरछा होने पर बाहरी माप ज़्यादा और भीतरी माप कम आती है।</li>
+                <li><strong>चलती मशीन पर न मापें:</strong> घूमती हुई Lathe Chuck या Drill के पास कभी Vernier न लगाएँ — टूल टूटने व गंभीर चोट का खतरा रहता है।</li>
+                <li><strong>भंडारण नियम:</strong> काम के बाद जबड़े साफ कपड़े से पोंछें, हल्का तेल लगाएँ और जबड़ों के बीच <strong>1–2 mm का गैप</strong> छोड़कर केस में रखें।</li>
               </ul>
             </div>
           `
@@ -1063,20 +1194,37 @@ window.ITI_NOTES["tt_4_calipers"] = {
     {
       id: "4.4",
       title: "4.4 Vernier vs Digital vs Dial Caliper तुलना",
-      summary: "Rack & Pinion मैकेनिज्म (Dial), Digital Zeroing व तीनों के Exam Points।",
+      summary: "Rack & Pinion मैकेनिज्म (Dial), Capacitive Digital Sensor, फायदे-नुकसान व अध्याय Recap।",
       sections: [
         {
-          heading: "तीनों आधुनिक कैलीपरों की तुलना",
+          heading: "तीनों आधुनिक कैलीपरों की तकनीकी तुलना",
           html: `
+            <p>आधुनिक इंडस्ट्री में काम की गति और वातावरण (तेल, कूलैंट, धूल) के अनुसार तीन प्रकार के प्रिसिजन कैलीपर इस्तेमाल होते हैं:</p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>बिंदु</th><th>Vernier Caliper</th><th>Dial Caliper</th><th>Digital Caliper</th></tr></thead>
+                <thead><tr><th>विशेषता</th><th>Vernier Caliper</th><th>Dial Caliper</th><th>Digital Caliper</th></tr></thead>
                 <tbody>
-                  <tr><td>रीडिंग कैसे दिखती है?</td><td>Main + Vernier Scale</td><td>गोलाकार डायल + सुई (0.02 mm)</td><td>LCD स्क्रीन (0.01 mm / inch बटन)</td></tr>
-                  <tr><td>मुख्य तकनीक</td><td>Vernier Principle</td><td><strong>Rack and Pinion</strong></td><td>Capacitive Sensor (बैटरी चालित)</td></tr>
-                  <tr><td>फायदा</td><td>मजबूत, बैटरी नहीं, कूलैंट में भी सुरक्षित</td><td>Vernier से पढ़ना आसान, Parallax कम</td><td>सबसे तेज रीडिंग, mm ↔ inch एक बटन में</td></tr>
+                  <tr><td>रीडिंग प्रदर्शन</td><td>Main + Vernier Scale</td><td>गोलाकार डायल + सुई (0.02 mm)</td><td>LCD स्क्रीन (0.01 mm / inch)</td></tr>
+                  <tr><td>मुख्य तकनीक</td><td>Vernier Principle</td><td><strong>Rack and Pinion</strong></td><td>Capacitive Electronic Sensor</td></tr>
+                  <tr><td>बैटरी</td><td>नहीं चाहिए</td><td>नहीं चाहिए</td><td>हाँ (CR2032 / LR44 सेल)</td></tr>
+                  <tr><td>फायदे व सीमाएँ</td><td>मजबूत, पानी/कूलैंट में भी सुरक्षित; पढ़ने में अभ्यास चाहिए</td><td>सुई से पढ़ना तेज व आसान; रैक दाँतों में चिप्स फँसने से बचाव जरूरी</td><td>सबसे तेज रीडिंग, किसी भी स्थान पर Zero बटन व mm ↔ inch बदलना आसान; नमी से बचाना पड़ता है</td></tr>
                 </tbody>
               </table>
+            </div>
+          `
+        },
+        {
+          heading: "अध्याय 4 Exam & Viva Quick Recap",
+          html: `
+            <div class="callout exam">
+              <div class="callout-title">🎯 परीक्षा के 5 पक्के प्रश्न</div>
+              <ul>
+                <li><strong>1. Dial Caliper किस मैकेनिज्म पर काम करता है?</strong> → <strong>Rack and Pinion</strong></li>
+                <li><strong>2. सामान्य Metric Vernier Caliper का LC?</strong> → <strong>0.02 mm</strong> (49 MSD = 50 VSD) | British Vernier LC = <strong>0.001 inch</strong></li>
+                <li><strong>3. Jenny / Odd-leg Caliper की मुड़ी टाँग का कोण?</strong> → <strong>45°</strong> (यह Marking tool है)</li>
+                <li><strong>4. Vernier Caliper के अविष्कारक?</strong> → <strong>Pierre Vernier</strong></li>
+                <li><strong>5. Inside Caliper से माप पढ़ते समय Steel Rule कहाँ टिकाते हैं?</strong> → <strong>Surface Plate</strong> पर</li>
+              </ul>
             </div>
           `
         }
@@ -1191,18 +1339,32 @@ window.ITI_NOTES["tt_5_micrometer"] = {
     {
       id: "5.1",
       title: "5.1 परिचय व कार्य सिद्धांत (Screw & Nut Principle)",
-      summary: "Micrometer क्या है, 25 mm रेंज स्टेप्स और Screw & Nut (Lead & Pitch) सिद्धांत।",
+      summary: "Micrometer क्या है, 25 mm रेंज स्टेप्स क्यों होते हैं और Screw & Nut (Lead & Pitch) सिद्धांत।",
       sections: [
         {
-          heading: "Micrometer की ज़रूरत और सिद्धांत",
+          heading: "Micrometer की ज़रूरत और कार्य सिद्धांत",
           html: `
-            <p>जहाँ Vernier Caliper <code>0.02 mm</code> तक मापता है, वहीं <strong>Micrometer</strong> उससे भी दोगुनी सटीकता यानी <strong>0.01 mm</strong> (और Vernier Micrometer <strong>0.001 mm</strong>) तक मापता है। इसकी मानक माप क्षमता 25 mm के अंतराल में होती है: <code>0–25 mm</code>, <code>25–50 mm</code>, <code>50–75 mm</code>, <code>75–100 mm</code>।</p>
+            <p>जहाँ Vernier Caliper <code>0.02 mm</code> तक मापता है, वहीं <strong>Micrometer</strong> उससे भी दोगुनी सटीकता यानी <strong>0.01 mm</strong> (और Vernier Micrometer <strong>0.001 mm / 1 Micron</strong>) तक मापता है।</p>
             <div class="callout exam">
               <div class="callout-title">🎯 कार्य सिद्धांत (100% Exam Question)</div>
-              यह <strong>Screw and Nut (पेंच और ढिबरी)</strong> या <strong>Lead and Pitch</strong> के सिद्धांत पर काम करता है। इसके स्पिंडल पर <strong>0.5 mm पिच</strong> की सिंगल-स्टार्ट थ्रेड होती है — यानी थिम्बल को 1 पूरा चक्कर घुमाने पर स्पिंडल ठीक <strong>0.5 mm</strong> आगे या पीछे बढ़ता है (2 चक्कर = 1 mm)।
+              यह <strong>Screw and Nut (पेंच और ढिबरी)</strong> या <strong>Lead and Pitch</strong> के सिद्धांत पर काम करता है। जैसे किसी नट में एक बोल्ट को 1 पूरा चक्कर घुमाने पर वह अपनी 1 पिच (चूड़ी की दूरी) आगे बढ़ता है, वैसे ही इसके स्पिंडल पर <strong>0.5 mm पिच</strong> की सिंगल-स्टार्ट थ्रेड होती है — यानी थिम्बल को 1 पूरा चक्कर घुमाने पर स्पिंडल ठीक <strong>0.5 mm</strong> आगे या पीछे बढ़ता है (2 चक्कर = 1.00 mm)।
             </div>
             ${window.ITI_DIAGRAMS.imgCard("images/diagrams/outside_micrometer.jpg", "चित्र: आउटसाइड माइक्रोमीटर (0–25 mm, LC = 0.01 mm) के मुख्य भाग")}
             ${window.ITI_DIAGRAMS.micrometer}
+          `
+        },
+        {
+          heading: "25 mm रेंज स्टेप्स क्यों होते हैं? (Beginner Doubt)",
+          html: `
+            <p>क्या आपने सोचा है कि 0–150 mm का एक ही Micrometer क्यों नहीं बनता जैसे Vernier बनता है? इसके <strong>2 वैज्ञानिक कारण</strong> हैं:</p>
+            <ul>
+              <li><strong>Thread की शुद्धता:</strong> 25 mm से अधिक लंबी थ्रेड को एक समान <code>0.5 mm</code> पिच में बनाना और बनाए रखना कठिन होता है (Pitch Error बढ़ जाता है)।</li>
+              <li><strong>लचीलापन व थर्मल त्रुटि:</strong> बहुत लंबा C-फ्रेम हाथ की गर्मी या हल्के दबाव से फैलकर <code>0.01 mm</code> की शुद्धता खो देता है।</li>
+            </ul>
+            <div class="callout tip">
+              <div class="callout-title">📏 मानक उपलब्ध रेंज (Standard Ranges)</div>
+              <p>इसीलिए Micrometer हमेशा <strong>25 mm</strong> के अंतराल में आते हैं: <code>0–25 mm</code>, <code>25–50 mm</code>, <code>50–75 mm</code>, <code>75–100 mm</code>...। बड़े Micrometer में Zero जांचने के लिए साथ में एक <strong>Setting Piece (Test Piece)</strong> मिलता है।</p>
+            </div>
           `
         }
       ]
@@ -1210,7 +1372,7 @@ window.ITI_NOTES["tt_5_micrometer"] = {
     {
       id: "5.2",
       title: "5.2 Outside Micrometer के 7 मुख्य भाग व धातु",
-      summary: "Frame, Tungsten Carbide Anvil, Spindle, Sleeve, Thimble, Ratchet Stop (Uniform Pressure) व Lock Nut।",
+      summary: "Frame (Heat Pad), Tungsten Carbide Anvil, Spindle, Sleeve, Thimble, Ratchet Stop (Uniform Pressure) व Lock Nut।",
       sections: [
         {
           heading: "प्रत्येक भाग का काम व मटेरियल",
@@ -1219,8 +1381,8 @@ window.ITI_NOTES["tt_5_micrometer"] = {
               <table>
                 <thead><tr><th>भाग</th><th>धातु / बनावट</th><th>कार्य व परीक्षा बिंदु</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Frame (C/U फ्रेम)</strong></td><td>Drop-forged Steel / Cast Iron</td><td>सभी भागों को पकड़ता है; हाथ की गर्मी से धातु न फैले इसलिए Heat Insulation Pad लगा होता है।</td></tr>
-                  <tr><td><strong>2. Anvil (स्थिर सिरा)</strong></td><td>Alloy Steel + <strong>Tungsten Carbide Tip</strong></td><td>बायाँ स्थिर सिरा — Carbide टिप घिसने से बचाती है।</td></tr>
+                  <tr><td><strong>1. Frame (C/U फ्रेम)</strong></td><td>Drop-forged Steel / Cast Iron</td><td>सभी भागों को जोड़ता है; हाथ की गर्मी से धातु न फैले इसलिए <strong>Heat Insulation Pad</strong> लगा होता है।</td></tr>
+                  <tr><td><strong>2. Anvil (स्थिर सिरा)</strong></td><td>Alloy Steel + <strong>Tungsten Carbide Tip</strong></td><td>बायाँ स्थिर सिरा — Carbide टिप बार-बार घिसने से बचाती है।</td></tr>
                   <tr><td><strong>3. Spindle (चलने वाला सिरा)</strong></td><td>Hardened &amp; Ground Alloy Steel</td><td>अंदर <strong>0.5 mm पिच</strong> की सटीक थ्रेड कटी होती है।</td></tr>
                   <tr><td><strong>4. Sleeve / Barrel</strong></td><td>Satin Chrome Plated Steel</td><td>बीच में <strong>Datum Line</strong>; ऊपर <code>1 mm</code> के निशान और नीचे <code>0.5 mm</code> (आधे mm) के निशान।</td></tr>
                   <tr><td><strong>5. Thimble</strong></td><td>बेवेल्ड किनारा + नर्लिंग</td><td>गोलाई पर <strong>0 से 50 बराबर भाग</strong> बने होते हैं।</td></tr>
@@ -1228,6 +1390,24 @@ window.ITI_NOTES["tt_5_micrometer"] = {
                   <tr><td><strong>7. Lock Nut / Lever</strong></td><td>नर्ल्ड रिंग/लीवर</td><td>रीडिंग लेने के बाद स्पिंडल को जाम (Lock) करने हेतु।</td></tr>
                 </tbody>
               </table>
+            </div>
+          `
+        },
+        {
+          heading: "Ratchet Stop और Sleeve निशानों का रहस्य",
+          html: `
+            <ul>
+              <li><strong>Ratchet Stop क्यों जरूरी है?</strong> अगर दो लोग सीधे Thimble घुमाकर एक ही पिन को मापें, तो ज़्यादा ताकत लगाने वाले व्यक्ति की रीडिंग <code>0.02–0.03 mm</code> कम आएगी! Ratchet Stop केवल एक तय हल्के दबाव के बाद फिसलने (Slip) लगता है, जिससे हर व्यक्ति को एक ही रीडिंग मिलती है। (जॉब छूने के बाद केवल <strong>2–3 क्लिक</strong> घुमाएँ)।</li>
+              <li><strong>Sleeve पर ऊपर व नीचे की लाइनें कैसे काम करती हैं?</strong>
+                <ul>
+                  <li>ऊपर की लाइनें हर <code>1 mm</code> पर (<code>0, 1, 2, 3, 4, 5...</code>) होती हैं।</li>
+                  <li>नीचे की लाइनें ठीक दो ऊपर वाली लाइनों के बीच में होती हैं, जो <strong>0.5 mm (आधा mm)</strong> दर्शाती हैं — ताकि आपको याद रहे कि थिम्बल 1 चक्कर पूरा कर चुका है या 2 चक्कर!</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलती: सीधे Thimble से कसना</div>
+              <p>कभी भी स्पिंडल को जॉब पर सटाने के लिए सीधे Thimble को कसकर न घुमाएँ — हमेशा आखिरी संपर्क <strong>Ratchet Stop</strong> से ही लें, वरना C-फ्रेम खुल जाएगा और थ्रेड की शुद्धता खराब होगी।</p>
             </div>
           `
         }
@@ -1239,7 +1419,7 @@ window.ITI_NOTES["tt_5_micrometer"] = {
       summary: "Metric (0.01 mm) व British (0.001\") LC की गणित, 3 Solved Examples और लाइव सिम्युलेटर।",
       sections: [
         {
-          heading: "Least Count कैसे निकलता है?",
+          heading: "Least Count कैसे निकलता है? (5-सेकंड रीडिंग ट्रिक)",
           html: `
             <div class="callout formula">
               <div class="callout-title">📐 Least Count (अल्पतमांक) की पूरी गणित</div>
@@ -1248,6 +1428,10 @@ window.ITI_NOTES["tt_5_micrometer"] = {
                 <li><strong>British Micrometer:</strong> Sleeve पर 1 inch में 40 भाग ⇒ <code>1 Pitch = 1/40 = 0.025"</code>; Thimble पर 25 भाग ⇒ <code>LC = 0.025 / 25 = <strong>0.001 inch</strong></code>।</li>
                 <li><strong>Reading सूत्र:</strong> <code>Total Reading = Sleeve Reading + (Thimble Division × 0.01 mm)</code></li>
               </ul>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">🧠 5-सेकंड ट्रिक: रीडिंग पढ़ते समय कभी धोखा न खाएँ</div>
+              <p><strong>1.</strong> पहले ऊपर की पूरी mm लाइन गिनें (जैसे <code>12 mm</code>)।<br/><strong>2.</strong> देखें कि क्या उसके बाद <strong>नीचे वाली 0.5 mm लाइन</strong> दिख रही है? अगर हाँ, तो <code>+0.50</code> जोड़ें।<br/><strong>3.</strong> <em>सावधानी:</em> यदि Thimble पर <code>47, 48, 49</code> दिख रहा हो और नया ऊपर वाला mm निशान ठीक Thimble के किनारे पर छुआ हो, तो वह पूरा mm अभी खुला नहीं है — पिछला वाला ही गिनें (देखें उदाहरण 3)!</p>
             </div>
           `
         },
@@ -1277,21 +1461,23 @@ window.ITI_NOTES["tt_5_micrometer"] = {
     {
       id: "5.4",
       title: "5.4 Zero Error, C-Spanner व Micrometer के प्रकार",
-      summary: "Positive/Negative Zero Error सुधार, C-Spanner, Setting Piece, Inside, Depth (उल्टा स्केल), Vernier (0.001 mm) व Thread Micrometer।",
+      summary: "Positive/Negative Zero Error गणित व सुधार, C-Spanner, Depth (उल्टा स्केल), Vernier (0.001 mm) व Thread Micrometer।",
       sections: [
         {
-          heading: "Zero Error जाँच व ठीक करने की विधि",
+          heading: "Zero Error जाँच, हल उदाहरण व C-Spanner सुधार",
           html: `
+            <p><strong>Zero Checking:</strong> माप लेने से पहले Anvil व Spindle को साफ करके Ratchet से धीरे-धीरे मिलाएँ। बड़े Micrometer (जैसे 25–50 mm) में बीच में <strong>25.00 mm का Setting/Test Piece</strong> रखकर चेक करते हैं।</p>
             <ul>
-              <li><strong>0–25 mm Micrometer:</strong> Anvil और Spindle को Ratchet से धीरे-धीरे मिलाएँ। बड़े Micrometer (जैसे 25–50 mm) में <strong>Setting Piece / Test Piece</strong> (25.00 mm स्टैंडर्ड रॉड) बीच में लगाकर चेक करते हैं।</li>
-              <li><strong>Positive Error:</strong> जब Thimble का 0 Datum Line से <em>नीचे/पीछे</em> रह जाए ⇒ <strong>Reading से घटाएँ (−)</strong>।</li>
-              <li><strong>Negative Error:</strong> जब Thimble का 0 Datum Line से <em>ऊपर/आगे</em> निकल जाए ⇒ <strong>Reading में जोड़ें (+)</strong>।</li>
-              <li><strong>C-Spanner Adjustment:</strong> Zero Error को भौतिक रूप से ठीक करने के लिए Sleeve के पीछे बने छोटे छेद में <strong>C-Spanner</strong> फँसाकर Sleeve को हल्का घुमाते हैं।</li>
+              <li><strong>Positive Zero Error (+):</strong> जब Thimble का <code>0</code> Datum Line से <em>नीचे (पीछे)</em> रह जाए ⇒ स्केल पहले से ही बढ़ा हुआ दिखा रहा है ⇒ <strong>Reading से घटाएँ (−)</strong>।<br/>
+              <em>उदाहरण:</em> यदि Error <code>+0.03 mm</code> है (0 से 3री लाइन Datum पर है) और जॉब की रीडिंग <code>18.45 mm</code> आई, तो <code>सही माप = 18.45 − 0.03 = <strong>18.42 mm</strong></code>।</li>
+              <li><strong>Negative Zero Error (−):</strong> जब Thimble का <code>0</code> Datum Line से <em>ऊपर (आगे)</em> निकल जाए ⇒ स्केल कम पढ़ रहा है ⇒ <strong>Reading में जोड़ें (+)</strong>।<br/>
+              <em>उदाहरण:</em> यदि Thimble का <code>48</code> Datum पर है, तो Error = <code>−(50 − 48) × 0.01 = −0.02 mm</code>। रीडिंग <code>18.45 mm</code> होने पर <code>सही माप = 18.45 + 0.02 = <strong>18.47 mm</strong></code>।</li>
+              <li><strong>C-Spanner Adjustment:</strong> Zero Error को भौतिक रूप से हमेशा के लिए ठीक करने के लिए फ्रेम के साथ मिलने वाले <strong>C-Spanner</strong> को Sleeve के पीछे बने छोटे सुराख में फँसाकर Sleeve को हल्का घुमाया जाता है।</li>
             </ul>
           `
         },
         {
-          heading: "माइक्रोमीटर के 6 मुख्य प्रकार (Exam Comparison)",
+          heading: "माइक्रोमीटर के 6 मुख्य प्रकार व Exam Recap",
           html: `
             <div class="table-wrap">
               <table>
@@ -1299,12 +1485,16 @@ window.ITI_NOTES["tt_5_micrometer"] = {
                 <tbody>
                   <tr><td><strong>1. Outside Micrometer</strong></td><td>बाहरी व्यास, तार की मोटाई, शीट की मोटाई मापना।</td></tr>
                   <tr><td><strong>2. Inside Micrometer</strong></td><td>बड़े सुराख या सिलिंडर का अंदरूनी व्यास (Extension rods के साथ)।</td></tr>
-                  <tr><td><strong>3. Depth Micrometer</strong></td><td>ब्लाइंड होल व स्टेप की गहराई — ध्यान दें: इसमें <strong>Sleeve की रीडिंग उल्टी (25 से 0)</strong> चलती है!</td></tr>
-                  <tr><td><strong>4. Vernier Micrometer</strong></td><td>Sleeve पर 10 अतिरिक्त Vernier लाइन्स ⇒ <strong>LC = 0.001 mm (1 Micron)</strong>।</td></tr>
+                  <tr><td><strong>3. Depth Micrometer</strong></td><td>ब्लाइंड होल व स्टेप की गहराई — ध्यान दें: इसमें <strong>Sleeve की रीडिंग उल्टी (25 से 0)</strong> चलती है क्योंकि स्पिंडल अंदर की ओर बढ़ता है!</td></tr>
+                  <tr><td><strong>4. Vernier Micrometer</strong></td><td>Sleeve पर Datum के ऊपर 10 अतिरिक्त Vernier लाइन्स होती हैं ⇒ <strong>LC = 0.001 mm (1 Micron)</strong>।</td></tr>
                   <tr><td><strong>5. Screw Thread Micrometer</strong></td><td>V-Anvil व 60° Conical Spindle — थ्रेड का <strong>Pitch Diameter</strong> मापने हेतु।</td></tr>
                   <tr><td><strong>6. Tube / Flange Micrometer</strong></td><td>पाइप की दीवार की मोटाई / गियर दाँते की कॉर्डल मोटाई मापने हेतु।</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 Exam Recap: Micrometer</div>
+              <p>सिद्धांत: <strong>Screw &amp; Nut</strong> | Metric LC: <strong>0.01 mm</strong> | Vernier Micrometer LC: <strong>0.001 mm</strong> | Anvil Tip: <strong>Tungsten Carbide</strong> | समान दबाव: <strong>Ratchet Stop</strong> | उल्टी रीडिंग वाला: <strong>Depth Micrometer</strong>।</p>
             </div>
           `
         }

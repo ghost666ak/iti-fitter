@@ -44,9 +44,9 @@ window.ITI_SYLLABUS = {
     },
     {
       day: "Day 3",
-      focus: "Employability Skills (50 Marks का सबसे आसान स्कोरिंग हिस्सा!)",
-      targets: ["es_1_comm_soft", "es_2_digital_ai", "es_3_finance_career"],
-      tip: "ES में 25 प्रश्न आते हैं। कंप्यूटर शॉर्टकट, AI, KYC/UPI, और कम्युनिकेशन से बहुत आसान सवाल आते हैं।"
+      focus: "Employability Skills (50 Marks — सभी 12 DGT Modules!)",
+      targets: ["es_1_comm_soft", "es_2_digital_ai", "es_3_finance_career", "es_4_values_diversity", "es_5_entrepreneur_customer", "es_6_career_apprenticeship"],
+      tip: "ES में 25 प्रश्न आते हैं। Communication/English, Excel/Cyber/AI, KYC/UPI, DEI, Customer Service व NAPS से बहुत आसान सवाल आते हैं।"
     },
     {
       day: "Day 4",
@@ -150,9 +150,12 @@ window.ITI_SYLLABUS = {
       badge: "25 Qs | 50 Marks",
       badgeClass: "badge-green",
       chapters: [
-        { id: "es_1_comm_soft", title: "1. Communication, English & Workplace Ethics", statusDefault: "not_started" },
-        { id: "es_2_digital_ai", title: "2. Computer, Internet, ICT & AI Basics", statusDefault: "not_started" },
-        { id: "es_3_finance_career", title: "3. Financial/Legal Literacy, Entrepreneurship & Career", statusDefault: "not_started" }
+        { id: "es_1_comm_soft", title: "1. Intro to ES, Communication & Basic English", statusDefault: "not_started" },
+        { id: "es_2_digital_ai", title: "2. Essential Digital Skills & AI Basics", statusDefault: "not_started" },
+        { id: "es_3_finance_career", title: "3. Financial Literacy, Banking & Legal Awareness", statusDefault: "not_started" },
+        { id: "es_4_values_diversity", title: "4. Constitutional Values, Diversity & 21st Century Skills", statusDefault: "not_started" },
+        { id: "es_5_entrepreneur_customer", title: "5. Entrepreneurship & Customer Service", statusDefault: "not_started" },
+        { id: "es_6_career_apprenticeship", title: "6. Career, Apprenticeship (NAPS) & Job Readiness", statusDefault: "not_started" }
       ]
     },
     {

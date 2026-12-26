@@ -32,37 +32,81 @@ window.ITI_NOTES["pr_1_bench_fitting"] = {
     {
       id: "P1.1",
       title: "P1.1 Hand Tools का सुरक्षित प्रयोग व पहचान (PPE & Bench Setup)",
-      summary: "Objective, सभी Basic Bench Tools की पहचान, Vice ऊँचाई सेटअप, Safe Handling, गलतियाँ व Viva प्रश्न।",
+      summary: "AITT Exam पैटर्न (5+10+235 Marks), Tools List, Vice ऊँचाई (~106 cm) सेटअप, Filing/Hammering मुद्रा, Safety व Viva Q&A।",
       sections: [
         {
-          heading: "Job 1: Hand Tools पहचान व सुरक्षित कार्यशाला अभ्यास",
+          heading: "Job 1: Objective, Tools List, Safety & Step-by-Step Procedure",
           html: `
+            <p><strong>AITT Practical Exam संरचना:</strong> कुल 250 अंक (समय: 8 घंटे, पास: 150 अंक) — जिसमें <strong>Tools List (5 अंक) + Job Sequence/Safety (10 अंक) + मुख्य जॉब निर्माण (235 अंक)</strong> शामिल होते हैं। पहले दिन यही अनुशासन सीखा जाता है:</p>
             <ul>
-              <li><strong>Objective (उद्देश्य):</strong> कार्यशाला के मुख्य हैंड टूल्स (Vice, Hammer, File, Hacksaw, Chisel, Try Square, Steel Rule, Punches) की पहचान, सही पकड़ (Grip) और सुरक्षित उपयोग सीखना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Bench Vice (100/125 mm), Ball Peen Hammer (500 g), Bastard/Smooth File, Hacksaw Frame, Cold Chisel, Try Square, Steel Rule, Safety Goggles, Safety Shoes।</li>
-              <li><strong>Safety Precautions:</strong> बिना हैंडल वाली फाइल कभी न चलाएँ; Mushroom Head छेनी उपयोग न करें; ढीले हथौड़े के हेड की Wedge जाँचें; चिप्स मुँह से फूँककर नहीं बल्कि ब्रश से साफ करें।</li>
-              <li><strong>Procedure (क्रम):</strong> (1) PPE पहनें → (2) Bench Vice की ऊँचाई कोहनी के बराबर (~106 cm) जाँचें → (3) जॉब को Soft Jaws (Copper/Aluminium) के बीच मजबूती से जकड़ें → (4) प्रत्येक टूल को उसके निर्धारित रैक से लेकर सही मुद्रा में पकड़ने का अभ्यास करें → (5) कार्य के बाद फाइल को File Card से साफ कर तेल लगाएँ।</li>
-              <li><strong>Common Errors &amp; Viva:</strong> फाइलिंग करते समय हाथ न हिलाएँ बल्कि पूरा शरीर लय में झुकाएँ। <em>Viva:</em> बेंच वाइस के स्पिंडल में कौन-सी थ्रेड होती है? ⇒ <strong>Square / Buttress Thread</strong>।</li>
+              <li><strong>Objective (उद्देश्य):</strong> कार्यशाला के मुख्य हैंड टूल्स (Bench Vice, Hammer, File, Hacksaw, Chisel, Try Square, Steel Rule, Punches) की पहचान, सही पकड़ (Grip) और सुरक्षित उपयोग का अभ्यास।</li>
+              <li><strong>Tools &amp; Equipment:</strong> Bench Vice (100/125 mm), Ball Peen Hammer (500 g), Flat Bastard/Smooth File (250 mm), Hacksaw Frame + Blade, Cold Chisel, Try Square (150 mm), Steel Rule (300 mm), Soft Jaws, File Card, Safety Goggles व Safety Shoes।</li>
+              <li><strong>Safety Precautions:</strong> बिना हैंडल वाली फाइल कभी न चलाएँ (नोकदार Tang हथेली में घुस सकती है!); Mushroom Head छेनी का किनारा ग्राइंड कर लें; हैमर की Wedge ढीली न हो; चिप्स कभी मुँह से न फूँकें, हमेशा ब्रश से साफ करें।</li>
+              <li><strong>Job Sequence (Procedure):</strong> (1) PPE पहनकर बेंच साफ करें → (2) Bench Vice की ऊँचाई अपनी <strong>कोहनी (~106 cm)</strong> के बराबर जाँचें → (3) MS फ्लैट को Soft Jaws (Copper/Aluminium) के बीच जबड़ों से केवल 5–10 mm ऊपर जकड़ें → (4) फाइल, हैमर व हैकसॉ को सही मुद्रा में पकड़कर चलाएँ → (5) काम के बाद File Card से फाइल साफ कर हल्का तेल लगाएँ।</li>
             </ul>
+          `
+        },
+        {
+          heading: "सही मुद्रा (Posture), Common Errors व Examiner Viva Q&A",
+          html: `
+            <div class="callout warn">
+              <div class="callout-title">⚠️ शुरुआती छात्रों की 3 आम गलतियाँ</div>
+              <ul>
+                <li><strong>केवल कलाई/हाथ से फाइलिंग करना:</strong> इससे सतह बीच में उभरी और किनारों पर गोल (Convex) बन जाती है — पूरा शरीर कंधे से लय में आगे झुकना चाहिए।</li>
+                <li><strong>हथौड़े को हेड के पास पकड़ना (Choking):</strong> इससे चोट में ताकत नहीं रहती; हमेशा हैंडल के आखिरी सिरे से 15–30 mm अंदर पकड़ें।</li>
+                <li><strong>Measuring व Cutting टूल्स एक साथ रखना:</strong> Steel Rule पर File या Hammer कभी न रखें।</li>
+              </ul>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> बेंच वाइस का Box Nut किस धातु का व स्पिंडल पर कौन-सी थ्रेड होती है? → <strong>Phosphor Bronze</strong>; <strong>Square / Buttress Thread</strong>।</li>
+                <li><strong>Q2:</strong> फाइलिंग करते समय दबाव किस स्ट्रोक में देना चाहिए? → केवल <strong>Forward (आगे) स्ट्रोक</strong> में (वापसी में दबाव हटा लें)।</li>
+              </ul>
+            </div>
           `
         }
       ]
     },
     {
       id: "P1.2",
-      title: "P1.2 Marking & Filing Job (Flatness & 90° Squareness)",
-      summary: "MS Flat (50×50×6 mm) पर Datum Edge बनाना, Prussian Blue/Chalk लेप, Surface Gauge मार्किंग व Try Square से Light Gap जाँच।",
+      title: "P1.2 Marking, Filing (90° Squareness) व Male–Female Fitting",
+      summary: "MS Flat (50×50×6 mm) पर Datum Edge फाइलिंग, Surface Plate मार्किंग, Light-Gap जाँच, Step/V-Fitting मैचिंग व Viva।",
       sections: [
         {
-          heading: "Job 2: समतल व समकोण (90°) सतह फाइल करना व मार्किंग",
+          heading: "Job 2: Objective, Tools, Sequence (Flatness, 90° & Fitting)",
           html: `
             <ul>
-              <li><strong>Objective:</strong> Mild Steel चपटे टुकड़े (जैसे <code>50 × 50 × 6 mm</code>) की दो आसन्न भुजाओं को समतल (Flat) तथा ठीक <strong>90° समकोण (Square)</strong> फाइल करना और ड्राइंग के अनुसार मार्किंग करना।</li>
-              <li><strong>Tools &amp; Materials:</strong> MS Flat, Rough/Bastard/Second-cut/Smooth Flat Files, Try Square, Surface Plate, Angle Plate, Vernier Height Gauge (या Jenny Caliper), Dot Punch (60°), Hammer, Chalk/Prussian Blue।</li>
-              <li><strong>Procedure:</strong> (1) पहली बड़ी सतह को Cross Filing + Draw Filing से समतल करें → (2) Try Square के ब्लेड से Light Gap जाँचें (रोशनी न दिखे) → (3) पहली किनारी (Datum Edge) को 90° फाइल करें → (4) दूसरी आसन्न किनारी को Datum के ठीक 90° पर बनाएँ → (5) Chalk/Prussian Blue लगाकर Surface Plate पर ड्राइंग माप से रेखाएँ खींचें व 60° Dot Punch से हल्के Witness Marks लगाएँ।</li>
-              <li><strong>Inspection &amp; Errors:</strong> Try Square से दोनों दिशाओं में 90° व Steel Rule/Vernier से लंबाई (±0.5 mm) जाँचें। <em>गलती:</em> फाइल को दबाकर आगे-पीछे दोनों स्ट्रोक में बल लगाना (केवल Forward Stroke में दबाव दें!)।</li>
-              <li><strong>Viva:</strong> Witness Marks किस पंच से व कितनी दूरी पर लगाते हैं? ⇒ <strong>60° Dot Punch</strong> से ~3–5 mm दूरी पर।</li>
+              <li><strong>Objective:</strong> MS चपटे टुकड़े (जैसे <code>50 × 50 × 6 mm</code>) की सतह को समतल (Flat), संलग्न भुजाओं को ठीक <strong>90° समकोण</strong> फाइल करना, सटीक मार्किंग करना और <strong>Male–Female Step / V-Fitting</strong> मिलाकर दिखाना।</li>
+              <li><strong>Tools &amp; Materials:</strong> MS Flat (2 टुकड़े Fitting हेतु), Rough/Bastard/Second-cut/Smooth Flat &amp; Safe-Edge Hand Files, Try Square, Surface Plate, Angle Plate, Vernier Height Gauge (या Jenny Caliper), 60° Dot Punch, Hammer, Prussian Blue / Chalk।</li>
+              <li><strong>Job Sequence (Step-by-Step):</strong>
+                <ol>
+                  <li><strong>Surface Flatness:</strong> पहली बड़ी सतह को Cross Filing + Draw Filing से समतल करें व Try Square ब्लेड से Light Gap जाँचें।</li>
+                  <li><strong>2 Datum Edges (90°):</strong> एक लंबी किनारी को समतल कर Try Square से 90° जाँचें; फिर बगल की दूसरी किनारी को भी ठीक 90° फाइल करें (Safe-Edge Hand File से कोना बचाएँ!)।</li>
+                  <li><strong>Marking &amp; Punching:</strong> Chalk या Prussian Blue सुखाकर Surface Plate पर Vernier Height Gauge से सभी लाइनें खींचें व 60° Dot Punch से हर 3–5 mm पर Witness Marks लगाएँ।</li>
+                  <li><strong>Cutting &amp; Matching (Male–Female):</strong> अतिरिक्त धातु को Hacksaw से (1 mm छोड़कर) काटें, पहले Female खाँचा बना लें और फिर Male भाग को हल्के-हल्के Smooth File से घिसकर बिना गैप स्लाइडिंग फिट तैयार करें!</li>
+                </ol>
+              </li>
             </ul>
+          `
+        },
+        {
+          heading: "Precision Inspection, Common Errors व Viva Q&A",
+          html: `
+            <ul>
+              <li><strong>Inspection:</strong> Try Square से चारों कोनों की 90° Squareness जाँचें (कोई रोशनी न दिखे!); Vernier Caliper से लंबाई/चौड़ाई (<code>±0.1 mm</code>) व Fitting जोड़ी में Feeler Gauge से गैप चेक करें।</li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलतियाँ (जिससे Practical नंबर कटते हैं)</div>
+              <p><strong>1.</strong> दोनों किनारों को एक साथ फाइल करने पर माप छोटा हो जाना (हमेशा पहले 2 Datum बनाएं, फिर बाकी 2 भुजाएँ माप के अनुसार घटाएं!)। <strong>2.</strong> Female हिस्से में बिना Safe-Edge के चलाने से साइड दीवार खराब होना।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> Witness Marks किस पंच से लगाते हैं और क्यों? → <strong>60° Dot Punch</strong> से, ताकि फाइलिंग के दौरान मार्किंग लाइन मिटे नहीं।</li>
+                <li><strong>Q2:</strong> 90° अंदरूनी कोने के पास फाइलिंग में दूसरी भुजा को कटने से कैसे बचाते हैं? → <strong>Safe-Edge (Hand) File</strong> का उपयोग करके।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -70,19 +114,37 @@ window.ITI_NOTES["pr_1_bench_fitting"] = {
     {
       id: "P1.3",
       title: "P1.3 Hacksawing & Chipping Practice (सीधी व कोणीय कटाई)",
-      summary: "MS Plate पर Hacksaw (1.8/1.4 mm Pitch) से सीधी कटाई व Cold Chisel (55°/60°) से Chipping — Safety Goggles अनिवार्य।",
+      summary: "V-Notch ट्रिक, Hacksaw (18/24/32 TPI) कटाई, Chipping Guard, 35°–40° Chisel कोण, धातु अनुसार Point Angles व Viva।",
       sections: [
         {
-          heading: "Job 3: हैकसॉइंग व छेनी द्वारा चिपिंग अभ्यास",
+          heading: "Job 3: Objective, Tools, Safety & Hacksaw-Chipping Sequence",
           html: `
             <ul>
-              <li><strong>Objective:</strong> मार्किंग लाइन से 1 mm मार्जिन रखते हुए सीधी व स्टेप कटाई (Hacksawing) तथा समतल चिपिंग (Chipping) का अभ्यास।</li>
-              <li><strong>Tools &amp; Materials:</strong> Hacksaw Frame + HSS Blade (18/24 TPI), Flat Cold Chisel (55° MS हेतु), Ball Peen Hammer, Bench Vice, Chipping Screen, Safety Goggles।</li>
-              <li><strong>Safety:</strong> Chipping करते समय सामने <strong>Chipping Guard / Screen</strong> जरूर लगाएँ ताकि उड़ते चिप्स दूसरे साथी को न लगें; नज़र हमेशा <em>Chisel के कटिंग एज</em> पर रखें (हेड पर नहीं!)।</li>
-              <li><strong>Procedure:</strong> (1) ब्लेड को दाँतों का रुख आगे (Wing nut की ओर) रखकर कसें → (2) अंगूठे के पास Triangular File से छोटा V-Notch बनाएँ ताकि ब्लेड न फिसले → (3) 40–50 स्ट्रोक/मिनट की गति से कटाई करें → (4) Chipping के लिए Chisel को <strong>35°–40°</strong> के कोण (Angle of inclination) पर रखकर समतल स्ट्रोक मारें।</li>
-              <li><strong>Inspection &amp; Common Errors:</strong> कट लाइन से टेढ़ा जाना (ब्लेड ढीला होने या अधिक तेज दबाव के कारण)। अंत में ब्लेड तोड़ने से बचने हेतु कोनों के पास दबाव कम करें।</li>
-              <li><strong>Viva:</strong> पतले पाइप काटने के लिए कितने Pitch का ब्लेड लेते हैं? ⇒ <strong>0.8 mm (32 TPI) Fine Pitch</strong>।</li>
+              <li><strong>Objective:</strong> मार्किंग लाइन से 1 mm फाइलिंग अलाउंस रखते हुए सीधी व कोणीय कटाई (Hacksawing) और Cold Chisel से अतिरिक्त धातु छीलने (Chipping) का अभ्यास।</li>
+              <li><strong>Tools &amp; Materials:</strong> MS Plate / Angle Iron, Hacksaw Frame + HSS Blades (18 TPI व 24 TPI), Flat Cold Chisel (55° MS हेतु), Cross-Cut Chisel, Ball Peen Hammer, Bench Vice, Chipping Screen, Safety Goggles।</li>
+              <li><strong>Safety Precautions:</strong> Chipping के समय सामने <strong>Chipping Screen / Guard</strong> व आँखों पर <strong>Goggles</strong> अनिवार्य हैं; नज़र हमेशा <em>Chisel के कटिंग एज</em> पर रखें (हथौड़े पर नहीं!); बिना हैंडल या चिटके सिर वाले टूल्स न चलाएँ।</li>
+              <li><strong>Job Sequence:</strong> (1) ब्लेड के दाँते आगे (Wing Nut की तरफ) रखकर पर्याप्त तनाव पर कसें → (2) कटिंग शुरू करने वाली लाइन पर Triangular File से हल्का <strong>V-Notch</strong> बनाएँ ताकि ब्लेड फिसले नहीं → (3) पूरे ब्लेड की लंबाई इस्तेमाल करते हुए <strong>40–50 स्ट्रोक/मिनट</strong> से काटें (अंतिम छोर पर दबाव कम करें) → (4) Chipping में छेनी को सतह से <strong>35°–40°</strong> झुकाकर समान चोट मारें (अंत में किनारा टूटने से बचाने हेतु आखिरी 5 mm उल्टी दिशा से चिप करें!)।</li>
             </ul>
+          `
+        },
+        {
+          heading: "Common Errors, Blade Selection & Viva Questions",
+          html: `
+            <div class="callout warn">
+              <div class="callout-title">⚠️ ब्लेड टूटने और कट टेढ़ा होने के 3 मुख्य कारण</div>
+              <ul>
+                <li>ब्लेड को ढीला कसना या बहुत अधिक दबाव डालकर तेज चलाना।</li>
+                <li>काटने के दौरान एक साथ <strong>कम से कम 2–3 दाँते</strong> धातु पर न टिकना (पतले पाइप में मोटा ब्लेड लगाना!)।</li>
+                <li><strong>पुराने कट में नया ब्लेड चलाना</strong> (नया ब्लेड मोटा होने से कट में फँसकर तुरंत टूट जाता है)।</li>
+              </ul>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> पतली शीट या ट्यूब काटने के लिए कौन-सा ब्लेड चुनेंगे? → <strong>0.8 mm Pitch (32 TPI — Very Fine)</strong>।</li>
+                <li><strong>Q2:</strong> Mild Steel चिपिंग के लिए Flat Chisel का Point Angle व झुकाव कोण? → Point Angle = <strong>55°</strong> | Inclination = <strong>35°–40°</strong>।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -90,18 +152,36 @@ window.ITI_NOTES["pr_1_bench_fitting"] = {
     {
       id: "P1.4",
       title: "P1.4 Drilling & Reaming Practice (सटीक छिद्र व फिनिशिंग)",
-      summary: "Centre Punch (90°), Pilot Hole, Twist Drill (118°) RPM सेटिंग, Coolant, Reaming (Clockwise-only) व Pin Gauge जाँच।",
+      summary: "90° Centre Punch, Machine Vice Clamping, Pilot Hole, Cutting Speed/RPM, Coolant व Clockwise Reaming नियम + Viva।",
       sections: [
         {
-          heading: "Job 4: ड्रिलिंग व रीमिंग द्वारा सटीक बोर तैयार करना",
+          heading: "Job 4: Objective, Tools, Safety & Step-by-Step Procedure",
           html: `
             <ul>
-              <li><strong>Objective:</strong> MS प्लेट में निर्धारित केंद्रों पर ड्रिलिंग (जैसे Ø9.8 mm) और Hand Reamer से सटीक Ø10 mm (H7) फिनिश होल तैयार करना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Pillar/Bench Drilling Machine, Machine Vice, 90° Centre Punch, Centre Drill, Twist Drill (Ø9.8 mm), Hand Reamer (Ø10 mm), Tap Wrench, Soluble Oil, Vernier Caliper।</li>
-              <li><strong>Safety:</strong> ड्रिलिंग के दौरान हाथ से जॉब कभी न पकड़ें (हमेशा Machine Vice/Clamps का उपयोग करें); दस्ताने पहनकर घूमती स्पिंडल के पास काम न करें।</li>
-              <li><strong>Procedure:</strong> (1) क्रॉस मार्किंग पर 90° Centre Punch से गहरा निशान बनाएँ → (2) Machine Vice में जॉब को पैरेलल ब्लॉक्स पर जकड़ें → (3) सही RPM सेट कर पहले Pilot Hole या सीधा ड्रिल चलाएँ (Soluble Oil कूलैंट के साथ) → (4) Reaming के लिए Reamer को 90° लंबवत रखकर <strong>केवल Clockwise</strong> घुमाते हुए आगे बढ़ाएँ व बाहर भी Clockwise घुमाकर ही निकालें!</li>
-              <li><strong>Common Errors &amp; Viva:</strong> Reamer को उल्टा (Anti-clockwise) घुमाने से दाँते टूट जाते हैं। <em>Viva:</em> Reaming Allowance कितना रखते हैं? ⇒ <strong>0.1 से 0.3 mm</strong>।</li>
+              <li><strong>Objective:</strong> MS प्लेट में निर्धारित केंद्रों पर Twist Drill से छेद करना (जैसे Ø9.8 mm) और Hand Reamer से सटीक <strong>Ø10 mm (H7)</strong> चिकना बोर तैयार करना।</li>
+              <li><strong>Tools &amp; Materials:</strong> Pillar/Bench Drilling Machine, Machine Vice, Parallel Blocks, 90° Centre Punch, Centre Drill, Ø9.8 mm HSS Twist Drill (118°), Ø10 mm Hand Reamer, Tap Wrench, Soluble Oil, Vernier Caliper / Pin Gauge।</li>
+              <li><strong>Safety Precautions:</strong> छोटे जॉब को कभी हाथ से पकड़कर ड्रिल न करें — हमेशा Machine Vice में बाँधें; ढीले कपड़े या कपड़े के दस्ताने पहनकर घूमती स्पिंडल के पास न खड़े हों; लंबे चिप्स हाथ से नहीं बल्कि ब्रश/हुक से हटाएँ।</li>
+              <li><strong>Job Sequence:</strong> (1) होल के क्रॉस-मार्क पर <strong>90° Centre Punch</strong> से गहरा निशान बनाएँ → (2) Machine Vice में Parallel Blocks रखकर जॉब सीधा जकड़ें (ताकि ड्रिल टेबल में न घुसे!) → (3) सही RPM सेट करें (बड़ा ड्रिल = कम RPM) व Soluble Oil डालते हुए ड्रिलिंग करें (होल आर-पार होने से ठीक पहले फीड धीमी करें) → (4) जॉब को Bench Vice में पकड़कर Ø10 Hand Reamer को 90° सीधा रखकर <strong>केवल Clockwise</strong> घुमाते हुए नीचे उतारें और Clockwise घुमाकर ही बाहर निकालें!</li>
             </ul>
+          `
+        },
+        {
+          heading: "Inspection, Common Errors व Examiner Viva Q&A",
+          html: `
+            <ul>
+              <li><strong>Inspection:</strong> Ø10 mm Go/No-Go Plug Gauge या Pin Gauge और Vernier Inside Jaws से छिद्र की गोलाई व व्यास (<code>+0.015 / -0.00 mm</code>) जाँचें।</li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलतियाँ (जिससे ड्रिल/रीमर खराब होता है)</div>
+              <p><strong>1.</strong> Reamer को बाहर निकालते समय गलती से भी <strong>Anti-clockwise (उल्टा)</strong> घुमाना — तुरंत दाँते टूट जाते हैं! <strong>2.</strong> ड्रिल की दोनों Cutting Lips असमान होने पर छेद Oversize बनता है। <strong>3.</strong> छेद के बाहर आने पर तेज दबाव रखने से ड्रिल फँसकर टूट जाती है।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> Ø10 mm होल को Ream करने के लिए ड्रिल साइज कितना रखें (Reaming Allowance)? → लगभग <code>0.2 mm</code> कम यानी <strong>Ø9.8 mm</strong> (Allowance = <code>0.1–0.3 mm</code>)।</li>
+                <li><strong>Q2:</strong> Taper Shank Drill को स्पिंडल से बाहर कैसे निकालते हैं? → <strong>Drill Drift</strong> से (हथौड़े से मारकर नहीं)।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -109,18 +189,41 @@ window.ITI_NOTES["pr_1_bench_fitting"] = {
     {
       id: "P1.5",
       title: "P1.5 Tapping & Dieing Job (Internal & External Threads)",
-      summary: "M10×1.5 के लिए 8.5 mm TDS ड्रिल, Taper/Intermediate/Bottoming Tap सेट, 1/2 आगे–1/4 पीछे नियम व Split Die थ्रेडिंग।",
+      summary: "M10×1.5 के लिए 8.5 mm TDS ड्रिल, Try Square से 90° Alignment, 1/2 आगे–1/4 पीछे नियम, Split Die व Viva Q&A।",
       sections: [
         {
-          heading: "Job 5: आंतरिक (Tapping) व बाहरी (Dieing) थ्रेड काटना",
+          heading: "Job 5: Objective, Tools, TDS Calculation & Threading Sequence",
           html: `
             <ul>
               <li><strong>Objective:</strong> MS प्लेट में <strong>M10 × 1.5</strong> आंतरिक थ्रेड (Tapping) तथा Ø10 mm गोल छड़ पर <strong>M10</strong> बाहरी थ्रेड (Dieing) काटना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Ø8.5 mm Twist Drill, M10×1.5 Tap Set (Taper, Intermediate, Bottoming), Tap Wrench, Circular Split Die (M10) + Die Stock, Try Square, Cutting Oil, Thread Plug/Ring Gauge।</li>
-              <li><strong>Procedure (Tapping):</strong> (1) <code>TDS = 10 − 1.5 = 8.5 mm</code> का होल ड्रिल व हल्का Countersink करें → (2) First (Taper) Tap को 90° सीधा रखकर (Try Square से दो दिशाओं में जाँचें!) घुमाएँ → (3) हर 1/2 चक्कर आगे के बाद <strong>1/4 चक्कर पीछे (Reverse)</strong> घुमाकर चिप्स तोड़ें → (4) Second व Blind hole हो तो Bottoming Tap चलाएँ। (Dieing से पहले छड़ के सिरे पर हल्का Chamfer जरूर बनाएँ)।</li>
-              <li><strong>Inspection &amp; Errors:</strong> Go/No-Go Thread Gauge या मानक बोल्ट/नट से फिट जाँचें। <em>गलती:</em> टेढ़ा टैप शुरू करना या सूखी टैपिंग करना (Mild Steel में ऑयल लगाएँ; केवल Cast Iron में सूखा रखें!)।</li>
-              <li><strong>Viva:</strong> अगर Blind Hole के तल तक थ्रेड काटनी हो तो कौन-सा टैप अंत में चलाते हैं? ⇒ <strong>Bottoming / Plug Tap</strong>।</li>
+              <li><strong>Tools &amp; Materials:</strong> Ø8.5 mm Twist Drill, Countersink Bit, M10×1.5 Hand Tap Set (Taper, Intermediate, Bottoming), Tap Wrench, Circular Split Die (M10) + 3-Screw Die Stock, Try Square, Cutting Oil, Thread Plug/Ring Gauge।</li>
+              <li><strong>Job Sequence (Tapping व Dieing):</strong>
+                <ol>
+                  <li><strong>TDS ड्रिल व चम्फर:</strong> <code>TDS = D − P = 10 − 1.5 = 8.5 mm</code> का होल ड्रिल करें और मुँह पर हल्का Countersink करें ताकि टैप आसानी से चढ़े।</li>
+                  <li><strong>Taper Tap Alignment:</strong> First (Taper) Tap को Tap Wrench में लगाकर दो 90° दिशाओं से <strong>Try Square</strong> से सीधा चेक करें!</li>
+                  <li><strong>Chip Breaking Rule:</strong> हर <strong>1/2 चक्कर आगे (Clockwise)</strong> के बाद <strong>1/4 चक्कर पीछे (Reverse)</strong> घुमाएँ ताकि चिप्स टूटकर गिरें; Cutting Oil लगाएँ (Cast Iron हो तो सूखा रखें!)।</li>
+                  <li><strong>Second व Bottoming Tap:</strong> फिर Second और Blind Hole होने पर Bottoming Tap से थ्रेड पूरी करें।</li>
+                  <li><strong>Dieing (बाहरी थ्रेड):</strong> छड़ के सिरे पर 45° Chamfer फाइल करें; Split Die का बीच वाला स्क्रू हल्का खोलकर पहला कट लगाएँ और साइड स्क्रू कसकर अंतिम गहराई काटें।</li>
+                </ol>
+              </li>
             </ul>
+          `
+        },
+        {
+          heading: "Inspection, Broken Tap से बचाव व Examiner Viva Q&A",
+          html: `
+            <div class="callout warn">
+              <div class="callout-title">⚠️ टैप टूटने से कैसे बचाएँ? (Workshop Golden Rules)</div>
+              <p>कभी भी Tap Wrench को एक तरफ से जोर देकर न घुमाएँ (दोनों हाथों से बराबर बल दें); बिना Reverse घुमाए लगातार आगे न बढ़ाएँ; और छोटे छेद (जैसे Ø8.0 mm) में M10 टैप न घुसाएँ — टैप अंदर ही टूट जाएगा!</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 Inspection &amp; Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Inspection:</strong> M10 Go/No-Go Thread Plug Gauge (होल में) और Thread Ring Gauge (छड़ पर) या मानक बोल्ट/नट कसकर स्मूद फिट जाँचें।</li>
+                <li><strong>Q1:</strong> M12 × 1.75 थ्रेड काटने के लिए Tap Drill Size कितना होगा? → <code>12 − 1.75 = <strong>10.25 mm</strong></code>।</li>
+                <li><strong>Q2:</strong> Blind Hole के तल तक पूरी थ्रेड किस टैप से काटते हैं? → <strong>Bottoming / Plug (Third) Tap</strong>।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -146,19 +249,37 @@ window.ITI_NOTES["pr_2_sheet_weld_lathe"] = {
   subSections: [
     {
       id: "P2.1",
-      title: "P2.1 Sheet Metal Job (Square Tray / Funnel निर्माण)",
-      summary: "GI Sheet पर Pattern Development, Straight/Bent Snips कटाई, V-Notch, Hatchet/Funnel Stake बेंडिंग व Grooved Seam।",
+      title: "P2.1 Sheet Metal Job (Square Tray / Conical Funnel निर्माण)",
+      summary: "22–24 SWG GI शीट पर Pattern Development, Straight/Bent Snips, V-Notch, Hatchet/Funnel Stake, Hem/Seam व लीकेज जाँच + Viva।",
       sections: [
         {
-          heading: "Job 6: शीट मेटल द्वारा Tray या Funnel बनाना",
+          heading: "Job 6: Objective, Tools, Safety & Sheet Metal Sequence",
           html: `
             <ul>
-              <li><strong>Objective:</strong> 22–24 SWG GI Sheet से बिना लीकेज वाला <strong>Square Tray</strong> या <strong>Conical Funnel</strong> बनाना।</li>
-              <li><strong>Tools &amp; Materials:</strong> GI Sheet, Steel Rule, Tinman's 'L' Square, Scriber, Straight &amp; Bent Snips, Wooden Mallet, Hatchet Stake / Funnel Stake, Groover।</li>
-              <li><strong>Safety:</strong> कटी हुई शीट के तेज किनारों पर हाथ न रगड़ें (Gloves पहनें); फालतू कतरनें स्क्रैप बॉक्स में डालें।</li>
-              <li><strong>Procedure:</strong> (1) Pattern Development (Tray हेतु Parallel, Funnel हेतु Radial Line) बनाएँ → (2) Hem (5 mm) व Seam Allowance जोड़कर कोनों पर <strong>45°/V-Notch</strong> काटें → (3) Snips से सावधानी से काटें → (4) Mallet और Hatchet/Funnel Stake पर मोड़ें → (5) Single Hem व Grooved Seam बनाकर Groover से लॉक करें।</li>
-              <li><strong>Inspection &amp; Viva:</strong> कोनों पर ओवरलैप न हो व पानी भरकर लीकेज जाँचें। <em>Viva:</em> SWG 24 और SWG 18 में कौन-सी शीट पतली है? ⇒ <strong>SWG 24</strong>।</li>
+              <li><strong>Objective:</strong> 22–24 SWG GI Sheet से सही माप वाला व बिना लीकेज वाला <strong>Square Tray</strong> या <strong>Conical Funnel</strong> बनाना।</li>
+              <li><strong>Tools &amp; Materials:</strong> GI Sheet (24 SWG), Steel Rule, Tinman's 'L' Square, Scriber, Straight &amp; Bent Snips, Wooden Mallet, Hatchet Stake / Funnel Stake, Groover, Leather Gloves।</li>
+              <li><strong>Safety Precautions:</strong> कटी हुई शीट के रेज़र-तेज किनारों पर हाथ न रगड़ें (Gloves पहनें); पैरों पर शीट गिरने से बचाने हेतु Safety Shoes पहनें; छोटी कतरनें तुरंत स्क्रैप बिन में डालें।</li>
+              <li><strong>Job Sequence:</strong> (1) पेपर या सीधे शीट पर Pattern Development (Tray हेतु Parallel Line, Funnel हेतु Radial Line) खींचें → (2) किनारे सुरक्षित करने हेतु Single Hem (5 mm) व Seam Allowance जोड़ें → (3) मोड़ने वाले कोनों पर <strong>45° Slant / V-Notch</strong> काटें → (4) Snips से पूरा काटकर <strong>Wooden Mallet</strong> से Hatchet/Funnel Stake पर मोड़ें (सीधे स्टील हैमर न चलाएँ!) → (5) Grooved Seam को Groover से ठोककर पक्का लॉक करें।</li>
             </ul>
+          `
+        },
+        {
+          heading: "Inspection, Common Errors व Examiner Viva Q&A",
+          html: `
+            <ul>
+              <li><strong>Inspection:</strong> Try Square से Tray के 90° कोने, सभी सिरों की ऊँचाई, बिना उभार वाले Hems और अंत में पानी भरकर Leak-Proof जोड़ की जाँच करें।</li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलतियाँ (जिससे शीट खराब होती है)</div>
+              <p><strong>1.</strong> कोनों पर Notch काटे बिना मोड़ देने से चादर आपस में चढ़कर (Overlap) टेढ़ी हो जाना। <strong>2.</strong> स्टील हैमर से चादर समतल करने की कोशिश करना — इससे चादर फैलकर लहरदार (Buckled) हो जाती है।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> 24 SWG और 18 SWG में से कौन-सी चादर अधिक पतली है? → <strong>24 SWG</strong> (नंबर जितना बड़ा, चादर उतनी पतली!)।</li>
+                <li><strong>Q2:</strong> अंदरूनी गोल छेद काटने के लिए कौन-सी कैंची उपयोग होती है? → <strong>Bent Snip</strong>।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -166,18 +287,36 @@ window.ITI_NOTES["pr_2_sheet_weld_lathe"] = {
     {
       id: "P2.2",
       title: "P2.2 Riveting & Arc Welding (Lap / Butt Joint)",
-      summary: "Single-Riveted Lap Joint (1.5d/3d) तथा MMAW Arc Welding (3.15 mm Electrode, 90–110A, Slag Removal & Visual Check)।",
+      summary: "Single-Riveted Lap Joint (1.5d / 3d / T+1.5d) तथा MMAW Arc Welding (E6013 Ø3.15, 90–110A, Slag Check) + Viva।",
       sections: [
         {
-          heading: "Job 7: रिवेटिंग व इलेक्ट्रिक आर्क वेल्डिंग (Lap / Butt Joint)",
+          heading: "Job 7: Objective, Tools, Safety & Riveting/Welding Sequence",
           html: `
             <ul>
-              <li><strong>Objective:</strong> दो MS प्लेटों पर Single-Riveted Lap Joint तथा Arc Welding द्वारा Flat Position में <strong>Butt / Lap Joint</strong> बनाना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Snap Rivets, Drift, Rivet Set, Dolly, Rivet Snap, Ball Peen Hammer | Welding Transformer/Inverter, Ø3.15 mm MS Electrode (E6013), Welding Helmet (Shade 10–12), Leather Apron, Chipping Hammer, Wire Brush।</li>
-              <li><strong>Safety:</strong> बिना Welding Screen/Helmet के कभी आर्क न देखें (Arc Eye से बचाव!); गर्म जॉब हमेशा <strong>Tongs (सँड़सी)</strong> से पकड़ें।</li>
-              <li><strong>Procedure (Welding):</strong> (1) प्लेट के किनारों को साफ कर 1–2 mm Root Gap पर दोनों सिरों पर <strong>Tack Weld</strong> करें → (2) ~100 Amp करंट सेट कर <strong>15°–20°</strong> इलेक्ट्रोड कोण व ~3 mm Arc Length से समान गति में बीड चलाएँ → (3) ठंडा होने पर Chipping Hammer (गॉगल्स पहनकर!) से Slag हटाएँ व Wire Brush से साफ करें।</li>
-              <li><strong>Inspection &amp; Viva:</strong> समान Bead width, कोई Undercut/Porosity/Slag Inclusion न हो। <em>Viva:</em> Arc Length कितनी रखनी चाहिए? ⇒ लगभग इलेक्ट्रोड कोर व्यास के बराबर (~3 mm)।</li>
+              <li><strong>Objective:</strong> दो MS प्लेटों पर Single-Riveted Lap Joint (Margin <code>1.5d</code>, Pitch <code>3d</code>) तथा Electric Arc Welding से Flat Position में मजबूत <strong>Butt / Lap Joint</strong> बनाना।</li>
+              <li><strong>Tools &amp; Materials:</strong> Snap Rivets, Drift, Rivet Set, Dolly, Ball Peen Hammer | Welding Transformer/Inverter, Ø3.15 mm MS Electrode (<strong>E6013</strong>), Welding Helmet (Shade 10–12), Leather Apron/Gloves, Tongs, Chipping Hammer, Wire Brush, Clear Safety Goggles।</li>
+              <li><strong>Safety Precautions:</strong> आर्क देखते समय Dark Filter Helmet अनिवार्य है (Arc Eye से बचाव!); स्लैग हटाते समय Clear Safety Goggles पहनें; गर्म जॉब केवल <strong>Tongs (सँड़सी)</strong> से उठाएँ; पास में पानी/रेत बाल्टी रखें।</li>
+              <li><strong>Job Sequence (Arc Welding):</strong> (1) प्लेट किनारों से जंग/पेंट साफ कर 1–2 mm Root Gap पर दोनों सिरों पर <strong>Tack Weld</strong> करें → (2) ~95–110 Amp करंट सेट कर <strong>15°–20°</strong> इलेक्ट्रोड ट्रैवल कोण और ~3 mm Arc Length रखते हुए एकसमान गति में बीड चलाएँ → (3) ठंडा होने पर Chipping Hammer से Slag छीलें व Wire Brush से चमकदार साफ करें।</li>
             </ul>
+          `
+        },
+        {
+          heading: "Inspection, Defects Check व Examiner Viva Q&A",
+          html: `
+            <ul>
+              <li><strong>Inspection:</strong> वेल्ड बीड एकसमान चौड़ाई और Ripple वाला होना चाहिए — कोई <em>Undercut, Porosity (पिन-होल), Slag Inclusion या Cracks</em> न दिखें। Riveting में प्लेटों के बीच कोई गैप न हो और Snap हेड गोल बने।</li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलतियाँ (Welding &amp; Riveting)</div>
+              <p><strong>1.</strong> लंबी आर्क रखने से चारों ओर Spatter (छींटे) व कम Penetration। <strong>2.</strong> नमी वाले/गीले इलेक्ट्रोड से Porosity आना। <strong>3.</strong> रिवेटिंग में Margin <code>1.5d</code> से कम रखने पर प्लेट का किनारा फटना।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> Ø3.15 mm इलेक्ट्रोड पर सामान्य Arc Length कितनी रखनी चाहिए? → लगभग कोर वायर व्यास के बराबर (<strong>~3 mm</strong>)।</li>
+                <li><strong>Q2:</strong> दो प्लेटों को दबाकर सटाने और नीचे से रिवेट हेड को सहारा देने वाले टूल कौन-से हैं? → क्रमशः <strong>Rivet Set</strong> और <strong>Dolly</strong>।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -185,37 +324,77 @@ window.ITI_NOTES["pr_2_sheet_weld_lathe"] = {
     {
       id: "P2.3",
       title: "P2.3 Soldering & Brazing Practice (Soft Solder vs Spelter)",
-      summary: "GI/Copper लैप जॉइंट की Soldering (ZnCl₂/HCl Flux, 60:40 Tin-Lead) व MS/Brass की Brazing (Borax Flux)।",
+      summary: "Emery cleaning, Copper Bit Tinning (Sal Ammoniac), Acid Flux धुलाई, Brazing (~700°C Borax) व Viva Q&A।",
       sections: [
         {
-          heading: "Job 8: सोल्डरिंग व ब्रेज़िंग द्वारा लीक-प्रूफ जोड़ बनाना",
+          heading: "Job 8: Objective, Tools, Safety & Step-by-Step Procedure",
           html: `
             <ul>
-              <li><strong>Objective:</strong> GI/Copper शीट का Soft Soldering द्वारा जोड़ तथा तांबा/MS ट्यूब या प्लेट का Brazing द्वारा मजबूत जोड़ बनाना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Copper-bit Soldering Iron (या Electric Iron), Soft Solder (60% Tin + 40% Lead), Zinc Chloride / Dilute HCl Flux | Oxy-Acetylene Torch, Brass Spelter (Cu+Zn), Borax Flux, Emery Paper।</li>
-              <li><strong>Procedure:</strong> (1) जोड़ की सतह को Emery Paper से चमकदार साफ करें (ग्रीस/ऑक्साइड बिल्कुल न रहे!) → (2) Soldering Bit को साफ कर Tinning (फ्लक्स व सोल्डर की पतली परत चढ़ाना) करें → (3) जोड़ पर Flux लगाकर गर्म बिट से सोल्डर पिघलाकर Capillary action से भरें → (4) Brazing में लाल गर्म (~700°C) कर Borax लगाकर Spelter भरें।</li>
-              <li><strong>Inspection &amp; Errors:</strong> जोड़ पर Cold Solder (खुरदुरा/कमजोर) न रहे; कार्य के बाद अतिरिक्त Acid Flux को पानी से जरूर धोएँ वरना जंग लग जाएगी!</li>
-              <li><strong>Viva:</strong> इलेक्ट्रिकल तार जोड़ने में कौन-सा फ्लक्स उपयोग होता है? ⇒ <strong>Rosin (नॉन-कोरोसिव)</strong>।</li>
+              <li><strong>Objective:</strong> GI/Copper चादर का Soft Soldering द्वारा रिसाव-रहित जोड़ तथा MS/ताँबा ट्यूब का Brazing द्वारा उच्च मजबूती वाला जोड़ बनाना।</li>
+              <li><strong>Tools &amp; Materials:</strong> Copper-Bit Soldering Iron, Soft Solder (60% Tin + 40% Lead), Sal Ammoniac, Zinc Chloride / Dilute HCl Flux | Oxy-Acetylene Torch, Brass Spelter (Cu+Zn), Borax Flux, Emery Paper, Tongs, Safety Goggles।</li>
+              <li><strong>Safety Precautions:</strong> Acid फ्लक्स आँख/त्वचा पर न लगे; गर्म बिट व टॉर्च लौ से जलने से बचें; धुएँ वाले स्थान में उचित वेंटिलेशन रखें।</li>
+              <li><strong>Job Sequence:</strong>
+                <ol>
+                  <li><strong>सफाई (Crucial Step):</strong> जोड़ वाले हिस्से को Emery Paper से रगड़कर चमकदार साफ करें (तेल या ऑक्साइड परत रहने पर सोल्डर बिल्कुल नहीं चिपकेगा!)।</li>
+                  <li><strong>Tinning of Bit:</strong> गरम ताँबे की बिट को फाइल से साफ कर Sal Ammoniac पर रगड़ें व सोल्डर की चमकदार परत चढ़ाएँ।</li>
+                  <li><strong>Soldering (&lt;450°C):</strong> जोड़ पर Flux लगाकर गरम बिट टिकाएँ ताकि सोल्डर Capillary Action से अंदर भर जाए।</li>
+                  <li><strong>Brazing (&gt;450°C):</strong> टॉर्च से जोड़ को हल्का लाल (~700°C) कर <strong>Borax Flux</strong> डालें और Brass Spelter पिघलाकर भरें।</li>
+                </ol>
+              </li>
             </ul>
+          `
+        },
+        {
+          heading: "Post-Cleaning, Common Errors व Examiner Viva Q&A",
+          html: `
+            <div class="callout warn">
+              <div class="callout-title">⚠️ काम के बाद Acid Flux धोना न भूलें!</div>
+              <p>GI/पीतल पर <strong>Zinc Chloride या Dilute HCl</strong> (Corrosive Flux) से सोल्डरिंग के तुरंत बाद जोड़ को पानी से अच्छी तरह धोकर सुखा दें — वरना बचा हुआ एसिड चादर को गलाकर जंग लगा देगा! और कम तापमान रखने से खुरदुरा <em>Cold Solder Joint</em> बनता है जो हाथ से उखड़ जाता है।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> इलेक्ट्रिकल तार या PCB जोड़ने के लिए कौन-सा Flux इस्तेमाल होता है? → <strong>Rosin</strong> (नॉन-कोरोसिव)।</li>
+                <li><strong>Q2:</strong> Soldering और Brazing के बीच तापमान की सीमा रेखा क्या है? → <strong>450°C</strong> (Soldering &lt;450°C, Brazing &gt;450°C)।</li>
+              </ul>
+            </div>
           `
         }
       ]
     },
     {
       id: "P2.4",
-      title: "P2.4 Basic Lathe Turning Operations (Facing, Plain, Step, Chamfer)",
-      summary: "4-Jaw Chuck Truing, Tool को Centre Height पर सेट करना, Facing, Plain/Step Turning, Chamfering व Micrometer जाँच।",
+      title: "P2.4 Basic Lathe Turning (Facing, Plain, Step & Chamfer)",
+      summary: "Chuck Truing, Centre Height सेटिंग, Facing (Pip बचाव), Plain/Step Turning, 45° Chamfer, Micrometer जाँच व Viva।",
       sections: [
         {
-          heading: "Job 9: सेंटर लेथ पर बेसिक टर्निंग जॉब बनाना",
+          heading: "Job 9: Objective, Tools, Safety & Step-by-Step Turning Sequence",
           html: `
             <ul>
-              <li><strong>Objective:</strong> MS गोल छड़ (जैसे Ø32 × 100 mm) पर Facing, Plain Turning, Step Turning (Ø25 mm, Ø20 mm) व 45° Chamfering करना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Centre Lathe, 3-Jaw/4-Jaw Chuck, HSS Turning Tool, Tailstock Revolving Centre, Steel Rule, Outside Micrometer (0.01 mm), Vernier Caliper, Soluble Oil।</li>
-              <li><strong>Safety:</strong> चालू करने से पहले <strong>Chuck Key चक से निकालें</strong>; घूमते चक को हाथ से न रोकें; Chip Hook से चिप्स हटाएँ।</li>
-              <li><strong>Procedure:</strong> (1) जॉब को चक में सीधा (True) बाँधें → (2) Tool Post में कटिंग टूल की नोक को Tailstock Centre से मिलाकर ठीक <strong>Centre Height</strong> पर पैक करें → (3) कम Depth of Cut (0.5–1 mm) से बाहर से केंद्र की ओर Facing करें → (4) Rough व Finish कट से Plain और Step Turning करें → (5) किनारों पर 45° Chamfer लगाएँ।</li>
-              <li><strong>Inspection &amp; Viva:</strong> Micrometer से तीनों व्यास (±0.05 mm) व Vernier Depth से Step की लंबाई जाँचें। <em>Viva:</em> Facing में बीच में पिप (Pip) क्यों छूट जाता है? ⇒ टूल Centre Height से ऊपर या नीचे सेट होने पर।</li>
+              <li><strong>Objective:</strong> MS गोल छड़ (जैसे <code>Ø32 × 100 mm</code>) पर <strong>Facing, Plain Turning, Step Turning (Ø25 mm, Ø20 mm) और 45° Chamfering</strong> का अभ्यास।</li>
+              <li><strong>Tools &amp; Materials:</strong> Centre Lathe, 3-Jaw/4-Jaw Chuck, Surface Gauge (4-Jaw Truing हेतु), HSS Single-Point Turning Tool, Tailstock Revolving Centre, Steel Rule, Outside Micrometer (0.01 mm), Vernier Caliper, Soluble Oil, Chip Hook।</li>
+              <li><strong>Safety Precautions:</strong> स्पिंडल चालू करने से पहले हमेशा <strong>Chuck Key चक से निकाल लें!</strong> घूमते जॉब पर माप न लें; लंबे चिप्स हाथ से नहीं बल्कि <strong>Chip Hook</strong> से हटाएँ; ढीली आस्तीन/दस्ताने न पहनें।</li>
+              <li><strong>Job Sequence:</strong> (1) चक में छड़ मजबूती से बाँधें (लगभग 25–30 mm ओवरहैंग); 4-Jaw में Surface Gauge से True करें → (2) टूल की नोक को Tailstock Dead Centre से मिलाकर ठीक <strong>Centre Height</strong> पर पैक करें → (3) हल्के Depth of Cut (0.5–1 mm) से बाहर से केंद्र की ओर <strong>Facing</strong> करें → (4) पहले Rough कट फिर Fine Finish कट से Plain व Step Turning करें → (5) अंत में किनारों पर 45° Chamfer काटकर बबर हटाएँ।</li>
             </ul>
+          `
+        },
+        {
+          heading: "Precision Inspection, Common Errors व Examiner Viva Q&A",
+          html: `
+            <ul>
+              <li><strong>Inspection:</strong> मशीन पूरी तरह बंद होने के बाद Outside Micrometer से तीनों व्यास (<code>±0.05 mm</code>) और Vernier Depth Probe से हर Step की लंबाई (<code>±0.1 mm</code>) जाँचें।</li>
+            </ul>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलतियाँ (जिससे जॉब रिजेक्ट होता है)</div>
+              <p><strong>1. Facing में केंद्र पर नोंक (Pip) छूटना:</strong> जब टूल की नोक ठीक Centre Height पर न हो (ऊपर या नीचे हो)। <strong>2. Taper आ जाना:</strong> टेलस्टॉक ऑफसेट होने या टूल पोस्ट ढीला रहने पर। <strong>3. Rough Finish:</strong> गलत RPM या कूलैंट न चलाने पर।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> टूल की Centre Height किससे मिलाते हैं? → <strong>Tailstock Dead/Revolving Centre की नोक</strong> से (या Steel Rule को जॉब व टूल के बीच दबाकर सीधा खड़ा देखें!)।</li>
+                <li><strong>Q2:</strong> Mild Steel टर्निंग में Soluble Oil किस अनुपात में मिलाते हैं? → <strong>1 भाग तेल + 20 भाग पानी</strong> (सफेद दूध जैसा)।</li>
+              </ul>
+            </div>
           `
         }
       ]
@@ -223,18 +402,33 @@ window.ITI_NOTES["pr_2_sheet_weld_lathe"] = {
     {
       id: "P2.5",
       title: "P2.5 Basic Machine Repair & Preventive Maintenance Practice",
-      summary: "Drilling/Lathe मशीन की दैनिक जाँच, V-Belt तनाव जाँच, Gib Adjustment, Oil Level व Preventive Checklist तैयार करना।",
+      summary: "LOTO सुरक्षा, Daily Cleaning/Oiling, V-Belt Deflection (10–15 mm), Cross-Slide Gib सेटिंग, Log Card व Viva Q&A।",
       sections: [
         {
-          heading: "Job 10: मशीन का निवारक रखरखाव (Preventive Maintenance) व रिपेयर",
+          heading: "Job 10: Objective, Tools, LOTO Safety & Maintenance Sequence",
           html: `
             <ul>
-              <li><strong>Objective:</strong> बेंच ड्रिलिंग मशीन या लेथ मशीन का नियमित निरीक्षण, सफाई, स्नेहन (Lubrication), V-Belt तनाव समायोजन और गाइडवे Gib सेटिंग करना।</li>
-              <li><strong>Tools &amp; Materials:</strong> Open-End/Ring Spanner Set, Allen Key Set, Screwdriver, Oil Can (SAE 30/40), Grease Gun, Feeler Gauge, Cotton Waste, Brush।</li>
-              <li><strong>Safety:</strong> कोई भी कवर खोलने या बेल्ट छूने से पहले मेन पावर स्विच बंद करके <strong>LOTO (Lockout-Tagout)</strong> लगाएँ।</li>
-              <li><strong>Procedure:</strong> (1) मशीन साफ कर चिप्स व पुराना ग्रीस हटाएँ → (2) Headstock/Apron का Oil Sight Glass लेवल जाँचें व निर्धारित बिंदु पर ऑयलिंग करें → (3) V-Belt को बीच से दबाकर ~10–15 mm deflection (सही तनाव) पर मोटर बेस से एडजस्ट करें → (4) Cross Slide में Play आने पर Gib Screws को धीरे-धीरे संतुलित कसें → (5) Maintenance Log Card में तारीख व कार्य दर्ज करें।</li>
-              <li><strong>Viva:</strong> Preventive Maintenance का मुख्य लाभ क्या है? ⇒ अचानक मशीन ब्रेकडाउन रोकना व मशीन की आयु व सटीकता बढ़ाना।</li>
+              <li><strong>Objective:</strong> बेंच ड्रिलिंग मशीन या लेथ मशीन का निवारक रखरखाव (Preventive Maintenance), स्नेहन, V-Belt तनाव जाँच और स्लाइड गाइडवे का Gib Adjustment करना।</li>
+              <li><strong>Tools &amp; Materials:</strong> Open-End &amp; Ring Spanner Set, Allen Key Set, Screwdriver, Oil Can (SAE 30/40), Grease Gun, Feeler Gauge, Cotton Waste, Cleaning Brush, LOTO Lock/Tag।</li>
+              <li><strong>Safety Precautions:</strong> कोई भी गियर कवर खोलने, मोटर छूने या बेल्ट एडजस्ट करने से पहले मेन पावर स्विच ऑफ कर <strong>LOTO (Lockout–Tagout)</strong> टैग जरूर लगाएँ ताकि कोई गलती से मशीन चालू न कर दे!</li>
+              <li><strong>Job Sequence:</strong> (1) मशीन व बेड गाइडवे से सूखे चिप्स ब्रश से साफ करें (कभी कपड़ा चलाकर घूमते गियर साफ न करें!) → (2) Headstock/Apron का Oil Sight Glass लेवल जाँचें व निर्धारित बिंदु पर ऑयलिंग करें → (3) V-Belt को बीच से अंगूठे से दबाकर चेक करें (लगभग <strong>10–15 mm Deflection</strong> सही तनाव है — बहुत टाइट होने पर मोटर बेयरिंग गर्म होगी, ढीली होने पर स्लिप करेगी!) → (4) Cross Slide में Play आने पर Gib Screws को धीरे-धीरे बराबर कसें → (5) History / Maintenance Log Card में तारीख व कार्य दर्ज करें।</li>
             </ul>
+          `
+        },
+        {
+          heading: "Inspection, Common Errors व Examiner Viva Q&A",
+          html: `
+            <div class="callout warn">
+              <div class="callout-title">⚠️ आम गलतियाँ (Maintenance में)</div>
+              <p><strong>1.</strong> स्लाइड या Gib Screws को जरूरत से ज्यादा कस देना — जिससे हैण्डव्हील जाम हो जाता है। <strong>2.</strong> बेड पर पेंट या रेत-धूल में ही ग्रीस लगा देना (पहले केरोसिन/डीजल व साफ कपड़े से धोकर नया तेल लगाएँ)।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 External Examiner Viva Questions</div>
+              <ul>
+                <li><strong>Q1:</strong> Preventive Maintenance का मुख्य उद्देश्य क्या है? → मशीन को ब्रेकडाउन (खराब) होने से <em>पहले ही</em> सही हालत में बनाए रखना ताकि अचानक उत्पादन न रुके।</li>
+                <li><strong>Q2:</strong> मशीन पर वृत्त (○), त्रिभुज (△) और वर्ग (□) चिह्न क्या बताते हैं? → क्रमशः <strong>Daily, Weekly और Monthly Oiling</strong>।</li>
+              </ul>
+            </div>
           `
         }
       ]
