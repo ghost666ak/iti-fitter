@@ -189,6 +189,554 @@ window.ITI_DIAGRAMS = {
     </div>
   `,
 
+  micrometer_principle: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Screw and Nut Working Principle and 25mm Standard Ranges">
+        <!-- Left: Screw & Nut Mechanism -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="355" height="190" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="177" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">1. Screw &amp; Nut सिद्धांत (Lead &amp; Pitch)</text>
+          <!-- Fixed Nut -->
+          <rect x="130" y="48" width="90" height="72" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <text x="175" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Fixed Nut (Sleeve में स्थिर)</text>
+          <!-- Spindle Screw with threads -->
+          <rect x="35" y="68" width="235" height="32" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+          <!-- Thread zig-zags -->
+          <path d="M55,68 L63,62 L71,68 L79,62 L87,68 L95,62 L103,68 L111,62 L119,68 M225,68 L233,62 L241,68 L249,62 L257,68" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+          <path d="M55,100 L63,106 L71,100 L79,106 L87,100 L95,106 L103,100 L111,106 L119,100 M225,100 L233,106 L241,100 L249,106 L257,100" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- Pitch bracket -->
+          <line x1="63" y1="54" x2="79" y2="54" stroke="#dc2626" stroke-width="2"/>
+          <line x1="63" y1="50" x2="63" y2="60" stroke="#dc2626" stroke-width="1.5"/>
+          <line x1="79" y1="50" x2="79" y2="60" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="71" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Pitch = 0.5 mm</text>
+          <!-- Rotation arrow on right -->
+          <ellipse cx="295" cy="84" rx="16" ry="28" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <path d="M295,48 A26,26 0 0,1 317,76" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <polygon points="320,82 311,73 321,71" fill="#dc2626"/>
+          <text x="295" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">1 चक्कर (50 भाग)</text>
+          <!-- Linear arrow -->
+          <line x1="42" y1="138" x2="115" y2="138" stroke="#15803d" stroke-width="2.5"/>
+          <polygon points="34,138 45,132 45,144" fill="#15803d"/>
+          <text x="177" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">1 पूरा चक्कर = 0.5 mm आगे | 1 भाग = 0.01 mm</text>
+          <text x="177" y="177" text-anchor="middle" font-size="10.5" fill="#475569">(2 पूरे चक्कर = 1.00 mm स्पिंडल चाल)</text>
+        </g>
+
+        <!-- Right: 25 mm Standard Steps + Setting Piece -->
+        <g transform="translate(385,15)">
+          <rect x="0" y="0" width="340" height="190" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="170" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">2. 25 mm मानक रेंज व Setting Piece</text>
+          <rect x="18" y="38" width="94" height="28" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="65" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0 – 25 mm</text>
+          <rect x="122" y="38" width="96" height="28" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="170" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">25 – 50 mm</text>
+          <rect x="228" y="38" width="94" height="28" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="275" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">50 – 75 mm</text>
+
+          <!-- Setting Piece illustration -->
+          <rect x="45" y="88" width="24" height="28" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="69" y="92" width="110" height="20" fill="#fde047" stroke="#854d0e" stroke-width="1.8"/>
+          <text x="124" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#713f12">Setting Piece (25.00 mm)</text>
+          <rect x="179" y="90" width="90" height="24" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="57" y="130" text-anchor="middle" font-size="10" fill="#334155">Anvil</text>
+          <text x="224" y="130" text-anchor="middle" font-size="10" fill="#334155">Spindle</text>
+
+          <text x="170" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">25 mm से लंबी थ्रेड में Pitch Error व फ्रेम लचीलापन बढ़ता है</text>
+          <text x="170" y="173" text-anchor="middle" font-size="10.5" fill="#166534">25–50 mm व बड़े माइक्रोमीटर में Zero जाँच = Setting Rod से!</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3A: Screw &amp; Nut कार्य सिद्धांत (0.5 mm Pitch) तथा 25 mm रेंज स्टेप्स व Setting Piece</div>
+    </div>
+  `,
+
+  micrometer_parts_cutaway: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Micrometer Internal Cutaway Construction">
+        <!-- Frame left + Heat Pad -->
+        <path d="M95,105 C45,105 35,205 145,212 C230,218 255,155 255,125 L228,125 C228,150 212,188 145,184 C78,180 75,130 110,130 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+        <!-- Heat Insulation Pad on Frame -->
+        <path d="M65,165 Q95,212 175,207" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+        <text x="125" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">Heat Insulation Pad (हाथ की गर्मी से बचाव)</text>
+
+        <!-- Tungsten Carbide Anvil Tip -->
+        <rect x="110" y="96" width="28" height="22" fill="#475569" stroke="#1e293b" stroke-width="1.8"/>
+        <rect x="138" y="96" width="8" height="22" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+        <text x="130" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Tungsten Carbide</text>
+        <text x="130" y="69" text-anchor="middle" font-size="10.5" fill="var(--accent)">Tip (घिसाव-रोधी)</text>
+        <line x1="142" y1="96" x2="132" y2="74" stroke="currentColor" stroke-width="1.2"/>
+
+        <!-- Spindle + Carbide Tip -->
+        <rect x="176" y="96" width="8" height="22" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+        <rect x="184" y="99" width="175" height="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+        <!-- Internal Thread zone inside sleeve -->
+        <rect x="359" y="99" width="85" height="16" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+        <path d="M365,99 L371,94 L377,99 L383,94 L389,99 L395,94 L401,99 L407,94 L413,99 L419,94 L425,99" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+
+        <!-- Lock Nut -->
+        <rect x="258" y="88" width="18" height="38" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="267" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Lock Nut</text>
+        <line x1="267" y1="88" x2="267" y2="62" stroke="currentColor" stroke-width="1.2"/>
+
+        <!-- Sleeve Cutaway + Split Adjusting Nut -->
+        <rect x="282" y="82" width="175" height="50" fill="#e2e8f0" fill-opacity="0.65" stroke="#1e293b" stroke-width="2"/>
+        <!-- Tapered Split Nut -->
+        <polygon points="365,88 425,84 425,130 365,126" fill="#fde68a" fill-opacity="0.85" stroke="#b45309" stroke-width="1.8"/>
+        <text x="395" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Split Adjusting Nut</text>
+        <text x="395" y="56" text-anchor="middle" font-size="10" fill="currentColor">(थ्रेड की ढीलापन/Backlash दूर करने हेतु)</text>
+        <line x1="395" y1="85" x2="395" y2="62" stroke="currentColor" stroke-width="1.2"/>
+
+        <!-- Thimble -->
+        <path d="M457,78 L480,72 L585,72 L585,142 L480,142 L457,136 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+        <rect x="520" y="72" width="65" height="70" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="530" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Knurled Thimble</text>
+        <text x="530" y="56" text-anchor="middle" font-size="10" fill="currentColor">(0–50 Bevelled Scale)</text>
+        <line x1="530" y1="72" x2="530" y2="62" stroke="currentColor" stroke-width="1.2"/>
+
+        <!-- Ratchet Stop Cutaway (Spring + Pawl teeth) -->
+        <rect x="585" y="88" width="75" height="38" rx="5" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+        <!-- Spring coils inside ratchet -->
+        <polyline points="595,107 601,98 607,116 613,98 619,116 625,107" fill="none" stroke="#fde047" stroke-width="2"/>
+        <polygon points="632,96 644,107 632,118" fill="#fca5a5" stroke="#991b1b" stroke-width="1.2"/>
+        <text x="645" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">Ratchet Stop (Spring + Pawl)</text>
+        <text x="645" y="175" text-anchor="middle" font-size="10" fill="currentColor">अधिक दबाव पर 'टिक-टिक' फिसलता है</text>
+        <line x1="635" y1="126" x2="640" y2="146" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+      <div class="diagram-caption">चित्र 3B: Outside Micrometer की आंतरिक बनावट — Carbide Tip, Split Adjusting Nut, Heat Pad व Ratchet Stop</div>
+    </div>
+  `,
+
+  micrometer_reading_guide: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Metric and British Micrometer Reading Visual Guide">
+        <!-- Top: Metric Reading 12.66 mm -->
+        <g transform="translate(15,12)">
+          <rect x="0" y="0" width="710" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="355" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">A. Metric Reading उदाहरण: 12.00 + 0.50 + (16 × 0.01) = 12.66 mm</text>
+          <!-- Sleeve -->
+          <rect x="25" y="34" width="350" height="58" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <line x1="25" y1="63" x2="375" y2="63" stroke="#0f172a" stroke-width="2"/>
+          <!-- Main 1mm marks (0..12) -->
+          <g stroke="#0f172a" stroke-width="1.5">
+            <line x1="45" y1="63" x2="45" y2="42"/><text x="45" y="40" text-anchor="middle" font-size="10" fill="#0f172a" stroke="none">0</text>
+            <line x1="70" y1="63" x2="70" y2="48"/>
+            <line x1="95" y1="63" x2="95" y2="48"/>
+            <line x1="120" y1="63" x2="120" y2="48"/>
+            <line x1="145" y1="63" x2="145" y2="48"/>
+            <line x1="170" y1="63" x2="170" y2="42"/><text x="170" y="40" text-anchor="middle" font-size="10" fill="#0f172a" stroke="none">5</text>
+            <line x1="195" y1="63" x2="195" y2="48"/>
+            <line x1="220" y1="63" x2="220" y2="48"/>
+            <line x1="245" y1="63" x2="245" y2="48"/>
+            <line x1="270" y1="63" x2="270" y2="48"/>
+            <line x1="295" y1="63" x2="295" y2="42"/><text x="295" y="40" text-anchor="middle" font-size="10" fill="#0f172a" stroke="none">10</text>
+            <line x1="320" y1="63" x2="320" y2="48"/>
+            <line x1="345" y1="63" x2="345" y2="42" stroke="#15803d" stroke-width="2.2"/><text x="345" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d" stroke="none">12</text>
+            <!-- Bottom 0.5mm ticks -->
+            <line x1="57.5" y1="63" x2="57.5" y2="75"/><line x1="182.5" y1="63" x2="182.5" y2="75"/>
+            <line x1="307.5" y1="63" x2="307.5" y2="75"/><line x1="332.5" y1="63" x2="332.5" y2="75"/>
+            <line x1="357.5" y1="63" x2="357.5" y2="77" stroke="#dc2626" stroke-width="2.5"/>
+          </g>
+          <text x="357" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">+0.50</text>
+          <!-- Thimble Bevel -->
+          <polygon points="375,30 415,24 510,24 510,100 415,100 375,94" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+          <line x1="378" y1="45" x2="402" y2="45" stroke="#0f172a" stroke-width="1.3"/><text x="415" y="48" font-size="10" fill="#0f172a">20</text>
+          <line x1="378" y1="63" x2="406" y2="63" stroke="#dc2626" stroke-width="2.4"/><text x="415" y="67" font-size="11" font-weight="700" fill="#dc2626">16</text>
+          <line x1="378" y1="81" x2="402" y2="81" stroke="#0f172a" stroke-width="1.3"/><text x="415" y="84" font-size="10" fill="#0f172a">10</text>
+          <!-- Result Box -->
+          <rect x="528" y="34" width="166" height="60" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="611" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">12 + 0.50 + 0.16</text>
+          <text x="611" y="77" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">= 12.66 mm</text>
+        </g>
+
+        <!-- Bottom: British Micrometer Scale (0.001 inch) -->
+        <g transform="translate(15,130)">
+          <rect x="0" y="0" width="710" height="108" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="355" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854d0e">B. British Micrometer (LC = 0.001"): 1 Pitch = 0.025" | Thimble = 25 भाग</text>
+          <!-- Sleeve -->
+          <rect x="25" y="36" width="330" height="54" fill="#fef9c3" stroke="#713f12" stroke-width="2"/>
+          <line x1="25" y1="68" x2="355" y2="68" stroke="#0f172a" stroke-width="2"/>
+          <g stroke="#0f172a" stroke-width="1.5">
+            <line x1="45" y1="68" x2="45" y2="44"/><text x="45" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a" stroke="none">0</text>
+            <line x1="65" y1="68" x2="65" y2="54"/>
+            <line x1="85" y1="68" x2="85" y2="54"/>
+            <line x1="105" y1="68" x2="105" y2="54"/>
+            <line x1="125" y1="68" x2="125" y2="44"/><text x="125" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a" stroke="none">1 (.100")</text>
+            <line x1="145" y1="68" x2="145" y2="54"/>
+            <line x1="165" y1="68" x2="165" y2="54"/>
+            <line x1="185" y1="68" x2="185" y2="54"/>
+            <line x1="205" y1="68" x2="205" y2="44"/><text x="205" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8" stroke="none">2 (.200")</text>
+            <line x1="225" y1="68" x2="225" y2="54" stroke="#dc2626" stroke-width="2"/><text x="225" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626" stroke="none">+.025"</text>
+          </g>
+          <!-- Thimble -->
+          <polygon points="355,32 390,26 485,26 485,96 390,96 355,90" fill="#fde68a" stroke="#713f12" stroke-width="2"/>
+          <line x1="358" y1="50" x2="382" y2="50" stroke="#0f172a" stroke-width="1.3"/><text x="392" y="53" font-size="10" fill="#0f172a">15</text>
+          <line x1="358" y1="68" x2="386" y2="68" stroke="#dc2626" stroke-width="2.2"/><text x="392" y="72" font-size="11" font-weight="700" fill="#dc2626">12</text>
+          <line x1="358" y1="84" x2="382" y2="84" stroke="#0f172a" stroke-width="1.3"/><text x="392" y="87" font-size="10" fill="#0f172a">10</text>
+          <!-- British Formula Box -->
+          <rect x="502" y="34" width="192" height="60" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+          <text x="598" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">0.200 + 0.025 + 0.012</text>
+          <text x="598" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b45309">= 0.237 inch</text>
+          <text x="598" y="87" text-anchor="middle" font-size="9.5" fill="#475569">1" ÷ 40 = 0.025" | ÷ 25 = 0.001"</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3C: Metric (0.01 mm) व British (0.001") Micrometer रीडिंग पैमाना</div>
+    </div>
+  `,
+
+  micrometer_zero_error: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Micrometer Zero Error Types and C-Spanner Correction">
+        <!-- 1. No Zero Error -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="225" height="175" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="112" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">1. No Zero Error (0.00)</text>
+          <rect x="20" y="45" width="95" height="70" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+          <line x1="20" y1="80" x2="115" y2="80" stroke="#0f172a" stroke-width="2"/>
+          <line x1="40" y1="80" x2="40" y2="62" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="40" y="58" text-anchor="middle" font-size="10" fill="#0f172a">0</text>
+          <rect x="115" y="40" width="85" height="80" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+          <line x1="115" y1="62" x2="138" y2="62" stroke="#0f172a" stroke-width="1.3"/><text x="148" y="66" font-size="10" fill="#0f172a">5</text>
+          <line x1="115" y1="80" x2="142" y2="80" stroke="#16a34a" stroke-width="2.5"/><text x="148" y="84" font-size="11" font-weight="800" fill="#16a34a">0</text>
+          <line x1="115" y1="98" x2="138" y2="98" stroke="#0f172a" stroke-width="1.3"/><text x="148" y="102" font-size="10" fill="#0f172a">45</text>
+          <text x="112" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Datum Line = Thimble 0</text>
+          <text x="112" y="160" text-anchor="middle" font-size="10" fill="#475569">कोई सुधार आवश्यक नहीं</text>
+        </g>
+
+        <!-- 2. Positive Zero Error -->
+        <g transform="translate(257,15)">
+          <rect x="0" y="0" width="225" height="175" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <text x="112" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">2. Positive Error (+0.03 mm)</text>
+          <rect x="20" y="45" width="95" height="70" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+          <line x1="20" y1="80" x2="115" y2="80" stroke="#0f172a" stroke-width="2"/>
+          <rect x="115" y="40" width="85" height="80" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+          <line x1="115" y1="62" x2="138" y2="62" stroke="#0f172a" stroke-width="1.3"/><text x="148" y="66" font-size="10" fill="#0f172a">5</text>
+          <line x1="115" y1="80" x2="142" y2="80" stroke="#dc2626" stroke-width="2.5"/><text x="148" y="84" font-size="11" font-weight="800" fill="#dc2626">3</text>
+          <line x1="115" y1="102" x2="138" y2="102" stroke="#0f172a" stroke-width="1.3"/><text x="148" y="106" font-size="10" font-weight="700" fill="#0f172a">0 (नीचे)</text>
+          <text x="112" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Thimble 0, Datum से नीचे</text>
+          <text x="112" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Reading से घटाएँ (− 0.03)</text>
+        </g>
+
+        <!-- 3. Negative Zero Error -->
+        <g transform="translate(500,15)">
+          <rect x="0" y="0" width="225" height="175" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="112" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">3. Negative Error (−0.02 mm)</text>
+          <rect x="20" y="45" width="95" height="70" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+          <line x1="20" y1="80" x2="115" y2="80" stroke="#0f172a" stroke-width="2"/>
+          <!-- C-spanner hole indicator -->
+          <circle cx="42" cy="98" r="4" fill="#1e293b"/>
+          <text x="58" y="102" font-size="9" font-weight="700" fill="#1e3a8a">C-Spanner Hole</text>
+          <rect x="115" y="40" width="85" height="80" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+          <line x1="115" y1="58" x2="138" y2="58" stroke="#0f172a" stroke-width="1.3"/><text x="148" y="62" font-size="10" font-weight="700" fill="#0f172a">0 (ऊपर)</text>
+          <line x1="115" y1="80" x2="142" y2="80" stroke="#1d4ed8" stroke-width="2.5"/><text x="148" y="84" font-size="11" font-weight="800" fill="#1d4ed8">48</text>
+          <line x1="115" y1="98" x2="138" y2="98" stroke="#0f172a" stroke-width="1.3"/><text x="148" y="102" font-size="10" fill="#0f172a">45</text>
+          <text x="112" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Thimble 0, Datum से ऊपर</text>
+          <text x="112" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Reading में जोड़ें (+ 0.02)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3D: Zero Error के 3 प्रकार (No Error, Positive − घटाएँ, Negative + जोड़ें) व Sleeve पर C-Spanner होल</div>
+    </div>
+  `,
+
+  depth_micrometer: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Depth Micrometer Diagram with Reverse Scale and Extension Rods">
+        <!-- Workpiece with Blind Hole -->
+        <path d="M55,165 L235,165 L235,212 L345,212 L345,165 L515,165 L515,232 L55,232 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="145" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Job / Blind Hole</text>
+        <!-- Depth Micrometer Hardened Base -->
+        <rect x="175" y="142" width="230" height="23" rx="2" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+        <text x="110" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Hardened Base</text>
+        <line x1="150" y1="153" x2="175" y2="153" stroke="currentColor" stroke-width="1.2"/>
+
+        <!-- Vertical Sleeve (Reverse Graduations: 25 at bottom, 0 at top) -->
+        <rect x="268" y="65" width="44" height="77" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+        <line x1="290" y1="65" x2="290" y2="142" stroke="#0f172a" stroke-width="1.8"/>
+        <!-- Reverse ticks -->
+        <g stroke="#0f172a" stroke-width="1.3">
+          <line x1="290" y1="78" x2="303" y2="78"/><text x="278" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626" stroke="none">0</text>
+          <line x1="290" y1="92" x2="300" y2="92"/>
+          <line x1="290" y1="106" x2="303" y2="106"/><text x="278" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a" stroke="none">10</text>
+          <line x1="290" y1="120" x2="300" y2="120"/>
+          <line x1="290" y1="134" x2="303" y2="134"/><text x="278" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626" stroke="none">25</text>
+        </g>
+
+        <!-- Thimble Cap over top -->
+        <path d="M262,25 L318,25 L318,68 L312,78 L268,78 L262,68 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+        <rect x="276" y="10" width="28" height="15" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.8"/>
+        <!-- Extension Rod passing down into Blind Hole -->
+        <rect x="285" y="165" width="10" height="47" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+
+        <!-- Callouts -->
+        <text x="415" y="22" font-size="11.5" font-weight="700" fill="currentColor">Ratchet Cap &amp; Thimble</text>
+        <line x1="308" y1="20" x2="408" y2="20" stroke="currentColor" stroke-width="1.2"/>
+
+        <text x="415" y="95" font-size="11.5" font-weight="700" fill="var(--danger)">उल्टा स्केल (Reverse Scale): 0 ऊपर → 25 नीचे!</text>
+        <text x="415" y="112" font-size="10.5" fill="currentColor">(क्योंकि स्पिंडल अंदर की ओर बढ़ता है)</text>
+        <line x1="312" y1="100" x2="408" y2="92" stroke="var(--danger)" stroke-width="1.2"/>
+
+        <text x="415" y="195" font-size="11.5" font-weight="700" fill="var(--primary)">Interchangeable Extension Rod</text>
+        <text x="415" y="211" font-size="10.5" fill="currentColor">(0–25, 25–50, 50–75, 75–100... 150 mm तक)</text>
+        <line x1="295" y1="192" x2="408" y2="192" stroke="var(--primary)" stroke-width="1.2"/>
+
+        <!-- Spare Extension Rods box on right -->
+        <g transform="translate(530,22)">
+          <rect x="0" y="0" width="192" height="122" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="96" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Extension Rod Set</text>
+          <rect x="20" y="34" width="60" height="7" rx="2" fill="#64748b"/><text x="92" y="41" font-size="10" fill="#0f172a">0–25 mm</text>
+          <rect x="20" y="54" width="90" height="7" rx="2" fill="#64748b"/><text x="118" y="61" font-size="10" fill="#0f172a">25–50 mm</text>
+          <rect x="20" y="74" width="115" height="7" rx="2" fill="#64748b"/><text x="142" y="81" font-size="10" fill="#0f172a">50–75 mm</text>
+          <text x="96" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">LC = 0.01 mm | Travel = 25 mm</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3E: Depth Micrometer — Hardened Base, उल्टा स्केल (0 → 25) व Extension Rods</div>
+    </div>
+  `,
+
+  inside_micrometer: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tubular Inside Micrometer and 3-Point Bore Micrometer">
+        <!-- Left: Tubular / Stick Inside Micrometer in a Bore -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="375" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="187" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">A. Tubular Inside Micrometer (बड़े बोर हेतु)</text>
+          <!-- Bore Walls -->
+          <rect x="24" y="45" width="18" height="115" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+          <rect x="333" y="45" width="18" height="115" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+          <!-- Left Anvil Tip + Micrometer Head -->
+          <rect x="42" y="96" width="22" height="12" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="64" y="88" width="65" height="28" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="129" y="85" width="52" height="34" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+          <!-- Spacing Collar -->
+          <rect x="181" y="91" width="34" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+          <!-- Extension Rod -->
+          <rect x="215" y="94" width="102" height="16" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="317" y="96" width="16" height="12" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- Handle going down -->
+          <rect x="150" y="119" width="10" height="45" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+
+          <text x="95" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Head + Thimble</text>
+          <text x="198" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Spacing Collar</text>
+          <text x="266" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Extension Rod</text>
+          <text x="195" y="175" text-anchor="middle" font-size="10.5" fill="#334155">Handle (गहरे होल के लिए) | अधिकतम व्यास पर Rocking विधि</text>
+        </g>
+
+        <!-- Right: 3-Point Bore Micrometer (120 deg Anvils) -->
+        <g transform="translate(405,15)">
+          <rect x="0" y="0" width="320" height="190" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="160" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">B. 3-Point Bore Micrometer (120°)</text>
+          <!-- Bore circle end-view -->
+          <circle cx="95" cy="100" r="46" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+          <circle cx="95" cy="100" r="14" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- 3 Anvils at 120 deg -->
+          <line x1="95" y1="86" x2="95" y2="55" stroke="#dc2626" stroke-width="5"/>
+          <line x1="83" y1="107" x2="56" y2="123" stroke="#dc2626" stroke-width="5"/>
+          <line x1="107" y1="107" x2="134" y2="123" stroke="#dc2626" stroke-width="5"/>
+          <text x="95" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">3 Self-Centering Anvils (120°)</text>
+
+          <!-- Setting Ring Gauge -->
+          <circle cx="242" cy="88" r="30" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <circle cx="242" cy="88" r="18" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+          <text x="242" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Setting Ring Gauge</text>
+          <text x="242" y="150" text-anchor="middle" font-size="10" fill="#475569">(Zero Calibration हेतु)</text>
+          <text x="242" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">LC = 0.005 / 0.001 mm</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3F: Tubular Inside Micrometer (Extension Rod + Spacing Collar) व 3-Point Bore Micrometer</div>
+    </div>
+  `,
+
+  vernier_digital_micrometer: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vernier Micrometer 0.001mm Scale and Digital Micrometer">
+        <!-- Left: Vernier Micrometer Sleeve Zoom (0.001 mm) -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="415" height="195" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="207" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">A. Vernier Micrometer (LC = 0.001 mm = 1 Micron)</text>
+          <!-- Sleeve -->
+          <rect x="20" y="38" width="215" height="106" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <!-- Datum Line -->
+          <line x1="20" y1="112" x2="235" y2="112" stroke="#0f172a" stroke-width="2"/>
+          <!-- 1mm & 0.5mm ticks below/on datum -->
+          <line x1="40" y1="112" x2="40" y2="96" stroke="#0f172a" stroke-width="1.5"/><text x="40" y="130" text-anchor="middle" font-size="10" fill="#0f172a">0</text>
+          <line x1="110" y1="112" x2="110" y2="96" stroke="#0f172a" stroke-width="1.5"/><text x="110" y="130" text-anchor="middle" font-size="10" fill="#0f172a">5</text>
+          <line x1="180" y1="112" x2="180" y2="96" stroke="#0f172a" stroke-width="1.5"/><text x="180" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">9</text>
+          <line x1="194" y1="112" x2="194" y2="124" stroke="#dc2626" stroke-width="2"/><text x="198" y="137" font-size="9.5" font-weight="700" fill="#dc2626">+.50</text>
+
+          <!-- 10 Vernier Scale lines above Datum on Sleeve! -->
+          <rect x="135" y="44" width="95" height="44" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+          <g stroke="#b45309" stroke-width="1.3">
+            <line x1="140" y1="48" x2="225" y2="48"/><text x="130" y="51" font-size="8.5" font-weight="700" fill="#b45309" stroke="none">10</text>
+            <line x1="140" y1="56" x2="225" y2="56"/>
+            <line x1="140" y1="64" x2="225" y2="64"/>
+            <line x1="140" y1="72" x2="225" y2="72" stroke="#dc2626" stroke-width="2"/><text x="130" y="75" font-size="9" font-weight="800" fill="#dc2626" stroke="none">4</text>
+            <line x1="140" y1="80" x2="225" y2="80"/>
+            <line x1="140" y1="86" x2="225" y2="86"/><text x="130" y="88" font-size="8.5" font-weight="700" fill="#b45309" stroke="none">0</text>
+          </g>
+          <text x="82" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Sleeve पर 10</text>
+          <text x="82" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Vernier रेखाएँ</text>
+
+          <!-- Thimble -->
+          <polygon points="235,34 272,28 395,28 395,148 272,148 235,142" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+          <line x1="238" y1="72" x2="270" y2="72" stroke="#dc2626" stroke-width="2.2"/><text x="278" y="75" font-size="10" font-weight="700" fill="#dc2626">Vernier 4 मैच</text>
+          <line x1="238" y1="112" x2="270" y2="112" stroke="#0f172a" stroke-width="2"/><text x="278" y="116" font-size="10.5" font-weight="700" fill="#0f172a">Thimble 46</text>
+
+          <text x="207" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">10 Vernier Div = 9 Thimble Div ⇒ LC = 0.01/10 = 0.001 mm</text>
+          <text x="207" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Reading = 9.00 + 0.50 + 0.46 + 0.004 = 9.964 mm</text>
+        </g>
+
+        <!-- Right: Digital Micrometer -->
+        <g transform="translate(445,15)">
+          <rect x="0" y="0" width="280" height="195" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="140" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">B. Digital Micrometer (LCD)</text>
+          <!-- Frame + Spindle -->
+          <path d="M45,88 C20,88 18,142 68,145 C105,148 115,112 115,96 L102,96 C102,110 95,132 68,130 C40,128 38,100 55,100 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.8"/>
+          <rect x="55" y="83" width="14" height="12" fill="#334155"/>
+          <rect x="85" y="84" width="32" height="10" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/>
+          <!-- Electronic LCD Housing -->
+          <rect x="115" y="54" width="115" height="58" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <rect x="125" y="62" width="95" height="26" rx="3" fill="#d9f99d"/>
+          <text x="172" y="80" text-anchor="middle" font-size="14" font-weight="800" font-family="monospace" fill="#14532d">12.664 mm</text>
+          <!-- Buttons -->
+          <rect x="127" y="94" width="28" height="12" rx="2" fill="#3b82f6"/><text x="141" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">ZERO</text>
+          <rect x="159" y="94" width="28" height="12" rx="2" fill="#f59e0b"/><text x="173" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">mm/in</text>
+          <rect x="191" y="94" width="28" height="12" rx="2" fill="#10b981"/><text x="205" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">HOLD</text>
+          <!-- Thimble + Ratchet -->
+          <rect x="230" y="70" width="26" height="34" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="256" y="78" width="14" height="18" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+
+          <text x="140" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Resolution: 0.001 mm / 0.00005"</text>
+          <text x="140" y="160" text-anchor="middle" font-size="10" fill="#334155">ABS/INC व mm ↔ inch एक बटन से</text>
+          <text x="140" y="178" text-anchor="middle" font-size="10" fill="#dc2626">बैटरी (SR44/CR2032) व कूलैंट सुरक्षा</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3G: Vernier Micrometer (Sleeve पर 10 Vernier डिवीज़न, LC = 0.001 mm) व Digital Micrometer</div>
+    </div>
+  `,
+
+  special_micrometers: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Special Purpose Micrometers: Screw Thread, Tube, Flange/Disc, Blade">
+        <!-- 1. Screw Thread Micrometer -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="170" height="200" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="85" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Screw Thread</text>
+          <!-- V-Anvil (left) -->
+          <polygon points="24,62 58,62 58,76 42,92 58,108 58,122 24,122" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- Thread profile in middle -->
+          <polygon points="62,72 82,88 62,104 82,120 105,120 105,72" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+          <!-- Conical Spindle (right) -->
+          <polygon points="106,80 84,96 106,112 146,112 146,80" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="85" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">V-Anvil + 60° Cone</text>
+          <text x="85" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Pitch Diameter मापता है</text>
+          <text x="85" y="182" text-anchor="middle" font-size="9.5" fill="#475569">(Interchangeable Anvils)</text>
+        </g>
+
+        <!-- 2. Tube Micrometer -->
+        <g transform="translate(195,15)">
+          <rect x="0" y="0" width="170" height="200" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="85" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">2. Tube Micrometer</text>
+          <!-- Cylindrical Vertical Anvil -->
+          <rect x="34" y="64" width="16" height="68" rx="7" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- Curved Pipe Wall -->
+          <path d="M50,55 Q68,95 50,135 L68,135 Q86,95 68,55 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+          <!-- Spindle -->
+          <rect x="78" y="86" width="66" height="18" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="85" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Cylindrical / Ball Anvil</text>
+          <text x="85" y="169" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">पाइप दीवार की मोटाई</text>
+          <text x="85" y="185" text-anchor="middle" font-size="9.5" fill="#475569">(Curved Wall Thickness)</text>
+        </g>
+
+        <!-- 3. Flange / Disc Micrometer -->
+        <g transform="translate(375,15)">
+          <rect x="0" y="0" width="170" height="200" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="85" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">3. Flange / Disc</text>
+          <!-- Wide Disc Anvil & Spindle -->
+          <rect x="44" y="54" width="8" height="72" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="24" y="82" width="20" height="16" fill="#64748b" stroke="#0f172a" stroke-width="1.4"/>
+          <!-- Gear Teeth between discs -->
+          <polygon points="56,120 66,68 78,68 88,120" fill="#fde047" stroke="#854d0e" stroke-width="1.5"/>
+          <polygon points="88,120 96,68 108,68 114,120" fill="#fde047" stroke="#854d0e" stroke-width="1.5"/>
+          <rect x="116" y="54" width="8" height="72" rx="2" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="124" y="82" width="24" height="16" fill="#94a3b8" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="85" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">बड़ी गोल डिस्क (Flange)</text>
+          <text x="85" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">गियर दाँत / पतली रिब</text>
+          <text x="85" y="183" text-anchor="middle" font-size="9.5" fill="#475569">(Gear Chordal Span)</text>
+        </g>
+
+        <!-- 4. Blade Micrometer -->
+        <g transform="translate(555,15)">
+          <rect x="0" y="0" width="170" height="200" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+          <text x="85" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">4. Blade Micrometer</text>
+          <!-- Shaft with narrow O-ring groove -->
+          <path d="M40,56 L130,56 L130,85 L106,85 L106,105 L130,105 L130,126 L40,126 L40,105 L64,105 L64,85 L40,85 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+          <!-- Thin Blade Anvil & Spindle inside groove -->
+          <rect x="20" y="90" width="54" height="9" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>
+          <rect x="96" y="90" width="54" height="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+          <text x="85" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Non-Rotating Thin Blade</text>
+          <text x="85" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">सँकरा खाँचा / O-Ring Groove</text>
+          <text x="85" y="183" text-anchor="middle" font-size="9.5" fill="#475569">(Narrow Groove Dia.)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3H: विशेष माइक्रोमीटर — Screw Thread (V-Anvil), Tube, Flange/Disc व Blade Micrometer</div>
+    </div>
+  `,
+
+  micrometer_three_wire_v_anvil: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-Wire Method, V-Anvil Micrometer & Limit Micrometer">
+        <!-- 1. Three-Wire Method -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="235" height="185" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="117" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. Three-Wire Method (Pitch Dia.)</text>
+          <!-- Top & Bottom Micrometer Flat Faces -->
+          <rect x="42" y="34" width="150" height="12" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="42" y="132" width="150" height="12" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- Thread profile -->
+          <polygon points="52,70 72,108 92,70 112,108 132,70 152,108 172,70 172,108 52,108" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <!-- 3 Precision Wires -->
+          <circle cx="72" cy="60" r="12" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+          <circle cx="152" cy="60" r="12" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+          <circle cx="112" cy="118" r="12" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+          <text x="117" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Best Wire (60°) = 0.57735 × Pitch</text>
+          <text x="117" y="176" text-anchor="middle" font-size="10" fill="#475569">(चयन थ्रेड की Pitch पर निर्भर)</text>
+        </g>
+
+        <!-- 2. V-Anvil Micrometer (3-Flute Tap/Reamer) -->
+        <g transform="translate(262,15)">
+          <rect x="0" y="0" width="225" height="185" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">2. V-Anvil Micrometer (3/5 Flute)</text>
+          <!-- V-Anvil left -->
+          <polygon points="32,50 85,50 62,92 85,134 32,134" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- 3-flute Tap/Reamer circle -->
+          <circle cx="102" cy="92" r="28" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+          <circle cx="102" cy="92" r="5" fill="#78350f"/>
+          <!-- 3 flutes -->
+          <line x1="102" y1="64" x2="102" y2="92" stroke="#b45309" stroke-width="2"/>
+          <line x1="78" y1="106" x2="102" y2="92" stroke="#b45309" stroke-width="2"/>
+          <line x1="126" y1="106" x2="102" y2="92" stroke="#b45309" stroke-width="2"/>
+          <!-- Flat Spindle right -->
+          <rect x="130" y="83" width="68" height="18" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="112" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">3-Flute Tap / Reamer / Endmill</text>
+          <text x="112" y="175" text-anchor="middle" font-size="10" fill="#475569">(60° V-Anvil = 3-flute; 108° = 5-flute)</text>
+        </g>
+
+        <!-- 3. Limit / Dial Snap Micrometer -->
+        <g transform="translate(500,15)">
+          <rect x="0" y="0" width="225" height="185" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">3. Limit &amp; Dial Micrometer</text>
+          <!-- Snap Limit Micrometer schematic -->
+          <rect x="35" y="45" width="28" height="75" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="1.6"/>
+          <rect x="63" y="54" width="38" height="14" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/>
+          <text x="128" y="65" font-size="10" font-weight="700" fill="#166534">GO Spindle</text>
+          <rect x="63" y="92" width="38" height="14" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/>
+          <text x="128" y="103" font-size="10" font-weight="700" fill="#dc2626">NO-GO Spindle</text>
+          <text x="112" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Mass Production GO / NO-GO</text>
+          <text x="112" y="162" text-anchor="middle" font-size="10" fill="#0f172a">Dial Indicating Micrometer:</text>
+          <text x="112" y="177" text-anchor="middle" font-size="9.5" fill="#475569">0.001 mm Comparator Dial + Retract Lever</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 3I: Three-Wire Method (Best Wire = 0.57735 × P), V-Anvil Micrometer (3/5 Flute) व Limit/Dial Micrometer</div>
+    </div>
+  `,
+
   twist_drill: `
     <div class="diagram-card">
       <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Twist Drill Geometry">
@@ -719,6 +1267,370 @@ window.ITI_DIAGRAMS = {
         </g>
       </svg>
       <div class="diagram-caption">चित्र 16: Year 2 ED — Surface Roughness प्रतीक (Ra / N1–N12) व Pipe/Valve/Thread कन्वेंशन</div>
+    </div>
+  `,
+
+  marking_datum_punches: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Datum Edges, Scriber Tilt and 30/60/90 Punches">
+        <!-- 1. Two Datum Edges & Witness Marks -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="350" height="175" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="175" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. Datum Edges व Witness Marks नियम</text>
+          <!-- Workpiece -->
+          <rect x="55" y="42" width="185" height="100" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <!-- Datum Edge 1 (Left) & Datum Edge 2 (Bottom) -->
+          <line x1="55" y1="42" x2="55" y2="142" stroke="#dc2626" stroke-width="4.5"/>
+          <line x1="55" y1="142" x2="240" y2="142" stroke="#dc2626" stroke-width="4.5"/>
+          <text x="42" y="92" text-anchor="middle" transform="rotate(-90 42 92)" font-size="10.5" font-weight="700" fill="#dc2626">Datum Edge 1 (90°)</text>
+          <text x="148" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Datum Edge 2 (Reference)</text>
+          <!-- Scribed line + Witness marks (60° Dot Punch) -->
+          <line x1="55" y1="78" x2="190" y2="78" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="82" cy="78" r="2.6" fill="#1e3a8a"/>
+          <circle cx="110" cy="78" r="2.6" fill="#1e3a8a"/>
+          <circle cx="138" cy="78" r="2.6" fill="#1e3a8a"/>
+          <circle cx="166" cy="78" r="2.6" fill="#1e3a8a"/>
+          <!-- Hole circle + 90° centre punch -->
+          <circle cx="190" cy="105" r="20" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <circle cx="190" cy="105" r="4" fill="#dc2626"/>
+          <text x="292" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">60° Dot Punch</text>
+          <text x="292" y="87" text-anchor="middle" font-size="9.5" fill="#475569">(Witness Marks)</text>
+          <text x="292" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">90° Centre Punch</text>
+          <text x="292" y="129" text-anchor="middle" font-size="9.5" fill="#475569">(118° Drill सीटिंग)</text>
+        </g>
+
+        <!-- 2. 30° / 60° / 90° Punch Comparison + Scriber 12°-15° -->
+        <g transform="translate(380,15)">
+          <rect x="0" y="0" width="345" height="175" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="172" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">2. Punch कोण तुलना व Scriber (12°–15°)</text>
+          <!-- 30° Prick -->
+          <polygon points="55,44 75,44 65,104" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="65" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">30° Prick</text>
+          <text x="65" y="139" text-anchor="middle" font-size="9.5" fill="#475569">Divider की</text>
+          <text x="65" y="152" text-anchor="middle" font-size="9.5" fill="#475569">नोक बैठाने</text>
+          <!-- 60° Dot -->
+          <polygon points="135,44 173,44 154,104" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="154" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">60° Dot</text>
+          <text x="154" y="139" text-anchor="middle" font-size="9.5" fill="#475569">Witness Marks</text>
+          <text x="154" y="152" text-anchor="middle" font-size="9.5" fill="#475569">(3–5 mm दूरी)</text>
+          <!-- 90° Centre -->
+          <polygon points="225,44 285,44 255,104" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="255" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">90° Centre</text>
+          <text x="255" y="139" text-anchor="middle" font-size="9.5" fill="#475569">ड्रिलिंग से पहले</text>
+          <text x="255" y="152" text-anchor="middle" font-size="9.5" fill="#475569">केंद्र चिह्न</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 6A: Datum Edges, Witness Marks व 30° (Prick), 60° (Dot), 90° (Centre) पंच कोण तुलना</div>
+    </div>
+  `,
+
+  sine_bar_diagram: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sine Bar Principle, Slip Gauges & DTI Verification">
+        <!-- Surface Plate Base -->
+        <rect x="30" y="172" width="430" height="22" rx="3" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+        <text x="245" y="187" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Surface Plate (समतल आधार सतह)</text>
+        <!-- Left Roller -->
+        <circle cx="95" cy="154" r="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="95" cy="154" r="3" fill="#dc2626"/>
+        <!-- Slip Gauges Stack on Right -->
+        <rect x="330" y="120" width="56" height="52" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <line x1="330" y1="138" x2="386" y2="138" stroke="#b45309" stroke-width="1.2"/>
+        <line x1="330" y1="156" x2="386" y2="156" stroke="#b45309" stroke-width="1.2"/>
+        <text x="415" y="148" font-size="11" font-weight="700" fill="#b45309">Slip Gauges</text>
+        <text x="415" y="162" font-size="11" font-weight="700" fill="#b45309">ऊँचाई = H</text>
+        <!-- Right Roller on Slip Gauges -->
+        <circle cx="358" cy="102" r="18" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="358" cy="102" r="3" fill="#dc2626"/>
+        <!-- Inclined Sine Bar Body connecting rollers -->
+        <g transform="translate(95,154) rotate(-11.2)">
+          <rect x="-15" y="-36" width="298" height="22" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="65" cy="-25" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+          <circle cx="135" cy="-25" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+          <circle cx="205" cy="-25" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+          <text x="135" y="-42" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Sine Bar (L = 100 / 200 / 250 mm)</text>
+        </g>
+        <!-- Angle arc -->
+        <path d="M150,172 A55,55 0 0,0 147,156" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="160" y="166" font-size="12" font-weight="700" fill="#dc2626">θ</text>
+        <!-- Formula Box on Right -->
+        <g transform="translate(490,22)">
+          <rect x="0" y="0" width="232" height="172" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="116" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Sine Bar सूत्र व नियम</text>
+          <text x="116" y="54" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">sin θ = H / L</text>
+          <text x="14" y="82" font-size="11" fill="#0f172a">• H = Slip Gauges की कुल ऊँचाई</text>
+          <text x="14" y="102" font-size="11" fill="#0f172a">• L = दोनों रोलरों के केंद्र की दूरी</text>
+          <text x="14" y="122" font-size="11" fill="#0f172a">• मानक L = 100, 200, 250 mm</text>
+          <text x="14" y="144" font-size="11" font-weight="700" fill="#b45309">⚠️ अधिकतम कोण सीमा = 45°</text>
+          <text x="14" y="161" font-size="10" fill="#475569">(समतलता जांच: Dial Test Indicator से)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 6B: Sine Bar (Trigonometry सिद्धांत: sin θ = H / L, Slip Gauges व 45° सीमा)</div>
+    </div>
+  `,
+
+  basic_fitting_file_methods: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Filing Methods: Cross Filing, Draw Filing and Safe Edge">
+        <!-- 1. Cross Filing -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="225" height="175" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="112" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. Cross Filing (45° तिरछी)</text>
+          <rect x="52" y="48" width="120" height="72" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <line x1="65" y1="125" x2="155" y2="42" stroke="#2563eb" stroke-width="3"/>
+          <line x1="155" y1="125" x2="65" y2="42" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,3"/>
+          <text x="112" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">45° बायाँ ↔ 45° दायाँ दिशा</text>
+          <text x="112" y="159" text-anchor="middle" font-size="10" fill="#475569">ऊँचे स्थान (High Spots) जाँचने हेतु</text>
+        </g>
+
+        <!-- 2. Draw Filing -->
+        <g transform="translate(257,15)">
+          <rect x="0" y="0" width="225" height="175" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="112" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">2. Draw Filing (चिकनी फिनिश)</text>
+          <rect x="58" y="65" width="110" height="46" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <!-- File across 90 deg -->
+          <rect x="92" y="34" width="40" height="106" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+          <line x1="72" y1="88" x2="48" y2="88" stroke="#15803d" stroke-width="2.5"/>
+          <polygon points="48,88 57,83 57,93" fill="#15803d"/>
+          <line x1="152" y1="88" x2="176" y2="88" stroke="#15803d" stroke-width="2.5"/>
+          <polygon points="176,88 167,83 167,93" fill="#15803d"/>
+          <text x="112" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">दोनों हाथों से 90° आड़ी चाल</text>
+          <text x="112" y="168" text-anchor="middle" font-size="10" fill="#475569">Mirror-like Surface Finish</text>
+        </g>
+
+        <!-- 3. Hand File Safe Edge at 90° Shoulder -->
+        <g transform="translate(499,15)">
+          <rect x="0" y="0" width="226" height="175" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="113" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">3. Hand File (Safe Edge)</text>
+          <!-- L-shaped workpiece -->
+          <path d="M45,42 L72,42 L72,102 L180,102 L180,128 L45,128 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <!-- Hand file resting against vertical wall -->
+          <rect x="74" y="84" width="88" height="16" fill="#fbbf24" stroke="#78350f" stroke-width="1.8"/>
+          <line x1="74" y1="84" x2="74" y2="100" stroke="#dc2626" stroke-width="3.5"/>
+          <text x="118" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Safe Edge (बिना दाँते का किनारा)</text>
+          <text x="113" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">90° दीवार सुरक्षित रहती है</text>
+          <text x="113" y="164" text-anchor="middle" font-size="9.5" fill="#475569">चौड़ाई पूरी लंबाई में समानांतर</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 7A: Cross Filing, Draw Filing व 90° कोने पर Hand (Safe Edge) File का उपयोग</div>
+    </div>
+  `,
+
+  basic_fitting_chisel_crowning: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chisel Inclination Effects and Crowning">
+        <!-- 1. Correct vs Too Low vs Too High Inclination -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="465" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="232" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">1. Chipping के दौरान झुकाव कोण (Angle of Inclination) का प्रभाव</text>
+          <!-- Too Low -->
+          <rect x="20" y="112" width="120" height="22" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="48,112 120,82 128,96" fill="#94a3b8" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="80" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">झुकाव कम (α ≈ 0°)</text>
+          <text x="80" y="165" text-anchor="middle" font-size="9.5" fill="#475569">छेनी ऊपर फिसल जाएगी</text>
+          <!-- Correct -->
+          <rect x="172" y="112" width="120" height="22" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="198,112 252,55 266,68" fill="#16a34a" fill-opacity="0.35" stroke="#15803d" stroke-width="1.8"/>
+          <text x="232" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">सही झुकाव (MS: 34.5°)</text>
+          <text x="232" y="165" text-anchor="middle" font-size="9.5" fill="#475569">α व γ संतुलित = साफ चिपिंग</text>
+          <!-- Too High -->
+          <rect x="324" y="112" width="120" height="22" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <polygon points="364,118 394,44 412,50" fill="#dc2626" fill-opacity="0.25" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="384" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">झुकाव अधिक (γ कम)</text>
+          <text x="384" y="165" text-anchor="middle" font-size="9.5" fill="#475569">धार धातु में अंदर धँसेगी</text>
+        </g>
+
+        <!-- 2. Crowning of Chisel -->
+        <g transform="translate(495,15)">
+          <rect x="0" y="0" width="230" height="175" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="115" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">2. Crowning (हल्की गोलाई)</text>
+          <path d="M55,45 L175,45 L175,92 Q115,112 55,92 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+          <line x1="55" y1="104" x2="175" y2="104" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.5"/>
+          <text x="115" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">कटिंग एज पर हल्का उभार</text>
+          <text x="115" y="148" text-anchor="middle" font-size="9.5" fill="#475569">कोने धँसने व टूटने से बचाता है</text>
+          <text x="115" y="163" text-anchor="middle" font-size="9.5" fill="#475569">सीधी रेखा में चिपिंग आसान</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 7B: Cold Chisel — Clearance/Rake Angle पर झुकाव का प्रभाव व Crowning</div>
+    </div>
+  `,
+
+  materials_steel_carbon_chart: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Iron-Carbon Percentage Spectrum & Furnaces">
+        <!-- Top: Carbon % Spectrum -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="710" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="355" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">कार्बन प्रतिशत (Carbon %) के अनुसार लोहे व स्टील का वर्गीकरण</text>
+          <!-- Segments -->
+          <rect x="18" y="34" width="110" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="73" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Wrought (&lt;0.1%)</text>
+
+          <rect x="128" y="34" width="142" height="28" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+          <text x="199" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Mild Steel (0.15–0.3%)</text>
+
+          <rect x="270" y="34" width="142" height="28" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/>
+          <text x="341" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">Med Carbon (0.3–0.7%)</text>
+
+          <rect x="412" y="34" width="142" height="28" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+          <text x="483" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">High Carbon (0.7–1.4%)</text>
+
+          <rect x="554" y="34" width="138" height="28" fill="#fecaca" stroke="#dc2626" stroke-width="1.4"/>
+          <text x="623" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Cast Iron (2–4.5%)</text>
+
+          <text x="355" y="77" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">→ कार्बन % बढ़ने पर Hardness व Brittleness बढ़ती है, जबकि Ductility व Weldability घटती है →</text>
+        </g>
+
+        <!-- Bottom: 3 Furnaces -->
+        <g transform="translate(15,112)">
+          <rect x="0" y="0" width="226" height="78" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="113" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Blast Furnace (1000–1700°C)</text>
+          <text x="113" y="42" text-anchor="middle" font-size="10.5" fill="#0f172a">Ore + Coke + Limestone → Pig Iron</text>
+          <text x="113" y="61" text-anchor="middle" font-size="10" fill="#475569">Tuyeres से गर्म हवा; ऊपर Slag निकलता है</text>
+        </g>
+        <g transform="translate(257,112)">
+          <rect x="0" y="0" width="226" height="78" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="113" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">2. Cupola Furnace</text>
+          <text x="113" y="42" text-anchor="middle" font-size="10.5" fill="#0f172a">Pig Iron + Scrap → Cast Iron (2–4% C)</text>
+          <text x="113" y="61" text-anchor="middle" font-size="10" fill="#475569">Grey, White, Malleable &amp; SG Iron</text>
+        </g>
+        <g transform="translate(499,112)">
+          <rect x="0" y="0" width="226" height="78" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="113" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">3. Puddling Furnace (Reverberatory)</text>
+          <text x="113" y="42" text-anchor="middle" font-size="10.5" fill="#0f172a">Pig Iron Refining → Wrought Iron (99.9%)</text>
+          <text x="113" y="61" text-anchor="middle" font-size="10" fill="#475569">Muck/Puddle Bars व Slag Fibres</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 8A: कार्बन प्रतिशत वर्गीकरण तथा Blast, Cupola व Puddling भट्टी तुलना</div>
+    </div>
+  `,
+
+  heat_treatment_curves: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heat Treatment Cooling Rates and Tempering Colors">
+        <!-- Left: Cooling Curve Graph -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="440" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="220" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Heat Treatment: ठंडा करने की दर (Cooling Curves)</text>
+          <!-- Axes -->
+          <line x1="48" y1="35" x2="48" y2="152" stroke="#334155" stroke-width="1.8"/>
+          <line x1="48" y1="152" x2="415" y2="152" stroke="#334155" stroke-width="1.8"/>
+          <text x="22" y="95" text-anchor="middle" transform="rotate(-90 22 95)" font-size="10" font-weight="700" fill="#334155">Temp (°C)</text>
+          <text x="230" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Time (समय) →</text>
+          <!-- Critical Temp line -->
+          <line x1="48" y1="54" x2="410" y2="54" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="1.3"/>
+          <text x="342" y="49" font-size="9.5" font-weight="700" fill="#dc2626">Critical (~723–850°C)</text>
+          <!-- Heating up -->
+          <path d="M55,146 L115,52" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+          <!-- Quenching / Hardening -->
+          <path d="M115,52 L145,146" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+          <text x="165" y="138" font-size="10" font-weight="700" fill="#dc2626">Hardening (Brine/Water)</text>
+          <!-- Normalizing -->
+          <path d="M115,52 Q185,95 250,146" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+          <text x="232" y="112" font-size="10" font-weight="700" fill="#2563eb">Normalizing (Still Air)</text>
+          <!-- Annealing -->
+          <path d="M115,52 Q245,70 385,146" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+          <text x="315" y="88" font-size="10" font-weight="700" fill="#166534">Annealing (भट्टी में धीरे)</text>
+        </g>
+
+        <!-- Right: Tempering Colors & Case Hardening -->
+        <g transform="translate(470,15)">
+          <rect x="0" y="0" width="255" height="175" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="127" y="21" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">Tempering तापमान व टूल रंग</text>
+          <rect x="16" y="34" width="222" height="22" rx="4" fill="#fef08a" stroke="#ca8a04"/>
+          <text x="127" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#713f12">230°C (Pale Straw): Scriber / Razor</text>
+          <rect x="16" y="62" width="222" height="22" rx="4" fill="#fdba74" stroke="#c2410c"/>
+          <text x="127" y="77" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">250°C (Brown): Tap / Die / Reamer</text>
+          <rect x="16" y="90" width="222" height="22" rx="4" fill="#d8b4fe" stroke="#7e22ce"/>
+          <text x="127" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#581c87">280°C (Purple): Chisel / Punch</text>
+          <rect x="16" y="118" width="222" height="22" rx="4" fill="#93c5fd" stroke="#1d4ed8"/>
+          <text x="127" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">300°C (Blue): Springs / Screwdriver</text>
+          <text x="127" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Mild Steel (&lt;0.3% C) ⇒ Case Hardening</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 8B: Heat Treatment कूलिंग कर्व्स व Tempering रंग तापमान तालिका</div>
+    </div>
+  `,
+
+  sheet_metal_notches_seams: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheet Metal 5 Notches and Seam Allowances">
+        <!-- Left: 5 Notches -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="420" height="175" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="210" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">1. कोनों की Overlapping रोकने वाले 5 Notches</text>
+          <!-- Square Notch -->
+          <path d="M22,42 L68,42 L68,66 L92,66 L92,102 L22,102 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+          <text x="57" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Square Notch</text>
+          <text x="57" y="136" text-anchor="middle" font-size="9" fill="#475569">(चौकोर ट्रे/डिब्बा)</text>
+          <!-- Slant Notch -->
+          <path d="M122,42 L152,42 L176,66 L192,66 L192,102 L122,102 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+          <text x="157" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Slant (45°)</text>
+          <text x="157" y="136" text-anchor="middle" font-size="9" fill="#475569">(Single Hem कोने)</text>
+          <!-- V-Notch -->
+          <path d="M222,42 L244,42 L257,72 L270,42 L292,42 L292,102 L222,102 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+          <text x="257" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">V-Notch</text>
+          <text x="257" y="136" text-anchor="middle" font-size="9" fill="#475569">(90°/कोणीय मोड़)</text>
+          <!-- Wire Notch -->
+          <path d="M322,42 L348,42 L348,58 L368,58 L368,74 L392,74 L392,102 L322,102 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+          <text x="357" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Wire Notch</text>
+          <text x="357" y="136" text-anchor="middle" font-size="9" fill="#475569">(Wired Edge कोना)</text>
+          <text x="210" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Straight Notch = केवल किनारा मोड़ लाइन तक सीधा कट</text>
+        </g>
+
+        <!-- Right: Seam & Wiring Allowances -->
+        <g transform="translate(450,15)">
+          <rect x="0" y="0" width="275" height="175" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="137" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">2. NIMI Allowances सूत्र (W=Fold, T=Sheet)</text>
+          <text x="14" y="46" font-size="10.8" font-weight="700" fill="#0f172a">• Grooved Seam: <tspan fill="#dc2626">W + 3T</tspan></text>
+          <text x="14" y="68" font-size="10.8" font-weight="700" fill="#0f172a">• Double Grooved Seam: <tspan fill="#dc2626">4W + 4T</tspan></text>
+          <text x="14" y="90" font-size="10.8" font-weight="700" fill="#0f172a">• Paned-Down Joint (P): <tspan fill="#1d4ed8">2W + 2T</tspan></text>
+          <text x="14" y="112" font-size="10.8" font-weight="700" fill="#0f172a">• Knocked-Up Joint (K): <tspan fill="#1d4ed8">2W + 3T</tspan></text>
+          <text x="14" y="134" font-size="10.8" font-weight="700" fill="#0f172a">• Wiring Allowance: <tspan fill="#15803d">2.5d + t</tspan></text>
+          <text x="14" y="156" font-size="10.8" font-weight="700" fill="#0f172a">• Hemming: <tspan fill="#b45309">3T से 4T (न्यूनतम 4 mm)</tspan></text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 9A: Sheet Metal के 5 Notches व NIMI जॉइनिंग/वायरिंग Allowances सूत्र</div>
+    </div>
+  `,
+
+  sheet_metal_development: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 740 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheet Metal Pattern Development 3 Methods">
+        <!-- 1. Parallel Line -->
+        <g transform="translate(15,15)">
+          <rect x="0" y="0" width="225" height="165" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Parallel Line Method</text>
+          <ellipse cx="42" cy="56" rx="18" ry="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+          <rect x="24" y="56" width="36" height="58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+          <rect x="78" y="52" width="128" height="62" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="142" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">L = πD + Allowance</text>
+          <text x="112" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Cylinder, Prism, Pipe Elbow</text>
+          <text x="112" y="151" text-anchor="middle" font-size="9.5" fill="#475569">व T-Joint के लिए</text>
+        </g>
+        <!-- 2. Radial Line -->
+        <g transform="translate(257,15)">
+          <rect x="0" y="0" width="225" height="165" rx="8" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="112" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">2. Radial Line Method</text>
+          <polygon points="48,44 26,112 70,112" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>
+          <path d="M120,44 L198,95 A95,95 0 0,1 135,126 Z" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <circle cx="120" cy="44" r="3" fill="#dc2626"/>
+          <text x="112" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Cone, Funnel (कीप), Pyramid</text>
+          <text x="112" y="156" text-anchor="middle" font-size="9.5" fill="#475569">एक Apex से निकलती किरणें</text>
+        </g>
+        <!-- 3. Triangulation -->
+        <g transform="translate(499,15)">
+          <rect x="0" y="0" width="226" height="165" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+          <text x="113" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">3. Triangulation Method</text>
+          <polygon points="40,112 185,112 150,48 75,48" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+          <line x1="40" y1="112" x2="150" y2="48" stroke="#15803d" stroke-dasharray="4,2" stroke-width="1.3"/>
+          <line x1="112" y1="112" x2="150" y2="48" stroke="#15803d" stroke-dasharray="4,2" stroke-width="1.3"/>
+          <line x1="112" y1="112" x2="75" y2="48" stroke="#15803d" stroke-dasharray="4,2" stroke-width="1.3"/>
+          <text x="113" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Square-to-Round Transition</text>
+          <text x="113" y="152" text-anchor="middle" font-size="9.5" fill="#475569">सतह को त्रिभुजों में बाँटकर</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">चित्र 9B: Pattern Development की 3 विधियाँ — Parallel Line, Radial Line व Triangulation</div>
     </div>
   `
 };

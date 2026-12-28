@@ -7,85 +7,69 @@ window.ITI_NOTES["tt_6_marking"] = {
   id: "tt_6_marking",
   subject: "Trade Theory (TT)",
   title: "6. Marking & Angular Measuring Tools (मार्किंग व कोणीय यंत्र)",
-  summary: "Surface Plate, Angle Plate, Marking Media, Scriber, Punches (30°/60°/90°), Divider, Trammel, Try Square, V-Block, Vernier Height Gauge, Bevel Protractor व Sine Bar.",
+  summary: "Surface Plate, Angle Plate, Parallel Blocks, Marking Media, Scriber, Punches (30°/60°/90°), Divider, Trammel, Try Square, V-Block, Surface Gauge, Combination Set, Height Gauge, Vernier Bevel Protractor (5'), Sine Bar व DTI।",
   sections: [
     {
-      heading: "6.1 मार्किंग का उद्देश्य, Datum & Marking Media",
+      heading: "6.1 मार्किंग का उद्देश्य, Datum & Marking Media (Quick Tricks)",
       html: `
-        <div class="non-exam-detail">
-          <p><strong>Marking Out (लेआउट):</strong> किसी कच्चे या तैयार धातु के टुकड़े पर मशीनिंग/फाइलिंग शुरू करने से पहले ड्राइंग के अनुसार रेखाएँ, केंद्र बिंदु और चाप (Arcs) खींचना मार्किंग कहलाता है। इसके लिए हमेशा एक समतल और लंबवत <strong>Datum Line / Reference Edge</strong> चुनी जाती है।</p>
-          <ul>
-            <li><strong>Surface Plate (सरफेस प्लेट):</strong> पूरे लेआउट का मुख्य आधार (Datum Surface)। Grades: 1, 2, 3 (Grade 1 सबसे सटीक — टूल रूम/इंस्पेक्शन हेतु; Grade 2 — वर्कशॉप हेतु)। इस पर कभी हथौड़े से चोट न मारें।</li>
-            <li><strong>Angle Plate (एंगल प्लेट):</strong> 90° पर समकोण Cast Iron ब्लॉक — स्लॉटेड टाइप में जॉब को नट-बोल्ट से क्लैम्प किया जाता है ताकि वर्नियर हाइट गेज से समानांतर रेखाएँ खींची जा सकें।</li>
-          </ul>
-        </div>
         <div class="callout exam">
-          <div class="callout-title">🎯 रटने वाले मार्किंग मीडिया (Marking Media — Exam Top Question!)</div>
+          <div class="callout-title">🎯 Exam Guarantee: 4 Marking Media &amp; Datum नियम</div>
           <ul>
-            <li><strong>Whitewash (Chalk powder + Water/Spirit):</strong> रफ फोर्जिंग व कास्टिंग की खुरदुरी सतह पर।</li>
-            <li><strong>Prussian Blue:</strong> फाइल या मशीन की हुई चमकदार सतह पर (बहुत स्पष्ट रेखाएँ देता है, सूखने में थोड़ा समय लेता है)।</li>
-            <li><strong>Copper Sulphate (CuSO₄ + पानी/नाइट्रिक एसिड की कुछ बूँदें):</strong> फाइल/मशीन की हुई स्टील सतह पर तांबे जैसा रंग छोड़ता है (जहरीला — सावधानी जरूरी)।</li>
-            <li><strong>Cellulose Lacquer:</strong> बहुत जल्दी सूखने वाला व्यावसायिक मीडिया (विभिन्न रंगों में उपलब्ध)।</li>
+            <li><strong>Datum Edges:</strong> मार्किंग से पहले हमेशा दो संलग्न भुजाओं को <strong>90°</strong> पर समकोण बनाकर <em>Datum Edges</em> तय करते हैं ताकि त्रुटि न जुड़े।</li>
+            <li><strong>Whitewash</strong> (Chalk + पानी / Spirit / White lead + Turpentine) → <strong>रफ कास्टिंग व फोर्जिंग</strong> पर।</li>
+            <li><strong>Marking Blue / Prussian Blue</strong> → फाइल या मशीन्ड सतह पर (Prussian Blue सबसे साफ रेखा देता है, सूखने में थोड़ा समय लेता है)।</li>
+            <li><strong>Copper Sulphate (CuSO₄ + पानी + नाइट्रिक एसिड)</strong> → मशीन्ड स्टील पर तांबे जैसा लाल रंग (<strong>जहरीला — सूखने के बाद ही मार्किंग करें</strong>)।</li>
+            <li><strong>Cellulose Lacquer</strong> → सबसे तेज सूखने वाला व्यावसायिक मीडिया (विभिन्न रंगों में)।</li>
           </ul>
         </div>
+        ${window.ITI_DIAGRAMS.imgCard("images/diagrams/marking_tools.jpg", "चित्र: प्रमुख मार्किंग एवं लेआउट टूल्स (Try Square, Scriber, Punches, V-Block, Surface Plate)")}
       `
     },
     {
-      heading: "6.2 प्रमुख मार्किंग टूल्स (Scriber, Punches, Divider, Trammel, Try Square, V-Block)",
+      heading: "6.2 Surface Plate, Angle Plate, V-Block & Marking Tools Cheat Table",
       html: `
-        ${window.ITI_DIAGRAMS.imgCard("images/diagrams/marking_tools.jpg", "चित्र: प्रमुख मार्किंग एवं लेआउट टूल्स (Try Square, Scriber, Punches, V-Block, Surface Plate)")}
         <div class="table-wrap">
           <table>
-            <thead><tr><th>टूल का नाम</th><th>धातु (Material)</th><th>मुख्य कोण / विशेष तथ्य</th></tr></thead>
+            <thead><tr><th>यंत्र / टूल</th><th>धातु व मानक (BIS)</th><th>मुख्य कोण / Grade / Exam Key Point</th></tr></thead>
             <tbody>
-              <tr><td><strong>Surface Plate</strong></td><td>Close-grained Cast Iron या Granite</td><td>Flatness व मार्किंग का आधार। ग्रेनाइट पर जंग नहीं लगता और खरोंच से बबर (Burr) नहीं उठता।</td></tr>
-              <tr><td><strong>Scriber (स्क्राइबर)</strong></td><td>High Carbon Steel (HCS)</td><td>धातु पर रेखा खींचने की स्टील पेंसिल। नोक <strong>12° से 15°</strong> कोण पर ग्राइंड होती है।</td></tr>
-              <tr><td><strong>Prick Punch (प्रिक पंच)</strong></td><td>HCS (Hardened &amp; Tempered)</td><td><strong>30° या 60° कोण</strong> — हल्के निशान लगाने व Divider की नोक बैठाने (30°) हेतु।</td></tr>
-              <tr><td><strong>Dot Punch (डॉट पंच)</strong></td><td>HCS</td><td><strong>60° कोण</strong> — मार्किंग लाइन पर स्थायी गवाह निशान (Witness marks) लगाने हेतु।</td></tr>
-              <tr><td><strong>Centre Punch (सेंटर पंच)</strong></td><td>HCS</td><td><strong>90° कोण</strong> — ड्रिलिंग से पहले ड्रिल पॉइंट को केंद्रित करने के लिए चौड़ा गहरा निशान।</td></tr>
-              <tr><td><strong>Try Square (ट्राई स्क्वायर)</strong></td><td>Stock: CI/MS, Blade: Hardened Steel</td><td><strong>90° समकोणता (Squareness)</strong> व <strong>समतलता (Flatness)</strong> जाँचने हेतु। साइज Blade की लंबाई से।</td></tr>
-              <tr><td><strong>V-Block &amp; U-Clamp</strong></td><td>Cast Iron / Hardened Steel</td><td>गोल छड़/पाइप को मार्किंग या ड्रिलिंग के लिए सहारा देने हेतु (V-ग्रूव कोण = <strong>90°</strong>; Grade A और B)।</td></tr>
+              <tr><td><strong>Surface Plate</strong></td><td>Close-grained CI / Granite (IS:2285)</td><td>Grades 1, 2, 3 | CI में <strong>Three-Point Suspension</strong>; Granite पर जंग/Burr नहीं।</td></tr>
+              <tr><td><strong>Angle Plate</strong></td><td>Close-grained CI / Steel (IS:623)</td><td>4 प्रकार: Plain, Slotted, Swivel, <strong>Box Angle Plate</strong> (Grades 1 &amp; 2, Size 1–10)।</td></tr>
+              <tr><td><strong>Parallel Blocks</strong></td><td>Hardened &amp; Ground Steel (IS:4241)</td><td>Solid (Grade A/B, <strong>Matched Pair</strong>) व Adjustable (Tongue &amp; Groove)।</td></tr>
+              <tr><td><strong>V-Block &amp; U-Clamp</strong></td><td>Grade A: Steel (≤100 mm) | Grade B: CI (≤300 mm)</td><td>V-कोण = <strong>90°</strong> (IS:2949) | 4 BIS प्रकार; 'M' = Matched Pair।</td></tr>
+              <tr><td><strong>Scriber</strong></td><td>High Carbon Steel (H&amp;T)</td><td>नोक कोण <strong>12°–15°</strong> | जेब में न रखें, नोक पर कॉर्क लगाएँ।</td></tr>
+              <tr><td><strong>Prick / Dot / Centre Punch</strong></td><td>High Carbon Steel (H&amp;T)</td><td>Prick = <strong>30°</strong> (Divider हेतु) | Dot = <strong>60°</strong> (Witness Marks) | Centre = <strong>90°</strong> (Drill सीटिंग); Hammer = 250 g।</td></tr>
+              <tr><td><strong>Divider &amp; Trammel</strong></td><td>Steel (Firm / Spring Joint)</td><td>Divider = 50–200 mm (Oilstone से तेज करें); सामान्य सटीकता = <strong>0.15 mm</strong>।</td></tr>
+              <tr><td><strong>Try Square</strong></td><td>Hardened Steel Blade + Stock</td><td>सटीकता = <strong>0.002 mm / 10 mm</strong> | 90° Squareness व Flatness (Light Gap Test)।</td></tr>
+              <tr><td><strong>Universal Surface Gauge</strong></td><td>CI/Steel Base (V-Groove)</td><td><strong>2 Guide Pins</strong> + Rocker Arm + Fine Screw | <strong>4-Jaw Chuck Centering</strong> में प्रयुक्त।</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="non-exam-detail">
-          <ul>
-            <li><strong>Divider (डिवाइडर):</strong> वृत्त (Circles), चाप (Arcs) खींचने और समान दूरी स्थानांतरित करने हेतु।</li>
-            <li><strong>Trammel (Beam Compass):</strong> जब Divider के साइज से बहुत बड़े वृत्त या चाप खींचने हों (Beam पर दो स्लाइडिंग हेड्स)।</li>
-            <li><strong>Universal Surface Gauge (Scribing Block):</strong> Rocker arm, Fine adjusting screw और <strong>2 Guide Pins</strong> — लेथ के 4-Jaw Chuck में जॉब को <em>True (Center)</em> करने में भी उपयोग होता है!</li>
-          </ul>
-        </div>
       `
     },
     {
-      heading: "6.3 ऊँचाई व कोणीय मापन यंत्र (Height Gauge, Bevel Protractor, Sine Bar)",
+      heading: "6.3 कोणीय मापन, Combination Set, Height Gauge, Sine Bar व DTI",
       html: `
-        <div class="non-exam-detail">
-          <ul>
-            <li><strong>Vernier Height Gauge:</strong> हमेशा Surface Plate पर रखकर सटीक ऊँचाई मापने व मार्किंग हेतु। इसमें <strong>Offset Scriber</strong> लगा होता है ताकि Base के तल (0 mm) से ही रीडिंग शुरू हो सके।</li>
-            <li><strong>Vernier Bevel Protractor:</strong> सटीक कोणीय मापन यंत्र। इसमें Main Scale (0–90° चार क्वाड्रेंट में) और Vernier Scale पर 23° के 12 भाग (यानी 1 VSD = 1°55') होते हैं, जिससे <code>LC = 2° − 1°55' = 5'</code> (5 मिनट) मिलता है।</li>
-            <li><strong>Sine Bar:</strong> अत्यंत सटीक कोण मापन व टेपर सेटिंग (1 मिनट तक) हेतु। यह <strong>Trigonometry</strong> के <code>sin θ = Height (H) / Length (L)</code> सिद्धांत पर Slip Gauges और Dial Test Indicator के साथ कार्य करता है। मानक लंबाई (दोनों रोलरों के केंद्र के बीच की दूरी): <strong>100 mm, 200 mm, 250 mm</strong>।</li>
-            <li><strong>Dial Test Indicator (DTI):</strong> Plunger type या Lever type — सतह की समानांतरता (Parallelism), Run-out और Eccentricity जाँचने हेतु।</li>
-          </ul>
-        </div>
         <div class="callout formula">
-          <div class="callout-title">📐 कोणीय व ऊँचाई यंत्र — Exam Numbers</div>
+          <div class="callout-title">📐 Exam Numbers &amp; 1-Second Memory Tricks</div>
           <ul>
-            <li><strong>Vernier Height Gauge LC:</strong> <code>0.02 mm</code></li>
-            <li><strong>Vernier Bevel Protractor LC:</strong> <code>5 मिनट (5')</code> — (<code>1° = 60'</code>)</li>
-            <li><strong>Sine Bar सूत्र:</strong> <code>sin θ = H / L</code> (45° से अधिक कोण पर सटीकता कम होने लगती है)।</li>
+            <li><strong>Combination Set के 4 भाग:</strong> Steel Rule + <strong>Square Head (90°/45°)</strong> + <strong>Centre Head (गोल जॉब का केंद्र)</strong> + <strong>Protractor Head (1° + Spirit Level)</strong>।</li>
+            <li><strong>Vernier Height Gauge:</strong> <code>LC = 0.02 mm</code> | Surface Plate पर उपयोग | निचली सतह से <code>0 mm</code> मापने हेतु <strong>Offset Scriber</strong>।</li>
+            <li><strong>Vernier Bevel Protractor:</strong> <code>LC = 5 मिनट (5')</code> — क्योंकि <code>23° Main Scale = 12 Vernier भाग</code> (<code>2° − 1°55' = 5'</code>) | अधिक कोण (Obtuse) = <code>180° − Reading</code>।</li>
+            <li><strong>Sine Bar:</strong> <code>sin θ = H / L</code> (मानक L = <code>100, 200, 250 mm</code>; <strong>45° से ऊपर सटीकता घटती है</strong>)।</li>
+            <li><strong>Dial Test Indicator (DTI):</strong> धातु = <strong>Invar Steel</strong> | Plunger Type = <strong>Rack &amp; Pinion</strong> | Lever Type = <strong>Lever &amp; Scroll</strong>।</li>
           </ul>
         </div>
+        <div id="bevelSimMount"></div>
       `
     },
     {
-      heading: "6.4 मार्किंग करते समय सावधानियाँ व त्रुटियों से बचाव",
+      heading: "6.4 Workshop Traps & Quick Precautions",
       html: `
-        <div class="non-exam-detail">
+        <div class="callout warn">
+          <div class="callout-title">⚠️ Exam Traps — ये गलतियाँ न दोहराएँ</div>
           <ul>
-            <li>Scriber को लाइन खींचते समय स्ट्रेट एज की ओर <strong>30°–45°</strong> झुकाकर एक ही स्ट्रोक में खींचें (दोबारा ऊपर न चलाएँ, वरना दोहरी लाइन बनेगी)।</li>
-            <li>Surface Plate पर काम से पहले और बाद में साफ़ कपड़े से पोंछें; उपयोग न होने पर लकड़ी के कवर से ढक दें।</li>
-            <li>Bevel Protractor के Acute Angle Attachment का उपयोग 90° से कम के न्यून कोण मापने में करें।</li>
+            <li><strong>Punch &amp; Hammer:</strong> Surface Plate पर कभी पंचिंग/चोट न मारें; Divider की नोक Grinding व्हील पर नहीं बल्कि <strong>Oilstone</strong> पर तेज करें।</li>
+            <li><strong>Angle Reading Trick:</strong> Bevel Protractor में Main Scale जिस दिशा (CW या CCW) में पढ़ें, Vernier Scale भी उसी दिशा में पढ़ें!</li>
           </ul>
         </div>
       `
@@ -94,36 +78,65 @@ window.ITI_NOTES["tt_6_marking"] = {
   subSections: [
     {
       id: "6.1",
-      title: "6.1 मार्किंग का उद्देश्य, Datum, Surface Plate & Marking Media",
-      summary: "2 Datum Edges नियम, Surface Plate Grades (1/2/3 व Granite), Angle Plate व 4 Marking Media के उपयोग।",
+      title: "6.1 Datum, Surface Plate, Angle Plate, Parallels & Marking Media",
+      summary: "2 Datum Edges नियम, Surface Plate (Three-Point Suspension व Granite), Angle Plates (4 प्रकार), Parallel Blocks व 5 Marking Media।",
       sections: [
         {
-          heading: "Marking Out क्या है और Datum क्यों ज़रूरी है?",
+          heading: "Marking Out क्या है और Datum Edges क्यों जरूरी हैं?",
           html: `
-            <p>कच्चे धातु के टुकड़े को काटने, घिसने या ड्रिल करने से पहले उस पर ड्राइंग के अनुसार रेखाएँ, केंद्र बिंदु और चाप खींचना <strong>Marking Out (लेआउट)</strong> कहलाता है।</p>
-            <p><strong>Datum Rule (आधार किनारा नियम):</strong> जिस तरह घर की दीवारें बनाने से पहले एक सीधी सूत की लाइन खींची जाती है, उसी तरह धातु की दो संलग्न भुजाओं को पहले 90° पर फाइल करके <strong>Datum Edges</strong> बनाया जाता है — ताकि सारी माप एक ही स्थिर रेफरेंस से जुड़ें और गलती न जुड़े।</p>
+            <p>कच्चे या रफ धातु के टुकड़े पर मशीनिंग, फाइलिंग या ड्रिलिंग शुरू करने से पहले ड्राइंग के अनुसार रेखाएँ, केंद्र बिंदु और चाप (Arcs) खींचना <strong>Marking Out (लेआउट)</strong> कहलाता है।</p>
+            <p><strong>Datum Rule (आधार किनारा नियम):</strong> जिस प्रकार घर बनाते समय एक सीधी सूत की लाइन से सारी नाप ली जाती है, उसी प्रकार जॉब की दो संलग्न भुजाओं को पहले 90° समकोण पर फाइल करके <strong>Datum Edges (Reference Edges)</strong> बनाया जाता है। यदि हर माप अलग-अलग किनारों से लिया जाए तो छोटी-छोटी गलतियाँ जुड़कर जॉब को खराब कर देती हैं।</p>
+            ${window.ITI_DIAGRAMS.marking_datum_punches}
+          `
+        },
+        {
+          heading: "Surface Plate व Marking-Off Table (IS:2285)",
+          html: `
+            <p>पूरी मार्किंग को हवा में रखकर नहीं किया जा सकता — इसके लिए एक पूर्णतः समतल और कठोर आधार सतह चाहिए, जिसे <strong>Surface Plate</strong> (बड़े साइज में स्टैंड सहित <strong>Marking-Off Table</strong>) कहते हैं।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_surface_plate.png", "NIMI चित्र (Ex. 1.2.24): Cast Iron Surface Plate — नीचे की ओर Heavily Ribbed संरचना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_surface_plate_3pt.png", "NIMI चित्र: Three-Point Suspension द्वारा Surface Plate को हिलने से बचाना व Leveling")}
             <ul>
-              <li><strong>Surface Plate:</strong> पूरी मार्किंग का बिल्कुल समतल आधार। यह <strong>Close-grained Cast Iron</strong> या <strong>Granite</strong> से बनती है (Granite पर जंग नहीं लगता, चुंबकीय असर नहीं होता और खरोंच लगने पर धातु का Burr ऊपर नहीं उठता!)। <strong>Grade 1</strong> = टूल रूम/इंस्पेक्शन, <strong>Grade 2</strong> = वर्कशॉप, <strong>Grade 3</strong> = रफ कार्य।</li>
-              <li><strong>Angle Plate:</strong> 90° पर सटीक Cast Iron ब्लॉक; स्लॉटेड टाइप में जॉब को नट-बोल्ट से क्लैम्प करके <strong>Vernier Height Gauge</strong> से ऊँचाई की समानांतर रेखाएँ खींची जाती हैं।</li>
+              <li><strong>Close-grained Cast Iron (Stress-Relieved):</strong> तनाव-मुक्त ढलवाँ लोहे को मशीनिंग और <strong>Scraping (स्क्रैपिंग)</strong> द्वारा समतल बनाया जाता है। मुड़ने (Distortion) से बचाने के लिए इसके निचले हिस्से में <strong>मजबूत रिब्स (Heavily Ribbed Underside)</strong> होती हैं, और स्थिरता व आसान लेवलिंग के लिए <strong>Three-Point Suspension (तीन बिंदुओं का सहारा)</strong> दिया जाता है।</li>
+              <li><strong>Granite Surface Plate:</strong> ग्रेनाइट एक सघन व स्थायी पत्थर है — इस पर <strong>जंग नहीं लगता</strong>, चुंबकीय प्रभाव नहीं पड़ता, और यदि कोई खरोंच लग भी जाए तो धातु की तरह <strong>Burr (ऊँचा उभार) नहीं उठता</strong>!</li>
+              <li><strong>Grades व BIS Specification:</strong> <strong>Grade 1</strong> (सबसे सटीक — टूल रूम/इंस्पेक्शन हेतु), <strong>Grade 2</strong> (वर्कशॉप), <strong>Grade 3</strong> (रफ कार्य)। मानक नामकरण उदाहरण: <code>Cast iron surface plate 2000 × 1000 Gr1. I.S. 2285</code>।</li>
             </ul>
           `
         },
         {
-          heading: "4 प्रमुख Marking Media और Surface Plate सावधानियाँ",
+          heading: "Angle Plates (IS:623) व Parallel Blocks (IS:4241)",
           html: `
-            <p>धातु की चमकदार या काली सतह पर Scriber की बारीक रेखा साफ दिखाई दे, इसके लिए पहले सतह पर एक पतली कोटिंग (<strong>Marking Media</strong>) लगाई जाती है:</p>
+            <p>Surface Plate पर पतले या ऊँचे जॉब को सीधा खड़ा करके Height Gauge से समानांतर रेखाएँ खींचने के लिए <strong>Angle Plate</strong> की मदद ली जाती है। इसके दो मुख्य तल ठीक <strong>90°</strong> पर मशीन्ड होते हैं और मजबूती के लिए किनारे पर <em>Ribs</em> बनी होती हैं।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_angle_plate_plain.png", "NIMI चित्र (Ex. 1.2.25): Plain Solid Angle Plate (90° मशीन्ड तल व Ribs)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_angle_plate_slotted.png", "NIMI चित्र: Slotted Type Angle Plate (क्लैम्पिंग बोल्ट के लिए स्लॉट्स)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_angle_plate_box.png", "NIMI चित्र: Box Angle Plate — सभी तल 90° समकोण, जॉब खोले बिना पलटकर मार्किंग!")}
+            <ul>
+              <li><strong>Angle Plate के 4 प्रकार:</strong> (1) <strong>Plain Solid</strong> (छोटा व सामान्य लेआउट), (2) <strong>Slotted Type</strong> (नट-बोल्ट से जॉब क्लैम्प कर 90° मोड़ने हेतु), (3) <strong>Swivel Type</strong> (अंशांकन द्वारा किसी भी कोण पर झुकाने हेतु), (4) <strong>Box Angle Plate</strong> (इसके सभी 6 तल समकोण होते हैं, इसलिए जॉब को एक बार क्लैम्प करके बिना खोले चारों तरफ से मार्किंग/मशीनिंग की जा सकती है!)।</li>
+              <li><strong>Grades व Size:</strong> <strong>Grade 1</strong> (टूल रूम) व <strong>Grade 2</strong> (मशीन शॉप); कुल 10 मानक साइज (<code>Size No. 1 से 10</code>, जैसे No. 1 = <code>125×75×100 mm</code>; designation: <code>Angle plate 2 Gr 2 I.S 623</code>)।</li>
+            </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_adjustable_parallels.png", "NIMI चित्र: Adjustable Parallels (Tongue & Groove स्लाइडिंग टेपर ब्लॉक)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_parallels_use.png", "NIMI चित्र: वाइस में जॉब को ऊपर व समानांतर उठाने के लिए Solid Parallels का उपयोग")}
+            <ul>
+              <li><strong>Parallel Blocks (IS:4241):</strong> मशीनिंग या वाइस में जॉब को समानांतर उठाने के लिए उपयोग होते हैं (हमेशा <strong>Matched Pairs</strong> में ही प्रयोग करें!)। <strong>Solid Parallels</strong> Hardened &amp; Ground स्टील के आयताकार ब्लॉक (Grade A व B, साइज <code>T × W × L</code> जैसे <code>Solid parallel A5 × 10 × 100 IS:4241</code>) होते हैं, जबकि <strong>Adjustable Parallels</strong> में दो टेपर ब्लॉक Tongue &amp; Groove द्वारा खिसककर अलग-अलग ऊँचाई सेट करते हैं।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "5 प्रमुख Marking Media और Surface Plate सुरक्षा नियम",
+          html: `
+            <p>धातु की काली या चमकदार सतह पर Scriber की बारीक खरोंच साफ दिखे, इसके लिए पतली कोटिंग (<strong>Marking Media</strong>) लगाई जाती है। मीडिया का चुनाव जॉब की <strong>Surface Finish</strong> और <strong>Accuracy</strong> पर निर्भर करता है:</p>
             <div class="callout exam">
-              <div class="callout-title">🎯 4 Marking Media — किस सतह पर कौन-सा?</div>
+              <div class="callout-title">🎯 Marking Media चयन गाइड (NIMI Ex. 1.2.22–23)</div>
               <ul>
-                <li><strong>1. Whitewash (Chalk powder + पानी/स्पिरिट):</strong> खुरदुरी कास्टिंग और रफ फोर्जिंग सतह पर।</li>
-                <li><strong>2. Prussian Blue:</strong> फाइल या मशीन की हुई चिकनी सतह पर — यह बहुत स्पष्ट और गहरी नीली लाइन देता है (सूखने में थोड़ा समय लेता है)।</li>
-                <li><strong>3. Copper Sulphate (CuSO₄ + पानी + नाइट्रिक एसिड की कुछ बूँदें):</strong> मशीन की हुई स्टील पर रासायनिक क्रिया से तांबे (Copper) जैसा लाल रंग छोड़ता है (जहरीला — हाथ से न छुएँ, ब्रश से लगाएँ)।</li>
-                <li><strong>4. Cellulose Lacquer:</strong> तुरंत सूखने वाला व्यावसायिक मीडिया (विभिन्न रंगों में स्प्रे/ब्रश से उपलब्ध)।</li>
+                <li><strong>1. Whitewash:</strong> 3 विधियों से बनता है — (a) Chalk powder + पानी, (b) Chalk + Methylated Spirit, (c) White lead + Turpentine। यह <strong>रफ फोर्जिंग और कास्टिंग</strong> पर लगाया जाता है (High accuracy हेतु नहीं)।</li>
+                <li><strong>2. Marking Blue:</strong> Methylated Spirit में घुली नीली डाई — सामान्य मशीन्ड सतह पर जल्दी सूखने हेतु।</li>
+                <li><strong>3. Prussian Blue:</strong> फाइल या मशीन्ड चमकदार सतह पर — बहुत स्पष्ट गहरी रेखाएँ देता है, लेकिन सूखने में अधिक समय लेता है।</li>
+                <li><strong>4. Copper Sulphate (CuSO₄):</strong> पानी में CuSO₄ और <em>नाइट्रिक एसिड की कुछ बूँदें</em> मिलाकर बनाते हैं। फाइल्ड/मशीन्ड स्टील पर तांबे जैसी परत जमती है। <strong>चेतावनी: यह जहरीला (Poisonous) होता है और पूरी तरह सूखने के बाद ही मार्किंग करें</strong> वरना टूल खराब होंगे।</li>
+                <li><strong>5. Cellulose Lacquer &amp; Aerosol Spray:</strong> विभिन्न रंगों में उपलब्ध तुरंत सूखने वाला व्यावसायिक मीडिया।</li>
               </ul>
             </div>
             <div class="callout warn">
-              <div class="callout-title">⚠️ आम गलती: Surface Plate पर हथौड़ी चलाना</div>
-              <p>कभी भी Surface Plate के ऊपर पंच (Punch) से ठोकाई न करें — इससे उसकी समतलता खराब हो जाती है। पंचिंग हमेशा अलग <strong>Marking Block / Anvil</strong> पर करें।</p>
+              <div class="callout-title">⚠️ Surface Plate व Marking Table सावधानियाँ</div>
+              <p>Surface Plate पर कभी भी पंचिंग/हथौड़ी न चलाएँ, न ही कोई कटिंग टूल (File, Chisel) रखें। काम के बाद नरम कपड़े से पोंछकर Cast Iron सतह पर पतला तेल लगाएँ और लकड़ी के कवर से ढक दें।</p>
             </div>
           `
         }
@@ -131,35 +144,44 @@ window.ITI_NOTES["tt_6_marking"] = {
     },
     {
       id: "6.2",
-      title: "6.2 Scriber, Punches (30°/60°/90°), Divider, Try Square & V-Block",
-      summary: "30°/60°/90° पंच कोणों का वैज्ञानिक कारण, Try Square Light-Gap टेस्ट, V-Block ग्रेड व Universal Surface Gauge।",
+      title: "6.2 Scriber, Punches (30°/60°/90°), Divider व Trammel",
+      summary: "Plain/Bent Scriber (12°–15°), Prick/Dot/Centre Punch, Marking Hammer (250 g), Divider (50–200 mm, Oilstone नियम) व Trammel (0.15 mm)।",
       sections: [
         {
-          heading: "मार्किंग टूल्स और उनके कोणों का महत्व",
+          heading: "Scriber (स्क्राइबर — धातु की पेंसिल) व उपयोग नियम",
           html: `
-            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/marking_tools.jpg", "चित्र: प्रमुख मार्किंग एवं लेआउट टूल्स (Try Square, Scriber, Punches, V-Block, Surface Plate)")}
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>टूल (Material)</th><th>कोण / ग्रेड</th><th>व्यावहारिक उपयोग व क्यों यही कोण?</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Scriber (HCS)</strong></td><td>नोक <strong>12°–15°</strong></td><td>धातु की पेंसिल — Straight edge से सटाकर 30°–45° झुकाकर <strong>एक ही स्ट्रोक</strong> में लाइन खींचें।</td></tr>
-                  <tr><td><strong>Prick Punch (HCS)</strong></td><td><strong>30°</strong> (या 60°)</td><td><strong>30°</strong> की तीखी नोक से लाइन पर हल्का गड्ढा बनता है ताकि <strong>Divider</strong> की नोक वृत्त खींचते समय फिसले नहीं।</td></tr>
-                  <tr><td><strong>Dot Punch (HCS)</strong></td><td><strong>60°</strong></td><td>स्क्राइब्ड लाइन पर <strong>Witness Marks (गवाह बिंदु)</strong> लगाने हेतु — ताकि फाइलिंग में लाइन न मिटे।</td></tr>
-                  <tr><td><strong>Centre Punch (HCS)</strong></td><td><strong>90°</strong></td><td>ड्रिलिंग से पहले चौड़ा 90° गड्ढा बनाने हेतु ताकि Drill की 118° धार केंद्र से बाहर न भागे।</td></tr>
-                  <tr><td><strong>Try Square</strong></td><td>90° (Blade: Hardened Steel)</td><td><strong>90° समकोणता</strong> व <strong>समतलता (Light Gap Test)</strong> जाँचने हेतु। साइज Blade लंबाई से।</td></tr>
-                  <tr><td><strong>V-Block &amp; U-Clamp</strong></td><td>V-कोण = <strong>90°</strong>; Grade A/B</td><td>गोल छड़/पाइप पकड़ने हेतु। <strong>Grade A</strong> (Steel, 100 mm तक, टूल रूम) व <strong>Grade B</strong> (CI, 300 mm तक, वर्कशॉप)।</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>धातु पर ड्राइंग की माप के अनुसार बारीक और साफ रेखाएँ खींचने के लिए <strong>Scriber</strong> का उपयोग किया जाता है। यह <strong>High Carbon Steel (HCS)</strong> से बनता है और इसकी नोक <strong>12° से 15°</strong> कोण पर हार्ड व ग्राइंड की जाती है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_scriber.png", "NIMI चित्र (Ex. 1.2.12): Straight & Bent Point Scriber और ग्रिप्ड बॉडी")}
+            <ul>
+              <li><strong>प्रकार:</strong> Plain Scriber (सीधी नोक) और Double-ended / Bent Scriber (एक सिरा सीधा, दूसरा 90° मुड़ा हुआ ताकि अंदरूनी सतह/स्लॉट में पहुँच सके)।</li>
+              <li><strong>चलाने की सही विधि:</strong> स्क्राइबर को पेंसिल की तरह पकड़ें और Straight Edge / Try Square ब्लेड के बिल्कुल किनारे से सटाकर <strong>30°–45° झुकाकर एक ही स्ट्रोक</strong> में खींचें (बार-बार चलाने से दोहरी रेखा बनेगी)।</li>
+              <li><strong>सुरक्षा नियम (NIMI Exam Point):</strong> स्क्राइबर की नोक बहुत तीखी होती है — इसे <strong>कभी जेब (Pocket) में न रखें</strong>; उपयोग न होने पर नोक पर <strong>कॉक (Cork)</strong> लगाकर रखें।</li>
+            </ul>
           `
         },
         {
-          heading: "Divider, Trammel और Universal Surface Gauge",
+          heading: "Punches (30°, 60°, 90°) व Witness Marks",
           html: `
+            <p>Scriber की खरोंच लाइन जॉब को हाथ से छूने या फाइलिंग करते समय मिट सकती है। इसलिए रेखाओं और ड्रिल केंद्रों को स्थायी बनाने के लिए <strong>Punches (HCS, Hardened &amp; Ground)</strong> का उपयोग होता है। मार्किंग के लिए सामान्यतः <strong>250 ग्राम के Engineer's Ball Pein Hammer</strong> से हल्की चोट मारी जाती है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_punches.png", "NIMI चित्र (Ex. 1.2.14): (a) Centre Punch 90° व (b) Prick Punch 30° / Dot Punch 60°")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_witness_marks.png", "NIMI चित्र: मार्किंग लाइन पर Witness Marks (60°), Divider सीटिंग (30°) व Drill Centre (90°)")}
             <ul>
-              <li><strong>Try Square से समतलता जाँच (Light Gap Test):</strong> ब्लेड का किनारा फाइल की हुई सतह पर रखकर लाइट की तरफ देखें — जहाँ से रोशनी दिखे, वहाँ सतह नीची (Hollow) है और जहाँ टिका हो, वहाँ ऊँची।</li>
-              <li><strong>Divider vs Trammel (Beam Compass):</strong> छोटे वृत्त/चाप (Arcs) खींचने और दूरियाँ ट्रांसफर करने के लिए <em>Divider</em>; जब बहुत बड़े वृत्त या टैंक लेआउट (जैसे 500 mm व्यास) खींचने हों तब <strong>Trammel</strong> इस्तेमाल होता है।</li>
-              <li><strong>Universal Surface Gauge (Scribing Block):</strong> इसके बेस में <strong>2 Guide Pins</strong> (किनारे पर चलाने हेतु), <strong>Rocker Arm</strong> व <strong>Fine Adjusting Screw</strong> होता है। यह न केवल मार्किंग करता है, बल्कि लेथ मशीन के <strong>4-Jaw Chuck में जॉब को True (केंद्र में)</strong> करने का भी मुख्य यंत्र है!</li>
+              <li><strong>1. Prick Punch (30° कोण):</strong> इसकी बहुत पतली और तीखी नोक हल्के बिंदु लगाती है ताकि वृत्त खींचते समय <strong>Divider की नोक फिसले नहीं</strong> और सटीक केंद्र पर बैठे।</li>
+              <li><strong>2. Dot Punch (60° कोण):</strong> स्क्राइब्ड कटिंग लाइन के ऊपर थोड़ी-थोड़ी दूरी पर <strong>Witness Marks (गवाह निशान)</strong> लगाने के लिए उपयोग होता है — ताकि फाइलिंग या मशीनिंग करते समय आधी कटी हुई बिंदु दिखती रहे और साइज सटीक रहे। (<em>ध्यान दें: Witness Marks आपस में बहुत पास-पास नहीं होने चाहिए!</em>)</li>
+              <li><strong>3. Centre Punch (90° कोण):</strong> इसका निशान चौड़ा और कम गहरा होता है। जहाँ ड्रिलिंग करनी हो, वहाँ 90° का बड़ा गड्ढा बनाते हैं ताकि <strong>118° वाले Twist Drill</strong> की नोक घूमते समय इधर-उधर न भागे।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Divider व Trammel (Beam Compass)",
+          html: `
+            <p>रेखाओं के बाद वृत्त (Circles), चाप (Arcs) खींचने और स्टील रूल से समान दूरियाँ (Step-off) लेने के लिए Divider और Trammel का प्रयोग होता है:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_divider.png", "NIMI चित्र: Spring Joint Divider के भाग (Peg, Spring, Fulcrum, Ball, Knurled Nut, Leg, Size)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_trammel.png", "NIMI चित्र (Ex. 1.3.45): Beam Trammel — Wooden Beam, Tram Heads, Special Bowed Scriber व Fine Adjustment")}
+            <ul>
+              <li><strong>Divider (50–200 mm):</strong> दो प्रकार — <em>Firm Joint</em> और <em>Spring Joint</em>। इसका साइज <strong>Point से Fulcrum Roller (Pivot) के केंद्र तक की दूरी</strong> से बताया जाता है। दोनों टाँगें (Legs) बिल्कुल बराबर लंबाई की होनी चाहिए।</li>
+              <li><strong>नोक तेज करने का NIMI नियम:</strong> Divider की नोक को हमेशा <strong>Oilstone (ऑयलस्टोन)</strong> से तेज करें — कभी Grinding Machine पर न घिसें, वरना गर्मी से नोक नरम (Soft) हो जाएगी!</li>
+              <li><strong>Trammel (Beam Compass):</strong> जब Divider से बड़े वृत्त (जैसे 300–1000 mm व्यास के टैंक या शीट मेटल लेआउट) या 90° लंब रेखाएँ बनानी हों, तो लकड़ी/धातु की लंबी बीम पर दो स्लाइडिंग <strong>Trammel Heads (Special Bowed Scribers सहित)</strong> कसकर उपयोग करते हैं। Divider और Trammel से सामान्य मार्किंग सटीकता <strong>0.15 mm</strong> तक मिलती है।</li>
             </ul>
           `
         }
@@ -167,72 +189,195 @@ window.ITI_NOTES["tt_6_marking"] = {
     },
     {
       id: "6.3",
-      title: "6.3 Vernier Height Gauge, Bevel Protractor व Sine Bar",
-      summary: "Offset Scriber, Bevel Protractor 5' LC रीडिंग उदाहरण व Sine Bar का sin θ = H/L न्यूमेरिकल।",
+      title: "6.3 Try Square, V-Block & U-Clamp, और Surface Gauge",
+      summary: "Try Square (0.002 mm / 10 mm व Light Gap Test), V-Block के 4 BIS प्रकार व Grade A/B, और Universal Surface Gauge (Lathe Centering)।",
       sections: [
         {
-          heading: "Vernier Height Gauge व Vernier Bevel Protractor (5' LC)",
+          heading: "Try Square — भाग, सटीकता (0.002 mm/10 mm) व 4 उपयोग",
           html: `
+            <p><strong>Try Square (ट्राई स्क्वायर)</strong> वर्कशॉप में हर फिटर का सबसे बुनियादी समकोण जाँच यंत्र है। इसमें एक भारी <strong>Stock (Cast Iron/Steel)</strong> और उससे ठीक <strong>90°</strong> पर जुड़ा <strong>Hardened Steel Blade</strong> होता है। इसका साइज Blade की लंबाई (जैसे <code>100, 150, 200 mm</code>) से बताया जाता है और इसकी सटीकता लगभग <strong>0.002 mm प्रति 10 mm लंबाई</strong> होती है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_try_square.png", "NIMI चित्र (Ex. 1.2.17): Try Square के मुख्य भाग (Straight Edge, Blade, Stock, 90°)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q177.png", "असली NIMI CBT प्रश्न चित्र: Try Square द्वारा मशीन्ड/फाइल्ड सतह की Flatness (Light Gap Test) जाँचना")}
             <ul>
-              <li><strong>Vernier Height Gauge (LC = 0.02 mm):</strong> हमेशा Surface Plate पर रखकर सटीक ऊँचाई मापने व समानांतर लाइनें खींचने हेतु उपयोग होता है। इसके स्लाइडर में मुड़ा हुआ <strong>Offset Scriber</strong> लगा होता है ताकि Scriber की नोक Base की शून्य (0) सतह को ठीक छू सके।</li>
-              <li><strong>Vernier Bevel Protractor (LC = 5 मिनट / 5'):</strong> यह सटीक कोण मापने का यंत्र है। Main Scale पर 1° के निशान होते हैं; Vernier Scale पर Main Scale के <code>23°</code> को <code>12</code> बराबर भागों में बाँटा जाता है ⇒ <code>1 VSD = 23°/12 = 1°55'</code> ⇒ <strong>LC = 2° − 1°55' = 5'</strong> (1° = 60')।</li>
-              <li><strong>Bevel Protractor रीडिंग उदाहरण:</strong> यदि Vernier का <code>0</code> Main Scale के <code>45°</code> से आगे है और Vernier की <strong>7वीं रेखा</strong> सीध में है:<br/>
-              ⇒ <code>Total Angle = 45° + (7 × 5') = <strong>45° 35'</strong></code>। (90° से कम के न्यून कोण हेतु <strong>Acute Angle Attachment</strong> लगाते हैं)।</li>
+              <li><strong>1. Squareness (90° समकोणता) जाँचना:</strong> Stock को Datum Edge से सटाकर Blade को दूसरी भुजा पर टिकाएँ।</li>
+              <li><strong>2. Flatness (समतलता) जाँचना (Light Gap Test):</strong> Blade के पतले किनारे को सतह पर रखकर रोशनी की तरफ देखें — जहाँ से प्रकाश दिखे, वहाँ धातु नीची है।</li>
+              <li><strong>3. 90° पर रेखा खींचना:</strong> Stock को किनारे से सटाकर Blade के साथ Scriber चलाएँ।</li>
+              <li><strong>4. मशीन पर 90° सेटिंग:</strong> वाइस या मशीन टेबल पर जॉब को ठीक समकोण सेट करने हेतु।</li>
             </ul>
           `
         },
         {
-          heading: "Sine Bar — सिद्धांत, मानक लंबाई व Solved Numericals",
+          heading: "V-Block & U-Clamp (IS:2949) — 4 प्रकार व Grade A/B",
           html: `
-            <p><strong>Sine Bar</strong> अत्यंत सटीक कोण (1 मिनट तक) मापने व मशीन पर टेपर सेट करने का यंत्र है। इसके नीचे दो सटीक रोलर होते हैं जिनके केंद्रों के बीच मानक दूरी <code>L = 100, 200, या 250 mm</code> होती है। इसे Surface Plate पर <strong>Slip Gauges (ऊँचाई H)</strong> पर रखकर <strong>Trigonometry</strong> के <code>sin θ = H / L</code> से कोण निकाला जाता है।</p>
-            <div class="callout tip">
-              <div class="callout-title">📌 Solved Examples (Sine Bar)</div>
-              <ol>
-                <li><strong>उदाहरण 1:</strong> यदि <code>200 mm</code> के Sine Bar को <code>30°</code> कोण पर सेट करना हो, तो Slip Gauge की ऊँचाई H कितनी होगी? (<code>sin 30° = 0.5</code>)<br/>
-                ⇒ <code>H = L × sin θ = 200 × 0.5 = <strong>100.00 mm</strong></code>।</li>
-                <li><strong>उदाहरण 2:</strong> यदि <code>100 mm</code> Sine Bar पर <code>25.88 mm</code> के Slip Gauge लगाने पर सतह समतल मिले, तो कोण कितना होगा? ⇒ <code>sin θ = 25.88 / 100 = 0.2588 ⇒ <strong>θ = 15°</strong></code>।</li>
-              </ol>
-            </div>
-            <div class="callout warn">
-              <div class="callout-title">⚠️ 45° की सीमा</div>
-              <p>Sine Bar का प्रयोग <strong>45° से अधिक कोण</strong> के लिए नहीं करना चाहिए क्योंकि बड़े कोण पर Slip Gauge में मामूली अंतर से भी कोण में बड़ी त्रुटि (Error) आने लगती है।</p>
-            </div>
+            <p>गोल छड़, शाफ्ट या पाइप Surface Plate पर लुढ़क जाते हैं, इसलिए उन पर मार्किंग या ड्रिलिंग करने के लिए उन्हें <strong>V-Block</strong> में रखकर <strong>U-Clamp</strong> से कसा जाता है। सभी V-Blocks में V का भीतरी कोण हमेशा <strong>90°</strong> होता है और किनारों पर क्लैम्प फँसाने के लिए <em>Side Grooves</em> कटे होते हैं।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_v_blocks.png", "NIMI चित्र (Ex. 1.2.14): Single Level Single Groove व Double Groove V-Block")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_v_block_clamp.png", "NIMI चित्र: U-Clamp की सहायता से गोल शाफ्ट को V-Block में मजबूती से कसना")}
+            <ul>
+              <li><strong>BIS के 4 प्रकार:</strong> (1) <em>Single level single groove</em>, (2) <em>Single level double groove</em> (दो ऊँचाइयों पर क्लैम्पिंग), (3) <em>Double level single groove</em> (ऊपर और नीचे दो V-ग्रूव), (4) <strong>Matched Pair ('M')</strong> — लंबी शाफ्ट को एक समान ऊँचाई पर सहारा देने के लिए एक जैसी जोड़ी!</li>
+              <li><strong>Grade A vs Grade B:</strong> <strong>Grade A</strong> अधिक सटीक और <strong>High Quality Steel</strong> का होता है (केवल <code>100 mm</code> लंबाई तक उपलब्ध)। <strong>Grade B</strong> सामान्य कार्य के लिए <strong>Close-grained Cast Iron</strong> का होता है (<code>300 mm</code> लंबाई तक उपलब्ध)।</li>
+              <li><strong>BIS Designation उदाहरण:</strong> <code>'V' Block M 50/5 - 40 A - I.S.2949</code> (यहाँ <code>M</code> = Matched Pair, <code>50</code> = लंबाई mm, <code>5–40</code> = जॉब व्यास रेंज mm, <code>A</code> = Grade A)।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Surface Gauge (Scribing Block) — Fixed व Universal Type",
+          html: `
+            <p>Surface Plate पर रखकर Datum सतह के समानांतर रेखाएँ खींचने, ऊँचाई/समानांतरता जाँचने और मशीन स्पिंडल पर जॉब को केंद्र में (Concentric) करने के लिए <strong>Surface Gauge</strong> उपयोग होता है। इसके 2 प्रकार हैं — <strong>Fixed Type</strong> (स्थिर स्पिंडल) और <strong>Universal Type</strong>।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_surface_gauge_universal.png", "NIMI चित्र (Ex. 1.2.20): Universal Surface Gauge — Snug, Clamping Nut, Scriber, Spindle, Rocker Arm, Fine Adjustment Screw, Guide Pins व Vee Groove")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_surface_gauge_lathe.png", "NIMI चित्र: Lathe Machine के 4-Jaw Chuck में गोल जॉब को True (Concentric) करना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q172.png", "असली NIMI CBT प्रश्न चित्र: Surface Gauge में Scriber को पकड़ने वाला हिस्सा 'Snug' (X)")}
+            <ul>
+              <li><strong>Base में 'V' Groove:</strong> गोल शाफ्ट या पाइप के ऊपर टिकाने के लिए बेस के नीचे V-ग्रूव बना होता है।</li>
+              <li><strong>2 Guide Pins:</strong> बेस में लगे इन दो पिनों को Surface Plate या जॉब के किनारे से सटाकर स्लाइड करने पर बिल्कुल सीधी समानांतर रेखाएँ खिंचती हैं।</li>
+              <li><strong>Rocker Arm व Fine Adjustment Screw:</strong> स्प्रिंग-लोडेड रॉकर आर्म और फाइन एडजस्टिंग स्क्रू की मदद से Scriber की ऊँचाई को बहुत सूक्ष्मता से सेट किया जाता है।</li>
+              <li><strong>Snug व Clamping Nut:</strong> <em>Snug</em> वह क्लैम्प है जो Scriber को Spindle पर किसी भी कोण और ऊँचाई पर कसता है (NIMI PYQ <code>pyq_tt_q172</code>!)।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "6.4",
-      title: "6.4 मार्किंग चरण (Step-by-Step) व सावधानियाँ",
-      summary: "वर्कशॉप में मार्किंग करने के 6 क्रमबद्ध चरण, आम गलतियाँ और अध्याय 6 का Exam Recap।",
+      title: "6.4 Combination Set, Vernier Height Gauge व मार्किंग चरण",
+      summary: "Bevel Gauge, Combination Set के 4 भाग (Square/Centre/Protractor Head), Vernier Height Gauge (Offset Scriber व Jaw Thickness) और 6 मार्किंग चरण।",
       sections: [
+        {
+          heading: "Semi-Precision Angular Tools व Combination Set",
+          html: `
+            <p>प्रत्येक कोण को चेक करने के लिए पहले अस्थायी या अर्ध-सटीक (Semi-precision) यंत्र समझ लें: <strong>Bevel Gauge / Universal Bevel Gauge</strong> एक <em>अप्रत्यक्ष (Indirect)</em> यंत्र है जिस पर स्केल नहीं होता (कोण कॉपी कर Protractor से नापा जाता है), जबकि साधारण <strong>Bevel Protractor</strong> से <strong>1°</strong> की सटीकता तक कोण सीधे पढ़ा जाता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_combination_set.png", "NIMI चित्र (Ex. 1.2.19): Combination Set — (1) Protractor Head, (2) Square Head, (3) Centre Head, (4) Rule")}
+            <p><strong>Combination Set</strong> एक बहुउपयोगी लेआउट व मापन टूल है जिसमें एक मोटे स्टेनलेस Steel Rule पर 3 अलग-अलग हेड स्लाइड करते हैं:</p>
+            <ul>
+              <li><strong>1. Square Head (90° व 45°):</strong> इसमें एक तल <code>90°</code> और दूसरा <code>45°</code> पर होता है। इसके अंदर एक <strong>Spirit Level</strong> और छोटा <strong>Scriber</strong> भी लगा होता है। यह 90°/45° जाँचने, मार्किंग करने और स्लॉट की गहराई मापने के काम आता है।</li>
+              <li><strong>2. Centre Head:</strong> इसका V-आकार का तल रूल की ठीक मध्य रेखा से गुजरता है — जिससे किसी भी <strong>गोल छड़ या सिलिंडर के सिरे का केंद्र (Centre)</strong> सेकंडों में मिल जाता है!</li>
+              <li><strong>3. Protractor Head (1° सटीकता):</strong> 0°–180° तक घूमने वाला हेड जिसमें <strong>Spirit Level</strong> जुड़ा रहता है — यह 1° की सटीकता से कोण मापने व जॉब को हॉरिज़ॉन्टल लेवल करने के काम आता है।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Vernier Height Gauge (LC = 0.02 mm, 0–1000 mm)",
+          html: `
+            <p><strong>Vernier Height Gauge</strong> हमेशा <strong>Surface Plate</strong> पर रखकर सटीक ऊँचाई मापने (<code>0.02 mm</code>) और समानांतर रेखाएँ खींचने के लिए उपयोग होता है। इसकी बनावट Vernier Caliper जैसी ही होती है, बस यह एक भारी, समतल <strong>Base</strong> पर सीधा खड़ा रहता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vernier_height_gauge.png", "NIMI चित्र (Ex. 1.2.35): Vernier Height Gauge के भाग (A-Beam, B-Base, C-Main Slide, D-Jaw, E-Jaw Clamp, F-Vernier Scale, H/I-Finer Adjusting, L-Scriber Blade)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_offset_scriber.png", "NIMI चित्र: Straight Scriber बनाम Offset Scriber (निचली सतह / Base Level से 0 mm मापन हेतु)")}
+            <ul>
+              <li><strong>Offset Scriber क्यों लगाते हैं?</strong> सीधे (Straight) Scriber को Jaw के ऊपर कसने पर वह Base की 0 सतह तक नीचे नहीं आ पाता (और Jaw की मोटाई जोड़नी/घटानी पड़ती है)। इसलिए मुड़े हुए <strong>Offset Scriber</strong> का प्रयोग करते हैं ताकि Scriber की नोक ठीक Base के तल (<code>0.00 mm</code>) को छू सके!</li>
+              <li><strong>Jaw Thickness की सावधानी:</strong> यदि Straight Scriber या Dial Test Indicator को Jaw के ऊपर या नीचे क्लैम्प किया गया है, तो रीडिंग पढ़ते समय <strong>Jaw की मोटाई</strong> का ध्यान रखना जरूरी है।</li>
+              <li><strong>आधुनिक प्रकार व उपयोग:</strong> कुछ आधुनिक Height Gauge में स्क्रू-रॉड या <strong>Rack &amp; Pinion</strong> लगा होता है तथा त्वरित शून्य सेटिंग के लिए <em>Sliding Main Scale</em> होती है। Dial Indicator लगाकर इससे <em>Hole Location, Pitch, Concentricity व Eccentricity</em> भी जाँची जाती है।</li>
+            </ul>
+          `
+        },
         {
           heading: "वर्कशॉप में सही Marking करने के 6 क्रमबद्ध चरण",
           html: `
             <ol>
               <li><strong>सफाई व बबर (Burr) हटाना:</strong> कच्चे जॉब के तेज किनारे फाइल से हल्के साफ करें ताकि हाथ न कटे और Surface Plate पर खरोंच न आए।</li>
-              <li><strong>Datum Edge बनाना:</strong> दो संलग्न किनारों को 90° पर समकोण फाइल करके Try Square से चेक करें।</li>
-              <li><strong>Marking Media लगाना:</strong> जॉब की सतह के अनुसार Whitewash या Prussian Blue की पतली, एकसमान परत लगाएँ व सूखने दें।</li>
-              <li><strong>सेंटर व समानांतर रेखाएँ:</strong> Surface Plate पर Angle Plate व Vernier Height Gauge (या Jenny Caliper) से सभी रेखीय माप खींचें — हर लाइन <strong>एक ही स्ट्रोक</strong> में खींचें।</li>
-              <li><strong>वृत्त व चाप:</strong> Prick Punch (30°) से हल्का केंद्र लगाकर Divider से वृत्त खींचें।</li>
-              <li><strong>Witness &amp; Drill Punching:</strong> कटिंग लाइन पर Dot Punch (60°) से हर 3–5 mm पर बिंदु लगाएँ और जहाँ छेद करना हो वहाँ <strong>Centre Punch (90°)</strong> से गहरा निशान बनाएँ।</li>
+              <li><strong>Datum Edge बनाना:</strong> दो संलग्न किनारों को 90° समकोण फाइल करके Try Square से चेक करें।</li>
+              <li><strong>Marking Media लगाना:</strong> सतह के अनुसार Whitewash या Prussian Blue की पतली परत लगाएँ और सूखने दें।</li>
+              <li><strong>सेंटर व समानांतर रेखाएँ:</strong> Surface Plate पर Angle Plate व Vernier Height Gauge (या Surface Gauge) से सभी रेखीय माप खींचें — हर लाइन <strong>एक ही स्ट्रोक</strong> में खींचें।</li>
+              <li><strong>वृत्त व चाप:</strong> Prick Punch (30°) से हल्का केंद्र लगाकर Divider / Trammel से वृत्त खींचें।</li>
+              <li><strong>Witness &amp; Drill Punching:</strong> कटिंग लाइन पर Dot Punch (60°) से हर 3–5 mm पर बिंदु लगाएँ और जहाँ ड्रिलिंग करनी हो वहाँ <strong>Centre Punch (90°)</strong> से गहरा निशान बनाएँ।</li>
             </ol>
+          `
+        }
+      ]
+    },
+    {
+      id: "6.5",
+      title: "6.5 Vernier Bevel Protractor (5' LC) — बनावट, Reading व सिम्युलेटर",
+      summary: "23° = 12 Vernier भाग (LC = 5'), Acute (41° 50') व Obtuse (180° − Reading) रीडिंग विधि, असली NIMI PYQ चित्र व लाइव सिम्युलेटर।",
+      sections: [
+        {
+          heading: "बनावट, भाग और 5 मिनट (5') Least Count की गणित",
+          html: `
+            <p>कोण की मूल इकाई <strong>Degree (°)</strong> है: 1 पूरा वृत्त = <code>360°</code>, <code>1° = 60 मिनट (60')</code>, और <code>1' = 60 सेकंड (60")</code>। सामान्य Bevel Protractor केवल 1° तक पढ़ सकता है, लेकिन जब <strong>5 मिनट (1° का 12वाँ भाग)</strong> तक सटीक कोण मापना हो तब <strong>Vernier / Universal Bevel Protractor</strong> प्रयोग होता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vernier_bevel_protractor.png", "NIMI चित्र (Ex. 1.2.36): Vernier Bevel Protractor के मुख्य भाग (Stock, Dial, Disc, Vernier Scale, Adjustable Blade, Locking Screws)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_bevel_protractor_lc.png", "NIMI चित्र: 23° Main Scale = 12 Vernier Divisions — Least Count = 5 मिनट की ज्यामिति")}
+            <ul>
+              <li><strong>मुख्य भाग:</strong> (1) <strong>Stock</strong> (Datum सतह से सटने वाला हिस्सा), (2) <strong>Dial</strong> (Stock से जुड़ा वृत्ताकार भाग, जिस पर Main Scale होता है), (3) <strong>Disc</strong> (घूमने वाला हिस्सा जिस पर Vernier Scale व <em>Magnifying Glass</em> होता है), (4) <strong>Adjustable Blade</strong> (बीच में स्लॉट वाली पट्टी जिसके सिरे 45° व 60° पर होते हैं), (5) <strong>2 Locking Screws</strong> (एक Dial को Disc से, दूसरा Blade को Dial से लॉक करता है), और (6) <strong>Acute Angle Attachment</strong> (अत्यंत छोटे न्यून कोण मापने हेतु)।</li>
+              <li><strong>Main Scale व Vernier Scale:</strong> Dial के 360° को 4 क्वाड्रेंट में <code>0°–90°–0°</code> बाँटा जाता है (1 MSD = <code>1°</code>)। Disc पर <strong>Main Scale के 23°</strong> को <strong>12 बराबर भागों</strong> में बाँटा जाता है (<code>0</code> के दोनों तरफ <code>0, 15, 30, 45, 60</code> लिखा होता है)।</li>
+            </ul>
+            <div class="callout formula">
+              <div class="callout-title">📐 5 मिनट (5') Least Count कैसे आता है? (Exam Numerical!)</div>
+              <ul>
+                <li><code>12 Vernier Scale Divisions (VSD) = 23°</code> ⇒ <code>1 VSD = 23°/12 = 1° 55'</code></li>
+                <li>चूँकि 1 VSD लगभग 2° के करीब है, इसलिए अंतर 2 MSD से निकाला जाता है:</li>
+                <li>⇒ <strong>Least Count = 2 MSD − 1 VSD = 2° − 1° 55' = <code>5 मिनट (5')</code></strong> (या <code>(24 − 23)/12 = 1°/12 = 60'/12 = 5'</code>)।</li>
+              </ul>
+            </div>
           `
         },
         {
-          heading: "आम गलतियाँ व Exam Recap (अध्याय 6)",
+          heading: "Acute व Obtuse Angle पढ़ने की विधि, NIMI PYQ व लाइव सिम्युलेटर",
           html: `
-            <div class="callout warn">
-              <div class="callout-title">⚠️ इन 3 गलतियों से बचें</div>
+            <p><strong>सबसे महत्वपूर्ण नियम (Direction Rule):</strong> Main Scale को <code>0°</code> से जिस दिशा में (Clockwise या Anticlockwise) पढ़ा जाए, Vernier Scale के मिनट भी <code>0</code> से <strong>उसी दिशा</strong> में गिने जाते हैं!</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_bevel_acute_reading.png", "NIMI चित्र: Acute Angle (< 90°) मापने का सेटअप")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q164.png", "असली NIMI CBT प्रश्न चित्र: Vernier Bevel Protractor Reading (41° + 10×5' = 41° 50')")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_bevel_obtuse_reading.png", "NIMI चित्र: Obtuse Angle (> 90°) सेटअप — 180° में से Scale Reading घटाएँ")}
+            <div class="callout tip">
+              <div class="callout-title">📌 Acute vs Obtuse Reading के 2 Solved Examples</div>
               <ul>
-                <li>Scriber को बार-बार आगे-पीछे चलाने से दोहरी लाइन बनती है और साइज गलत कटता है।</li>
-                <li>प्रिक पंच (30°) की जगह सेंटर पंच (90°) से Divider बैठाने पर केंद्र सटीक नहीं मिलता।</li>
-                <li>Surface Plate उपयोग न होने पर हमेशा लकड़ी के कवर से ढककर रखें व हल्का तेल लगाएँ।</li>
+                <li><strong>1. Acute Angle (&lt; 90° — असली PYQ <code>pyq_tt_q164</code>):</strong> चित्र में Vernier का <code>0</code> निशान Main Scale के <code>41°</code> के आगे है, और बाईं/उसी दिशा में Vernier की <code>50'</code> (10वीं रेखा) Main Scale से सीध में मिलती है:<br/>
+                ⇒ <code>Total Angle = 41° + (10 × 5') = <strong>41° 50'</strong></code>।</li>
+                <li><strong>2. Obtuse Angle (&gt; 90° — NIMI चित्र):</strong> जब Blade और Stock के बीच का कोण 90° से अधिक हो और स्केल पर Acute सप्लीमेंट <code>22° 30'</code> पढ़ा जाए, तो उसे <code>180°</code> में से घटाते हैं:<br/>
+                ⇒ <code>Obtuse Angle = 180° − 22° 30' = 179° 60' − 22° 30' = <strong>157° 30'</strong></code>।</li>
               </ul>
             </div>
+            <div id="bevelSimMount"></div>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ रखरखाव व भारी दबाव से बचाव</div>
+              <p>Bevel Protractor से कोण मापते समय हल्का दबाव (Light Pressure) ही लगाएँ — भारी दबाव डालने से दोनों स्केल समानांतर नहीं रहेंगे और गलत रीडिंग आएगी। उपयोग के बाद साफ कर पतला तेल लगाएँ।</p>
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "6.6",
+      title: "6.6 Sine Bar (Trigonometry) व Dial Test Indicator (DTI)",
+      summary: "Sine Bar (sin θ = H/L, मानक L = 100/200/250 mm, 45° सीमा), Plunger व Lever Type Dial Test Indicator (Invar Steel, Rack-Pinion vs Lever-Scroll)।",
+      sections: [
+        {
+          heading: "Sine Bar — सिद्धांत, मानक लंबाई, 45° सीमा व Numericals",
+          html: `
+            <p>जहाँ Vernier Bevel Protractor केवल <code>5 मिनट (5')</code> तक कोण मापता है, वहीं <strong>Sine Bar</strong> की मदद से <strong>1 मिनट (1') से भी कम</strong> त्रुटि के साथ कोण मापा व मशीन पर टेपर सेट किया जा सकता है। यह एक सटीक घिसी हुई Stabilized Chromium Steel की पट्टी होती है जिसके दोनों सिरों पर ठीक एक बराबर व्यास के दो सटीक रोलर (Rollers) लगे होते हैं (बॉडी में वजन कम करने व क्लैम्पिंग हेतु <em>Relief Holes</em> होते हैं)।</p>
+            ${window.ITI_DIAGRAMS.sine_bar_diagram}
+            <ul>
+              <li><strong>कार्य सिद्धांत:</strong> यह <strong>Trigonometry (त्रिकोणमिति)</strong> के समकोण त्रिभुज नियम पर काम करता है, जहाँ Sine Bar की लंबाई <code>L</code> (दोनों रोलरों के केंद्रों के बीच की दूरी) <em>Hypotenuse (कर्ण)</em> बनती है और नीचे रखे गए <strong>Slip Gauges की ऊँचाई H</strong> <em>Perpendicular (लंब)</em> बनती है: <code>sin θ = H / L</code>।</li>
+              <li><strong>मानक लंबाई (L):</strong> <strong>100 mm, 200 mm, 250 mm</strong> (या 500 mm)।</li>
+              <li><strong>45° की अधिकतम सीमा क्यों?</strong> जैसे-जैसे कोण 45° से बढ़ता है, <code>sin θ</code> के मान में बदलाव धीमा हो जाता है — अर्थात Slip Gauge की ऊँचाई में मामूली गलती होने पर भी कोण <code>θ</code> में बहुत बड़ी त्रुटि आ जाती है। इसलिए <strong>Sine Bar का प्रयोग 45° से अधिक कोण के लिए नहीं किया जाता</strong>!</li>
+              <li><strong>Slight Angle Check (DTI के साथ):</strong> टेपर जॉब को Sine Bar पर रखकर उसके ऊपरी तल के ऊपर <strong>Dial Test Indicator (DTI)</strong> चलाते हैं — जब पूरे जॉब पर DTI की सुई <code>0</code> पर स्थिर रहे, तब टेपर का कोण Sine Bar के बराबर होता है।</li>
+            </ul>
+            <div class="callout tip">
+              <div class="callout-title">📌 Sine Bar Solved Numericals</div>
+              <ol>
+                <li><strong>उदाहरण 1:</strong> यदि <code>200 mm</code> के Sine Bar को <code>30°</code> कोण पर सेट करना हो, तो Slip Gauge की ऊँचाई H कितनी होगी? (<code>sin 30° = 0.5</code>)<br/>
+                ⇒ <code>H = L × sin θ = 200 × 0.5 = <strong>100.00 mm</strong></code>।</li>
+                <li><strong>उदाहरण 2:</strong> यदि <code>100 mm</code> Sine Bar पर <code>25.88 mm</code> के Slip Gauge लगाने पर जॉब समानांतर मिले, तो कोण कितना होगा?<br/>
+                ⇒ <code>sin θ = 25.88 / 100 = 0.2588 ⇒ <strong>θ = 15°</strong></code>।</li>
+              </ol>
+            </div>
+          `
+        },
+        {
+          heading: "Dial Test Indicator (DTI) — Plunger बनाम Lever Type (NIMI Ex. 1.6.89)",
+          html: `
+            <p><strong>Dial Test Indicator (DTI)</strong> एक अत्यधिक संवेदनशील <strong>Comparator (तुलनात्मक यंत्र)</strong> है। ध्यान दें: यह Micrometer की तरह सीधा साइज नहीं मापता, बल्कि किसी Master Piece या Datum सतह की तुलना में साइज के अंतर (Variation), <strong>Flatness, Parallelism, Run-out व Concentricity</strong> को सुई की बड़ी चाल (Magnification) के रूप में दिखाता है (अधिकांश का LC = <code>0.01 mm</code> या <code>0.001 mm</code> होता है)।</p>
             <div class="callout exam">
-              <div class="callout-title">🎯 अध्याय 6 Quick Revision</div>
-              <p>Scriber = <strong>12°–15°</strong> | Prick Punch = <strong>30°</strong> | Dot Punch = <strong>60°</strong> | Centre Punch = <strong>90°</strong> | Bevel Protractor LC = <strong>5'</strong> | Height Gauge LC = <strong>0.02 mm</strong> | रफ सतह मीडिया = <strong>Whitewash</strong>।</p>
+              <div class="callout-title">🎯 NIMI Exam Highlight: DTI किस धातु व किस मैकेनिज्म पर काम करता है?</div>
+              <ul>
+                <li><strong>धातु:</strong> NIMI टेक्स्टबुक (Ex. 1.6.89) के अनुसार Dial Test Indicators <strong>Invar Steel (इंवार स्टील)</strong> के बनाए जाते हैं!</li>
+                <li><strong>1. Plunger Type DTI:</strong> इसमें Plunger की छोटी सीधी चाल को <strong>Rack and Pinion</strong> मैकेनिज्म द्वारा सुई की वृत्ताकार गति में बदला जाता है।</li>
+                <li><strong>2. Lever Type DTI:</strong> इसमें एक Ball-type Contact <strong>Stylus</strong> होता है जो क्षैतिज तल में काम करता है; यह <strong>Lever and Scroll (लीवर और स्क्रॉल)</strong> मैकेनिज्म द्वारा सुई को घुमाता है। (सँकरी जगह व गहरे बोर में बहुत उपयोगी!)।</li>
+              </ul>
+            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_dti_plunger.png", "NIMI चित्र (Ex. 1.6.89): Plunger Type DTI (1-Pointer, 2-Rotatable Bezel, 3-Bezel Clamp, 4-Back Lug, 6-Stem, 7-Plunger, 8-Anvil, 9-Revolution Counter)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_dti_lever.png", "NIMI चित्र: Lever Type Dial Test Indicator (Lever & Scroll मैकेनिज्म व Stylus)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q195.png", "असली NIMI CBT प्रश्न चित्र: Plunger DTI में 'X' से चिह्नित सुई (Pointer)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q122.png", "असली NIMI CBT प्रश्न चित्र: Lever Type DTI में 'X' से चिह्नित भाग (Stylus)")}
+            <div class="callout exam">
+              <div class="callout-title">🎯 अध्याय 6 Complete Viva &amp; CBT Revision Checklist</div>
+              <p><strong>1. Scriber:</strong> 12°–15° HCS | <strong>2. Punches:</strong> Prick 30° / Dot 60° / Centre 90° | <strong>3. Try Square:</strong> 0.002 mm/10 mm | <strong>4. V-Block:</strong> 90° (Grade A Steel ≤100, Grade B CI ≤300) | <strong>5. Surface Plate:</strong> 3-Point Suspension, Granite (No Burr/Rust) | <strong>6. Bevel Protractor:</strong> 5' LC (23°=12 भाग) | <strong>7. Sine Bar:</strong> sin θ = H/L (≤45°) | <strong>8. DTI:</strong> Invar Steel, Plunger (Rack-Pinion) &amp; Lever (Lever-Scroll)।</p>
             </div>
           `
         }
@@ -245,91 +390,65 @@ window.ITI_NOTES["tt_7_basic_fitting"] = {
   id: "tt_7_basic_fitting",
   subject: "Trade Theory (TT)",
   title: "7. Basic Fitting (Bench Vice, Files, Hacksaw, Chisel, Hammer)",
-  summary: "फिटर की रीढ़: Bench Vice ऊँचाई व भाग, File के Cut/Grade/Shape, Pinning व Filing Methods, Hacksaw Blade TPI/Pitch, Chisel कोण व Hammers.",
+  summary: "फिटर की रीढ़: Bench Vice व 6 प्रकार की वाइस, File (Cuts/Grades/Shapes/Needle/Special/Pinning/Convexity), Hacksaw (Pitch/TPI/Setting), Cold Chisel (α/β/γ व Crowning) व Hammers.",
   sections: [
     {
-      heading: "7.1 Bench Vice (बेंच वाइस — Job Holding)",
+      heading: "7.1 Bench Vice व Vices के 6 प्रकार (Quick Exam Matrix)",
       html: `
-        <div class="non-exam-detail">
-          <p>फाइलिंग, चिपिंग, हैकसॉइंग और टैपिंग करते समय जॉब को मजबूती से पकड़ने के लिए बेंच के किनारे पर लगाया जाने वाला मुख्य होल्डिंग डिवाइस <strong>Bench Vice (Engineer's Parallel Jaw Vice)</strong> है।</p>
-          <ul>
-            <li><strong>मुख्य भाग व धातु:</strong> Fixed &amp; Movable Jaw Body = <strong>Cast Iron</strong>; Serrated Jaw Plates = Tool Steel (Hardened); Spindle = Mild Steel (<strong>Square या Buttress thread</strong>); Box Nut = <strong>Phosphor Bronze / Cast Iron</strong>।</li>
-            <li><strong>साइज (Specification):</strong> जबड़ों की चौड़ाई (Width of Jaws — जैसे 100 mm, 125 mm, 150 mm)।</li>
-            <li><strong>Soft Jaws / Jaw Clamps (Aluminium/Copper/Lead):</strong> तैयार या पॉलिश किए गए जॉब की सतह को दांतों के निशान से बचाने हेतु।</li>
-          </ul>
-        </div>
         <div class="callout exam">
-          <div class="callout-title">🎯 Exam Point: Bench Vice Height &amp; Thread</div>
+          <div class="callout-title">🎯 Exam Guarantee: Bench Vice ऊँचाई, धातु व विशेष वाइस</div>
           <ul>
-            <li><strong>ऊँचाई:</strong> कारीगर की <strong>कोहनी की ऊँचाई (Elbow height — ~106 cm)</strong> या मुट्ठी को ठुड्डी से लगाकर कोहनी बेंच वाइस के टॉप को छूती हो।</li>
-            <li><strong>ओवर-टाइट न करें:</strong> वाइस के हैंडल को कभी भी हथौड़े से मारकर न कसें — Box nut टूट सकता है।</li>
+            <li><strong>Bench Vice ऊँचाई:</strong> कारीगर की <strong>कोहनी की ऊँचाई (~106 cm)</strong> | साइज = <strong>जबड़ों की चौड़ाई (100/125/150 mm)</strong> | Box Nut = <strong>Phosphor Bronze</strong> (महंगा MS Spindle बचाने हेतु)।</li>
+            <li><strong>Quick Releasing Vice:</strong> ट्रिगर दबाकर तुरंत खोलना | <strong>Pipe Vice:</strong> गोल पाइप को <strong>4 बिंदुओं</strong> पर जकड़ना (Vertical Screw)।</li>
+            <li><strong>Hand Vice:</strong> 125–150 mm (पेंच/रिवेट) | <strong>Pin Vice:</strong> Collet chuck (बहुत पतली पिन) | <strong>Toolmaker's Vice:</strong> Mild Steel (सरफेस प्लेट मार्किंग) | <strong>Leg Vice:</strong> Mild Steel (फोर्जिंग/हथौड़ी कार्य, Line Contact)।</li>
           </ul>
         </div>
+        ${window.ITI_DIAGRAMS.imgCard("images/diagrams/basic_fitting_tools.jpg", "चित्र: बेसिक फिटिंग हैंड टूल्स (File, Hacksaw, Cold Chisels, Ball Peen Hammer)")}
       `
     },
     {
-      heading: "7.2 File (रेती) — Cuts, Grades, Shapes, Pinning & Filing Methods",
+      heading: "7.2 File (रेती) — Cuts, Grades, Shapes & Pinning Tricks",
       html: `
-        ${window.ITI_DIAGRAMS.imgCard("images/diagrams/basic_fitting_tools.jpg", "चित्र: बेसिक फिटिंग हैंड टूल्स (File, Hacksaw, Cold Chisels, Ball Peen Hammer)")}
-        <div class="non-exam-detail">
-          <p><strong>धातु व बनावट:</strong> <strong>High Carbon Steel (HCS)</strong> या Cast Steel। Tang को नरम (Soft) रखा जाता है ताकि झटके से टूटे नहीं, जबकि Body को Hardened व Tempered किया जाता है। <strong>साइज:</strong> Tip (Point) से Heel तक की लंबाई (100–450 mm)।</p>
-          <p><strong>फाइलिंग की 3 विधियाँ:</strong> (1) <em>Straight Filing</em> (सीधी फाइलिंग — सामान्य सतह), (2) <em>Cross Filing</em> (तिरछी — उच्च स्थान तेजी से हटाने व समतलता जांचने हेतु), (3) <em>Draw Filing</em> (दोनों हाथों से फाइल को 90° पकड़कर चलाना — शीशे जैसी चिकनी फिनिश के लिए)।</p>
-        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>आधार</th><th>प्रकार</th><th>मुख्य उपयोग</th></tr></thead>
+            <thead><tr><th>आधार</th><th>प्रकार / कोण / मानक</th><th>1-Second Exam Memory Point</th></tr></thead>
             <tbody>
-              <tr><td><strong>Cut (दाँते)</strong></td><td>Single Cut (60°), Double Cut (Overcut 70° &amp; Upcut 51°), Rasp Cut, Curved Cut</td><td>Single = एल्युमिनियम/पीतल/ताँबा फिनिशिंग; Double = स्टील की तेज कटाई; <strong>Rasp = लकड़ी, चमड़ा, रबर</strong>; Curved = सॉफ्ट मेटल।</td></tr>
-              <tr><td><strong>Grade (खुरदरापन)</strong></td><td>Rough, Bastard, Second Cut, Smooth, Dead Smooth</td><td>Bastard = तेजी से अधिक धातु हटाना; Second Cut = फिनिश के करीब लाना; Smooth/Dead Smooth = उच्च फिनिशिंग।</td></tr>
-              <tr><td><strong>Shape (आकार)</strong></td><td>Flat, Hand (Safe Edge), Square, Round (Rat-tail), Half-Round, Triangular (60°), Knife-Edge</td><td><strong>Hand File (Safe Edge):</strong> एक किनारे पर दाँते नहीं होते — 90° शोल्डर के पास दूसरी भुजा को बचाते हुए फाइलिंग हेतु।</td></tr>
+              <tr><td><strong>भाग व लंबाई</strong></td><td>Tip से Heel (Tang छोड़कर)</td><td>HCS/Cast Steel | Tang नरम रहता है | <strong>Ferrule</strong> लकड़ी के हैंडल को फटने से बचाता है।</td></tr>
+              <tr><td><strong>Cut (दाँते)</strong></td><td>Single (60°) | Double (70°/51°) | Rasp | Curved</td><td>Single = सॉफ्ट मेटल फिनिश | Double = Overcut 70° + Upcut 51° | <strong>Rasp = लकड़ी/चमड़ा (Half-round)</strong> | Curved = Flat (सॉफ्ट मेटल)।</td></tr>
+              <tr><td><strong>Grade</strong></td><td>Rough, Bastard, Second Cut, Smooth, Dead Smooth</td><td>Bastard = भारी कटाई | Second Cut = हार्ड मेटल/साइज के करीब | Needle Files (<code>IS:3152</code>): <strong>Bastard = Cut 0</strong>, <strong>Smooth = Cut 2</strong>।</td></tr>
+              <tr><td><strong>Shape</strong></td><td>Flat, <strong>Hand (Safe Edge)</strong>, Square, Round, Half-Round, Triangular (&gt;60°), Knife (&gt;10°)</td><td><strong>Hand File</strong> पूरी लंबाई समानांतर + 1 बिना दाँते का किनारा (90° दीवार बचाने हेतु) | <strong>Crossing</strong> = Fish-back file | <strong>Barrette</strong> = एक तरफ दाँते।</td></tr>
+              <tr><td><strong>Pinning &amp; Convex</strong></td><td>File Card / Brass-Copper Strip</td><td>नई फाइल केवल <strong>पीतल/ताँबे की पट्टी</strong> से साफ करें | <strong>Chalk</strong> लगाने से Pinning कम होती है | Convexity से किनारे गोल नहीं होते।</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout warn">
-          <div class="callout-title">🎯 Exam Notes: Pinning, Convexity &amp; Special Files</div>
-          <ul>
-            <li><strong>Pinning of File:</strong> फाइलिंग के समय नरम धातु (Aluminium/Copper) के कण रेती के दाँतों में फँस जाना (सतह पर गहरी खरोंच आती है)। इसे <strong>File Card (वायर ब्रश)</strong> या पीतल/ताँबे की पट्टी से साफ करते हैं (और बचाव के लिए फाइल पर <strong>Chalk</strong> लगाते हैं)।</li>
-            <li><strong>Convexity of File:</strong> रेती का बीच से हल्का उभरा होना (ताकि किनारों को गोल होने से बचाया जा सके व बल कम लगे)।</li>
-            <li><strong>Special Files:</strong> <em>Riffler File</em> (डाई-सिंकिंग/नक्काशी), <em>Needle File</em> (सूक्ष्म घड़ी/ज्वेलरी कार्य), <em>Mill Saw File</em> (आरी के दांत तेज करना), <em>Warding File</em> (चाबी के खाँचे बनाना)।</li>
-          </ul>
-        </div>
       `
     },
     {
-      heading: "7.3 Hacksaw (आरी) — Frame, Blade Pitch & Cutting Rules",
+      heading: "7.3 Hacksaw Blade Pitch (TPI) व Teeth Setting Cheat Sheet",
       html: `
-        <div class="non-exam-detail">
-          <p><strong>Hacksaw Frame:</strong> Solid (निश्चित लंबाई) या Adjustable (250–300 mm ब्लेड के अनुसार)। ब्लेड को Wing Nut से इस प्रकार कसते हैं कि <strong>दाँते हमेशा आगे (Forward direction / Wing nut की ओर)</strong> रहें।</p>
-          <p><strong>Hacksaw Blade धातु:</strong> High Carbon Steel (Flexible/All-hard) या <strong>High Speed Steel (HSS)</strong>। लंबाई दोनों पिन होल्स के केंद्र के बीच मापी जाती है (250 mm व 300 mm)। ब्लेड के दाँतों को रगड़ से बचाने के लिए दाएँ-बाएँ मोड़ा जाता है जिसे <strong>Setting of Teeth</strong> (Staggered / Wave set) कहते हैं।</p>
-          <ul>
-            <li><strong>काटने के नियम:</strong> गति = <strong>40–50 strokes/min</strong>; दबाव केवल <strong>Forward stroke</strong> में (Return stroke में हल्का उठाएँ); पुराने कट में नया ब्लेड न चलाएँ (नया ब्लेड मोटा होने से फँसकर टूट जाएगा); कम से कम <strong>2–3 दाँते</strong> हमेशा जॉब पर टिकने चाहिए।</li>
-          </ul>
-        </div>
         <div class="callout formula">
-          <div class="callout-title">📐 Hacksaw Blade Pitch / TPI (100% Exam Question!)</div>
+          <div class="callout-title">📐 Hacksaw Pitch / TPI व Teeth Setting (100% CBT!)</div>
           <ul>
-            <li><strong>Coarse (1.8 mm / 14 TPI):</strong> नरम धातु (पीतल, ताँबा, एल्युमिनियम, Mild Steel) व मोटे सेक्शन।</li>
-            <li><strong>Medium (1.4 mm / 18 TPI):</strong> टूल स्टील, हाई कार्बन स्टील, सामान्य कार्यशाला कार्य।</li>
-            <li><strong>Fine (1.0 mm / 24 TPI):</strong> पतले पाइप, एंगल आयरन, ट्यूब, कंड्यूट।</li>
-            <li><strong>Very Fine (0.8 mm / 32 TPI):</strong> बहुत पतली चादर (Thin Sheet Metal) व पतली ट्यूबिंग।</li>
+            <li><strong>Coarse (1.8 mm / 14 TPI):</strong> नरम धातु (Brass, Copper, Al, MS) व मोटे सेक्शन → <strong>Staggered Set</strong>।</li>
+            <li><strong>Medium (1.4 mm / 18 TPI):</strong> Tool Steel, HCS, सामान्य कार्य → <strong>Staggered Set</strong>।</li>
+            <li><strong>Medium-Fine (1.0 mm / 24 TPI):</strong> Angle Iron, Brass Tubing, Iron Pipe → <strong>Wave या Staggered Set</strong>।</li>
+            <li><strong>Fine (0.8 mm / 32 TPI):</strong> Conduit, Thin Tubing व पतली Sheet Metal → <strong>Wave Set</strong>।</li>
+            <li><strong>नियम:</strong> दाँते आगे (Wing Nut की ओर) | <strong>कम से कम 2–3 दाँते</strong> जॉब पर टिकें | पुराने कट में नया ब्लेड कभी न चलाएँ!</li>
           </ul>
         </div>
       `
     },
     {
-      heading: "7.4 Cold Chisel (छेनी) व Hammer (हथौड़ा)",
+      heading: "7.4 Cold Chisel Angles (α/β/γ) व Hammers Quick Table",
       html: `
-        <div class="non-exam-detail">
-          <p><strong>Cold Chisel (ठंडी छेनी):</strong> <strong>High Carbon Steel</strong> (Octagonal/Hexagonal क्रॉस-सेक्शन) से बनती है; केवल कटिंग एज को Hardened व Tempered करते हैं जबकि हेड को थोड़ा नरम रखा जाता है।</p>
-          <ul>
-            <li><strong>Chisel के मुख्य प्रकार:</strong> <em>Flat Chisel</em> (सामान्य चिपिंग व सपाट सतह), <em>Cross-Cut / Cape Chisel</em> (की-वे व संकरे खाँचे काटने हेतु), <em>Half-Round Nose Chisel</em> (तेल की नालियाँ / Oil grooves काटने हेतु), <em>Diamond Point Chisel</em> (V-ग्रूव व कोनों को 90° साफ करने हेतु), <em>Web Chisel</em> (चेन ड्रिलिंग के बाद धातु अलग करने हेतु)।</li>
-            <li><strong>Chipping Angle:</strong> चिपिंग करते समय जॉब की सतह और छेनी के अक्ष के बीच <strong>Angle of Inclination ≈ 35°–40°</strong> रखा जाता है (ताकि Clearance angle सही रहे व छेनी ऊपर न फिसले और न ही अंदर धँसे)।</li>
-            <li><strong>Hammer (हथौड़ा):</strong> Drop-forged Carbon Steel; साइज वजन (125g से 1.5 kg) व Peen के आकार से: <strong>Ball Peen</strong> (सामान्य व रिवेटिंग), <strong>Cross Peen</strong> (हैंडल के 90° — एक दिशा में धातु फैलाने हेतु), <strong>Straight Peen</strong> (हैंडल के समानांतर — कोनों/चैनल में), <strong>Sledge Hammer</strong> (2–10 kg भारी लोहार कार्य), <strong>Mallet</strong> (लकड़ी/रबर/नायलॉन — शीट मेटल हेतु)।</li>
-          </ul>
-        </div>
         <div class="callout exam">
-          <div class="callout-title">🎯 Chisel Point Angles (धातु के अनुसार)</div>
-          Aluminium = <strong>30°</strong> | Copper = <strong>45°</strong> | Brass = <strong>50°</strong> | Mild Steel = <strong>55°</strong> | Cast Iron = <strong>60°</strong> | High Carbon Steel = <strong>65°</strong>।
+          <div class="callout-title">🎯 Chisel Point Angle (β) &amp; Hammer Pein Tricks</div>
+          <ul>
+            <li><strong>Point Angles (हल्के से सख्त क्रम):</strong> Al = <strong>30°</strong> | Copper = <strong>45°</strong> | Brass = <strong>50°</strong> | Mild Steel = <strong>55°</strong> | Cast Iron = <strong>60°</strong> | HCS = <strong>65°</strong>।</li>
+            <li><strong>Chisel कोण:</strong> <strong>γ</strong> = Rake Angle | <strong>β</strong> = Point Angle | <strong>α</strong> = Clearance Angle | <strong>Crowning</strong> = धार पर हल्की गोलाई (कोने टूटने से बचाने हेतु)।</li>
+            <li><strong>Chisel Types:</strong> Cross-Cut (Cape) = Keyway | Half-Round Nose = Oil Groove | Diamond Point = 90° कोने | Web = Chain Drilling के बाद।</li>
+            <li><strong>Engineer's Hammer (125–750 g; Marking = 250 g):</strong> Cheek नरम (वजन छपा); Face व Pein Case-hardened | Ball Peen = Riveting | Cross Peen = एक दिशा में फैलाना | Straight Peen = कोने।</li>
+          </ul>
         </div>
       `
     }
@@ -337,134 +456,286 @@ window.ITI_NOTES["tt_7_basic_fitting"] = {
   subSections: [
     {
       id: "7.1",
-      title: "7.1 Bench Vice — भाग, ऊँचाई व Job Clamping",
-      summary: "Bench Vice के सभी भाग व धातु (Phosphor Bronze Box Nut क्यों?), सही ऊँचाई (~106 cm), Soft Jaws व Clamping नियम।",
+      title: "7.1 Bench Vice व सभी 6 प्रकार की Vices",
+      summary: "Bench Vice भाग, Phosphor Bronze Box Nut क्यों?, ऊँचाई (~106 cm), Soft Jaws और Quick-Releasing, Pipe, Hand, Pin, Toolmaker's व Leg Vice।",
       sections: [
         {
-          heading: "Bench Vice की बनावट, धातु व सही ऊँचाई",
+          heading: "Bench Vice (Engineer's Parallel Jaw Vice) की बनावट व सही ऊँचाई",
           html: `
-            <p>फ़िटर जब फ़ाइलिंग, हैकसॉइंग या चिपिंग करता है, तो जॉब बिल्कुल हिलना नहीं चाहिए — इसके लिए वर्कबेंच के किनारे पर <strong>Bench Vice (Engineer's Parallel Jaw Vice)</strong> बोल्ट किया जाता है। इसका साइज <strong>जबड़ों की चौड़ाई (Width of Jaws: 100, 125, 150 mm)</strong> से बताया जाता है।</p>
+            <p>फ़िटर वर्कशॉप में फ़ाइलिंग, हैकसॉइंग, चिपिंग या टैपिंग करते समय जॉब को पूरी मजबूती से जकड़कर रखने के लिए वर्कबेंच के किनारे पर <strong>Bench Vice</strong> बोल्ट किया जाता है। इसका साइज हमेशा इसके <strong>जबड़ों की चौड़ाई (Width of the Jaws — जैसे 100 mm, 125 mm, 150 mm)</strong> से व्यक्त किया जाता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_bench_vice_parts.png", "NIMI चित्र (Ex. 1.2.15): Bench Vice के मुख्य भाग (Fixed Jaw, Movable Jaw, Hard Jaws, Spindle, Handle, Width of Jaws)")}
             <ul>
-              <li><strong>भाग व धातु:</strong> Fixed &amp; Movable Jaw Body = <strong>Cast Iron</strong> (कंपन सहने व मज़बूती हेतु); दाँतेदार Jaw Plates = Tool Steel (Hardened); Spindle = Mild Steel (<em>Square</em> या <em>Buttress thread</em>); Box Nut = <strong>Phosphor Bronze / Cast Iron</strong>।</li>
-              <li><strong>Box Nut, Phosphor Bronze का क्यों बनाते हैं?</strong> यह स्टील स्पिंडल से नरम होता है ताकि लगातार कसने-खोलने पर घिसाव केवल सस्ते Box Nut में हो और महंगा Spindle सुरक्षित रहे (साथ ही घर्षण भी कम होता है)।</li>
-              <li><strong>सही ऊँचाई का नियम:</strong> वाइस के ऊपर के जबड़े कारीगर की <strong>कोहनी की ऊँचाई (~106 cm)</strong> पर होने चाहिए (हाथ की मुट्ठी ठुड्डी के नीचे रखने पर कोहनी वाइस के ऊपरी सिरे को छूती हो) — इससे पूरा शरीर संतुलित दबाव डाल पाता है।</li>
+              <li><strong>मुख्य भाग व धातु:</strong> Fixed &amp; Movable Jaw Body = <strong>Cast Iron / Cast Steel</strong> (कंपन सोखने व मज़बूती हेतु); Serrated Hard Jaws = Hardened Tool Steel; Spindle = Mild Steel (<em>Square</em> या <em>Buttress thread</em>); आंतरिक भाग = <strong>Box Nut</strong> व <strong>Spring</strong>।</li>
+              <li><strong>Box Nut, Phosphor Bronze का क्यों होता है?</strong> यह स्टील स्पिंडल की तुलना में नरम धातु है — लगातार खोलने-कसने पर घिसाव केवल सस्ते <em>Box Nut</em> में होता है और महंगा <em>Spindle</em> सुरक्षित रहता है।</li>
+              <li><strong>Soft Jaws (Vice Clamps):</strong> तैयार या पॉलिश किए गए जॉब पर हार्ड जबड़ों के दाँतों के निशान न पड़ें, इसके लिए जबड़ों के ऊपर <strong>Aluminium, Copper या Lead</strong> के कवर (Vice Clamps) लगाए जाते हैं।</li>
+              <li><strong>सही ऊँचाई (~106 cm):</strong> वाइस का टॉप कारीगर की <strong>कोहनी की ऊँचाई (Elbow height)</strong> पर होना चाहिए — अर्थात् मुट्ठी ठुड्डी के नीचे रखने पर कोहनी वाइस के ऊपरी जबड़े को छुए।</li>
+              <li><strong>रखरखाव नियम (NIMI):</strong> जब वाइस उपयोग में न हो, तो जबड़ों में हल्का गैप छोड़कर <strong>Handle को सीधी खड़ी (Vertical) स्थिति</strong> में रखें और हैंडल को कभी भी हथौड़े से मारकर न कसें।</li>
             </ul>
           `
         },
         {
-          heading: "Job Clamping के नियम, Soft Jaws व सुरक्षा",
+          heading: "अन्य 6 विशेष Vices (NIMI Ex. 1.2.16)",
           html: `
+            <p>हर जॉब सामान्य बेंच वाइस में नहीं पकड़ा जा सकता — छोटे, गोल, अत्यधिक पतले या गर्म लोहे के कार्यों के लिए अलग-अलग वाइस बनाए जाते हैं:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vice_quick_release.png", "NIMI चित्र: Quick Releasing Vice (Movable Jaw के आगे Trigger Lever)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vice_pipe.png", "NIMI चित्र: Pipe Vice — गोल पाइप को 4 बिंदुओं पर पकड़ने वाला Vertical Screw वाइस")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vice_hand.png", "NIMI चित्र: Hand Vice (पेंच, रिवेट, चाबी व छोटे ड्रिल पकड़ने हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vice_pin.png", "NIMI चित्र: Pin Vice — हैंडल घुमाकर चलने वाला Collet Chuck")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vice_toolmaker.png", "NIMI चित्र: Toolmaker's Vice (Mild Steel — Surface Plate पर मार्किंग व ड्रिलिंग हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vice_leg.png", "NIMI चित्र: Leg Vice (Forge Shop में हथौड़ी कार्य हेतु Mild Steel बॉडी)")}
             <ul>
-              <li><strong>Soft Jaws (Aluminium / Copper / Lead Caps):</strong> जब किसी तैयार या पॉलिश किए हुए जॉब या पतले एल्युमिनियम को पकड़ना हो, तो वाइस के सख्त दाँतेदार जबड़ों पर नरम धातु के कवर लगा देते हैं ताकि निशान न पड़ें।</li>
-              <li><strong>वाइस से बाहर न लटकाएँ:</strong> फाइलिंग/हैकसॉइंग करते समय जॉब वाइस के जबड़ों से केवल <strong>5–10 mm</strong> ऊपर रखें — बहुत ऊँचा छोड़ने पर जॉब काँपेगा (Chattering) और तेज़ आवाज़ करेगा।</li>
+              <li><strong>1. Quick Releasing Vice:</strong> इसमें Movable Jaw के सामने एक <strong>Trigger (Lever)</strong> होता है जिसे दबाने पर Split Nut स्पिंडल की थ्रेड से अलग हो जाता है और जबड़ा तुरंत किसी भी जगह खिसकाया जा सकता है।</li>
+              <li><strong>2. Pipe Vice:</strong> गोल पाइप, छड़ व ट्यूब काटने/थ्रेडिंग करने हेतु। इसका स्क्रू ऊर्ध्वाधर (Vertical) चलता है और V-आकार के जबड़े पाइप को सतह पर <strong>4 बिंदुओं (Four Points)</strong> पर मज़बूती से जकड़ते हैं।</li>
+              <li><strong>3. Hand Vice:</strong> छोटे पेंच, रिवेट, चाबी आदि पकड़ने हेतु (लंबाई: <code>125–150 mm</code>, जबड़े की चौड़ाई: <code>40–44 mm</code>; Wing Nut से कसता है — PYQ <code>pyq_tt_q40</code>)।</li>
+              <li><strong>4. Pin Vice:</strong> अत्यंत पतले व्यास की पिन, तार या छोटे ड्रिल पकड़ने हेतु। इसके सिरे पर एक छोटा <strong>Collet Chuck</strong> होता है जो हैंडल घुमाने से कसता है (PYQ <code>pyq_tt_q216</code>)।</li>
+              <li><strong>5. Toolmaker's Vice:</strong> छोटे जॉब की सटीक फ़ाइलिंग, ड्रिलिंग व <strong>Surface Plate पर मार्किंग</strong> हेतु — यह <strong>Mild Steel</strong> का अत्यंत सटीक मशीन्ड वाइस होता है।</li>
+              <li><strong>6. Leg Vice:</strong> लोहार शॉप (Forge Shop) में गर्म लोहे पर मोड़ने व हथौड़ी मारने हेतु — यह <strong>Mild Steel</strong> का बनता है ताकि चोट से टूटे नहीं। चूँकि इसका हिंज्ड जबड़ा गोल चाप (Radial Path) में घूमता है, इसलिए यह जॉब पर केवल <strong>Line Contact</strong> बनाता है और सामान्य फ़िटिंग कार्य के लिए उपयुक्त नहीं है।</li>
             </ul>
-            <div class="callout warn">
-              <div class="callout-title">⚠️ ध्यान दें (Box Nut सुरक्षा)</div>
-              <p>वाइस के हैंडल को कभी भी हथौड़े से मारकर या पाइप लगाकर अतिरिक्त कसने की कोशिश न करें — अंदर का Box Nut चटक सकता है। काम के बाद जबड़ों को पूरा चिपकाकर न रखें (हल्का गैप छोड़ें)।</p>
-            </div>
           `
         }
       ]
     },
     {
       id: "7.2",
-      title: "7.2 File (रेती) — Cuts, Grades, Shapes, Pinning & Methods",
-      summary: "Single/Double/Rasp/Curved Cut, Bastard से Dead Smooth, Hand (Safe Edge) File, Pinning, Convexity व 3 फाइलिंग विधियाँ।",
+      title: "7.2 File (रेती) — भाग, Cuts (60°/70°/51°), Grades, Pinning व Convexity",
+      summary: "File के 8 भाग (Ferrule सहित), Single/Double/Rasp/Curved Cut, BIS 10 mm Cuts Table, Pinning (Brass Strip नियम), Convexity व 3 Filing Methods।",
       sections: [
         {
-          heading: "रेती के भाग, Cut, Grade और Shape",
+          heading: "File के भाग, धातु व Cuts (दाँतों के प्रकार)",
           html: `
-            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/basic_fitting_tools.jpg", "चित्र: बेसिक फिटिंग हैंड टूल्स (File, Hacksaw, Cold Chisels, Ball Peen Hammer)")}
-            <p><strong>धातु:</strong> High Carbon Steel (HCS)। लंबाई <strong>Tip से Heel</strong> तक मापी जाती है (Tang को छोड़कर)। Tang को नरम रखा जाता है ताकि हैंडल ठोकते समय न टूटे।</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>आधार</th><th>प्रकार</th><th>कहाँ उपयोग करें?</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Cut (दाँतों का पैटर्न)</strong></td><td>Single (60°), Double (Overcut 70° + Upcut 51°), Rasp, Curved</td><td>Single = एल्युमिनियम/ताँबा फिनिश; Double = स्टील की तेज कटिंग; <strong>Rasp = लकड़ी/चमड़ा/रबर</strong>; Curved = नरम धातु।</td></tr>
-                  <tr><td><strong>Grade (खुरदरापन)</strong></td><td>Rough, Bastard, Second Cut, Smooth, Dead Smooth</td><td>Bastard = अधिक धातु हटाने; Second Cut = साइज के करीब लाने; Smooth/Dead Smooth = उच्च फिनिश।</td></tr>
-                  <tr><td><strong>Shape (आकार)</strong></td><td>Flat, <strong>Hand (Safe Edge)</strong>, Square, Round, Half-Round, Triangular (60°), Knife-Edge</td><td><strong>Hand File</strong> के एक किनारे पर दाँते नहीं होते (Safe Edge) ताकि 90° कोने पर दूसरी दीवार खराब न हो!</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>अतिरिक्त धातु को छोटे-छोटे बुरादे (Filings) के रूप में काटकर जॉब को सही साइज व समतल फिनिश देने वाला मुख्य कटिंग टूल <strong>File (रेती)</strong> है। यह <strong>High Carbon Steel (HCS)</strong> या High-Grade Cast Steel की बनती है — इसकी पूरी बॉडी Hardened व Tempered होती है, जबकि <strong>Tang को नरम (Unhardened)</strong> रखा जाता है ताकि हैंडल लगाते समय झटके से टूटे नहीं।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_parts.png", "NIMI चित्र (Ex. 1.2.17): File के मुख्य भाग — Tip/Point, Side/Face, Edge, Heel, Shoulder, Tang, Ferrule, Handle व File Length")}
+            <ul>
+              <li><strong>File Length व Ferrule:</strong> फाइल का साइज हमेशा <strong>Tip (Point) से Heel</strong> तक की लंबाई से मापा जाता है (Tang शामिल नहीं!)। लकड़ी के हैंडल को फटने से बचाने के लिए आगे लगा धातु का छल्ला <strong>Ferrule (फेरूल)</strong> कहलाता है।</li>
+            </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_single_cut.png", "NIMI चित्र: Single Cut File — केंद्र रेखा से 60° पर दाँते (नरम धातुओं की चिकनी फिनिश हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_double_cut.png", "NIMI चित्र: Double Cut File — Overcut 70° व Upcut 51° (तेज़ कटाई हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_rasp_cut.png", "NIMI चित्र: Rasp Cut File — उभरे नुकीले दाँते (लकड़ी व चमड़े हेतु, केवल Half-Round आकार में)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_curved_cut.png", "NIMI चित्र: Curved Cut (Vixen) File — केवल Flat आकार में, सॉफ्ट मेटल की गहरी कटाई")}
+            <ul>
+              <li><strong>1. Single Cut (60°):</strong> दाँतों की केवल एक पंक्ति केंद्र रेखा से <strong>60°</strong> पर कटी होती है। यह कम धातु हटाती है लेकिन <strong>Brass, Aluminium, Bronze, Copper</strong> पर बहुत चिकनी सतह देती है (आरी तेज करने की फाइलें भी Single Cut होती हैं)।</li>
+              <li><strong>2. Double Cut (Overcut 70° + Upcut 51°):</strong> दो तिरछी पंक्तियाँ एक-दूसरे को काटती हैं — पहली पंक्ति (<strong>Overcut = 70°</strong>) और दूसरी विपरीत पंक्ति (<strong>Upcut = 51°</strong>)। यह Single Cut से तेज़ धातु काटती है (स्टील व सामान्य कार्य हेतु)।</li>
+              <li><strong>3. Rasp Cut:</strong> अलग-अलग उभरे नुकीले दाँते — लकड़ी, चमड़ा, रबर, सींग व नरम पदार्थ हेतु (केवल <strong>Half-Round</strong> आकार में उपलब्ध)।</li>
+              <li><strong>4. Curved Cut (Vixen):</strong> गहरे वक्राकार दाँते — एल्युमिनियम, टिन, ताँबा व प्लास्टिक की तेज़ कटाई हेतु (केवल <strong>Flat</strong> आकार में उपलब्ध)।</li>
+            </ul>
           `
         },
         {
-          heading: "फाइलिंग की 3 विधियाँ, Pinning व Convexity",
+          heading: "BIS Grades (Cuts per 10 mm), Filing Methods, Pinning & Convexity",
           html: `
+            <p><strong>File Grades:</strong> दाँतों के बीच की दूरी के आधार पर BIS द्वारा निर्धारित प्रमुख ग्रेड — <strong>Rough</strong> (रफ कास्टिंग ट्रिमिंग), <strong>Bastard</strong> (तेजी से भारी धातु हटाना), <strong>Second Cut</strong> (कठोर धातु व साइज के करीब लाना), <strong>Smooth</strong> (अच्छी फिनिश), व <strong>Dead Smooth</strong> (अति सूक्ष्म सटीक फिनिश)। <em>ध्यान दें:</em> फाइल की लंबाई बढ़ने पर उसी ग्रेड के दाँते थोड़े मोटे (Coarser) हो जाते हैं:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>File Length</th><th>Rough</th><th>Bastard</th><th>Second Cut</th><th>Smooth</th><th>Dead Smooth (प्रति 10 mm दाँते)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>150 mm</strong></td><td>8</td><td>13</td><td>17</td><td>24</td><td>33</td></tr>
+                  <tr><td><strong>200 mm</strong></td><td>7</td><td>11</td><td>16</td><td>22</td><td>31</td></tr>
+                  <tr><td><strong>250 mm</strong></td><td>6</td><td>10</td><td>15</td><td>20</td><td>30</td></tr>
+                  <tr><td><strong>300 mm</strong></td><td>5</td><td>9</td><td>14</td><td>19</td><td>28</td></tr>
+                </tbody>
+              </table>
+            </div>
+            ${window.ITI_DIAGRAMS.basic_fitting_file_methods}
             <ul>
-              <li><strong>1. Straight Filing:</strong> सीधी आगे की दिशा में फाइलिंग (सामान्य समतल सतह हेतु)।</li>
-              <li><strong>2. Cross Filing:</strong> 45° तिरछी दिशा में फाइल चलाना — उच्च स्थान (High spots) तेजी से हटाने व सतह की समतलता जाँचने के लिए श्रेष्ठ।</li>
-              <li><strong>3. Draw Filing:</strong> दोनों हाथों से फाइल को 90° आड़ा पकड़कर आगे-पीछे खींचना — शीशे जैसी चिकनी फिनिशिंग हेतु।</li>
-              <li><strong>Pinning of File:</strong> एल्युमिनियम/ताँबा फाइल करते समय कण दाँतों में फँस जाना — इससे जॉब पर गहरी खरोंच आती है। इसे <strong>File Card (वायर ब्रश)</strong> से साफ करते हैं और बचाव के लिए रेती पर <strong>Chalk</strong> रगड़ते हैं।</li>
-              <li><strong>Convexity of File:</strong> फाइल बीच से थोड़ी उभरी (Convex) बनाई जाती है ताकि फाइलिंग के समय किनारे गोल न हों और कम ताकत में कटिंग हो।</li>
+              <li><strong>फाइलिंग की 3 विधियाँ:</strong> (1) <em>Straight Filing</em> (सीधी चाल), (2) <em>Cross Filing</em> (45° तिरछी चाल — ऊँचे हिस्से जल्दी हटाने व समतलता जांचने हेतु), (3) <em>Draw Filing</em> (दोनों हाथों से फाइल को 90° आड़ा पकड़कर चलाना — दर्पण जैसी फिनिश हेतु)।</li>
             </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_card.png", "NIMI चित्र (Ex. 1.2.18): File Card (Wire Brush) द्वारा Pinning साफ करना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_brass_strip.png", "NIMI चित्र: नई फाइल को तेज़ दाँते घिसने से बचाने हेतु Brass/Copper Strip से साफ करना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_convexity.png", "NIMI चित्र: Convexity of File — बीच से हल्का उभार (सीधी समतल फाइलिंग आसान करने हेतु)")}
+            <div class="callout exam">
+              <div class="callout-title">🎯 Exam Highlights: Pinning &amp; Convexity (NIMI Page 49–50)</div>
+              <ul>
+                <li><strong>Pinning of File:</strong> नरम धातु फाइल करते समय कण दाँतों में फँस जाना। बचाव के लिए फाइल पर <strong>Chalk</strong> लगाएँ। सफाई के लिए <strong>File Card</strong> उपयोग करें — लेकिन <strong>नई फाइलों पर केवल पीतल या ताँबे की पट्टी (Brass/Copper Strip)</strong> उपयोग करें ताकि स्टील वायर ब्रश से नई धार खराब न हो!</li>
+                <li><strong>Convexity of File:</strong> फाइलें लंबाई में बीच से थोड़ी उभरी (Bellied) होती हैं — ताकि: (1) हीट-ट्रीटमेंट में फाइल मुड़कर अवतल (Concave) न हो जाए, (2) हाथ की See-saw चाल के बावजूद जॉब के आगे-पीछे के किनारे गोल न कटें, और (3) एक बार में कम दाँते संपर्क में आने से कम बल लगे।</li>
+                <li><strong>रखरखाव:</strong> फाइल केवल <strong>Forward (Push) Stroke</strong> में काटती है (वापसी में दबाव हटाएँ); फाइलिंग के समय कभी तेल न लगाएँ, केवल लंबे भंडारण हेतु हल्का तेल लगाएँ।</li>
+              </ul>
+            </div>
           `
         }
       ]
     },
     {
       id: "7.3",
-      title: "7.3 Hacksaw — Frame, Blade Pitch (TPI), Teeth Setting & Cutting",
-      summary: "ब्लेड लगाने की दिशा, Teeth Setting (Staggered/Wave), 14/18/24/32 TPI चयन व 2–3 दाँते नियम।",
+      title: "7.3 File Shapes, Needle Files (IS:3152) व Special Files",
+      summary: "Flat vs Hand (Safe Edge) File, Square/Round/Half-Round/Triangular/Knife-Edge, Needle Files (Cut 0 & Cut 2) और Riffler/Crossing/Barrette/Tinker's Files।",
       sections: [
         {
-          heading: "Hacksaw Frame, ब्लेड की दिशा और Teeth Setting",
+          heading: "7 सामान्य File Shapes (क्रॉस-सेक्शन के आधार पर)",
           html: `
-            <p><strong>Hacksaw</strong> धातु को काटने का मुख्य हस्त औज़ार है। इसका Frame <em>Solid</em> या <em>Adjustable</em> (250–300 mm ब्लेड हेतु) होता है और ब्लेड की लंबाई <strong>दोनों पिन होल्स के केंद्र के बीच</strong> मापी जाती है।</p>
+            <p>फाइल का नाम उसके क्रॉस-सेक्शन (आकार) के अनुसार रखा जाता है। मानक फाइलों की कुल लंबाई के पहले <strong>2/3 भाग समानांतर</strong> और अंतिम <strong>1/3 भाग आगे की ओर टेपर</strong> होते हैं (केवल <strong>Hand File</strong> को छोड़कर!):</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_hand_safe_edge.png", "NIMI चित्र (Ex. 1.2.18): Hand File (पूरी चौड़ाई समानांतर व एक किनारा Safe Edge)")}
             <ul>
-              <li><strong>ब्लेड लगाने की दिशा:</strong> ब्लेड को फ्रेम में हमेशा ऐसे लगाएँ कि उसके <strong>दाँते आगे (Wing Nut की ओर)</strong> झुके हों — कटाई केवल <strong>Forward (आगे) Stroke</strong> में होती है; वापस लाते समय दबाव पूरी तरह हटा लें।</li>
-              <li><strong>Teeth Setting क्यों करते हैं?</strong> यदि सभी दाँते बिल्कुल सीध में होंगे, तो कट के अंदर ब्लेड की बॉडी दीवारों से रगड़कर फँस (Jam) जाएगी। इसलिए दाँतों को थोड़ा दाएँ-बाएँ मोड़ा जाता है ताकि कट ब्लेड से चौड़ा बने (<em>Staggered Set</em>, <em>Wave Set</em> पतले ब्लेड में, और <em>Raker Set</em>)।</li>
-              <li><strong>धातु व गति:</strong> ब्लेड <strong>HCS (All-Hard / Flexible)</strong> या <strong>HSS</strong> के होते हैं; काटने की सही गति <strong>40–50 strokes/min</strong> है (इससे तेज चलाने पर दाँत गर्म होकर कुंद हो जाते हैं)।</li>
+              <li><strong>1. Flat File:</strong> आयताकार क्रॉस-सेक्शन (2/3 समानांतर, 1/3 टेपर)। दोनों Face Double Cut और दोनों Edge Single Cut — सामान्य कार्य हेतु।</li>
+              <li><strong>2. Hand File (Safe Edge File):</strong> इसकी चौड़ाई <strong>पूरी लंबाई में समानांतर</strong> रहती है; एक किनारे पर Single Cut और दूसरे किनारे पर दाँते नहीं होते (<strong>Safe Edge</strong>)। 90° कोने (Shoulder) के पास तैयार दीवार को नुकसान पहुँचाए बिना फ़ाइल करने हेतु।</li>
+              <li><strong>3. Square File:</strong> चौकोर छिद्र, अंदरूनी 90° कोने, Keyways व Splines बनाने हेतु।</li>
+              <li><strong>4. Round File (Rat-tail):</strong> गोल छिद्र बड़ा करने व अंदरूनी गोलाई (Fillets) बनाने हेतु।</li>
+              <li><strong>5. Half-Round File:</strong> एक सतह चपटी व दूसरी अर्ध-वृत्ताकार — अंदरूनी वक्राकार (Concave) सतहों हेतु।</li>
+              <li><strong>6. Triangular (Three-Square) File:</strong> <strong>60° से अधिक</strong> के अंदरूनी कोने व कोणीय स्लॉट फाइल करने हेतु।</li>
+              <li><strong>7. Knife-Edge File:</strong> चाकू जैसी पतली त्रिकोणीय धार — <strong>10° से अधिक</strong> के अत्यंत सँकरे खाँचों व कोनों हेतु।</li>
             </ul>
           `
         },
         {
-          heading: "TPI / Pitch का चुनाव और काटने के 3 गोल्डन नियम",
+          heading: "Needle Files (IS:3152) व Special Files (NIMI Ex. 1.2.18)",
           html: `
-            <div class="callout formula">
-              <div class="callout-title">📐 Hacksaw Pitch / TPI चयन (100% Exam Question!)</div>
-              <ul>
-                <li><strong>1.8 mm (14 TPI — Coarse):</strong> नरम धातु (Brass, Copper, Al, Mild Steel) व मोटे टुकड़े (तेज़ कटाई व चिप्स बाहर निकालने हेतु)।</li>
-                <li><strong>1.4 mm (18 TPI — Medium):</strong> टूल स्टील, HCS, सामान्य कार्यशाला कार्य।</li>
-                <li><strong>1.0 mm (24 TPI — Fine):</strong> पतले पाइप, एंगल आयरन, कंड्यूट।</li>
-                <li><strong>0.8 mm (32 TPI — Very Fine):</strong> पतली शीट मेटल (Thin Sheet) व पतली ट्यूबिंग।</li>
-              </ul>
-            </div>
-            <div class="callout warn">
-              <div class="callout-title">⚠️ 2–3 दाँते का नियम व ब्लेड टूटने के कारण</div>
-              <p>काटते समय हमेशा <strong>कम से कम 2 से 3 दाँते</strong> एक साथ धातु पर टिके रहने चाहिए — यदि 1.5 mm पतली शीट पर 14 TPI (1.8 mm पिच) चलाएंगे तो शीट दाँतों के बीच फँसकर दाँत तोड़ देगी! साथ ही, <strong>पुराने कट में कभी नया ब्लेड न चलाएँ</strong> (नया ब्लेड थोड़ा मोटा होने से कट में फँसकर टूट जाता है; जॉब को घुमाकर दूसरी तरफ से नया कट लगाएँ)।</p>
-            </div>
+            <p>नाज़ुक व सूक्ष्म कार्यों (Die-making, घड़ी, ज्वेलरी, इंस्ट्रूमेंट) के लिए <strong>Needle Files</strong> के सेट आते हैं जिनकी मानक लंबाई <strong>120 से 180 mm</strong> होती है। इनमें Cut को नंबर से पहचानते हैं: <strong>Bastard = Cut 0</strong> और <strong>Smooth = Cut 2</strong> (उदाहरण: <code>Flat edge needle file bastard, 160 IS 3152</code>)।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_needle_files.png", "NIMI चित्र: Needle Files के 12 मानक आकार (Round Edge से Marking तक)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_riffler.png", "NIMI चित्र: Riffler File (Die-sinking, नक्काशी व सिल्वरस्मिथ कार्य)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_mill_saw.png", "NIMI चित्र: Mill Saw File (Single Cut — लकड़ी आरी के दाँते तेज करने हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_file_tinker.png", "NIMI चित्र: Tinker's File (केवल निचली सतह पर दाँते, ऊपर हैंडल — ऑटो बॉडी कार्य)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q79.png", "असली NIMI CBT प्रश्न चित्र: Riffler File (Die-sinking & Engraving)")}
+            <ul>
+              <li><strong>Riffler File:</strong> मुड़ी हुई दोनों सिरों वाली फाइल — डाई-सिंकिंग, साँचे व नक्काशी (Engraving) में अंदरूनी जगहों हेतु।</li>
+              <li><strong>Mill Saw File:</strong> चौकोर या गोल किनारों वाली Single Cut फाइल — लकड़ी काटने वाली आरी (Saw) के दाँते तेज करने हेतु।</li>
+              <li><strong>Crossing File ('Fish Back' File):</strong> Half-round के स्थान पर प्रयुक्त — इसके दोनों तरफ <strong>अलग-अलग त्रिज्या के वक्र (Curves)</strong> होते हैं।</li>
+              <li><strong>Barrette File:</strong> चपटी त्रिकोणीय फाइल, जिसमें दाँते केवल एक चौड़ी सतह पर होते हैं (दूसरी चिकनी सतह बगल की दीवार बचाती है — तेज कोनों की फिनिशिंग हेतु)।</li>
+              <li><strong>Tinker's File:</strong> आयताकार फाइल जिसमें दाँते केवल नीचे की सतह पर व ऊपर हैंडल होता है — <strong>ऑटोमोबाइल बॉडी की टिंकरिंग/फिनिशिंग</strong> हेतु।</li>
+              <li><strong>Rotary File &amp; Machine File:</strong> Round shank वाली Rotary File पोर्टेबल मोटर/फ्लेक्सिबल शाफ्ट से डाई-सिंकिंग में चलती है; Machine File फ़ाइलिंग मशीन में लगती है।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "7.4",
-      title: "7.4 Cold Chisel (छेनी) व Hammer (हथौड़ा)",
-      summary: "Flat/Cross-Cut/Half-Round/Diamond/Web Chisel, Point Angles (30°–65°), Chipping Inclination व Ball/Cross/Straight Peen Hammer।",
+      title: "7.4 Hacksaw — Frames, Blades, Pitch (TPI) व Teeth Setting",
+      summary: "3 Hacksaw Frames, All-Hard vs Flexible Blade, Staggered/Wave Setting, Pitch चयन (1.8/1.4/1.0/0.8 mm) व 2–3 दाँते नियम।",
       sections: [
         {
-          heading: "Cold Chisel के प्रकार व चिपिंग कोण",
+          heading: "Hacksaw Frame व Blade के प्रकार और Setting of Teeth",
           html: `
+            <p>धातु की छड़, पाइप, एंगल या चादर काटने के लिए <strong>Hacksaw</strong> उपयोग होती है। इसका साइज फ्रेम के प्रकार और अधिकतम ब्लेड लंबाई से बताया जाता है (जैसे <code>Adjustable hacksaw frame - tubular - 250 - 300 mm</code>)। ब्लेड की लंबाई <strong>दोनों पिन होल्स के केंद्र के बीच</strong> मापी जाती है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hacksaw_frame.png", "NIMI चित्र (Ex. 1.2.15): (a) Solid Frame व (b) Adjustable Tubular Hacksaw Frame के 1–7 भाग")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hacksaw_blade.png", "NIMI चित्र: Hacksaw Blade के भाग (Back Edge, Side, Centre Line, Pin Holes)")}
             <ul>
-              <li><strong>5 प्रमुख Cold Chisels:</strong> <em>Flat Chisel</em> (सपाट चिपिंग), <em>Cross-Cut / Cape Chisel</em> (की-वे व संकीर्ण खाँचे), <em>Half-Round Nose</em> (तेल की नालियाँ / Oil grooves), <em>Diamond Point</em> (V-ग्रूव व 90° कोने साफ करना), <em>Web Chisel</em> (चेन ड्रिलिंग के बाद धातु अलग करना)।</li>
-              <li><strong>चिपिंग करते समय कोण:</strong> छेनी को सतह से <strong>35°–40°</strong> झुकाकर रखें — बहुत कम कोण पर छेनी ऊपर फिसलेगी, बहुत ज्यादा कोण पर अंदर धँस जाएगी!</li>
-              <li><strong>Point Angles (धातु के अनुसार):</strong> Aluminium = <strong>30°</strong> | Copper = <strong>45°</strong> | Brass = <strong>50°</strong> | Mild Steel = <strong>55°</strong> | Cast Iron = <strong>60°</strong> | HCS = <strong>65°</strong>।</li>
+              <li><strong>3 प्रकार के Frames:</strong> (1) <em>Solid Frame</em> (निश्चित लंबाई का ब्लेड), (2) <em>Adjustable Flat Frame</em>, (3) <em>Adjustable Tubular Frame</em> (सबसे अधिक प्रयुक्त — बेहतर ग्रिप व नियंत्रण)।</li>
+              <li><strong>2 प्रकार के Blades (Low Alloy Steel या HSS):</strong>
+                <ul>
+                  <li><strong>All-Hard Blade:</strong> पिन होल्स के बीच पूरी लंबाई हार्ड होती है — कठोर धातुओं (Tool Steel, Die Steel, HCS) को सीधी रेखा में काटने हेतु।</li>
+                  <li><strong>Flexible Blade:</strong> केवल दाँते हार्ड होते हैं, बॉडी लचीली रहती है — मुड़ी हुई (Curved) कटिंग व पाइप/शीट में टूटने से बचाने हेतु।</li>
+                </ul>
+              </li>
+            </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hacksaw_staggered_set.png", "NIMI चित्र: Staggered Teeth Set (> 1.0 mm Pitch ब्लेड में चिप्स निकलने हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hacksaw_wave_set.png", "NIMI चित्र: Wave Teeth Set (0.8 mm Fine Pitch ब्लेड में)")}
+            <ul>
+              <li><strong>Teeth Setting क्यों व कैसे?</strong> ताकि कट (Kerf) ब्लेड की मोटाई से थोड़ा चौड़ा बने और ब्लेड धातु में चिपके/फँसे नहीं। <strong>0.8 mm Pitch</strong> में <strong>Wave Set</strong>; <strong>1.0 mm</strong> में <strong>Wave या Staggered</strong>; तथा <strong>1.0 mm से अधिक</strong> Pitch में <strong>Staggered Set</strong> होता है।</li>
             </ul>
           `
         },
         {
-          heading: "Hammers (हथौड़े) — प्रकार व सही पकड़",
+          heading: "Pitch / TPI का चुनाव और काटने के मुख्य नियम",
+          html: `
+            <div class="callout formula">
+              <div class="callout-title">📐 Hacksaw Blade Pitch चयन (NIMI Ex. 1.2.15 Table)</div>
+              <ul>
+                <li><strong>1.8 mm (Coarse — 14 TPI):</strong> नरम धातु (Brass, Bronze, Soft Steel, Cast Iron) व मोटे सेक्शन।</li>
+                <li><strong>1.4 mm (Medium — 18 TPI):</strong> Tool Steel, High Carbon Steel, High Speed Steel।</li>
+                <li><strong>1.0 mm (Medium-Fine — 24 TPI):</strong> Angle Iron, Brass Tubing, Copper व Iron Pipe।</li>
+                <li><strong>0.8 mm (Fine — 32 TPI):</strong> Conduit, Thin Tubing व Sheet Metal कार्य।</li>
+              </ul>
+            </div>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ हैकसॉ चलाने के 4 गोल्डन नियम</div>
+              <ol>
+                <li>ब्लेड हमेशा <strong>Forward Direction (Wing Nut की ओर दाँते)</strong> में फिट करें; काटने की गति <strong>40–50 strokes/min</strong> रखें।</li>
+                <li><strong>At least 2–3 Teeth Rule:</strong> काटते समय कम से कम 2 से 3 दाँते एक साथ धातु की सतह पर टिकने चाहिए वरना दाँते टूट जाएँगे।</li>
+                <li>वाइस के जबड़ों के बिल्कुल पास से काटें ताकि जॉब कंपन (Flex/Bend) न करे; दबाव केवल Forward stroke में डालें।</li>
+                <li><strong>पुराने कट में नया ब्लेड न चलाएँ:</strong> पुराना कट घिसे ब्लेड के कारण संकरा होता है; नया ब्लेड उसमें फँसकर टूट जाता है!</li>
+              </ol>
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "7.5",
+      title: "7.5 Cold Chisel — प्रकार, कोण (α/β/γ), Table व Crowning",
+      summary: "Flat/Cross-Cut/Half-Round/Diamond/Web Chisel, Rake/Point/Clearance Angles, NIMI Angle Table (Al 30° से HCS 65°) व Crowning।",
+      sections: [
+        {
+          heading: "Cold Chisel के 5 प्रकार व भाग (NIMI Ex. 1.2.21)",
+          html: `
+            <p><strong>Cold Chisel (ठंडी छेनी)</strong> <strong>High Carbon Steel</strong> या <strong>Chrome Vanadium Steel</strong> (Hexagonal या Octagonal क्रॉस-सेक्शन) की बनी होती है। इसके 3 भाग — <strong>Head, Body, Point</strong>; केवल कटिंग एज को Hardened &amp; Tempered रखा जाता है। साइज लंबाई, धार की चौड़ाई, प्रकार व क्रॉस-सेक्शन से बताते हैं।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_chisel_parts.png", "NIMI चित्र (Ex. 1.2.21): Cold Chisel के मुख्य भाग (Head, Body, Point)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_chisel_flat_crosscut.png", "NIMI चित्र: (a) Flat Chisel व (b) Cross-Cut / Cape Chisel")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_chisel_halfround.png", "NIMI चित्र: Half-Round Nose Chisel (Oil Grooves काटने हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_chisel_diamond.png", "NIMI चित्र: Diamond Point Chisel (90° कोने व V-ग्रूव साफ करने हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q149.png", "असली NIMI CBT प्रश्न चित्र: Web Chisel (Chain Drilling के बाद धातु अलग करने हेतु)")}
+            <ul>
+              <li><strong>1. Flat Chisel:</strong> सपाट सतह से धातु हटाने व वेल्ड/कास्टिंग के उभार साफ करने हेतु।</li>
+              <li><strong>2. Cross-Cut (Cape) Chisel:</strong> Keyways, संकरे स्लॉट व नालियाँ काटने हेतु।</li>
+              <li><strong>3. Half-Round Nose Chisel:</strong> बेयरिंग या बुश में घुमावदार <strong>Oil Grooves</strong> काटने हेतु।</li>
+              <li><strong>4. Diamond Point Chisel:</strong> 90° अंदरूनी कोनों व V-ग्रूव को साफ (Squaring) करने हेतु।</li>
+              <li><strong>5. Web (Punching) Chisel:</strong> <em>Chain Drilling</em> करने के बाद बीच बची पतली धातु को काटकर अलग करने हेतु।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Chisel के कोण (γ, β, α), NIMI Table 1 व Crowning",
+          html: `
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_chisel_angles.png", "NIMI चित्र: Cold Chisel Angles — Rake Angle (γ), Point Angle (β), Clearance Angle (α) व Angle of Inclination")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q206.png", "असली NIMI CBT प्रश्न चित्र: Chisel पर γ (Rake), β (Point) व α (Clearance) कोण पहचान")}
+            ${window.ITI_DIAGRAMS.basic_fitting_chisel_crowning}
+            <ul>
+              <li><strong>Point Angle (β):</strong> धातु जितनी नरम होगी, कोण उतना कम (तीखा); धातु जितनी सख्त, कोण उतना अधिक (मजबूत)।</li>
+              <li><strong>Clearance Angle (α):</strong> निचले फलक व कार्य सतह के बीच का कोण — यह कम/शून्य होगा तो छेनी धातु पर <strong>फिसल (Slip)</strong> जाएगी; बहुत अधिक होगा तो धार बहुत गहरी <strong>धँस (Dig in)</strong> जाएगी।</li>
+              <li><strong>Rake Angle (γ):</strong> ऊपरी फलक व सतह के लंब (90°) के बीच का कोण (झुकाव बढ़ने पर γ घटता है)।</li>
+              <li><strong>Crowning (क्राउनिंग):</strong> छेनी की कटिंग धार को बिल्कुल सीधा न रखकर बीच से <strong>हल्की गोलाई (Convex curve)</strong> में ग्राइंड किया जाता है — ताकि कोने धातु में धँसकर टूटें नहीं और छेनी सीधी रेखा में आसानी से चिपिंग करे!</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>काटी जाने वाली धातु</th><th>Point Angle (β)</th><th>Angle of Inclination (झुकाव कोण)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>High Carbon Steel (HCS)</strong></td><td><strong>65°</strong></td><td>39.5°</td></tr>
+                  <tr><td><strong>Cast Iron</strong></td><td><strong>60°</strong></td><td>37°</td></tr>
+                  <tr><td><strong>Mild Steel</strong></td><td><strong>55°</strong></td><td>34.5°</td></tr>
+                  <tr><td><strong>Brass</strong></td><td><strong>50°</strong></td><td>32°</td></tr>
+                  <tr><td><strong>Copper</strong></td><td><strong>45°</strong></td><td>29.5°</td></tr>
+                  <tr><td><strong>Aluminium</strong></td><td><strong>30°</strong></td><td>22°</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ सुरक्षा चेतावनी (Mushroom Head &amp; Goggles)</div>
+              Mushroom Head वाली छेनी (जिसका ऊपरी सिरा ठोकते-ठोकते फैल गया हो) का कभी प्रयोग न करें — उसे ग्राइंड कर ठीक करें, वरना टुकड़ा छिटककर चोट पहुँचा सकता है। चिपिंग करते समय हमेशा <strong>Safety Goggles</strong> और <strong>Chipping Screen</strong> लगाएँ।
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "7.6",
+      title: "7.6 Engineer's Hammers — भाग, Wedge, Pein उपयोग व सुरक्षा",
+      summary: "Drop-Forged Carbon Steel Hammer (Face, Pein, Cheek, Eyehole + Wedge), 125–750 g (Marking 250 g), Ball/Cross/Straight Pein व Mallet।",
+      sections: [
+        {
+          heading: "Engineer's Hammer के भाग व धातु (NIMI Ex. 1.2.14)",
+          html: `
+            <p>चिपिंग, पंचिंग, बेंडिंग, रिवेटिंग व स्ट्रेटनिंग के लिए प्रयुक्त <strong>Engineer's Hammer</strong> का हेड <strong>Drop-forged Carbon Steel</strong> से और हैंडल झटका सोखने वाली मजबूत लकड़ी (Hickory/Ash) से बनता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hammer_parts.png", "NIMI चित्र (Ex. 1.2.14): Hammer के भाग — (1) Face, (2) Pein, (3) Cheek, (4) Eyehole")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hammer_peins.png", "NIMI चित्र: 3 Pein प्रकार — (a) Ball Pein, (b) Cross Pein, (c) Straight Pein")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_hammer_wedge.png", "NIMI चित्र: Eyehole में Wedge द्वारा हैंडल को मज़बूती से लॉक करना")}
+            <ul>
+              <li><strong>1. Face (फेस):</strong> चोट मारने वाला सिरा (Case-hardened)। किनारों को धातु में धँसने से रोकने के लिए इस पर <strong>हल्की गोलाई (Slight Convexity)</strong> दी जाती है।</li>
+              <li><strong>2. Pein (पीन):</strong> विपरीत सिरा (Case-hardened) जो आकार देने (Shaping/Riveting/Bending) के काम आता है।</li>
+              <li><strong>3. Cheek (चीक):</strong> हेड का बीच वाला हिस्सा — इसे <strong>नरम (Soft)</strong> रखा जाता है और इसी पर हथौड़े का <strong>वजन (Weight)</strong> छपा होता है!</li>
+              <li><strong>4. Eyehole &amp; Wedge:</strong> हैंडल फँसाने का अंडाकार सुराख, जिसमें <strong>Wedges (पच्चर)</strong> ठोककर हैंडल को कसा जाता है ताकि चलते समय हेड बाहर न निकले।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Pein के प्रकार, Specification व Workshop Rules",
           html: `
             <ul>
-              <li><strong>Ball Peen Hammer:</strong> गोल Peen — सामान्य चोट मारने व रिवेट हेड बनाने हेतु।</li>
-              <li><strong>Cross Peen Hammer:</strong> हैंडल के 90° आड़ा Peen — धातु को एक दिशा में फैलाने व चैनल में ठोकने हेतु।</li>
-              <li><strong>Straight Peen Hammer:</strong> हैंडल के समानांतर Peen — कोनों व ग्रूव में काम करने हेतु।</li>
-              <li><strong>Sledge Hammer (2–10 kg) &amp; Mallet:</strong> भारी लोहार कार्य के लिए Sledge; शीट मेटल बिना दाग मोड़ने के लिए <strong>Mallet (लकड़ी/रबर/नायलॉन)</strong>।</li>
+              <li><strong>Ball Pein Hammer:</strong> सामान्य फिटिंग व चिपिंग कार्य तथा <strong>Riveting (रिवेट हेड फैलाने)</strong> हेतु।</li>
+              <li><strong>Cross Pein Hammer:</strong> पीन हैंडल के <strong>90° आड़ा</strong> — धातु को एक दिशा में फैलाने (Spreading) व चैनल मोड़ने हेतु।</li>
+              <li><strong>Straight Pein Hammer:</strong> पीन हैंडल के <strong>समानांतर</strong> — 90° कोनों व संकीर्ण जगहों पर ठोकने हेतु।</li>
+              <li><strong>Sledge Hammer (2–10 kg) व Mallet:</strong> भारी फोर्जिंग हेतु Sledge; शीट मेटल को बिना निशान मोड़ने हेतु <strong>Mallet (लकड़ी/रबर/नायलॉन)</strong>।</li>
             </ul>
-            <div class="callout tip">
-              <div class="callout-title">🎓 Workshop Tip: Choke Nahi Karein!</div>
-              हथौड़े को हमेशा <strong>हैंडल के आखिरी सिरे से 15–30 mm अंदर</strong> पकड़कर चलाएँ (गले के पास से नहीं), और नजर हमेशा चोट मारने की जगह (Chisel की धार) पर रखें, हेड पर नहीं!
+            <div class="callout exam">
+              <div class="callout-title">🎯 Hammer Exam Points &amp; Safety</div>
+              <p><strong>Specification:</strong> वजन + पीन के आकार से (सामान्य रेंज: <code>125 g से 750 g</code>; <strong>Marking के लिए: <code>250 g</code></strong>)। हैंडल में दरार हो, ढीला हो या Face पर तेल/ग्रीस लगा हो तो कभी उपयोग न करें; हैंडल को अंतिम सिरे से <strong>15–30 mm</strong> अंदर पकड़ें।</p>
             </div>
           `
         }
@@ -477,85 +748,65 @@ window.ITI_NOTES["tt_8_materials"] = {
   id: "tt_8_materials",
   subject: "Trade Theory (TT)",
   title: "8. Engineering Materials & Heat Treatment (धातुएँ व ऊष्मा उपचार)",
-  summary: "धातुओं के यांत्रिक गुण, Ferrous Metals (Pig/Cast/Wrought/Steel/HSS 18-4-1), Non-Ferrous Alloys (Brass/Bronze/Gun Metal/Babbitt) व Heat Treatment.",
+  summary: "Physical & 7 Mechanical Properties, Blast/Cupola/Puddling भट्टी, Cast/Wrought Iron, Carbon Steels & HSS (18-4-1), Brass/Bronze/Al/Babbitt Alloys व Heat Treatment.",
   sections: [
     {
-      heading: "8.1 धातुओं के प्रमुख यांत्रिक गुण (Mechanical Properties)",
+      heading: "8.1 Physical व 7 Mechanical Properties (Quick Exam Tricks)",
       html: `
-        <div class="non-exam-detail">
-          <p>किसी भी मशीन या टूल के लिए सही धातु चुनने से पहले उसके यांत्रिक गुणों को समझना जरूरी है:</p>
-          <ul>
-            <li><strong>Ductility (तन्यता):</strong> बिना टूटे खींचकर पतले तार बनाने का गुण (जैसे ताँबा, सोना, एल्युमिनियम, Mild Steel)।</li>
-            <li><strong>Malleability (आघातवर्धनीयता):</strong> बिना टूटे हथौड़े से पीटकर या रोल करके पतली चादर बनाने का गुण (जैसे सोना, लेड, ताँबा, Wrought Iron)।</li>
-            <li><strong>Brittleness (भंगुरता):</strong> चोट या झटका लगने पर बिना मुड़े सीधे टूट जाना (जैसे Cast Iron, काँच)।</li>
-            <li><strong>Toughness (चिमड़ापन):</strong> अचानक लगने वाले झटकों और कंपन को सहने का गुण (जैसे Mild Steel, Spring Steel)।</li>
-            <li><strong>Hardness (कठोरता):</strong> खरोंच, घिसाव व काटने के प्रतिरोध का गुण (जैसे High Carbon Steel, Diamond)।</li>
-            <li><strong>Elasticity (प्रत्यास्थता):</strong> बल हटाने पर पुनः अपने मूल आकार में लौट आने का गुण (जैसे स्प्रिंग स्टील)।</li>
-          </ul>
-        </div>
         <div class="callout exam">
-          <div class="callout-title">🎯 Exam Trick: Wire vs Sheet</div>
-          तार खींचना = <strong>Ductility</strong> | पीटकर चादर बनाना = <strong>Malleability</strong> | झटका सहना = <strong>Toughness</strong>।
+          <div class="callout-title">🎯 Exam Guarantee: Properties 1-Second Memory Tricks</div>
+          <ul>
+            <li><strong>Structure (आंतरिक बनावट):</strong> <strong>Fibrous</strong> = Wrought Iron व Aluminium | <strong>Granular</strong> = Cast Iron व Bronze।</li>
+            <li><strong>Fusibility (गलनांक):</strong> Tin = <strong>232°C</strong> | Lead = 327°C | Zinc = 420°C | Al = 660°C | Cu = <strong>1083°C</strong> | Tungsten = <strong>3370°C</strong>।</li>
+            <li><strong>Specific Gravity:</strong> Aluminium = <strong>2.8</strong> (हल्का) | Lead = <strong>9–11.3</strong> (भारी)।</li>
+            <li><strong>7 Mechanical Properties:</strong> खींचकर तार = <strong>Ductility</strong> | पीटकर चादर = <strong>Malleability</strong> | झटका सहना = <strong>Toughness</strong> | बिना मुड़े टूटना = <strong>Brittleness</strong> (CI) | खरोंच रोध = <strong>Hardness</strong> | खिंचाव सहना = <strong>Tenacity</strong> | मूल आकार में लौटना = <strong>Elasticity</strong> (<strong>Steel &gt; Rubber!</strong>)।</li>
+          </ul>
         </div>
       `
     },
     {
-      heading: "8.2 लौह धातुएँ (Ferrous Metals) — जिनमें लोहा मुख्य हो",
+      heading: "8.2 Ferrous Metals, Furnaces & Carbon % Cheat Table",
       html: `
-        <div class="non-exam-detail">
-          <p>लोहे के मुख्य अयस्क <strong>Haematite (लाल, ~70% Fe), Magnetite (काला, ~72% Fe), Limonite और Siderite</strong> हैं। Blast Furnace में लौह अयस्क, कोक (ईंधन) और <strong>Limestone (फ्लक्स — Slag बनाने हेतु)</strong> डालकर पिघलाया जाता है जिससे Pig Iron बनता है।</p>
-        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>धातु</th><th>कार्बन % व भट्टी</th><th>विशेष गुण व उपयोग</th></tr></thead>
+            <thead><tr><th>धातु</th><th>भट्टी / कार्बन %</th><th>1-Second Exam Key Point</th></tr></thead>
             <tbody>
-              <tr><td><strong>Pig Iron (कच्चा लोहा)</strong></td><td>3%–4% कार्बन (<strong>Blast Furnace</strong>)</td><td>अयस्क से बना पहला अशुद्ध व भंगुर उत्पाद; आगे Cast Iron व Steel बनाने का कच्चा माल।</td></tr>
-              <tr><td><strong>Cast Iron (ढलवाँ लोहा)</strong></td><td>2%–4.5% कार्बन (<strong>Cupola Furnace</strong>)</td><td>भंगुर (Brittle), अच्छी Compressive strength, कंपन सोखता है (Grey CI)। मशीन बेड, सरफेस प्लेट, बेंच वाइस बॉडी।</td></tr>
-              <tr><td><strong>Wrought Iron (पिटवाँ लोहा)</strong></td><td>&lt; 0.1% कार्बन (<strong>Puddling Furnace</strong>)</td><td><strong>सबसे शुद्ध लोहा (99.8%)</strong>, बहुत तन्य व जंगरोधी — क्रेन हुक, चेन, रेलवे कपलिंग।</td></tr>
-              <tr><td><strong>Low Carbon / Mild Steel</strong></td><td>0.05% – 0.30% कार्बन</td><td>आसानी से वेल्ड, फोर्ज व मोड़ा जा सकता है — नट-बोल्ट, चादर, स्ट्रक्चर, रिवेट।</td></tr>
-              <tr><td><strong>Medium Carbon Steel</strong></td><td>0.30% – 0.70% कार्बन</td><td>मजबूत व टफ — एक्सल, शाफ्ट, गियर, क्रैंकशाफ्ट, स्पैनर।</td></tr>
-              <tr><td><strong>High Carbon Steel (HCS)</strong></td><td>0.70% – 1.50% कार्बन</td><td>हार्डनिंग के बाद बहुत कठोर — फाइल, छेनी, पंच, स्क्राइबर, हैमर, स्प्रिंग।</td></tr>
-              <tr><td><strong>High Speed Steel (HSS)</strong></td><td><strong>18-4-1</strong> (18% Tungsten, 4% Chromium, 1% Vanadium)</td><td>लाल गर्म (600°C) होने पर भी कठोरता नहीं खोता (<strong>Red Hardness</strong>) — ड्रिल, रीमर, लेथ कटिंग टूल।</td></tr>
+              <tr><td><strong>Pig Iron</strong></td><td><strong>Blast Furnace</strong> (3–4% C; 1000–1700°C)</td><td>Ore (Magnetite/Haematite) + Coke + <strong>Limestone (Flux)</strong> → Slag व Pig Iron।</td></tr>
+              <tr><td><strong>Cast Iron</strong></td><td><strong>Cupola Furnace</strong> (2–4.5% C)</td><td>Grey CI = कंपन रोधी/मशीन बेड | <strong>White CI = वेल्ड नहीं हो सकता</strong> | Malleable = 30 hr HT | SG = बिना HT।</td></tr>
+              <tr><td><strong>Wrought Iron</strong></td><td><strong>Puddling / Aston</strong> (&lt;0.1% C)</td><td><strong>99.9% शुद्ध</strong>, पिघलता नहीं (Pasty), <strong>हार्ड/टेम्पर नहीं होता</strong>, क्रेन हुक/चेन।</td></tr>
+              <tr><td><strong>Plain Carbon Steel</strong></td><td>Dead Mild (0.1–0.125%) | MS (0.15–0.3%) | Med (0.3–0.7%) | HCS (0.7–1.4%)</td><td>0.9–1.1% C = छेनी/पंच | <strong>1.1–1.4% C = फाइल, ड्रिल, गेज</strong>।</td></tr>
+              <tr><td><strong>HSS &amp; Stainless</strong></td><td>HSS = <strong>18-4-1</strong> (W-Cr-V) | SS = <strong>18-8</strong> (Cr-Ni)</td><td>HSS में <strong>600°C Red Hardness</strong> | Stainless में जंगरोधी मुख्य तत्व = <strong>Chromium</strong>।</td></tr>
             </tbody>
           </table>
         </div>
       `
     },
     {
-      heading: "8.3 अलौह धातुएँ व मिश्र धातुएँ (Non-Ferrous Metals & Alloys)",
+      heading: "8.3 Non-Ferrous Metals & Alloys (अयस्क + Composition Tricks)",
       html: `
-        <div class="non-exam-detail">
-          <p>जिन धातुओं में लोहा नहीं होता (या नगण्य होता है), वे Non-Ferrous हैं — ये हल्की, जंगरोधी तथा बिजली/ऊष्मा की अच्छी सुचालक होती हैं:</p>
+        <div class="callout formula">
+          <div class="callout-title">📐 अयस्क व मिश्रधातु रटने की 1-Line Tricks</div>
           <ul>
-            <li><strong>Copper (ताँबा — Gal. Reddish):</strong> विद्युत व ऊष्मा का उत्तम सुचालक; सोल्डरिंग आयरन बिट, तार, ट्यूब।</li>
-            <li><strong>Aluminium (एल्युमिनियम — Bauxite अयस्क):</strong> बहुत हल्का (Density ~2.7 g/cm³), जंगरोधी — बर्तन, हवाई जहाज, कंडक्टर।</li>
-            <li><strong>Lead (सीसा — Galena अयस्क):</strong> बहुत भारी, नरम, एसिड-रोधी — इसलिए <strong>Acid Tanks</strong> लेड शीट के बनते हैं!</li>
-            <li><strong>Brass (पीतल):</strong> <strong>Copper + Zinc (Cu + Zn)</strong> — जंगरोधी, अच्छी मशीनिंग, नल, सजावटी व इलेक्ट्रिकल पुर्जे।</li>
-            <li><strong>Bronze (काँसा):</strong> <strong>Copper + Tin (Cu + Sn)</strong> — घिसाव-रोधी, बुश बेयरिंग, वर्म व्हील।</li>
-            <li><strong>Gun Metal:</strong> 88% Cu + 10% Sn + 2% Zn — स्टीम वाल्व, बॉयलर फिटिंग, हैवी बेयरिंग।</li>
-            <li><strong>Babbitt Metal (White Metal):</strong> Tin/Lead + Antimony + Copper — इंजन क्रैंकशाफ्ट बेयरिंग लाइनिंग हेतु (कम घर्षण)।</li>
-            <li><strong>Duralumin:</strong> Aluminium (95%) + Copper + Mg + Mn — हल्का व अत्यंत मजबूत (विमान बॉडी)।</li>
+            <li><strong>अयस्क (Ores):</strong> Fe = Haematite/Magnetite | Al = <strong>Bauxite</strong> | Cu = <strong>Malachite (55%) / Pyrites</strong> | Pb = <strong>Galena</strong> | Zn = <strong>Calamine / Blende</strong> | Sn = <strong>Cassiterite</strong>।</li>
+            <li><strong>Brass (Cu + Zn):</strong> Cartridge (70:30 Deep draw) | Standard (65:35) | <strong>Muntz (60:40 Hot work)</strong> | Admiralty (70:29:1 Sn)।</li>
+            <li><strong>Bronze (Cu + Sn):</strong> Cast Phosphor Bronze (89.75:10 + P) | <strong>Admiralty Gun Metal = 88 Cu : 10 Sn : 2 Zn</strong> | Red Brass (85-5-5-5)।</li>
+            <li><strong>Other Alloys:</strong> <strong>Babbitt</strong> = Pb/Sn + Sb + Cu (Bearing) | <strong>Soft Solder</strong> = Pb + Sn | <strong>Duralumin</strong> = 95% Al + Cu/Mg/Mn (Aircraft)।</li>
           </ul>
         </div>
       `
     },
     {
-      heading: "8.4 ऊष्मा उपचार (Heat Treatment) व Case Hardening",
+      heading: "8.4 Heat Treatment & Case Hardening (Cooling Rate Rule)",
       html: `
-        <div class="non-exam-detail">
-          <p>स्टील को एक निश्चित तापमान (Critical Temperature ~723°C–850°C) तक गर्म करके नियंत्रित दर से ठंडा करके उसके आंतरिक गुणों (कठोरता, कोमलता, ग्रेन साइज) में बदलाव करना <strong>Heat Treatment</strong> कहलाता है।</p>
-        </div>
         <div class="callout exam">
-          <div class="callout-title">🎯 Heat Treatment के 4 मुख्य प्रोसेस (ठंडा करने का तरीका ही पहचान है!)</div>
-          <ol>
-            <li><strong>Annealing:</strong> स्टील को बहुत नरम (Soft) व मशीनिंग योग्य बनाना — भट्टी बंद करके <em>भट्टी के अंदर ही बहुत धीरे</em> ठंडा करते हैं।</li>
-            <li><strong>Normalizing:</strong> ग्रेन स्ट्रक्चर सुधारना व वेल्डिंग/फोर्जिंग का आंतरिक तनाव (Internal stress) हटाना — <em>शांत हवा (Still Air)</em> में ठंडा करते हैं।</li>
-            <li><strong>Hardening:</strong> कठोरता व घिसाव प्रतिरोध बढ़ाना — पानी, Brine (नमक पानी) या तेल में <em>तेजी से डुबोकर (Quenching)</em> ठंडा करते हैं।</li>
-            <li><strong>Tempering:</strong> हार्डनिंग के बाद आई भंगुरता (Brittleness) कम करके Toughness बढ़ाना — 200°C–500°C तक पुनः गर्म करके ठंडा करते हैं।</li>
-          </ol>
-        </div>
-        <div class="non-exam-detail">
-          <p><strong>Case Hardening (Surface Hardening):</strong> Mild Steel (&lt;0.3% C) को सीधे Hardening नहीं किया जा सकता, इसलिए <em>Carburizing, Nitriding, Cyaniding, Flame या Induction Hardening</em> द्वारा केवल बाहरी सतह (Case) को कठोर व अंदरूनी कोर को टफ रखा जाता है (जैसे गियर, कैम, कैलीपर के सिरे)।</p>
+          <div class="callout-title">🎯 ठंडा करने की दर ही पहचान है!</div>
+          <ul>
+            <li><strong>1. Annealing:</strong> भट्टी के अंदर <em>बहुत धीरे</em> ठंडा करना → नरम व Machinable बनाना।</li>
+            <li><strong>2. Normalizing:</strong> <em>शांत हवा (Still Air)</em> में ठंडा करना → आंतरिक तनाव व Grain सुधार।</li>
+            <li><strong>3. Hardening:</strong> <em>Brine / पानी / तेल</em> में तेज Quenching → कठोरता बढ़ाना।</li>
+            <li><strong>4. Tempering:</strong> 200–500°C पुनः गर्म → भंगुरता घटाना व Toughness बढ़ाना (230°C Straw, 280°C Purple, 300°C Blue)।</li>
+            <li><strong>Case Hardening (Mild Steel &lt;0.3% C हेतु):</strong> Carburizing, Nitriding (NH₃ 500°C), Cyaniding, Flame/Induction।</li>
+          </ul>
         </div>
       `
     }
@@ -563,68 +814,83 @@ window.ITI_NOTES["tt_8_materials"] = {
   subSections: [
     {
       id: "8.1",
-      title: "8.1 धातुओं के यांत्रिक गुण (Mechanical Properties)",
-      summary: "Ductility vs Malleability, Toughness vs Hardness, Elasticity vs Plasticity में अंतर, असली उदाहरण व Exam Tricks।",
+      title: "8.1 धातुओं के भौतिक व यांत्रिक गुण (Physical & Mechanical Properties)",
+      summary: "6 Physical Properties (Structure Fibrous vs Granular, Fusibility, Magnetic) व 7 Mechanical Properties (Tenacity सहित) NIMI चित्रों के साथ।",
       sections: [
         {
-          heading: "यांत्रिक गुण क्या होते हैं? (अक्सर भ्रमित होने वाले जोड़े)",
+          heading: "6 भौतिक गुण (Physical Properties — NIMI Ex. 1.2.26–30)",
           html: `
-            <p>एक फ़िटर को फाइलिंग, बेंडिंग या कटिंग करने से पहले पता होना चाहिए कि धातु दबाव, खिंचाव या चोट सहने पर कैसा व्यवहार करेगी। इसे <strong>Mechanical Properties</strong> कहते हैं — इन्हें उलझन वाली जोड़ियों (Pairs) में समझना सबसे आसान है:</p>
+            <p>मशीन या टूल बनाने के लिए धातु का चयन उसके भौतिक और यांत्रिक गुणों के आधार पर किया जाता है। NIMI के अनुसार धातु के <strong>6 प्रमुख भौतिक गुण</strong> हैं:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_structure.png", "NIMI चित्र (Ex. 1.2.26): (a) Wrought Iron की Fibrous बनावट व (b) Cast Iron की Granular बनावट")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_fusibility.png", "NIMI चित्र: Fusibility (गर्म करने पर ठोस से द्रव में बदलने का गुण)")}
             <ul>
-              <li><strong>Ductility (तन्यता) vs Malleability (आघातवर्धनीयता):</strong> दोनों में धातु बिना टूटे आकार बदलती है, लेकिन <em>Ductility</em> में धातु को <strong>खींचकर तार</strong> बनाया जाता है (Tensile force — जैसे ताँबे का तार), जबकि <em>Malleability</em> में धातु को <strong>ठोककर या रोल करके पतली चादर</strong> बनाया जाता है (Compressive force — जैसे सोने/एल्युमिनियम की फॉयल)।</li>
-              <li><strong>Hardness (कठोरता) vs Toughness (चिमड़ापन):</strong> बहुत कठोर चीज़ हमेशा मजबूत नहीं होती! <em>काँच और बिना टेम्पर की हुई फाइल</em> बहुत <strong>Hard</strong> होती हैं (खरोंच नहीं लगती), पर गिरते ही चूर-चूर टूट जाती हैं क्योंकि वे <strong>Brittle</strong> हैं। वहीं <em>Mild Steel और हैमर शाफ्ट</em> में <strong>Toughness</strong> होती है — वे झटके व मोड़ को बिना टूटे सोख लेते हैं।</li>
-              <li><strong>Elasticity (प्रत्यास्थता) vs Plasticity (सुघट्यता):</strong> स्प्रिंग को खींचकर छोड़ने पर वह वापस अपने आकार में लौट आता है = <em>Elasticity</em>; लेकिन लोहे को गर्म करके पीटने पर वह नए आकार में ही रुक जाता है = <em>Plasticity</em>।</li>
+              <li><strong>1. Colour (रंग):</strong> धातुओं की प्राथमिक पहचान — जैसे Copper का विशिष्ट लालिमा रंग और Mild Steel की नीली-काली चमक (Blue/black sheen)।</li>
+              <li><strong>2. Weight / Specific Gravity:</strong> बराबर आयतन के पानी की तुलना में धातु कितनी भारी है। उदाहरण: <strong>Aluminium</strong> बहुत हल्का (Specific Gravity ≈ <code>2.8</code>), जबकि <strong>Lead</strong> बहुत भारी (<code>~9–11.3</code>)।</li>
+              <li><strong>3. Structure (आंतरिक बनावट):</strong> तोड़कर देखने पर <strong>Wrought Iron व Aluminium</strong> की संरचना <strong>रेशेदार (Fibrous)</strong> दिखती है, जबकि <strong>Cast Iron व Bronze</strong> की संरचना <strong>दानेदार (Granular)</strong> होती है!</li>
+              <li><strong>4. Conductivity (चालकता):</strong> ऊष्मा व बिजली प्रवाहित करने की क्षमता — <strong>Copper और Aluminium</strong> सर्वोत्तम सुचालक हैं।</li>
+              <li><strong>5. Magnetic Property (चुंबकीय गुण):</strong> लगभग सभी <em>Ferrous धातुएँ</em> चुंबक से चिपकती हैं (कुछ विशेष <em>Stainless Steel</em> को छोड़कर), जबकि सभी <em>Non-Ferrous धातुएँ</em> अचुंबकीय होती हैं।</li>
+              <li><strong>6. Fusibility (गलनीयता):</strong> गर्म करने पर पिघलकर द्रव बनने का गुण — <strong>Tin</strong> बहुत कम तापमान (<code>232°C</code>) पर पिघलता है, जबकि <strong>Tungsten</strong> अति-उच्च तापमान (<code>3370°C</code>) पर!</li>
             </ul>
           `
         },
         {
-          heading: "मुख्य यांत्रिक गुणों की तालिका व परीक्षा बिंदु",
+          heading: "7 यांत्रिक गुण (Mechanical Properties) व आम भ्रम",
           html: `
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>गुण (Property)</th><th>सरल अर्थ</th><th>असली उदाहरण</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Ductility (तन्यता)</strong></td><td>खींचकर पतला तार बनाया जा सके</td><td>ताँबा (Copper), सोना, एल्युमिनियम, Mild Steel</td></tr>
-                  <tr><td><strong>Malleability (आघातवर्धनीयता)</strong></td><td>ठोककर/रोल कर पतली चादर बने</td><td>सोना (सर्वश्रेष्ठ), लेड, एल्युमिनियम, Wrought Iron</td></tr>
-                  <tr><td><strong>Brittleness (भंगुरता)</strong></td><td>हल्के झटके से बिना मुड़े चूर हो जाना</td><td><strong>Cast Iron</strong>, काँच, हाई कार्बन स्टील (बिना टेम्पर)</td></tr>
-                  <tr><td><strong>Toughness (चिमड़ापन)</strong></td><td>अचानक झटके व मरोड़ (Shock) को सहना</td><td>Mild Steel, Wrought Iron, Spring Steel</td></tr>
-                  <tr><td><strong>Hardness (कठोरता)</strong></td><td>खरोंच, घिसाव और कटने का विरोध करना</td><td>HCS, HSS, Tungsten Carbide, Diamond</td></tr>
-                  <tr><td><strong>Elasticity (प्रत्यास्थता)</strong></td><td>बल हटाने पर पुराने आकार में लौटना</td><td><strong>Steel</strong> (इंजीनियरिंग में स्टील रबर से अधिक Elastic है!)</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="callout exam">
-              <div class="callout-title">🎯 Exam Trick: सबसे ज्यादा पूछा जाने वाला विज्ञान प्रश्न</div>
-              <p><strong>"स्टील और रबर में अधिक Elastic कौन है?"</strong> → वैज्ञानिक रूप से <strong>Steel (स्टील)</strong> रबर से अधिक Elastic है, क्योंकि आकार बदलने का विरोध करने की शक्ति (Young's Modulus) स्टील में रबर से कई गुना ज्यादा होती है! साथ ही सबसे अधिक Malleable व Ductile धातु <strong>सोना (Gold)</strong> है।</p>
-            </div>
+            <p>जब धातु पर बल (खिंचाव, दबाव, चोट या खरोंच) लगाया जाए, तो उसका व्यवहार उसके यांत्रिक गुणों से तय होता है:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_ductility.png", "NIMI चित्र: Ductility — डाई से खींचकर पतला तार (Wire-Drawing) बनाना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_malleability.png", "NIMI चित्र: Malleability — हथौड़े/रोलिंग से बिना टूटे चादर फैलाना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_hardness.png", "NIMI चित्र: Hardness — Constant Load से बॉल का धँसाव (कम धँसाव = अधिक कठोर)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_brittleness.png", "NIMI चित्र: Brittleness — चोट लगने पर Cast Iron का बिना मुड़े टूट जाना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_tenacity.png", "NIMI चित्र: Tenacity — तन्य भार (Tensile Load) के विरुद्ध बिना टूटे टिके रहने की शक्ति")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_metal_elasticity.png", "NIMI चित्र: Elasticity — बल हटाने पर स्प्रिंग का मूल आकार में लौट आना")}
+            <ul>
+              <li><strong>1. Ductility (तन्यता):</strong> तन्य बल (Tension) द्वारा बिना टूटे पतला तार खींचा जा सके (जैसे Copper, Aluminium, Gold)।</li>
+              <li><strong>2. Malleability (आघातवर्धनीयता):</strong> पीटकर या रोल कर चारों दिशाओं में चादर फैलाई जा सके (जैसे Lead, Gold, Wrought Iron)।</li>
+              <li><strong>3. Hardness (कठोरता):</strong> खरोंच, घिसाव (Abrasion) व धँसने (Penetration) का विरोध करना।</li>
+              <li><strong>4. Brittleness (भंगुरता):</strong> टूटने से पहले कोई स्थायी मोड़ न देना — हल्के झटके से चूर हो जाना (जैसे Cast Iron)।</li>
+              <li><strong>5. Toughness (चिमड़ापन):</strong> यह भंगुरता का ठीक उल्टा गुण है — अचानक झटके व इम्पैक्ट को सहना (जैसे Wrought Iron, Mild Steel)।</li>
+              <li><strong>6. Tenacity (टेनैसिटी / दृढ़ता):</strong> बिना टूटे भारी <strong>Tensile Force</strong> (खिंचाव) सहने की क्षमता (जैसे Mild Steel, Wrought Iron, Copper)।</li>
+              <li><strong>7. Elasticity (प्रत्यास्थता):</strong> बल हटाने पर तुरंत मूल आकार में लौटना (<em>इंजीनियरिंग में Steel, रबर से अधिक Elastic है!</em>)।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "8.2",
-      title: "8.2 लौह धातुएँ (Ferrous Metals, Ores & HSS 18-4-1)",
-      summary: "Haematite/Magnetite अयस्क, Blast/Cupola/Puddling भट्टी, Pig/Cast/Wrought Iron, कार्बन के आधार पर Steel व HSS (18-4-1)।",
+      title: "8.2 लौह अयस्क, Blast/Cupola/Puddling भट्टी, Pig, Cast व Wrought Iron",
+      summary: "4 Iron Ores, Blast Furnace के 6 भाग (1000–1700°C), Grey/White/Malleable/SG Cast Iron और Puddling/Aston Process से Wrought Iron (99.9%)।",
       sections: [
         {
-          heading: "कच्चे अयस्क से स्टील तक का सफर",
+          heading: "लौह अयस्क व Blast Furnace से Pig Iron का निर्माण (NIMI Ex. 1.6.80)",
           html: `
-            <p>लोहा जमीन से अयस्क (Ore) के रूप में निकलता है — मुख्य अयस्क: <strong>Magnetite (काला, ~72% Fe), Haematite (लाल, ~70% Fe), Limonite, Siderite</strong>।</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>धातु</th><th>भट्टी (Furnace) व कार्बन %</th><th>गुण व प्रमुख उपयोग</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Pig Iron (कच्चा लोहा)</strong></td><td><strong>Blast Furnace</strong> (3%–4% C)</td><td>Limestone (फ्लक्स) + Coke के साथ पिघलाकर बना पहला उत्पाद; बहुत भंगुर।</td></tr>
-                  <tr><td><strong>Grey Cast Iron</strong></td><td><strong>Cupola Furnace</strong> (2.5%–4% C, ग्रेफाइट फ्लेक्स)</td><td>कंपन सोखता है, अच्छी मशीनिंग — मशीन बेड, सरफेस प्लेट, बेंच वाइस बॉडी।</td></tr>
-                  <tr><td><strong>White / Malleable / SG Iron</strong></td><td>2%–4% C (White भंगुर; SG/Nodular तन्य)</td><td>Malleable (Annealing द्वारा — पाइप फिटिंग); SG Iron (Mg मिलाने से मजबूत क्रैंकशाफ्ट)।</td></tr>
-                  <tr><td><strong>Wrought Iron (पिटवाँ लोहा)</strong></td><td><strong>Puddling Furnace</strong> (&lt;0.1% C)</td><td><strong>सबसे शुद्ध लोहा (99.8% Fe)</strong> — बहुत तन्य व जंगरोधी: क्रेन हुक, चेन, कपलिंग।</td></tr>
-                  <tr><td><strong>Mild Steel (LCS)</strong></td><td>0.05% – 0.30% C</td><td>नरम व आसानी से वेल्ड/फोर्ज होने वाला — नट-बोल्ट, चादर, पाइप, स्ट्रक्चर।</td></tr>
-                  <tr><td><strong>Medium Carbon Steel</strong></td><td>0.30% – 0.70% C</td><td>मजबूत व टफ — शाफ्ट, एक्सल, गियर, क्रैंकशाफ्ट, स्पैनर।</td></tr>
-                  <tr><td><strong>High Carbon Steel (HCS)</strong></td><td>0.70% – 1.50% C</td><td>कठोर — फाइल, छेनी, पंच, स्क्राइबर, हैमर, हैकसॉ ब्लेड।</td></tr>
-                  <tr><td><strong>High Speed Steel (HSS)</strong></td><td><strong>18-4-1</strong> (18% W, 4% Cr, 1% V)</td><td>600°C (Red Hot) पर भी धार नहीं खोता (<strong>Red Hardness</strong>) — ड्रिल, रीमर, लेथ टूल।</td></tr>
-                  <tr><td><strong>Stainless Steel (18-8)</strong></td><td>18% Chromium + 8% Nickel</td><td>जंग-रोधी (Corrosion resistant — क्रोमियम मुख्य तत्व!) — स्टील रूल, मेडिकल व किचन उपकरण।</td></tr>
-                </tbody>
-              </table>
+            <p>जिन धातुओं में मुख्य तत्व लोहा (Iron) होता है, उन्हें <strong>Ferrous Metals</strong> कहते हैं। पृथ्वी से लोहा 4 प्रमुख अयस्कों (Ores) के रूप में मिलता है — <strong>Magnetite</strong> (काला, ~72% Fe), <strong>Haematite</strong> (लाल, ~70% Fe), <strong>Limonite</strong> व <strong>Carbonate (Siderite)</strong>। अयस्क के रासायनिक अपचयन (Smelting) द्वारा <strong>Blast Furnace</strong> में पहला धातु उत्पाद <strong>Pig Iron</strong> बनता है:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_blast_furnace.png", "NIMI चित्र (Ex. 1.6.80): Blast Furnace के भाग — Double Bell, Throat, Stack, Bosh, Tuyeres, Hearth व Slag/Tapping Holes")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_blast_furnace_plant.png", "NIMI चित्र: Blast Furnace प्लांट — Iron Ore, Coke व Limestone की Skip Hoist द्वारा चार्जिंग")}
+            ${window.ITI_DIAGRAMS.materials_steel_carbon_chart}
+            <ul>
+              <li><strong>3 कच्चे माल:</strong> (1) <em>Iron Ore</em>, (2) <em>Coke</em> (ईंधन व कार्बन मोनोऑक्साइड बनाकर ऑक्साइड कम करने हेतु), (3) <em>Flux (Limestone)</em> — जो अयस्क की अशुद्धियों से मिलकर हल्का <strong>Molten Slag</strong> बनाता है और पिघले लोहे के ऊपर तैरकर बाहर निकाल दिया जाता है।</li>
+              <li><strong>Blast Furnace के 6 भाग व तापमान:</strong> ऊपर से <strong>Double Bell</strong> द्वारा बारी-बारी चार्ज डालते हैं; <strong>Throat → Stack → Bosh → Hearth</strong>। <strong>Tuyeres</strong> (नोज़ल) से गर्म हवा झोंकी जाती है, जहाँ Melting Zone का तापमान <strong>1000°C से 1700°C</strong> रहता है।</li>
+              <li><strong>Pig Iron:</strong> इसमें 3%–4% कार्बन व अशुद्धियाँ होती हैं; यह बहुत भंगुर होने से सीधे काम में नहीं आता बल्कि Cast Iron और Steel बनाने का कच्चा माल है।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Cast Iron (4 प्रकार) और Wrought Iron (Puddling & Aston Process)",
+          html: `
+            <p><strong>Cast Iron (ढलवाँ लोहा — 2% से 4% कार्बन + सिलिकॉन):</strong> Pig Iron को स्क्रैप के साथ <strong>Cupola Furnace</strong> में पिघलाकर बनता है। इसके 4 मुख्य प्रकार हैं:</p>
+            <ul>
+              <li><strong>1. Grey Cast Iron:</strong> इसमें कार्बन ग्रेफाइट फ्लेक्स के रूप में होता है — बेहतरीन मशीनेबिलिटी, कम घिसाव और <strong>कंपन सोखने (Vibration Damping)</strong> के कारण मशीन बेड, सरफेस प्लेट व वाइस बॉडी बनती हैं। Pre-heating करके वेल्ड हो सकता है।</li>
+              <li><strong>2. White Cast Iron (Chilled CI):</strong> सिलिकॉन कम रखकर <strong>तेजी से ठंडा (Rapid Cooling)</strong> करने से बनता है। अत्यंत कठोर, घिसाव-रोधी लेकिन <strong>मशीनिंग व वेल्डिंग के अयोग्य</strong>!</li>
+              <li><strong>3. Malleable Cast Iron:</strong> White Cast Iron को लगभग <strong>30 घंटे</strong> के लंबे Heat Treatment द्वारा तन्य व टफ बनाया जाता है (पाइप फिटिंग हेतु)।</li>
+              <li><strong>4. Nodular / Ductile / Spheroidal Graphite (SG) Iron:</strong> यह <strong>बिना किसी Heat Treatment</strong> के (Mg मिलाकर) बनता है और स्टील कास्टिंग का सस्ता विकल्प है।</li>
+            </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_wrought_iron_structure.png", "NIMI चित्र: Wrought Iron की सूक्ष्म संरचना — Pure Iron Crystals + Slag Threads")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_puddling_furnace.png", "NIMI चित्र: Puddling Furnace (Coal-fired Reverberatory Furnace) — आग सीधे चार्ज को नहीं छूती")}
+            <p><strong>Wrought Iron (पिटवाँ लोहा — 99.9% शुद्ध Fe, कार्बन 0.02–0.03%):</strong> इसे Pig Iron को <strong>Puddling Furnace (Reverberatory Furnace)</strong> में रिफाइन करके ~50 kg के Blooms (Muck/Puddle bars) बनाकर या <strong>Aston / Byers Process</strong> द्वारा तैयार किया जाता है।</p>
+            <div class="callout exam">
+              <div class="callout-title">🎯 Wrought Iron के विशेष NIMI गुण (100% Exam!)</div>
+              <p>यह गर्म करने पर पिघलता नहीं बल्कि लेई जैसा (<strong>Pasty</strong>) हो जाता है (फोर्जिंग तापमान: <code>850°C–1350°C</code>)। इसे <strong>न तो Hardened किया जा सकता है न Tempered</strong>; खारे पानी का असर नहीं होता; चुंबकत्व नहीं रोकता (Temporary Magnets / Dynamo Core); तथा क्रेन हुक, चेन लिंक व रेलवे कपलिंग में प्रयुक्त होता है।</p>
             </div>
           `
         }
@@ -632,74 +898,121 @@ window.ITI_NOTES["tt_8_materials"] = {
     },
     {
       id: "8.3",
-      title: "8.3 अलौह धातुएँ व मिश्र धातुएँ (Non-Ferrous Metals & Alloys)",
-      summary: "Copper, Aluminium (Bauxite), Lead (Acid Tank), Zinc, और प्रमुख Alloys (Brass, Bronze, Gun Metal 88-10-2, Babbitt, Duralumin) तुलना।",
+      title: "8.3 Plain Carbon Steels व Alloy Steels (HSS 18-4-1 व Stainless Steel)",
+      summary: "NIMI Table 1 के अनुसार Dead Mild से 1.4% High Carbon Steel तक कार्बन %, HSS (18-4-1) Red Hardness व Stainless Steel (18-8)।",
       sections: [
         {
-          heading: "प्रमुख Non-Ferrous धातुएँ (जिनमें लोहा नहीं होता)",
+          heading: "Plain Carbon Steels — कार्बन % के अनुसार NIMI वर्गीकरण",
           html: `
-            <p>जिन धातुओं में मुख्य घटक लोहा (Iron) नहीं होता, उन्हें <strong>Non-Ferrous Metals</strong> कहते हैं। इनका उपयोग मुख्यतः वहाँ होता है जहाँ <strong>कम वजन</strong>, <strong>जंग से सुरक्षा</strong>, <strong>बिजली/गर्मी का अच्छा चालन</strong> या <strong>कम घर्षण (Bearing)</strong> चाहिए:</p>
-            <ul>
-              <li><strong>Copper (ताँबा — Cu):</strong> लालिमा लिए भूरी धातु; बिजली और ऊष्मा की बेहतरीन सुचालक (चंदी के बाद दूसरा स्थान), अत्यधिक तन्य (Ductile) — <em>उपयोग:</em> सोल्डरिंग आयरन बिट, इलेक्ट्रिकल वायर, गैसकेट व बुश।</li>
-              <li><strong>Aluminium (एल्युमिनियम — अयस्क: Bauxite):</strong> अत्यंत हल्की धातु (घनत्व <code>2.7 g/cm³</code>, स्टील से लगभग तिहाई वजन), सतह पर ऑक्साइड परत से जंगरोधी — <em>उपयोग:</em> हवाई जहाज, ओवरहेड केबल, बर्तन, रेडिएटर।</li>
-              <li><strong>Lead (सीसा — अयस्क: Galena):</strong> बहुत भारी, नरम और तेज़ाब (Acid) का इस पर कोई असर नहीं होता — इसलिए <strong>Acid Storage Tanks व बैटरी प्लेट</strong> लेड से बनाए जाते हैं।</li>
-              <li><strong>Zinc (जस्ता — Zn) व Tin (टिन — Sn):</strong> जिंक का मुख्य उपयोग लोहे पर जंगरोधी परत चढ़ाने (<strong>Galvanizing / GI Sheet</strong>) में होता है; टिन का उपयोग सोल्डर और खाद्य डिब्बों की कोटिंग में होता है।</li>
-            </ul>
-          `
-        },
-        {
-          heading: "मिश्र धातुएँ (Alloys Table) और Exam Memory Trick",
-          html: `
-            <p>एक शुद्ध धातु में दूसरी धातु मिलाकर उसके गुण (मजबूती, कठोरता, घर्षण प्रतिरोध) कई गुना बढ़ाए जाते हैं:</p>
+            <p><strong>Steel</strong> लोहा और कार्बन (<code>1.5%</code> तक Combined Carbon) की मिश्रधातु है। जैसे-जैसे कार्बन % बढ़ता है, स्टील की कठोरता और मजबूती बढ़ती जाती है लेकिन तन्यता (Ductility) व वेल्डेबिलिटी घटती जाती है (NIMI Table 1):</p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>मिश्र धातु (Alloy)</th><th>मुख्य घटक (Composition)</th><th>प्रमुख उपयोग (Applications)</th></tr></thead>
+                <thead><tr><th>स्टील का प्रकार</th><th>कार्बन %</th><th>गुण व प्रमुख उपयोग (NIMI Table 1)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Brass (पीतल)</strong></td><td><strong>Copper (Cu) + Zinc (Zn)</strong></td><td>नल (Taps), कंडेंसर ट्यूब, इलेक्ट्रिकल टर्मिनल, रेडिएटर</td></tr>
-                  <tr><td><strong>Bronze (काँसा)</strong></td><td><strong>Copper (Cu) + Tin (Sn)</strong></td><td>कम घर्षण, जंग व भाप रोधी — बुश बेयरिंग, वर्म व्हील, पंप पुर्जे</td></tr>
-                  <tr><td><strong>Gun Metal</strong></td><td><strong>88% Cu + 10% Sn + 2% Zn</strong></td><td>बॉयलर फिटिंग, स्टीम वाल्व, भारी बेयरिंग</td></tr>
-                  <tr><td><strong>Babbitt Metal (White Metal)</strong></td><td>Tin/Lead + Antimony + Cu</td><td>इंजन क्रैंकशाफ्ट की सॉफ्ट बेयरिंग लाइनिंग (ताकि शाफ्ट न घिसे)</td></tr>
-                  <tr><td><strong>Duralumin</strong></td><td>95% Al + Cu + Mg + Mn</td><td>अत्यंत हल्का व स्टील जैसा मजबूत — <strong>हवाई जहाज की बॉडी (Aircraft)</strong></td></tr>
-                  <tr><td><strong>Monel Metal</strong></td><td>Nickel (~67%) + Copper (~30%)</td><td>समुद्री खारे पानी और केमिकल पंप शाफ्ट (उच्च जंगरोधी)</td></tr>
+                  <tr><td><strong>Dead Mild Steel</strong></td><td><code>0.1% – 0.125%</code></td><td>अत्यंत तन्य — वायर रॉड, पतली शीट व सॉलिड ड्रॉन ट्यूब।</td></tr>
+                  <tr><td><strong>Mild Steel (LCS)</strong></td><td><code>0.15% – 0.3%</code></td><td>नरम व तन्य — सामान्य वर्कशॉप कार्य, बॉयलर प्लेट, ब्रिज, स्ट्रक्चर व ड्रॉप फोर्जिंग।</td></tr>
+                  <tr><td><strong>Medium Carbon Steel</strong></td><td><code>0.3% – 0.5%</code></td><td>एक्सल, हाई टेंसाइल ट्यूब, वायर व कृषि औज़ार।</td></tr>
+                  <tr><td><strong>Medium Carbon Steel (Harder)</strong></td><td><code>0.5% – 0.7%</code></td><td>अधिक कठोर व टफ — स्प्रिंग, लोकोमोटिव टायर, बड़े फोर्जिंग डाई, वायर रोप, <strong>हैमर व रिवेट स्नैप</strong>।</td></tr>
+                  <tr><td><strong>High Carbon Steel (1)</strong></td><td><code>0.7% – 0.9%</code></td><td>स्प्रिंग, छोटे फोर्जिंग डाई, शियर ब्लेड व लकड़ी की छेनी।</td></tr>
+                  <tr><td><strong>High Carbon Steel (2)</strong></td><td><code>0.9% – 1.1%</code></td><td><strong>Cold Chisels, Press Dies, Punches</strong>, कुल्हाड़ी व वुड-वर्किंग टूल।</td></tr>
+                  <tr><td><strong>High Carbon Steel (3)</strong></td><td><code>1.1% – 1.4%</code></td><td>अत्यधिक कठोर — <strong>Hand Files, Drills, Gauges</strong>, मेटल कटिंग टूल्स व रेज़र।</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="callout exam">
-              <div class="callout-title">🎯 Exam Trick: Brass vs Bronze कभी न भूलें</div>
-              <p><strong>Bra<u>zz</u> = Cu + <u>Z</u>inc</strong> (जहाँ नाम में Z की ध्वनि आए, वहाँ <strong>Z</strong>inc नहीं होगा — उल्टा याद रखें: <strong>Brass = Cu + Zinc</strong> और <strong>Bronze = Cu + Tin</strong>! साथ ही <strong>Gun Metal = 88-10-2</strong> व <strong>Aluminium अयस्क = Bauxite</strong> हर परीक्षा के पक्के प्रश्न हैं)।</p>
-            </div>
+          `
+        },
+        {
+          heading: "प्रमुख Alloy Steels (HSS 18-4-1 व Stainless Steel 18-8)",
+          html: `
+            <ul>
+              <li><strong>High Speed Steel (HSS — 18-4-1):</strong> इसमें <strong>18% Tungsten, 4% Chromium, 1% Vanadium</strong> होता है। साधारण HCS टूल 200–250°C पर नरम हो जाते हैं, जबकि HSS <strong>600°C (Red Hot)</strong> होने पर भी अपनी कठोरता बनाए रखता है — इसे <strong>Red Hardness</strong> कहते हैं! इससे Twist Drill, Reamer, Milling Cutter व Lathe Tools बनते हैं।</li>
+              <li><strong>Stainless Steel (18-8):</strong> इसमें <strong>18% Chromium + 8% Nickel</strong> होता है। इसमें जंग-रोधी (Corrosion Resistance) गुण मुख्यतः <strong>Chromium</strong> के कारण आता है। इसका उपयोग Steel Rule, सर्जिकल व केमिकल उपकरणों में होता है।</li>
+              <li><strong>अन्य विशेष तत्वों का प्रभाव:</strong> <em>Nickel</em> (Toughness व जंगरोधी), <em>Chromium</em> (Hardness व जंगरोधी), <em>Manganese</em> (घिसाव रोध — रेलवे क्रॉसिंग), <em>Cobalt</em> (Red Hardness बढ़ाने हेतु Super HSS में)।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "8.4",
-      title: "8.4 ऊष्मा उपचार (Heat Treatment) व Case Hardening",
-      summary: "Annealing, Normalizing, Hardening, Tempering और Mild Steel के लिए Case Hardening विधियाँ।",
+      title: "8.4 अलौह धातुएँ व मिश्र धातुएँ (Copper, Brass, Bronze, Lead, Al, Babbitt)",
+      summary: "अयस्क (Malachite, Galena, Calamine, Cassiterite, Bauxite), NIMI Brass Table (Cartridge/Muntz/Admiralty), Bronze Table, Gun Metal, Babbitt व Duralumin।",
       sections: [
         {
-          heading: "Heat Treatment के 4 मुख्य प्रोसेस — ठंडा करने की दर ही असली अंतर है!",
+          heading: "Non-Ferrous धातुएँ (Copper, Aluminium, Lead, Zinc, Tin) व उनके अयस्क",
           html: `
-            ${window.ITI_DIAGRAMS.tt_sheet_heat}
-            <p>स्टील को उसके Critical Temperature (~723°C–850°C) तक गर्म करके अलग-अलग गति से ठंडा करके उसके अंदर के गुणों को बदला जाता है:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_lead_battery.png", "NIMI चित्र (Ex. 1.6.82): Lead — एसिड प्रतिरोधी होने से कार बैटरी व एसिड टैंक में प्रयुक्त")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_soft_solder.png", "NIMI चित्र: Lead + Tin मिश्रधातु (Soft Solder) से सोल्डरिंग")}
             <div class="table-wrap">
               <table>
-                <thead><tr><th>प्रोसेस</th><th>कैसे ठंडा करते हैं?</th><th>मुख्य उद्देश्य</th></tr></thead>
+                <thead><tr><th>धातु</th><th>अयस्क (Ore)</th><th>गलनांक (MP)</th><th>विशेष गुण व उपयोग</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Annealing</strong></td><td><strong>भट्टी के अंदर ही बहुत धीरे-धीरे</strong> (राख/चूना में दबाकर)</td><td>स्टील को एकदम नरम (Soft) व मशीनिंग/फाइलिंग योग्य बनाना।</td></tr>
-                  <tr><td><strong>2. Normalizing</strong></td><td><strong>शांत हवा (Still Air)</strong> में कमरे के तापमान पर</td><td>फोर्जिंग/वेल्डिंग से आया आंतरिक तनाव हटाना व ग्रेन स्ट्रक्चर सुधारना।</td></tr>
-                  <tr><td><strong>3. Hardening</strong></td><td><strong>पानी, Brine (नमक पानी) या तेल</strong> में तेज़ी से डुबोकर (Quenching)</td><td>स्टील को अत्यंत कठोर व घिसाव-रोधी बनाना (Brine सबसे तेज ठंडा करता है)।</td></tr>
-                  <tr><td><strong>4. Tempering</strong></td><td>हार्डनिंग के बाद <strong>200°C–500°C</strong> तक पुनः गर्म कर ठंडा करना</td><td>भंगुरता (Brittleness) कम करके Toughness बढ़ाना (रंग: 230°C Pale Straw — स्क्राइबर; 280°C Purple — पंच/छेनी; 300°C Blue — स्प्रिंग)।</td></tr>
+                  <tr><td><strong>Copper (ताँबा)</strong></td><td><strong>Malachite (55%)</strong> व Pyrites (32%)</td><td><code>1083°C</code></td><td>लाल रंग; उत्तम विद्युत/ऊष्मा चालक — तार, बॉयलर फायर बॉक्स, सोल्डरिंग बिट।</td></tr>
+                  <tr><td><strong>Aluminium</strong></td><td><strong>Bauxite</strong></td><td><code>660°C</code></td><td>बहुत हल्का (Sp. Gr. 2.8) — विमान बॉडी, केबल, बर्तन; Fibrous संरचना।</td></tr>
+                  <tr><td><strong>Lead (सीसा)</strong></td><td><strong>Galena</strong></td><td><code>327°C</code></td><td>बहुत भारी, नरम, <strong>Acid (H₂SO₄/HCl) व Nuclear Radiation रोधी</strong> — बैटरी, एसिड टैंक।</td></tr>
+                  <tr><td><strong>Zinc (जस्ता)</strong></td><td><strong>Calamine / Blende</strong></td><td><code>420°C</code></td><td>लोहे पर जंगरोधी कोटिंग (<strong>Galvanizing / GI Sheet</strong>) व बैटरी कंटेनर।</td></tr>
+                  <tr><td><strong>Tin (टिन)</strong></td><td><strong>Cassiterite (Tinstone)</strong></td><td><code>231–232°C</code></td><td>चमकदार सफेद, खाद्य डिब्बों की कोटिंग, सॉफ्ट सोल्डर व काँसा बनाने हेतु।</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>Case Hardening (Surface Hardening):</strong> Mild Steel (&lt;0.3% C) को सीधे Hardening नहीं कर सकते, इसलिए केवल बाहरी परत को कठोर और कोर को टफ रखते हैं:</p>
+          `
+        },
+        {
+          heading: "Brass (Cu+Zn), Bronze (Cu+Sn), Gun Metal, Babbitt व Duralumin (NIMI Tables)",
+          html: `
+            <p><strong>Brass (पीतल — Cu + Zn, गलनांक 880°–930°C):</strong></p>
             <ul>
-              <li><strong>Carburizing:</strong> चारकोल/कार्बन माध्यम में 900°C पर गर्म कर सतह में कार्बन बढ़ाना।</li>
-              <li><strong>Nitriding:</strong> अमोनिया गैस (500°C) द्वारा नाइट्रोजन सोखकर अति-कठोर सतह (बिना क्वेंचिंग के)।</li>
-              <li><strong>Cyaniding:</strong> पिघले साइनाइड लवण में कार्बन + नाइट्रोजन दोनों प्रवेश कराना।</li>
-              <li><strong>Flame / Induction Hardening:</strong> केवल गियर दाँतों या लेथ बेड को स्थानीय रूप से गर्म व क्वेंच करना।</li>
+              <li><strong>Cartridge Brass (70% Cu, 30% Zn):</strong> सबसे अधिक तन्य — Deep Drawing व कारतूस खोल बनाने हेतु।</li>
+              <li><strong>Standard Brass (65:35) व Basic Brass (63:37):</strong> सामान्य इंजीनियरिंग कार्य (Basic सबसे सस्ता)।</li>
+              <li><strong>Muntz Metal (60% Cu, 40% Zn):</strong> <strong>Hot-working (गर्म अवस्था में फोर्जिंग/एक्सट्रूज़न)</strong> हेतु सर्वश्रेष्ठ (Cold work नहीं)।</li>
+              <li><strong>Free-cutting Brass (58% Cu, 39% Zn, 3% Lead):</strong> हाई-स्पीड मशीनिंग हेतु।</li>
+              <li><strong>Admiralty Brass (70:29 + 1% Tin) व Naval Brass (62:37 + 1% Tin):</strong> 1% Tin खारे पानी के जंग से बचाता है।</li>
             </ul>
+            <p><strong>Bronze (काँसा — Cu + Sn, गलनांक ~1005°C) व अन्य Alloys:</strong></p>
+            <ul>
+              <li><strong>Cast Phosphor Bronze (~89.8% Cu, 10% Sn, P):</strong> उच्च घर्षण-रोध — <strong>Bearing Bushes, Worm Wheels</strong> व बेंच वाइस का Box Nut!</li>
+              <li><strong>Admiralty Gun-Metal (88% Cu, 10% Sn, 2% Zn):</strong> बॉयलर फिटिंग, पंप बॉडी व स्टीम वाल्व।</li>
+              <li><strong>Leaded Gun-Metal ('Red Brass' — 85% Cu, 5% Sn, 5% Zn, 5% Pb):</strong> आसान मशीनिंग व प्रेशर-टाइट कास्टिंग।</li>
+              <li><strong>Babbitt Metal (White Metal):</strong> Lead/Tin + Antimony + Copper — इंजन क्रैंकशाफ्ट की सॉफ्ट Anti-friction बेयरिंग लाइनिंग।</li>
+              <li><strong>Duralumin (~95% Al + 4.2% Cu + Mg + Mn + Si):</strong> Heat-treatable, हल्का व अत्यंत मजबूत — <strong>विमान संरचना (Aircraft)</strong> हेतु।</li>
+              <li><strong>Monel Metal (~67% Ni + 30% Cu):</strong> समुद्री पानी व केमिकल पंप शाफ्ट (अति-जंगरोधी)।</li>
+            </ul>
+          `
+        }
+      ]
+    },
+    {
+      id: "8.5",
+      title: "8.5 ऊष्मा उपचार (Heat Treatment) व Case Hardening",
+      summary: "Annealing, Normalizing, Hardening, Tempering (रंग व तापमान), Brine/Oil Quenching व Mild Steel के लिए Case Hardening विधियाँ।",
+      sections: [
+        {
+          heading: "Heat Treatment के 4 मुख्य प्रोसेस — ठंडा करने की दर ही पहचान है!",
+          html: `
+            ${window.ITI_DIAGRAMS.heat_treatment_curves}
+            <p>स्टील को उसके <strong>Critical Temperature (~723°C से 850°C)</strong> तक गर्म करके अलग-अलग गति से ठंडा करके उसके आंतरिक क्रिस्टल (Grain Structure) व यांत्रिक गुणों को बदलना <strong>Heat Treatment</strong> कहलाता है:</p>
+            <ul>
+              <li><strong>1. Annealing (भट्टी में अति धीमी कूलिंग):</strong> स्टील को गर्म करने के बाद भट्टी बंद करके अंदर ही (या सूखी राख/चूने में दबाकर) <em>बहुत धीरे-धीरे</em> ठंडा करते हैं। इससे धातु अधिकतम नरम (Soft), तन्य व मशीनिंग/फाइलिंग योग्य बनती है और आंतरिक तनाव हटते हैं।</li>
+              <li><strong>2. Normalizing (शांत हवा में कूलिंग):</strong> स्टील को गर्म कर <em>कमरे के शांत हवा (Still Air)</em> में ठंडा करते हैं। यह फोर्जिंग, रोलिंग या वेल्डिंग से बिगड़े ग्रेन स्ट्रक्चर को समान (Refine) कर आंतरिक तनाव दूर करता है।</li>
+              <li><strong>3. Hardening (तेज़ Quenching):</strong> हाई/मीडियम कार्बन स्टील को लाल गर्म कर <strong>Brine (नमक का पानी — सबसे तेज), सादा पानी या तेल</strong> में अचानक डुबोकर ठंडा करते हैं (Martensite बनता है)। इससे कठोरता व घिसाव-रोध बहुत बढ़ जाता है, लेकिन धातु काँच की तरह <em>भंगुर (Brittle)</em> हो जाती है।</li>
+              <li><strong>4. Tempering (भंगुरता घटाकर Toughness लाना):</strong> Hardening के ठीक बाद टूल को <strong>200°C से 500°C</strong> तक पुनः हल्का गर्म कर ठंडा करते हैं। इससे कठोरता थोड़ी कम होती है लेकिन झटका सहने की क्षमता (Toughness) आ जाती है ताकि टूल काम करते समय टूटे नहीं (रंग कोड: <strong>230°C Pale Straw</strong> = Scriber/Razor, <strong>250°C Brown</strong> = Tap/Die, <strong>280°C Purple</strong> = Chisel/Punch, <strong>300°C Blue</strong> = Springs)।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "Case Hardening (Surface Hardening) — Mild Steel के लिए",
+          html: `
+            <p><strong>Mild Steel (0.15%–0.30% कार्बन)</strong> में कार्बन कम होने से इसे सीधे Hardening नहीं किया जा सकता। इसलिए गियर, कैमशाफ्ट, गजन पिन व कैलीपर टिप जैसे पुर्जों में बाहरी सतह को कठोर (Wear-resistant) और अंदरूनी कोर को नरम/टफ (Shock-resistant) रखने के लिए <strong>Case Hardening</strong> करते हैं:</p>
+            <ul>
+              <li><strong>1. Carburizing (Pack/Gas/Liquid):</strong> Mild Steel को चारकोल/कार्बन युक्त माध्यम में ~900°C पर गर्म कर सतह में कार्बन बढ़ाते हैं, फिर क्वेंच करते हैं।</li>
+              <li><strong>2. Nitriding:</strong> ~500°C पर <strong>अमोनिया गैस (NH₃)</strong> प्रवाहित कर नाइट्राइड की अति-कठोर परत बनाना (इसमें Quenching की जरूरत नहीं होती, अतः जॉब टेढ़ा नहीं होता!)।</li>
+              <li><strong>3. Cyaniding:</strong> पिघले सोडियम साइनाइड बाथ में कार्बन और नाइट्रोजन दोनों प्रवेश कराना।</li>
+              <li><strong>4. Flame व Induction Hardening:</strong> Medium/High कार्बन स्टील के केवल चुनिंदा हिस्से (जैसे गियर के दाँते या लेथ बेड) को तेज़ी से गर्म कर तुरंत पानी के स्प्रे से क्वेंच करना।</li>
+            </ul>
+            <div class="callout exam">
+              <div class="callout-title">🎯 अध्याय 8 Complete Viva &amp; CBT Revision Checklist</div>
+              <p><strong>1.</strong> Fibrous = Wrought Iron/Al; Granular = Cast Iron/Bronze | <strong>2.</strong> Blast Furnace = Pig Iron; Cupola = Cast Iron; Puddling = Wrought Iron (99.9%) | <strong>3.</strong> Brass = Cu+Zn; Bronze = Cu+Sn; Gun Metal = 88:10:2 | <strong>4.</strong> HSS = 18-4-1; SS = 18-8 | <strong>5.</strong> Annealing (भट्टी) → Normalizing (हवा) → Hardening (Quench) → Tempering (200–500°C)।</p>
+            </div>
           `
         }
       ]
@@ -711,82 +1024,61 @@ window.ITI_NOTES["tt_9_sheet_metal"] = {
   id: "tt_9_sheet_metal",
   subject: "Trade Theory (TT)",
   title: "9. Sheet Metal, Riveting, Soldering & Brazing",
-  summary: "SWG नियम, Snips, Stakes (Hatchet/Funnel/Bick Iron), Hems & Seams, Rivet प्रकार व Pitch/Margin सूत्र, Soldering vs Brazing.",
+  summary: "SWG (Slot बनाम Circle), Snips (87°), Stakes (9 प्रकार), Groover व Seam Allowances, Notches, Riveting (Defects + Caulking/Fullering), Eutectic Solder (63/37) व Brazing।",
   sections: [
     {
-      heading: "9.1 Sheet Metal चादरें, SWG और कटिंग/मार्किंग टूल्स",
+      heading: "9.1 SWG, Snips, Stakes व Sheet Metal Tools (Quick Tricks)",
       html: `
-        <div class="non-exam-detail">
-          <p>शीट मेटल कार्य में Black Iron, Galvanized Iron (GI — जिंक की परत), Stainless Steel, Copper, Aluminium और Tin Plate की पतली चादरों का उपयोग होता है।</p>
-          <ul>
-            <li><strong>SWG (Standard Wire Gauge):</strong> शीट व तार की मोटाई मापने का गोल डिस्क गेज (0 से 36 नंबर)। <strong>नियम:</strong> <em>SWG नंबर जितना बड़ा होगा, शीट उतनी ही पतली होगी</em> (जैसे 22 SWG, 14 SWG से पतली होती है)।</li>
-            <li><strong>Snips (कैंची):</strong> <em>Straight Snip</em> (सीधी व बाहरी वक्र कटाई) तथा <em>Bent Snip</em> (अंदरूनी गोल छेद व घुमावदार कटाई)।</li>
-            <li><strong>Trammel &amp; Scratch Awl:</strong> बड़ी चादरों पर बड़े वृत्त व रेखाएँ खींचने हेतु।</li>
-            <li><strong>Mallet (मैलेट):</strong> लकड़ी, रबर या रॉहाइड का हथौड़ा — शीट को बिना दाग/डेंट डाले सीधा करने व मोड़ने हेतु।</li>
-          </ul>
-        </div>
         <div class="callout exam">
-          <div class="callout-title">🎯 Exam Point: Stakes (सपोर्ट टूल्स) व Groover</div>
+          <div class="callout-title">🎯 Exam Guarantee: SWG, Snips &amp; Stakes Tricks</div>
           <ul>
-            <li><strong>Hatchet Stake:</strong> तेज व सीधा 90° मोड़ (Sharp bend) और किनारे मोड़ने हेतु।</li>
-            <li><strong>Funnel Stake:</strong> शंक्वाकार (Conical/Funnel) आकार बनाने हेतु।</li>
-            <li><strong>Bick Iron / Creasing Iron:</strong> छोटे पाइप, बेलनाकार जॉब व तार लपेटने (Wiring) हेतु।</li>
-            <li><strong>Half-Moon Stake:</strong> गोल डिस्क के किनारों को ऊपर उठाने (Flanging) हेतु।</li>
-            <li><strong>Groover:</strong> Grooved / Locked Seam को दबाकर पक्का लॉक करने का टूल।</li>
+            <li><strong>SWG (0–36):</strong> नंबर जितना बड़ा, शीट उतनी पतली (<code>22 SWG &lt; 14 SWG</code>) | शीट/तार को <strong>Slot</strong> में नापते हैं (गोल Relief hole में नहीं!)।</li>
+            <li><strong>Straight Snip:</strong> सीधी व बाहरी वक्र (<code>20 SWG</code> तक), <strong>Cutting Angle = 87°</strong> | <strong>Bent Snip:</strong> अंदरूनी गोल कट | <strong>Hand Lever Shear:</strong> <code>3 mm (10 SWG)</code>, Blade clearance <code>≤ 10%</code>।</li>
+            <li><strong>Stakes:</strong> <strong>Hatchet</strong> = 90° तेज मोड़ | <strong>Funnel</strong> = शंकु/कीप | <strong>Bick Iron</strong> = टोंटी/कोने | <strong>Half-Moon</strong> = डिस्क Flanging | <strong>Round Bottom</strong> = गोल तला | <strong>Creasing Iron</strong> = बीडिंग व पतले पाइप | <strong>Tinman's Horse</strong> = interchangeable heads।</li>
           </ul>
         </div>
       `
     },
     {
-      heading: "9.2 Hems, Seams & Notches (किनारे व जोड़)",
+      heading: "9.2 Hems, Seams, Notches व NIMI Allowances Cheat Sheet",
       html: `
-        <div class="non-exam-detail">
-          <ul>
-            <li><strong>Hem (हेम):</strong> शीट के तीखे किनारे को मोड़कर सुरक्षित व मजबूत बनाना: <em>Single Hem</em>, <em>Double Hem</em> (अतिरिक्त मजबूती), <em>Wired Edge</em> (मजबूती के लिए अंदर तार डालकर मोड़ना — तार की लंबाई Allowance ≈ <code>2.5 × d</code>)।</li>
-            <li><strong>Seam (सीम):</strong> दो शीट मेटल के टुकड़ों को आपस में जोड़ना: <em>Lap Seam</em>, <em>Grooved Seam</em>, <em>Single/Double Seam</em> (बर्तन/कंटेनर के तल में), <em>Paned-down Seam</em>।</li>
-            <li><strong>Notch (नॉच):</strong> मोड़ते समय कोनों पर अतिरिक्त धातु को आपस में टकराने (Overlapping) से बचाने हेतु काटे गए कट — <em>Straight Notch, Square Notch, Slant Notch, V-Notch, Wire Notch</em>।</li>
-          </ul>
-        </div>
-      `
-    },
-    {
-      heading: "9.3 Riveting — प्रकार, दोष व दूरी सूत्र",
-      html: `
-        <div class="non-exam-detail">
-          <p><strong>Riveting:</strong> दो या अधिक प्लेटों/शीटों को जोड़ने का <strong>अर्ध-स्थायी (Semi-permanent)</strong> फास्टनर (Mild Steel, Copper, Aluminium, Brass)।</p>
-          <ul>
-            <li><strong>Rivet हेड के प्रकार:</strong> <em>Snap / Button Head</em> (सबसे आम — मजबूत जोड़), <em>Pan Head</em> (भारी संरचना/बॉयलर), <em>Countersunk Head</em> (जहाँ सतह बिल्कुल सपाट चाहिए), <em>Flat / Tinman's Rivet</em> (पतली शीट मेटल हेतु)।</li>
-            <li><strong>रिवेटिंग टूल्स:</strong> <em>Rivet Set</em> (शीटों को दबाकर पास लाने हेतु), <em>Rivet Snap</em> (हेड को गोल अंतिम आकार देने हेतु), <em>Dolly</em> (नीचे से हेड को सहारा देने हेतु), <em>Drift</em> (छिद्रों को सीध में लाने हेतु)।</li>
-            <li><strong>दोष:</strong> होल का एक सीध में न होना, Margin कम होने से प्लेट का किनारा फटना (Tearing), Pitch अधिक होने से गैप/लीकेज रहना।</li>
-          </ul>
-        </div>
         <div class="callout formula">
-          <div class="callout-title">📐 Riveting के महत्वपूर्ण सूत्र (जहाँ d = रिवेट व्यास)</div>
+          <div class="callout-title">📐 Allowances &amp; Notches 1-Second Formulas</div>
           <ul>
-            <li><strong>Edge Margin (किनारे से केंद्र की दूरी):</strong> <code>1.5 × d</code></li>
-            <li><strong>Minimum Pitch (दो रिवेट के बीच की दूरी):</strong> <code>3 × d</code></li>
-            <li><strong>Snap Head Rivet की लंबाई:</strong> <code>L = T + 1.5d</code> (जहाँ T = प्लेटों की कुल मोटाई)</li>
+            <li><strong>Hemming:</strong> <code>3T – 4T (min 4 mm)</code> | <strong>Wired Edge:</strong> <code>2.5d + t</code> (<em>False Wiring</em> गोल किनारों पर नहीं होती!)।</li>
+            <li><strong>Grooved Seam:</strong> <code>W + 3T</code> | <strong>Double Grooved:</strong> <code>4W + 4T</code> | <strong>Fold Width:</strong> <code>Groover − 3T</code>।</li>
+            <li><strong>Paned-Down (P):</strong> <code>2W + 2T</code> | <strong>Knocked-Up (K):</strong> <code>2W + 3T</code>।</li>
+            <li><strong>Notches:</strong> Square (बॉक्स), <strong>Slant 45°</strong> (Single Hem), V-Notch (90° जोड़), Wire Notch (Wired edge)।</li>
           </ul>
         </div>
       `
     },
     {
-      heading: "9.4 Soldering & Brazing (Exam Comparison)",
+      heading: "9.3 Riveting — Types, Spacing, Defects & Hand Tools",
       html: `
-        <div class="non-exam-detail">
-          <p>दो धातुओं को बिना मूल धातु (Base metal) को पिघलाए एक तीसरी कम गलनांक वाली फिलर धातु से जोड़ना Soldering या Brazing कहलाता है। इसमें <strong>Flux</strong> ऑक्साइड हटाने व जोड़ को साफ रखने का कार्य करता है।</p>
-        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>अंतर का आधार</th><th>Soldering (टांका लगाना)</th><th>Brazing (ब्रेज़िंग)</th></tr></thead>
+            <thead><tr><th>अवधारणा</th><th>मुख्य सूत्र / मानक / टूल</th><th>Exam Trap / उपयोग</th></tr></thead>
             <tbody>
-              <tr><td><strong>तापमान</strong></td><td><strong>450°C से कम</strong> (~183°C–250°C)</td><td><strong>450°C से अधिक</strong> (~600°C–900°C)</td></tr>
-              <tr><td><strong>Filler Metal</strong></td><td><strong>Soft Solder (Lead + Tin)</strong></td><td><strong>Spelter (Copper + Zinc)</strong>; सोने के लिए Silver Solder</td></tr>
-              <tr><td><strong>मुख्य Flux</strong></td><td>Zinc Chloride (GI/ताँबा), Dilute HCl (GI), Rosin (इलेक्ट्रिकल), Tallow (लेड)</td><td><strong>Borax (सुहागा)</strong></td></tr>
-              <tr><td><strong>उपकरण / स्रोत</strong></td><td>Soldering Iron (ताँबे की बिट) / Blowlamp</td><td>Oxy-acetylene Torch / Furnace</td></tr>
-              <tr><td><strong>जोड़ की मजबूती</strong></td><td>कम (इलेक्ट्रिकल वायर, हल्की शीट)</td><td>अधिक मजबूत (पाइप, साइकिल फ्रेम, कार्बाइड टूल टिप)</td></tr>
+              <tr><td><strong>दूरी सूत्र</strong></td><td>Margin = <code>1.5d</code> (या <code>2d</code>) | Pitch = <code>3d</code> | Max Pitch = <code>24T</code></td><td>बहुत कम Edge = <strong>Splitting</strong> | अधिक Edge = <strong>Gaping</strong> | अधिक Pitch = <strong>Buckling</strong> | पास Pitch = <strong>Tearing</strong>।</td></tr>
+              <tr><td><strong>Rivet Types</strong></td><td>Snap (मजबूत), Pan (बॉयलर), Countersunk/Flush, <strong>Bifurcated</strong>, <strong>Tinman's</strong></td><td><strong>Bifurcated</strong> = चेन/नरम कार्य | <strong>Tinman's</strong> = वजन प्रति 1000 रिवेट से माप | Tail = <code>1/4 D</code>।</td></tr>
+              <tr><td><strong>Riveting Tools</strong></td><td>Drift, Rivet Set, Dolly, Rivet Snap, <strong>Caulking &amp; Fullering</strong></td><td><strong>Caulking</strong> = किनारा/हेड दबाना | <strong>Fullering</strong> = पूरी प्लेट सतह दबाकर <strong>Fluid-tight</strong> बनाना।</td></tr>
             </tbody>
           </table>
+        </div>
+      `
+    },
+    {
+      heading: "9.4 Soldering vs Brazing & Pattern Development",
+      html: `
+        <div class="callout exam">
+          <div class="callout-title">🎯 Eutectic Solder (183°C), Fluxes &amp; Development</div>
+          <ul>
+            <li><strong>Soldering (&lt;450°C):</strong> <strong>Eutectic Solder = 63% Tin + 37% Lead (183°C)</strong> | <em>खाद्य बर्तन में Lead मना (Pure Tin)!</em></li>
+            <li><strong>Corrosive Flux (बाद में धोएँ):</strong> Dilute HCl/Muriatic Acid (GI/Zinc), Killed Spirits/ZnCl₂ (Cu/Brass), <strong>Phosphoric Acid (Stainless Steel)</strong>।</li>
+            <li><strong>Non-Corrosive Flux:</strong> <strong>Resin/Rosin</strong> (Electrical), Tallow (Lead) | <strong>Brazing (&gt;450°C):</strong> Spelter (Cu+Zn) + <strong>Borax</strong> | <strong>Silver Brazing (600–850°C):</strong> Carbide tips।</li>
+            <li><strong>Pattern Development:</strong> Cylinder/Elbow = <strong>Parallel Line</strong> | Cone/Funnel = <strong>Radial Line</strong> | Square-to-Round = <strong>Triangulation</strong>।</li>
+          </ul>
         </div>
       `
     }
@@ -794,148 +1086,166 @@ window.ITI_NOTES["tt_9_sheet_metal"] = {
   subSections: [
     {
       id: "9.1",
-      title: "9.1 Sheet Metal चादरें, SWG नियम, Snips व Stakes",
-      summary: "GI/Black Iron/Tin Plate, SWG का उल्टा नियम (कैसे नापते हैं), Straight vs Bent Snip व सभी Stakes के उपयोग।",
+      title: "9.1 Sheet Metal चादरें, SWG, Snips, Mallets व Stakes",
+      summary: "SWG Slot नियम, Straight/Bent Snips (87°), Hand Lever Shear, Mallets, 8 Sheet Metal Hammers व 9 Stakes (NIMI Ex. 1.3.43–48)।",
       sections: [
         {
-          heading: "चादरें, SWG और कटिंग/मोड़ने के औज़ार",
+          heading: "चादरें, SWG व कटिंग टूल्स (Snips & Shears — NIMI Ex. 1.3.44–47)",
           html: `
-            <p>फ़िटर वर्कशॉप में पतली धातु की चादरों (обычно <code>0.4 mm से 3 mm</code> मोटी) को काटकर, मोड़कर और जोड़कर बक्से, कीप (Funnel), पाइप डक्ट व टैंक बनाना <strong>Sheet Metal Work</strong> कहलाता है।</p>
+            <p>शीट मेटल कार्य में Black Iron, <strong>Galvanized Iron (GI — जिंक कोटिंग)</strong>, Tin Plate, Stainless Steel, Copper व Aluminium की चादरें उपयोग होती हैं। किसी भी काम को शुरू करने से पहले <strong>Standard Wire Gauge (SWG — 0 से 36)</strong> से शीट की सही मोटाई जाँचते हैं:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_swg.png", "NIMI चित्र (Ex. 1.3.45): Standard Wire Gauge — बाहरी Slot में मोटाई जाँचें (Relieving Hole में नहीं!)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_tinmans_l_square.png", "NIMI चित्र: Tinman's 'L' Square (Tongue व Body/Blade के बीच 90°)")}
             <ul>
-              <li><strong>प्रमुख चादरें:</strong> Black Iron (अनकोटेड — पेंट करके उपयोग), <strong>GI Sheet</strong> (Galvanized Iron — जिंक कोटिंग से जंगरोधी, डक्ट/बाल्टी/ट्रंक हेतु), Tin Plate (टिन कोटेड — खाद्य डिब्बे), Copper/Aluminium/Stainless Steel।</li>
-              <li><strong>SWG (Standard Wire Gauge — 0 से 36 नंबर):</strong> चादर व तार की मोटाई नापने की गोल स्लॉटेड डिस्क। शीट को इसके बाहरी <strong>Slot (खाँचे)</strong> में डालकर चेक करते हैं (अंदर के गोल छेद केवल चिप/रिलीफ हेतु होते हैं, मापने के लिए नहीं!)।<br/>
-              <strong>गोल्डन नियम:</strong> <em>SWG नंबर जितना बड़ा होगा, शीट उतनी ही पतली होगी!</em> (जैसे <code>16 SWG ≈ 1.6 mm</code> मोटी होती है, जबकि <code>24 SWG ≈ 0.56 mm</code> पतली होती है)।</li>
-              <li><strong>Snips (शीट की कैंची):</strong> <strong>Straight Snip</strong> (सीधी कटाई व बाहरी गोलाई के लिए); <strong>Bent Snip</strong> (अंदरूनी गोल छेद और घुमावदार कटाई के लिए — इसके ब्लेड मुड़े होते हैं ताकि कटी शीट ऊपर न फँसे)।</li>
-              <li><strong>Mallet:</strong> लकड़ी, रबर या रॉहाइड का हल्का हथौड़ा — शीट को सीधा करने व मोड़ने के लिए (ताकि शीट पर डेंट न पड़े या वह फैल न जाए)।</li>
+              <li><strong>SWG नियम:</strong> शीट या तार को हमेशा बाहरी <strong>Slot</strong> में डालकर चेक करें (अंदर के गोल <em>Relieving Hole</em> में नहीं!)। <strong>नंबर जितना बड़ा होगा, शीट उतनी ही पतली होगी</strong> (जैसे <code>20 SWG</code>, <code>10 SWG</code> से पतली है)।</li>
+              <li><strong>Hand Lever &amp; Guillotine Shear:</strong> Hand Lever Shear <code>3 mm (10 SWG)</code> तक की शीट काटती है। ब्लेड के बीच <strong>Clearance शीट की मोटाई के 10% से अधिक नहीं</strong> होना चाहिए (अधिक Clearance = नीचे Burr; शून्य Clearance = किनारा चपटा/ओवरस्ट्रेन)।</li>
+            </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_snips_straight.png", "NIMI चित्र: Straight Snip (20 SWG तक सीधी व बाहरी वक्र कटाई — Cutting Angle = 87°)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_snips_bent.png", "NIMI चित्र: Bend Snip (अंदरूनी वक्र व गोल किनारों की ट्रिमिंग हेतु)")}
+            <ul>
+              <li><strong>Straight Snips vs Bend Snips (150–400 mm):</strong> <em>Straight Snips</em> <code>20 SWG</code> तक सीधी व बाहरी वक्र कटाई हेतु; <em>Bend Snips</em> अंदरूनी गोल छेद व वक्र काटने हेतु। दोनों का <strong>Cutting Angle = 87°</strong> होता है (तेज़ करते समय कभी भी ब्लेड के अंदरूनी समतल फेस को ग्राइंड न करें!)। <em>Tinman's Shears</em> 18 SWG तक काटती हैं; <em>Hawk-billed</em> तीव्र अंदरूनी मोड़ काटती हैं; <em>Double Cutting Shears</em> में 3 ब्लेड होते हैं (पाइप/कैन काटने हेतु)।</li>
             </ul>
           `
         },
         {
-          heading: "Stakes (शीट सपोर्ट टूल्स) व आम गलती",
+          heading: "Mallets, Sheet Metal Hammers व सभी 9 Stakes (NIMI Ex. 1.3.48)",
           html: `
-            <p>जैसे लोहार के लिए निहाई (Anvil) होती है, वैसे ही शीट मेटल कारीगर के लिए अलग-अलग आकार की छोटी-छोटी निहाइयाँ होती हैं जिन्हें <strong>Stakes</strong> कहते हैं:</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Stake / टूल</th><th>खास आकार</th><th>कहाँ उपयोग करें?</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Hatchet Stake</strong></td><td>कुल्हाड़ी जैसा तेज किनारा</td><td>तेज 90° मोड़ (Sharp bend) व किनारे (Hems) मोड़ने हेतु।</td></tr>
-                  <tr><td><strong>Funnel Stake</strong></td><td>शंक्वाकार (Tapered Cone)</td><td>कीप (Funnel) व शंक्वाकार पाइप मोड़ने हेतु।</td></tr>
-                  <tr><td><strong>Bick Iron / Creasing Iron</strong></td><td>पतला बेलनाकार सींग + खाँचे</td><td>छोटे पाइप, बेलनाकार जॉब व किनारों पर तार लपेटने (Wiring) हेतु।</td></tr>
-                  <tr><td><strong>Half-Moon Stake</strong></td><td>अर्ध-चंद्राकार धार</td><td>गोल डिस्क (जैसे बाल्टी के तले) के किनारों को ऊपर उठाने (Flanging) हेतु।</td></tr>
-                  <tr><td><strong>Groover</strong></td><td>नीचे U/चपटा खाँचा वाला टूल</td><td>Grooved Seam को ऊपर से ठोककर पक्का लॉक (Lock) करने हेतु।</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="callout warn">
-              <div class="callout-title">⚠️ आम गलती: लोहे के हथौड़े से शीट पीटना</div>
-              <p>कभी भी पतली चादर को सीधा करने के लिए सीधे Ball Peen Steel Hammer न मारें — इससे धातु पतली होकर फैल (Stretch) जाती है और लहरदार (Buckled) हो जाती है। हमेशा <strong>Wooden/Rubber Mallet</strong> का इस्तेमाल करें।</p>
-            </div>
+            <p>धातु की पतली चादर को पीटने के लिए स्टील हथौड़े के बजाय लकड़ी/रबर/रॉहाइड के <strong>Mallet</strong> (Face पर हल्की Convexity ताकि किनारा शीट में न धँसे — साइज <code>50, 75, 100 mm</code> dia) का उपयोग होता है। विशेष कार्यों के लिए <strong>Setting, Riveting, Creasing, Stretching, Hollowing, Bullet, Planishing</strong> और <strong>Peening Hammer</strong> होते हैं।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_mallets.png", "NIMI चित्र: 4 प्रमुख Mallets — Ordinary Wooden, Bossing, End-Packed व Rawhide Mallet")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_stake_hatchet.png", "NIMI चित्र (Ex. 1.3.48): Hatchet Stake — तेज 90° मोड़ (Sharp Bend) व किनारे मोड़ने हेतु")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_stake_halfmoon.png", "NIMI चित्र: Half Moon Stake — गोल डिस्क के किनारों पर Flange उठाने हेतु")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_stake_bick_iron.png", "NIMI चित्र: Beak / Bick Iron Stake — टोंटी (Spouts), टेपर व कोने बनाने हेतु")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_stake_creasing.png", "NIMI चित्र: Creasing Iron — छोटे पाइप मोड़ने व बीडिंग के लिए खाँचे")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_stake_horse.png", "NIMI चित्र: Tinman's Horse — दोनों सिरों पर भुजाएँ व अलग-अलग Stake Heads लगाने का चौकोर सुराख")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q16.png", "असली NIMI CBT प्रश्न चित्र: Round Bottom Stake (गोल तले की सीमिंग व होलोइंग हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q224.png", "असली NIMI CBT प्रश्न चित्र: Funnel Stake (शंक्वाकार कीप व टेपर पाइप हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q126.png", "असली NIMI CBT प्रश्न चित्र: Sheet Metal Trammel (बड़े वृत्त व 90° लेआउट हेतु)")}
+            <ul>
+              <li><strong>प्रमुख Stakes व उपयोग:</strong> (1) <strong>Round Bottom</strong> (गोल तले मोड़ना), (2) <strong>Hatchet</strong> (तेज 90° मोड़), (3) <strong>Half-Moon</strong> (गोल डिस्क पर Flanging), (4) <strong>Funnel</strong> (कीप/टेपर), (5) <strong>Bick Iron</strong> (टोंटी व कोने), (6) <strong>Creasing Iron</strong> (पतले ट्यूब व तार बीडिंग), (7) <strong>Tinman's Anvil / Coppersmith Stake</strong> (Planishing/चपटा करना), (8) <strong>Pipe / Square Edge Stake</strong>, (9) <strong>Tinman's Horse</strong> (विभिन्न हेड्स हेतु होल्डर)।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "9.2",
-      title: "9.2 Hems, Seams & Notches (किनारे, जोड़ व कोनों के कट)",
-      summary: "Single/Double/Wired Hem (2.5d allowance), Grooved/Double Seam और मोड़ते समय Overlapping रोकने वाले 5 Notches।",
+      title: "9.2 Hems, Wired Edge, Seams, Allowances व 5 Notches",
+      summary: "Single/Double/False Wiring (2.5d + t), Grooved/Pittsburgh/Dovetail/Double/Slip Seams, Hand Groover व 5 Notches (NIMI Ex. 1.3.49)।",
       sections: [
         {
-          heading: "Hems (किनारे सुरक्षित करना) व Seams (शीट जोड़ना)",
+          heading: "Edge Stiffening (Hemming & Wiring) व 5 Notches",
           html: `
+            <p>कटी चादर का किनारा बेहद तेज और कमजोर होता है, इसलिए उसे सुरक्षित व सख्त बनाने (<strong>Edge Stiffening</strong>) के लिए Hemming या Wiring की जाती है:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_single_hem.png", "NIMI चित्र (Ex. 1.3.49): Single Hem (180° मोड़ — 3T से 4T, न्यूनतम 4 mm Allowance)")}
+            ${window.ITI_DIAGRAMS.sheet_metal_notches_seams}
             <ul>
-              <li><strong>Hem (हेम):</strong> कटी हुई शीट का किनारा रेज़र की तरह तेज होता है और जल्दी मुड़ सकता है। उसे अंदर मोड़कर सुरक्षित व सख्त बनाना Hem कहलाता है:
-                <ul>
-                  <li><em>Single Hem:</em> किनारे को 180° एक बार अंदर मोड़ना।</li>
-                  <li><em>Double Hem:</em> किनारे को दो बार मोड़ना (बड़े बक्सों में अधिक मजबूती हेतु)।</li>
-                  <li><em>Wired Edge (False Wiring):</em> किनारे में गोल तार लपेटकर मोड़ना — तार मोड़ने का <strong>Allowance = <code>2.5 × d</code></strong> (जहाँ <code>d</code> = तार का व्यास; जैसे <code>3 mm</code> तार के लिए <code>2.5 × 3 = <strong>7.5 mm</strong></code> अतिरिक्त शीट छोड़नी होगी!)।</li>
-                </ul>
-              </li>
-              <li><strong>Seam (सीम):</strong> दो शीट टुकड़ों को आपस में मोड़कर लॉक करना — <em>Lap Seam</em> (ओवरलैप जोड़), <em>Grooved Seam</em> (Groover से लॉक — पाइप/डक्ट हेतु), <em>Single/Double Seam</em> (बर्तन या बाल्टी के नीचे तला जोड़ने हेतु), <em>Paned-down Seam</em>।</li>
+              <li><strong>Hemming Allowance:</strong> शीट की मोटाई का <strong>3 से 4 गुना (न्यूनतम 4 mm)</strong>। <em>Double Hem</em> अधिक मजबूती (ट्रे आदि) हेतु दो बार मुड़ता है।</li>
+              <li><strong>Solid Wiring vs False Wiring:</strong> किनारों में स्टील/GI तार डालकर मोड़ना Wiring कहलाता है (<strong>Wiring Allowance = <code>2.5 × d + t</code></strong>)। यदि मोड़ने के बाद तार बाहर निकाल लिया जाए ताकि किनारा हल्का, सस्ता और खोखला रहे, तो उसे <strong>False Wiring</strong> कहते हैं (<em>NIMI नियम: False wiring वक्राकार/Curved किनारों पर नहीं की जा सकती!</em>)।</li>
+              <li><strong>Notches (नॉच):</strong> मोड़ते समय कोनों पर अतिरिक्त शीट को टकराने (Overlapping) से बचाने हेतु 5 प्रकार के कट — <em>Straight, Square, Slant (45°), V-Notch</em> व <em>Wire Notch</em>।</li>
             </ul>
           `
         },
         {
-          heading: "Notches (नॉच) — कोने काटना क्यों ज़रूरी है?",
+          heading: "7 प्रकार के Sheet Metal Seams व Hand Groover (Allowances सहित)",
           html: `
-            <p>जब आप किसी चपटी शीट के चारों किनारे मोड़कर एक चौकोर डिब्बा या ट्रे बनाते हैं, तो कोनों पर दो तरफ की पट्टियाँ आपस में टकराकर मोटी परत (Overlapping/Bulging) बना लेंगी। इससे बचने के लिए मोड़ने से पहले कोनों पर जो अतिरिक्त टुकड़ा काटा जाता है, उसे <strong>Notch (नॉच)</strong> कहते हैं:</p>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Notch का नाम</th><th>आकार</th><th>कब काटते हैं?</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Straight Notch</strong></td><td>सीधा कट</td><td>केवल किनारा मोड़ने वाली लाइन तक कट देने हेतु।</td></tr>
-                  <tr><td><strong>Square Notch</strong></td><td>90° वर्गाकार टुकड़ा</td><td>चपटे किनारे वाला चौकोर डिब्बा (Square Box) बनाते समय।</td></tr>
-                  <tr><td><strong>Slant Notch</strong></td><td>45° तिरछा कट</td><td>जब Single Hem को 90° कोने पर मोड़ना हो ताकि किनारे न टकराएँ।</td></tr>
-                  <tr><td><strong>V-Notch</strong></td><td>V-आकार का कट</td><td>90° या किसी निश्चित कोण पर मोड़कर सटीक जोड़ बनाने हेतु।</td></tr>
-                  <tr><td><strong>Wire Notch</strong></td><td>सीढ़ी जैसा विशेष कट</td><td>Wired Edge वाले कोनों पर तार खुला रखने हेतु।</td></tr>
-                </tbody>
-              </table>
-            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_groover_tool.png", "NIMI चित्र: Hand Grooving Tool द्वारा Grooved Seam को लॉक करना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_seam_locked_grooved.png", "NIMI चित्र: External बनाम Internal Locked Grooved Joint")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_seam_grooved.png", "NIMI चित्र: Grooved Seam बनाने के चरण")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_seam_pittsburgh.png", "NIMI चित्र: Pittsburgh Seam (Hammer/Hobo Lock — AC डक्ट कॉर्नर हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_seam_dovetail.png", "NIMI चित्र: Flange, Plain व Beaded Dovetail Seams (कॉलर को पाइप से जोड़ना)")}
+            <ul>
+              <li><strong>1. Grooved &amp; Locked Grooved Seam:</strong> दो सिरों पर हुक बनाकर आपस में फँसाते हैं और <strong>Hand Groover</strong> (साइज: <code>3, 4, 5 mm...</code>; ग्रूवर चौड़ाई फोल्ड से <code>1.5 mm</code> या मोटी शीट में <code>3 mm</code> अधिक) से लॉक करते हैं। <strong>Fold width = <code>Groover width − 3T</code></strong> (जैसे 6 mm ग्रूवर और 0.5 mm शीट में <code>6 − 1.5 = 4.5 mm</code>); कुल सीम चौड़ाई = <strong><code>W + 3T</code></strong>; <em>Double Grooved Seam</em> = <strong><code>4W + 4T</code></strong>।</li>
+              <li><strong>2. Pittsburgh Seam (Hammer Lock / Hobo Lock):</strong> AC डक्ट के कोनों व वक्र पाइपों का मजबूत लॉक जोड़।</li>
+              <li><strong>3. Dovetail Seam (Plain, Beaded, Flange):</strong> गोल पाइप या कॉलर को बिना सोल्डर/रिवेट के फ्लैंज से जोड़ना।</li>
+              <li><strong>4. Double Seam / Knocked-Up Seam:</strong> बाल्टी/टंकी के गोल तले जोड़ने हेतु (<strong>Paned-down = <code>2W + 2T</code></strong>; <strong>Knocked-up = <code>2W + 3T</code></strong>)।</li>
+              <li><strong>5. Butt, Lap व Slip Joint Seam:</strong> दो लॉक (Single में Double खिसकाकर) द्वारा लंबे आयताकार डक्ट जोड़ना।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "9.3",
-      title: "9.3 Riveting — प्रकार, टूल्स, सूत्र व दोष",
-      summary: "Snap/Pan/Countersunk/Tinman Rivet, Rivet Set/Snap/Dolly/Drift और Margin/Pitch/Length के हल उदाहरण।",
+      title: "9.3 Rivets (9 प्रकार), Joints, Spacing/Defects व Hand-Riveting Tools",
+      summary: "Rivet भाग (Tail 1/4 D), 9 प्रकार (Bifurcated/Tinman's), Chain vs Zigzag, Gaping/Buckling/Tearing दोष व Caulking vs Fullering (NIMI Ex. 1.3.52–55)।",
       sections: [
         {
-          heading: "Riveting प्रक्रिया, टूल्स व मुख्य सूत्र",
+          heading: "Rivet के भाग, 9 प्रकार और Riveted Joints (Chain vs Zigzag)",
           html: `
-            ${window.ITI_DIAGRAMS.tt_sheet_heat}
-            <p><strong>Riveting</strong> दो प्लेटों/चादरों को जोड़ने की <strong>Semi-permanent (अर्ध-स्थायी)</strong> विधि है (क्योंकि बिना प्लेट तोड़े रिवेट काटकर अलग की जा सकती है)।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_parts.png", "NIMI चित्र (Ex. 1.3.52): Rivet के 3 भाग — Head, Body/Shank व Tapered Tail (1/4 D)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_snap_head.png", "NIMI चित्र: Snap / Cup Head Rivet (1.6D × 0.7D — पुलों व मजबूत जोड़ हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_countersunk.png", "NIMI चित्र: Countersunk Head Rivet (90° — सपाट सतह हेतु)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_bifurcated.png", "NIMI चित्र: Bifurcated Rivet (दो हिस्सों में बँटी टेल — चेन व नरम सामग्री हेतु)")}
             <ul>
-              <li><strong>Rivet Head प्रकार:</strong> <em>Snap/Button Head</em> (सबसे मजबूत, संरचनात्मक), <em>Pan Head</em> (बॉयलर/भारी कार्य), <em>Countersunk Head</em> (जहाँ सतह सपाट चाहिए), <em>Flat/Tinman's Rivet</em> (पतली शीट)।</li>
-              <li><strong>4 जरूरी टूल्स:</strong> <strong>Drift</strong> (दोनों प्लेटों के छेदों को सीध में लाना), <strong>Rivet Set</strong> (चादरों को दबाकर सटाना), <strong>Dolly</strong> (नीचे से बने हुए हेड को सहारा देना), <strong>Rivet Snap</strong> (ऊपरी हेड को गोल अंतिम रूप देना)।</li>
+              <li><strong>9 प्रमुख Rivets:</strong> (1) <em>Snap/Cup Head</em> (सबसे आम व मजबूत), (2) <em>Pan Head</em> (भारी कार्य), (3) <em>Conical Head</em> (हल्का कार्य), (4) <em>Countersunk</em> (सपाट सतह), (5) <em>Flat Head</em> (पतली शीट), (6) <em>Bifurcated</em> (फटी हुई टेल — चेन/चमड़ा), (7) <em>Hollow Rivet</em> (चलने वाले पार्ट्स), (8) <strong>Tinman's Rivet</strong> (शीट मेटल — इसका साइज <strong>प्रति 1000 रिवेट के वजन</strong> से तय होता है!), (9) <em>Flush Rivet</em> (हवाई जहाज में एयर-ड्रैग घटाने हेतु)।</li>
+              <li><strong>Joints व Arrangement:</strong> Single/Double Lap Joint व Single/Double Strap Butt Joint (इसमें कवर प्लेट को <strong>Strap</strong> कहते हैं)। <strong>Chain Riveting</strong> में रिवेटें वर्गाकार (Square) पंक्ति में और <strong>Zig-zag Riveting</strong> में त्रिभुजाकार (Triangular) पैटर्न में लगती हैं।</li>
             </ul>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_zigzag.png", "NIMI चित्र: Zigzag Riveting (त्रिभुजाकार पैटर्न) व चेन लेआउट")}
+          `
+        },
+        {
+          heading: "Spacing सूत्र, Riveting दोष (Gaping/Buckling) व Hand Tools",
+          html: `
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_spacing.png", "NIMI चित्र: Edge Distance (2D) व Pitch (3D) का मानक लेआउट")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_gaping.png", "NIMI चित्र: दोष — Edge Distance बहुत अधिक होने पर प्लेट किनारों का खुलना (Gaping)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_buckling.png", "NIMI चित्र: दोष — Pitch बहुत अधिक होने पर प्लेट का उभरना/मुड़ना (Buckling)")}
             <div class="callout formula">
-              <div class="callout-title">📐 Riveting सूत्र व हल उदाहरण (d = रिवेट का व्यास)</div>
+              <div class="callout-title">📐 Riveting सूत्र व NIMI दोष नियम (100% Exam!)</div>
               <ul>
-                <li><strong>Edge Margin (किनारे से केंद्र):</strong> <code>1.5 × d</code> (कम होने पर प्लेट फट जाएगी!)</li>
-                <li><strong>Minimum Pitch (दो रिवेट की दूरी):</strong> <code>3 × d</code></li>
-                <li><strong>Snap Head Rivet की लंबाई:</strong> <code>L = T + 1.5d</code> (T = प्लेटों की कुल मोटाई)</li>
-                <li><em>उदाहरण:</em> यदि <code>4 mm</code> की दो प्लेटें (<code>T = 8 mm</code>) और <code>d = 6 mm</code> की Snap Rivet हो:<br/>
-                ⇒ Margin = <code>1.5×6 = 9 mm</code> | Pitch = <code>3×6 = 18 mm</code> | Length = <code>8 + 9 = <strong>17 mm</strong></code>।</li>
+                <li><strong>Edge Distance:</strong> न्यूनतम <code>1.5d</code> (शीट मेटल) या <code>2d</code> (प्लेट); अधिकतम <code>10T</code>। कम होने पर प्लेट फटेगी (Splitting), अधिक होने पर किनारे खुलेंगे (<strong>Gaping</strong>)।</li>
+                <li><strong>Pitch (दो रिवेट की दूरी):</strong> न्यूनतम <code>3d</code>; अधिकतम <code>24T</code>। बहुत पास होने पर सेंटर लाइन से <strong>Tearing</strong>, बहुत दूर होने पर <strong>Buckling</strong> होता है।</li>
+                <li><strong>Rivet Diameter &amp; Length:</strong> <code>d = (2.5 से 3) × T</code> (या Unwin's <code>d = 6√t</code>) | <code>Snap Length L = T + 1.5d</code>।</li>
               </ul>
             </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_set_dolly.png", "NIMI चित्र (Ex. 1.3.55): Rivet Set (शीट सटाने) व Dolly (नीचे से हेड सहारा)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_snap_tool.png", "NIMI चित्र: Rivet Snap द्वारा ऊपरी हेड को गोल आकार देना")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_caulking.png", "NIMI चित्र: Caulking Tool (प्लेट किनारा व रिवेट हेड दबाना)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_rivet_fullering.png", "NIMI चित्र: Fullering Tool (प्लेट की पूरी मोटाई दबाकर Fluid-Tight बनाना)")}
+            <ul>
+              <li><strong>प्रमुख Tools:</strong> <em>Drift</em> (छेद सीध में लाना), <em>Rivet Set</em> (शीटों को दबाना), <em>Dolly</em> (निचला हेड बचाना), <em>Rivet Snap</em> (अंतिम गोल हेड), <em>Pop Riveter</em> (ब्लाइंड होल में मैंड्रल तोड़कर रिवेटिंग), <strong>Caulking Tool</strong> (कोने दबाना) व <strong>Fullering Tool</strong> (बॉयलर/टैंक को <strong>Fluid-tight / Leak-proof</strong> बनाना)।</li>
+            </ul>
           `
         }
       ]
     },
     {
       id: "9.4",
-      title: "9.4 Soldering & Brazing (फ्लक्स, फिलर व कार्य विधि)",
-      summary: "Capillary Action, 450°C सीमा, Soft Solder (Pb+Sn) vs Spelter (Cu+Zn), सही Flux चयन व Tinning/Cleaning नियम।",
+      title: "9.4 Soldering (Eutectic 63/37, Fluxes) व Brazing / Silver Brazing",
+      summary: "Eutectic 63/37 (183°C), Soft Solder सारणी, Corrosive vs Non-Corrosive Flux (Phosphoric Acid SS), Sweating, Blow Lamp व Silver Brazing (NIMI Ex. 1.3.50–51)।",
       sections: [
         {
-          heading: "Soldering बनाम Brazing — सिद्धांत व पूरी तुलना",
+          heading: "Soft Solder (Eutectic 63/37 = 183°C), Soldering Bit व Fluxes",
           html: `
-            <p>दोनों प्रक्रियाओं में मूल धातु (Base Metal) को पिघलाया <strong>नहीं</strong> जाता — केवल कम गलनांक वाली Filler Metal पिघलकर <strong>Capillary Action (केशिका आकर्षण)</strong> से दो सटी हुई धातुओं के सूक्ष्म गैप में समा जाती है।</p>
-            <p><strong>Flux (फ्लक्स) क्यों लगाते हैं?</strong> गर्म करने पर धातु पर ऑक्सीजन की परत (Oxide) बन जाती है, जिस पर पिघला सोल्डर नहीं चिपकता। Flux इस ऑक्साइड को घोलकर हटाता है और पिघले सोल्डर को आसानी से फैलाता है।</p>
+            <p>मूल धातु को बिना पिघलाए कम गलनांक वाली फिलर धातु को <strong>Capillary Action</strong> (गैप <code>0.05–0.13 mm</code>) द्वारा जोड़ना Soldering/Brazing कहलाता है। Soft Solder में <strong>Tin हमेशा पहले</strong> लिखा जाता है (जैसे 60/40 = 60% Tin + 40% Lead):</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_solder_eutectic.png", "NIMI चित्र (Ex. 1.3.50): Tin-Lead Melting Graph — 63% Tin + 37% Lead (Eutectic Alloy = 183°C सबसे कम गलनांक)")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_soft_soldering_process.png", "NIMI चित्र: Soft Soldering में Tinned Copper Bit, Flux व Liquid Solder का बहाव")}
+            <ul>
+              <li><strong>Soft Solders (NIMI Table 1):</strong> <strong>Eutectic (63% Sn / 37% Pb)</strong> = सीधे <code>183°C</code> पर पिघलता है; <em>Common (50:50)</em> = जनरल शीट मेटल; <em>Fine (60:40 / 70:30)</em> = इलेक्ट्रिकल व पानी टैंक; <em>Coarse (40:60)</em> = GI शीट। (<em>चेतावनी: खाने-पीने के बर्तन में Lead वाला सोल्डर जहरीला है — केवल Pure Tin उपयोग करें!</em>)</li>
+              <li><strong>Soldering Bit (ताँबे की क्यों?):</strong> क्योंकि Copper ऊष्मा का उत्तम सुचालक है और Tin-Lead के साथ तुरंत चिपकता (Tinning) है। बिट साफ करने हेतु <em>Dipping Solution</em> (1 भाग Sal-ammoniac/ZnCl₂ + 4 भाग पानी) उपयोग होता है। <em>Sweating</em> = दोनों सतहों को पहले Tin कर आपस में दबाकर गर्म करना (लीकेज पैच रिपेयर हेतु)।</li>
+            </ul>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>तुलना बिंदु</th><th>Soldering (टांका लगाना)</th><th>Brazing (ब्रेज़िंग)</th></tr></thead>
+                <thead><tr><th>Flux का वर्ग</th><th>मुख्य Flux नाम</th><th>किस धातु पर उपयोग? (NIMI Table 1)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>तापमान सीमा</strong></td><td><strong>450°C से कम</strong> (~183°C–250°C)</td><td><strong>450°C से अधिक</strong> (~600°C–900°C)</td></tr>
-                  <tr><td><strong>Filler Metal</strong></td><td><strong>Soft Solder (Lead + Tin)</strong></td><td><strong>Spelter (Copper + Zinc)</strong>; Silver Solder</td></tr>
-                  <tr><td><strong>मुख्य Flux</strong></td><td><strong>Zinc Chloride</strong> (ताँबा/पीतल), <strong>Dilute HCl / Killed Acid</strong> (GI), <strong>Rosin</strong> (इलेक्ट्रिकल), Tallow (लेड)</td><td><strong>Borax (सुहागा)</strong></td></tr>
-                  <tr><td><strong>ताकत व उपयोग</strong></td><td>हल्का जोड़ — इलेक्ट्रिकल वायर, पीसीबी, टिन/GI चादर</td><td>मजबूत जोड़ — साइकिल फ्रेम, पाइप, कार्बाइड टूल टिप</td></tr>
+                  <tr><td><strong>Inorganic (Corrosive — काम के बाद धोना अनिवार्य!)</strong></td><td><strong>Muriatic Acid (Dilute HCl)</strong></td><td>केवल Zinc व <strong>Galvanized Iron (GI)</strong> पर</td></tr>
+                  <tr><td><strong>Inorganic (Corrosive)</strong></td><td><strong>Zinc Chloride (Killed Spirits)</strong></td><td>Copper, Brass, Tin व Steel शीट (Zn + HCl से बनता है)</td></tr>
+                  <tr><td><strong>Inorganic (Corrosive)</strong></td><td><strong>Sal-Ammoniac (NH₄Cl)</strong></td><td>Copper, Brass, Iron, Steel व Bit Tinning</td></tr>
+                  <tr><td><strong>Inorganic (Corrosive)</strong></td><td><strong>Phosphoric Acid</strong></td><td><strong>Stainless Steel</strong> हेतु (प्लास्टिक में स्टोर करें क्योंकि यह काँच को गला देता है!)</td></tr>
+                  <tr><td><strong>Organic (Non-Corrosive)</strong></td><td><strong>Resin / Rosin</strong></td><td><strong>Electrical कार्य</strong>, Copper, Brass, Silver, Gold</td></tr>
+                  <tr><td><strong>Organic (Non-Corrosive)</strong></td><td><strong>Tallow</strong></td><td>Lead (सीसा) व Pewter</td></tr>
                 </tbody>
               </table>
             </div>
           `
         },
         {
-          heading: "सही Soldering करने के नियम (Tinning व Acid Cleaning)",
+          heading: "Brazing, Silver Brazing (Hard Soldering) व Blow Lamp",
           html: `
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_silver_brazing.png", "NIMI चित्र: Silver Brazing (600°C–850°C — Carbide टिप, कॉपर पाइप व स्टील जोड़ने हेतु)")}
             <ul>
-              <li><strong>Soldering Bit की धातु:</strong> हमेशा <strong>ताँबे (Copper)</strong> की बनती है क्योंकि ताँबा ऊष्मा को तेजी से सोखता और छोड़ता है तथा टिन इसके साथ आसानी से चिपक जाता है।</li>
-              <li><strong>Tinning of Bit:</strong> नया काम शुरू करने से पहले गरम ताँबे की बिट को फाइल से साफ करके <strong>Sal Ammoniac (नौसादर / NH₄Cl)</strong> पर रगड़ते हैं और सोल्डर की पतली चमकदार परत चढ़ाते हैं — तभी जोड़ साफ बनता है।</li>
+              <li><strong>Brazing (&gt; 450°C):</strong> इसमें <strong>Spelter (Copper + Zinc)</strong> फिलर और <strong>Borax (सुहागा)</strong> फ्लक्स उपयोग होता है (60% Cu + 40% Zn कॉमन ब्रेज़िंग = <code>850°C</code>; 80:20 फेरस धातु = <code>600°C</code>)।</li>
+              <li><strong>Silver Brazing / Hard Soldering (600°C–850°C):</strong> Silver (40–60%) + Cu + Zn मिश्रण — यह <strong>Tungsten Carbide Tips को कटिंग टूल/रॉक ड्रिल पर जोड़ने</strong>, स्टेनलेस स्टील, कॉपर पाइप और असमान धातुएँ जोड़ने में प्रयुक्त होता है।</li>
+              <li><strong>Blow Lamp:</strong> पीतल टैंक में Kerosene भरकर पंप से प्रेशर देते हैं; जलाने के लिए पहले <em>Priming Trough</em> में Methylated Spirit जलाया जाता है।</li>
             </ul>
-            <div class="callout warn">
-              <div class="callout-title">⚠️ आम गलती: एसिड फ्लक्स को बिना धोए छोड़ देना</div>
-              <p>GI शीट पर <strong>Dilute HCl</strong> या <strong>Zinc Chloride</strong> (Corrosive Flux) से सोल्डरिंग करने के बाद जोड़ को तुरंत गुनगुने पानी से धोकर सुखा देना चाहिए — वरना बचा हुआ एसिड कुछ दिनों में शीट को गलाकर जंग लगा देगा! (इलेक्ट्रिकल काम में इसीलिए केवल Non-corrosive <strong>Rosin</strong> लगाते हैं)।</p>
-            </div>
           `
         }
       ]
@@ -948,6 +1258,7 @@ window.ITI_NOTES["tt_9_sheet_metal"] = {
         {
           heading: "चादर काटने से पहले Pattern Development की 3 विधियाँ",
           html: `
+            ${window.ITI_DIAGRAMS.sheet_metal_development}
             <p>किसी भी 3D खोखली वस्तु (जैसे बेलनाकार टंकी, शंक्वाकार कीप, वर्गाकार हॉपर) को मोड़ने से पहले चपटी शीट पर खोलकर उसका सही 2D खाका बनाना <strong>Pattern Development</strong> कहलाता है:</p>
             <ul>
               <li><strong>1. Parallel Line Method:</strong> जहाँ वस्तु के सिरे से सिरे तक की लाइनें समानांतर हों — जैसे <em>Cylinder (बेलन), Square/Hexagonal Prism, Pipe Elbow और T-Joint</em>।</li>
@@ -960,13 +1271,21 @@ window.ITI_NOTES["tt_9_sheet_metal"] = {
           heading: "Pattern व Rivet के Solved Numericals",
           html: `
             <div class="callout tip">
-              <div class="callout-title">🧮 उदाहरण 1: सिलेंडर बनाने के लिए चपटी शीट की लंबाई?</div>
-              <p>यदि <code>D = 140 mm</code> व्यास और <code>200 mm</code> ऊँचाई का बेलनाकार पाइप बनाना हो (Seam allowance = <code>12 mm</code>):<br/>
-              ⇒ शीट की लंबाई = <code>π × D + Seam Allowance = (22/7 × 140) + 12 = 440 + 12 = <strong>452 mm</strong></code> (चौड़ाई = 200 mm)।</p>
+              <div class="callout-title">🧮 उदाहरण 1: सिलेंडर व Grooved Seam की गणना</div>
+              <ul>
+                <li><strong>सिलेंडर की शीट लंबाई:</strong> यदि <code>D = 140 mm</code> व्यास और <code>200 mm</code> ऊँचाई का पाइप बनाना हो (Seam allowance = <code>12 mm</code>):<br/>
+                ⇒ लंबाई = <code>π × D + Seam Allowance = (22/7 × 140) + 12 = 440 + 12 = <strong>452 mm</strong></code>।</li>
+                <li><strong>Hand Groover Fold Width:</strong> यदि <code>6 mm</code> ग्रूवर से <code>0.5 mm</code> शीट जोड़नी हो:<br/>
+                ⇒ <code>Fold Width = 6 − (3 × 0.5) = <strong>4.5 mm</strong></code>।</li>
+              </ul>
             </div>
             <div class="callout formula">
               <div class="callout-title">📐 Unwin's Formula (प्लेट की मोटाई से रिवेट व्यास)</div>
               <p><code>d = 6 × √t</code> (mm में) | <em>उदाहरण:</em> यदि <code>4 mm</code> मोटी प्लेट जोड़नी हो, तो Rivet व्यास <code>d = 6 × √4 = 6 × 2 = <strong>12 mm</strong></code> होगा।</p>
+            </div>
+            <div class="callout exam">
+              <div class="callout-title">🎯 अध्याय 9 Complete Viva &amp; CBT Revision Checklist</div>
+              <p><strong>1.</strong> SWG बड़ा = पतली शीट (Slot में जाँच) | <strong>2.</strong> Snips = 87° | <strong>3.</strong> Grooved Seam = W+3T; Wired Edge = 2.5d+t | <strong>4.</strong> Rivet Edge = 1.5d/2d, Pitch = 3d; Fullering = Fluid-tight | <strong>5.</strong> Eutectic Solder = 63/37 (183°C); SS Flux = Phosphoric Acid; Brazing = Spelter + Borax।</p>
             </div>
           `
         }

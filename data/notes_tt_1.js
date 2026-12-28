@@ -1237,99 +1237,79 @@ window.ITI_NOTES["tt_5_micrometer"] = {
   id: "tt_5_micrometer",
   subject: "Trade Theory (TT)",
   title: "5. Measuring Tools: Micrometer (माइक्रोमीटर)",
-  summary: "Outside, Inside, Depth, Thread व Vernier Micrometer, Screw & Nut सिद्धांत, 0.01 mm & 0.001\" LC, Zero Error व इंटरैक्टिव रीडिंग सिम्युलेटर।",
+  summary: "Outside, Depth, Inside, 3-Point Bore, Vernier (0.001 mm), Digital, Screw Thread व Tube/Flange/Blade Micrometer — सिद्धांत, LC, Zero Error व रीडिंग अभ्यास।",
   sections: [
     {
       heading: "5.1 परिचय व कार्य सिद्धांत (Working Principle — Exam #1 MCQ!)",
       html: `
-        <div class="non-exam-detail">
-          <p><strong>Micrometer</strong> का आविष्कार William Gascoigne / Jean Laurent Palmer द्वारा किया गया। यह एक अति-सूक्ष्ममापी (Precision Measuring Instrument) है जो <strong>0.01 mm</strong> (और Vernier Micrometer में <strong>0.001 mm</strong>) तक की सटीकता से माप लेता है। इसकी मानक माप रेंज 25 mm के अंतराल में होती है (जैसे 0–25 mm, 25–50 mm, 50–75 mm, 75–100 mm)।</p>
-        </div>
         <div class="callout exam">
           <div class="callout-title">🎯 Exam Guarantee: माइक्रोमीटर का कार्य सिद्धांत</div>
-          माइक्रोमीटर <strong>Screw and Nut (स्क्रू और नट / पेंच और ढिबरी)</strong> या <strong>Lead and Pitch</strong> के सिद्धांत पर कार्य करता है। जब थिम्बल को 1 पूरा चक्कर घुमाया जाता है, तो स्पिंडल अपनी 1 पिच (<strong>0.5 mm</strong>) के बराबर आगे या पीछे बढ़ता है।
+          माइक्रोमीटर <strong>Screw and Nut (स्क्रू और नट / पेंच और ढिबरी)</strong> या <strong>Lead and Pitch</strong> के सिद्धांत पर कार्य करता है। जब थिम्बल को 1 पूरा चक्कर घुमाया जाता है, तो स्पिंडल अपनी 1 पिच (<strong>0.5 mm</strong>) के बराबर आगे या पीछे बढ़ता है। (आविष्कारक: <em>William Gascoigne / Jean Laurent Palmer</em>; मानक रेंज: <code>25 mm</code> के स्टेप्स जैसे <code>0–25, 25–50, 50–75 mm</code>)।
         </div>
         ${window.ITI_DIAGRAMS.imgCard("images/diagrams/outside_micrometer.jpg", "चित्र: आउटसाइड माइक्रोमीटर (0–25 mm, LC = 0.01 mm) के मुख्य भाग")}
         ${window.ITI_DIAGRAMS.micrometer}
       `
     },
     {
-      heading: "5.2 Outside Micrometer के मुख्य भाग (Parts & Materials)",
+      heading: "5.2 Outside Micrometer के मुख्य भाग व धातु (Quick Revision)",
       html: `
         <div class="table-wrap">
           <table>
-            <thead><tr><th>भाग का नाम</th><th>धातु / विशेषता</th><th>कार्य (Function)</th></tr></thead>
+            <thead><tr><th>भाग का नाम</th><th>धातु / विशेषता</th><th>कार्य व Exam Key Point</th></tr></thead>
             <tbody>
-              <tr><td><strong>1. Frame (U/C-फ्रेम)</strong></td><td>Drop-forged Steel या Cast Iron</td><td>अन्य भागों को पकड़ता है; इस पर रेंज (जैसे 0–25 mm) व LC लिखा होता है; हीट इंसुलेशन पैड लगा होता है।</td></tr>
-              <tr><td><strong>2. Anvil (एन्विल)</strong></td><td>Alloy Steel (<strong>Tungsten Carbide</strong> tipped)</td><td>फ्रेम के बाएँ सिरे पर स्थिर मापने वाला सिरा।</td></tr>
-              <tr><td><strong>3. Spindle (स्पिंडल)</strong></td><td>Alloy Steel (Hardened &amp; ground)</td><td>चलने वाला सिरा जिस पर <strong>0.5 mm पिच की थ्रेड</strong> कटी होती है।</td></tr>
-              <tr><td><strong>4. Sleeve / Barrel (स्लीव)</strong></td><td>क्रोम प्लेटेड स्टील</td><td>स्थिर बेलनाकार भाग जिस पर <strong>Datum Line</strong>, ऊपर 1 mm व नीचे 0.5 mm के निशान होते हैं।</td></tr>
-              <tr><td><strong>5. Thimble (थिम्बल)</strong></td><td>बेवेल्ड किनारा + नर्लिंग</td><td>इसके बेवेल किनारे पर <strong>0 से 50 बराबर भाग</strong> अंकित होते हैं।</td></tr>
-              <tr><td><strong>6. Ratchet Stop (रैचेट स्टॉप)</strong></td><td>थिम्बल के पीछे छोटा सिरा</td><td><strong>बहुत महत्वपूर्ण:</strong> जॉब पर <strong>एकसमान और सीमित दबाव (Uniform Pressure)</strong> डालने के लिए ('टिक-टिक' करके फिसलता है)।</td></tr>
-              <tr><td><strong>7. Lock Nut / Lever</strong></td><td>स्पिंडल के पास नर्ल्ड रिंग</td><td>माप लेने के बाद स्पिंडल को लॉक (स्थिर) करने के लिए।</td></tr>
+              <tr><td><strong>1. Frame (U/C-फ्रेम)</strong></td><td>Drop-forged Steel / Cast Iron</td><td>रेंज व LC अंकित; हाथ की गर्मी रोकने हेतु <strong>Heat Insulation Pad</strong>।</td></tr>
+              <tr><td><strong>2. Anvil (एन्विल)</strong></td><td>Alloy Steel + <strong>Tungsten Carbide Tip</strong></td><td>स्थिर बायाँ सिरा — Carbide टिप घिसाव से बचाती है।</td></tr>
+              <tr><td><strong>3. Spindle (स्पिंडल)</strong></td><td>Hardened &amp; Ground Alloy Steel</td><td>चलने वाला सिरा; अंदर <strong>0.5 mm पिच</strong> की थ्रेड व Split Adjusting Nut।</td></tr>
+              <tr><td><strong>4. Sleeve / Barrel (स्लीव)</strong></td><td>Satin Chrome Plated Steel</td><td>Datum Line; ऊपर <code>1 mm</code> व नीचे <code>0.5 mm</code> के निशान।</td></tr>
+              <tr><td><strong>5. Thimble (थिम्बल)</strong></td><td>बेवेल्ड किनारा + नर्लिंग</td><td>बेवेल किनारे पर <strong>0 से 50 बराबर भाग</strong> (British में 0–25)।</td></tr>
+              <tr><td><strong>6. Ratchet Stop (रैचेट स्टॉप)</strong></td><td>स्प्रिंग-लोडेड क्लच</td><td>जॉब पर <strong>एकसमान व सीमित दबाव (Uniform Pressure)</strong> डालने हेतु।</td></tr>
+              <tr><td><strong>7. Lock Nut / Lever</strong></td><td>नर्ल्ड रिंग/लीवर</td><td>रीडिंग लेने के बाद स्पिंडल को लॉक (स्थिर) करने हेतु।</td></tr>
             </tbody>
           </table>
         </div>
       `
     },
     {
-      heading: "5.3 Least Count (अल्पतमांक) व Reading लेने का सूत्र",
+      heading: "5.3 Least Count, Reading फॉर्मूला व Exam Memory Tricks",
       html: `
         <div class="callout formula">
-          <div class="callout-title">📐 Metric & British Micrometer की गणित</div>
+          <div class="callout-title">📐 Metric, British व Vernier Micrometer की गणित (1 सेकंड ट्रिक)</div>
           <ul>
-            <li><strong>Metric Spindle Thread Pitch:</strong> <code>0.5 mm</code> (1 पूरे चक्कर में 0.5 mm चाल; 2 चक्कर = 1 mm)</li>
-            <li><strong>Metric Thimble Divisions:</strong> <code>50 divisions</code> ⇒ <strong>LC = 0.5 / 50 = <code>0.01 mm</code></strong></li>
-            <li><strong>British Micrometer LC:</strong> <code>0.001 inch</code> (Sleeve पर 1 inch = 40 भाग = 0.025" प्रति Pitch; Thimble = 25 भाग ⇒ 0.025 / 25 = <strong>0.001"</strong>)</li>
-            <li><strong>Reading Formula:</strong> <code>Total Reading = Main Scale (Sleeve) Reading + (Thimble Division × 0.01 mm)</code></li>
+            <li><strong>Metric Micrometer LC:</strong> <code>0.5 mm / 50 = <strong>0.01 mm</strong></code> &nbsp;|&nbsp; <code>Reading = Base Range + Sleeve + (Thimble × 0.01)</code></li>
+            <li><strong>British Micrometer LC:</strong> <code>0.025" / 25 = <strong>0.001 inch</strong></code> (1 inch = 40 भाग = 0.025" प्रति Pitch)</li>
+            <li><strong>Vernier Micrometer LC:</strong> <code>0.01 mm / 10 = <strong>0.001 mm (1 Micron)</strong></code> (Sleeve पर 10 Vernier डिवीज़न = 9 Thimble डिवीज़न)</li>
+            <li><strong>Zero Error सुधार ट्रिक ("P− / N+"):</strong> <strong>P</strong>ositive (Thimble <code>0</code> नीचे) ⇒ <strong>घटाएँ (−)</strong> | <strong>N</strong>egative (Thimble <code>0</code> ऊपर) ⇒ <strong>जोड़ें (+)</strong> | ठीक करने हेतु टूल: <strong>C-Spanner</strong>।</li>
           </ul>
-        </div>
-        <div class="non-exam-detail">
-          <h3>📌 Solved Reading Examples (ध्यान से समझें):</h3>
-          <div class="callout tip">
-            <div class="callout-title">उदाहरण 1 (केवल 1 mm वाला निशान):</div>
-            यदि Sleeve पर <strong>12 mm</strong> का निशान दिख रहा है (0.5 mm का आधा निशान नहीं दिख रहा) और Thimble की <strong>28वीं रेखा</strong> Datum line की सीध में है:<br/>
-            ⇒ <code>Reading = 12.00 + (28 × 0.01) = <strong>12.28 mm</strong></code>
-          </div>
-          <div class="callout tip">
-            <div class="callout-title">उदाहरण 2 (जब 0.5 mm का निशान भी दिखे):</div>
-            यदि Sleeve पर <strong>12 mm</strong> के बाद नीचे <strong>0.5 mm का निशान भी दिख रहा है</strong>, तो Sleeve Reading = <code>12.50 mm</code>। यदि Thimble की <strong>16वीं रेखा</strong> सीध में है:<br/>
-            ⇒ <code>Reading = 12.50 + (16 × 0.01) = <strong>12.66 mm</strong></code>
-          </div>
         </div>
         <div id="micrometerSimMount"></div>
       `
     },
     {
-      heading: "5.4 Zero Error (शून्य त्रुटि) और Micrometer के प्रकार",
+      heading: "5.4 सभी प्रकार के Micrometers — Exam Identification & Suffix Tricks",
       html: `
-        <div class="non-exam-detail">
-          <ul>
-            <li><strong>Zero Error (+ve / -ve):</strong> जब Anvil व Spindle को मिलाने पर (0–25 mm में) Thimble का 0 और Datum Line सीध में न हों:
-              <ul>
-                <li><strong>Positive Zero Error:</strong> Thimble का 0, Datum line से <em>नीचे/पीछे</em> रह जाए ⇒ <strong>Reading से घटाया (-) जाता है</strong>।</li>
-                <li><strong>Negative Zero Error:</strong> Thimble का 0, Datum line से <em>ऊपर/आगे</em> निकल जाए ⇒ <strong>Reading में जोड़ा (+) जाता है</strong>।</li>
-                <li><em>Zero Error ठीक करने के लिए फ्रेम के साथ मिलने वाले <strong>C-Spanner</strong> से Sleeve को हल्का घुमाया जाता है।</em></li>
-              </ul>
-            </li>
-            <li><strong>प्रमुख प्रकार:</strong>
-              <ol>
-                <li><strong>Outside Micrometer:</strong> बाहरी व्यास, मोटाई मापने हेतु (0–25, 25–50, 50–75 mm आदि रेंज)।</li>
-                <li><strong>Inside Micrometer:</strong> बड़े छिद्रों का आंतरिक व्यास मापने हेतु (Extension rods के साथ)।</li>
-                <li><strong>Depth Micrometer:</strong> स्लॉट, ब्लाइंड होल व स्टेप की गहराई हेतु (इसमें Sleeve की रीडिंग <em>उल्टी दिशा</em> में 0 से 25 चलती है!)।</li>
-                <li><strong>Vernier Micrometer:</strong> Sleeve पर 10 अतिरिक्त Vernier divisions होते हैं ⇒ <strong>LC = 0.001 mm</strong>।</li>
-                <li><strong>Screw Thread Micrometer:</strong> थ्रेड का <strong>Pitch Diameter</strong> मापने हेतु (V-Anvil व 60° Conical Spindle)।</li>
-                <li><strong>Tube / Flange Micrometer:</strong> पाइप की दीवार की मोटाई या गियर टूथ कॉर्डल मोटाई मापने हेतु।</li>
-              </ol>
-            </li>
-          </ul>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Micrometer का नाम / Keyword</th><th>विशेष पहचान (Anvil / Scale)</th><th>मुख्य उपयोग व Exam Trap</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Outside Micrometer</strong></td><td>C-Frame + Flat Carbide Anvil</td><td>बाहरी व्यास, मोटाई (25 mm स्टेप्स; Setting Piece से Zero जाँच)</td></tr>
+              <tr><td><strong>Depth Micrometer</strong></td><td>Hardened Flat Base + Interchangeable Rods</td><td>ब्लाइंड होल/स्टेप गहराई; <strong>Sleeve रीडिंग उल्टी (0→25)</strong>!</td></tr>
+              <tr><td><strong>Inside Micrometer (Tubular)</strong></td><td>Micrometer Head + Spacing Collar + Rods + Handle</td><td>बड़े बोर का आंतरिक व्यास; इसमें Ratchet नहीं, <strong>Rocking</strong> से माप</td></tr>
+              <tr><td><strong>3-Point Bore Micrometer</strong></td><td><strong>120°</strong> पर 3 Self-Centering Anvils</td><td>सटीक बोर व्यास (0.005/0.001 mm); Zero जाँच: <strong>Setting Ring Gauge</strong></td></tr>
+              <tr><td><strong>Vernier Micrometer</strong></td><td>Sleeve पर Datum के ऊपर <strong>10 Vernier लाइन्स</strong></td><td><strong>0.001 mm (1 Micron)</strong> सटीकता हेतु (10 VSD = 9 TD)</td></tr>
+              <tr><td><strong>Digital Micrometer</strong></td><td>LCD स्क्रीन + ZERO / mm-in / HOLD बटन</td><td>त्वरित <code>0.001 mm</code> रीडिंग; कूलैंट व बैटरी सावधानी</td></tr>
+              <tr><td><strong>Screw Thread Micrometer</strong></td><td><strong>V-Anvil</strong> (Interchangeable) + <strong>60° Conical Spindle</strong></td><td>थ्रेड का <strong>Pitch / Effective Diameter</strong> (Major/Root नहीं!)</td></tr>
+              <tr><td><strong>Tube Micrometer</strong></td><td>बेलनाकार (Cylindrical / Ball) Anvil</td><td>पाइप या ट्यूब की <strong>दीवार की मोटाई (Wall Thickness)</strong></td></tr>
+              <tr><td><strong>Flange / Disc Micrometer</strong></td><td>दोनों सिरों पर बड़ी गोल डिस्क (Flange)</td><td><strong>Gear Tooth Chordal Thickness</strong>, पतली रिब व स्लॉट</td></tr>
+              <tr><td><strong>Blade Micrometer</strong></td><td>पतली चपटी Non-Rotating Blade टिप</td><td>सँकरे खाँचे (Narrow Grooves) व O-Ring सीट का व्यास</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="callout warn">
-          <div class="callout-title">⚠️ सावधानियाँ एवं Viva Questions</div>
+          <div class="callout-title">⚠️ Exam Traps व Workshop Rules</div>
           <ul>
-            <li>माप लेते समय हमेशा <strong>Ratchet Stop</strong> से ही घुमाएँ (2–3 क्लिक), Thimble से ज़ोर न लगाएँ।</li>
-            <li>घूमते हुए जॉब पर कभी Micrometer न लगाएँ।</li>
-            <li>25–50 mm या बड़े Micrometer का शून्य चेक करने के लिए <strong>Setting Piece / Test Piece</strong> उपयोग होता है।</li>
+            <li><strong>50–75 mm रेंज प्रश्न:</strong> रीडिंग में हमेशा Base <code>50.00 mm</code> जोड़ना न भूलें!</li>
+            <li><strong>Interchangeable Anvils किसमें?</strong> → <em>Screw Thread Micrometer</em> (Pitch अनुसार) | <strong>Extension Rods किसमें?</strong> → <em>Depth</em> व <em>Inside Micrometer</em>।</li>
+            <li>भंडारण: <strong>Acid-free Oil / Petroleum Jelly</strong> लगाएँ और Anvil-Spindle में थोड़ा गैप छोड़ें।</li>
           </ul>
         </div>
       `
@@ -1338,32 +1318,47 @@ window.ITI_NOTES["tt_5_micrometer"] = {
   subSections: [
     {
       id: "5.1",
-      title: "5.1 परिचय व कार्य सिद्धांत (Screw & Nut Principle)",
-      summary: "Micrometer क्या है, 25 mm रेंज स्टेप्स क्यों होते हैं और Screw & Nut (Lead & Pitch) सिद्धांत।",
+      title: "5.1 परिचय, कार्य सिद्धांत (Screw & Nut) व 25 mm रेंज विज्ञान",
+      summary: "Micrometer का आविष्कार, Screw & Nut (Lead & Pitch) सिद्धांत, 25 mm रेंज स्टेप्स क्यों होते हैं और Setting Piece का उपयोग।",
       sections: [
         {
-          heading: "Micrometer की ज़रूरत और कार्य सिद्धांत",
+          heading: "Micrometer की आवश्यकता और आविष्कार",
           html: `
-            <p>जहाँ Vernier Caliper <code>0.02 mm</code> तक मापता है, वहीं <strong>Micrometer</strong> उससे भी दोगुनी सटीकता यानी <strong>0.01 mm</strong> (और Vernier Micrometer <strong>0.001 mm / 1 Micron</strong>) तक मापता है।</p>
-            <div class="callout exam">
-              <div class="callout-title">🎯 कार्य सिद्धांत (100% Exam Question)</div>
-              यह <strong>Screw and Nut (पेंच और ढिबरी)</strong> या <strong>Lead and Pitch</strong> के सिद्धांत पर काम करता है। जैसे किसी नट में एक बोल्ट को 1 पूरा चक्कर घुमाने पर वह अपनी 1 पिच (चूड़ी की दूरी) आगे बढ़ता है, वैसे ही इसके स्पिंडल पर <strong>0.5 mm पिच</strong> की सिंगल-स्टार्ट थ्रेड होती है — यानी थिम्बल को 1 पूरा चक्कर घुमाने पर स्पिंडल ठीक <strong>0.5 mm</strong> आगे या पीछे बढ़ता है (2 चक्कर = 1.00 mm)।
-            </div>
+            <p>फिटर वर्कशॉप में जब हमें <strong>Vernier Caliper (0.02 mm)</strong> से भी दोगुनी सटीकता — यानी <strong>0.01 mm</strong> (और Vernier Micrometer में <strong>0.001 mm = 1 Micron</strong>) — की आवश्यकता होती है, तब <strong>Micrometer (माइक्रोमीटर)</strong> का उपयोग किया जाता है। उदाहरण के लिए, Engine Piston Pin, Shaft Bearing Seat या Slip Gauge की जांच में <code>0.01 mm</code> का अंतर भी फिट (Clearance / Interference Fit) को खराब कर सकता है।</p>
+            <p>इसका प्रारंभिक विचार 17वीं सदी में <strong>William Gascoigne</strong> ने खगोलीय मापन के लिए दिया और आधुनिक हैंड-हेल्ड रूप (U-फ्रेम डिजाइन) 1848 में फ्रांसीसी आविष्कारक <strong>Jean Laurent Palmer</strong> ने विकसित किया। इसे <em>Micrometer Screw Gauge</em> भी कहते हैं।</p>
             ${window.ITI_DIAGRAMS.imgCard("images/diagrams/outside_micrometer.jpg", "चित्र: आउटसाइड माइक्रोमीटर (0–25 mm, LC = 0.01 mm) के मुख्य भाग")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_micrometer_parts.png", "NIMI चित्र (Ex. 1.2.33): Outside Micrometer के भाग (Frame, Anvil, Spindle, Sleeve, Thimble, Ratchet Stop)")}
             ${window.ITI_DIAGRAMS.micrometer}
           `
         },
         {
-          heading: "25 mm रेंज स्टेप्स क्यों होते हैं? (Beginner Doubt)",
+          heading: "कार्य सिद्धांत: Screw and Nut (Lead & Pitch Principle)",
           html: `
-            <p>क्या आपने सोचा है कि 0–150 mm का एक ही Micrometer क्यों नहीं बनता जैसे Vernier बनता है? इसके <strong>2 वैज्ञानिक कारण</strong> हैं:</p>
+            <div class="callout exam">
+              <div class="callout-title">🎯 कार्य सिद्धांत (100% CBT &amp; Viva Question)</div>
+              माइक्रोमीटर <strong>Screw and Nut (पेंच और ढिबरी)</strong> या <strong>Lead and Pitch</strong> के सिद्धांत पर कार्य करता है। जब एक नट (Sleeve के अंदर स्थिर) के भीतर सिंगल-स्टार्ट थ्रेडेड स्क्रू (Spindle) को घुमाया जाता है, तो उसकी <strong>वृत्ताकार गति (Rotary Motion)</strong> बहुत सूक्ष्म <strong>सीधी गति (Linear Motion)</strong> में बदल जाती है।
+            </div>
+            <p>सामान्य Metric Micrometer के Spindle पर <strong>0.5 mm Pitch</strong> की सिंगल-स्टार्ट V-थ्रेड कटी होती है (जहाँ Single-start में <code>Lead = Pitch = 0.5 mm</code> होता है)। इसका अर्थ है:</p>
             <ul>
-              <li><strong>Thread की शुद्धता:</strong> 25 mm से अधिक लंबी थ्रेड को एक समान <code>0.5 mm</code> पिच में बनाना और बनाए रखना कठिन होता है (Pitch Error बढ़ जाता है)।</li>
-              <li><strong>लचीलापन व थर्मल त्रुटि:</strong> बहुत लंबा C-फ्रेम हाथ की गर्मी या हल्के दबाव से फैलकर <code>0.01 mm</code> की शुद्धता खो देता है।</li>
+              <li>जब आप Thimble को <strong>1 पूरा चक्कर (360° = 50 डिवीज़न)</strong> घुमाते हैं, तो Spindle ठीक <strong>0.50 mm</strong> आगे या पीछे बढ़ता है।</li>
+              <li>Thimble को <strong>2 पूरे चक्कर</strong> घुमाने पर Spindle ठीक <strong>1.00 mm</strong> चलता है।</li>
+              <li>Thimble के केवल <strong>1 डिवीज़न</strong> घुमाने पर Spindle <code>0.50 ÷ 50 = <strong>0.01 mm</strong></code> सरकता है — यही इसका Least Count है!</li>
             </ul>
+            ${window.ITI_DIAGRAMS.micrometer_principle}
+          `
+        },
+        {
+          heading: "25 mm रेंज के स्टेप्स क्यों बनाए जाते हैं? (0–25, 25–50, 50–75...)",
+          html: `
+            <p>एक आम सवाल होता है कि जब Vernier Caliper एक ही टूल में 0 से 150 mm या 300 mm तक माप लेता है, तो Micrometer केवल <strong>25 mm के स्टेप्स</strong> में ही क्यों बनता है? इसके पीछे <strong>3 मुख्य तकनीकी कारण</strong> हैं:</p>
+            <ol>
+              <li><strong>थ्रेड की पिच त्रुटि (Cumulative Pitch Error):</strong> 25 mm से अधिक लंबी थ्रेड काटने पर पूरी लंबाई में <code>0.500 mm</code> पिच की एकरूपता बनाए रखना बहुत कठिन हो जाता है; पिच की थोड़ी-सी गलती भी जुड़कर <code>0.01 mm</code> से बड़ा एरर पैदा कर देती है।</li>
+              <li><strong>फ्रेम का लचीलापन (Frame Deflection):</strong> बड़ा C-फ्रेम लंबाई बढ़ने पर थोड़ा लचीला हो जाता है और मापते समय दबाव से मुड़ सकता है।</li>
+              <li><strong>थर्मल एक्सपेंशन (Thermal Expansion):</strong> लंबी स्टील रॉड हाथ की या कमरे की गर्मी से ज़्यादा फैलती है, जिससे माइक्रोन स्तर की शुद्धता प्रभावित होती है।</li>
+            </ol>
             <div class="callout tip">
-              <div class="callout-title">📏 मानक उपलब्ध रेंज (Standard Ranges)</div>
-              <p>इसीलिए Micrometer हमेशा <strong>25 mm</strong> के अंतराल में आते हैं: <code>0–25 mm</code>, <code>25–50 mm</code>, <code>50–75 mm</code>, <code>75–100 mm</code>...। बड़े Micrometer में Zero जांचने के लिए साथ में एक <strong>Setting Piece (Test Piece)</strong> मिलता है।</p>
+              <div class="callout-title">📏 मानक रेंज व Setting Piece (Test Piece)</div>
+              <p>Micrometer हमेशा 25 mm के अंतराल में आते हैं: <code>0–25 mm</code>, <code>25–50 mm</code>, <code>50–75 mm</code>, <code>75–100 mm</code>, <code>100–125 mm</code>, <code>125–150 mm</code>। चूँकि <code>25–50 mm</code> या बड़े Micrometer के Anvil व Spindle आपस में नहीं मिल सकते, इसलिए उनका Zero चेक करने के लिए बॉक्स में एक परिशुद्ध बेलनाकार छड़ मिलती है जिसे <strong>Setting Piece / Test Piece / Reference Rod</strong> कहते हैं (जैसे 25–50 mm के लिए <code>25.00 mm</code> की रॉड)।</p>
             </div>
           `
         }
@@ -1371,43 +1366,45 @@ window.ITI_NOTES["tt_5_micrometer"] = {
     },
     {
       id: "5.2",
-      title: "5.2 Outside Micrometer के 7 मुख्य भाग व धातु",
-      summary: "Frame (Heat Pad), Tungsten Carbide Anvil, Spindle, Sleeve, Thimble, Ratchet Stop (Uniform Pressure) व Lock Nut।",
+      title: "5.2 Outside Micrometer के मुख्य भाग, धातु व आंतरिक बनावट",
+      summary: "Frame (Heat Pad), Carbide Tipped Anvil, Spindle, Split Adjusting Nut, Sleeve, Thimble, Ratchet Stop व रखरखाव।",
       sections: [
         {
-          heading: "प्रत्येक भाग का काम व मटेरियल",
+          heading: "Outside Micrometer की आंतरिक बनावट व भाग",
           html: `
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>भाग</th><th>धातु / बनावट</th><th>कार्य व परीक्षा बिंदु</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>1. Frame (C/U फ्रेम)</strong></td><td>Drop-forged Steel / Cast Iron</td><td>सभी भागों को जोड़ता है; हाथ की गर्मी से धातु न फैले इसलिए <strong>Heat Insulation Pad</strong> लगा होता है।</td></tr>
-                  <tr><td><strong>2. Anvil (स्थिर सिरा)</strong></td><td>Alloy Steel + <strong>Tungsten Carbide Tip</strong></td><td>बायाँ स्थिर सिरा — Carbide टिप बार-बार घिसने से बचाती है।</td></tr>
-                  <tr><td><strong>3. Spindle (चलने वाला सिरा)</strong></td><td>Hardened &amp; Ground Alloy Steel</td><td>अंदर <strong>0.5 mm पिच</strong> की सटीक थ्रेड कटी होती है।</td></tr>
-                  <tr><td><strong>4. Sleeve / Barrel</strong></td><td>Satin Chrome Plated Steel</td><td>बीच में <strong>Datum Line</strong>; ऊपर <code>1 mm</code> के निशान और नीचे <code>0.5 mm</code> (आधे mm) के निशान।</td></tr>
-                  <tr><td><strong>5. Thimble</strong></td><td>बेवेल्ड किनारा + नर्लिंग</td><td>गोलाई पर <strong>0 से 50 बराबर भाग</strong> बने होते हैं।</td></tr>
-                  <tr><td><strong>6. Ratchet Stop</strong></td><td>थिम्बल के पीछे स्प्रिंग क्लच</td><td><strong>सबसे महत्वपूर्ण:</strong> जॉब पर <strong>एकसमान दबाव (Uniform Pressure)</strong> बनाए रखता है — अधिक दबाने पर 'टिक-टिक' करके फिसलता है।</td></tr>
-                  <tr><td><strong>7. Lock Nut / Lever</strong></td><td>नर्ल्ड रिंग/लीवर</td><td>रीडिंग लेने के बाद स्पिंडल को जाम (Lock) करने हेतु।</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>बाहर से सरल दिखने वाले Outside Micrometer के अंदर थ्रेड का ढीलापन रोकने, गर्मी से बचाने और समान दबाव देने के लिए विशेष इंजीनियरिंग भाग लगे होते हैं। नीचे NIMI टेक्स्टबुक के Exploded और Cutaway चित्र देखें:</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_micrometer_exploded.png", "NIMI चित्र: Outside Micrometer Exploded View — Barrel, Tapered Nut, Spindle, Thimble, Washer & Ratchet Stop")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_micrometer_split_nut.png", "NIMI चित्र: Barrel पर Split Internal Thread & External Taper Thread + Tapered Nut")}
+            ${window.ITI_DIAGRAMS.micrometer_parts_cutaway}
+            <ul>
+              <li><strong>1. Frame (C / U-Frame):</strong> यह <strong>Drop-forged Steel</strong> या <strong>Malleable Cast Iron</strong> का बना होता है ताकि यह मजबूत रहे और आसानी से मुड़े नहीं। फ्रेम के बीच में अक्सर प्लास्टिक या एबोनाइट का <strong>Heat Insulation Pad (ऊष्मा रोधी पैड)</strong> लगा होता है — ताकि पकड़ने वाले के हाथ की गर्मी फ्रेम में न जाए और धातु न फैले। इसी पर माप रेंज (जैसे <code>0–25 mm</code>) व LC (<code>0.01 mm</code>) खुदा रहता है।</li>
+              <li><strong>2. Anvil (एन्विल — स्थिर सिरा):</strong> यह फ्रेम के बाएँ छोर पर लगा होता है। मापते समय जॉब इस पर टिकता है, इसलिए इसकी सतह को घिसने से बचाने के लिए इसके सिरे पर <strong>Tungsten Carbide (टंगस्टन कार्बाइड)</strong> की टिप ब्रेज़ की जाती है (या High-grade Alloy Steel को हार्ड व लैप किया जाता है)।</li>
+              <li><strong>3. Spindle (स्पिंडल — चलने वाला सिरा):</strong> यह <strong>Hardened &amp; Ground Alloy Steel</strong> का बना होता है। इसके बाएँ सिरे पर भी Carbide टिप होती है (जो Anvil के ठीक समानांतर व समतल होती है) और दाएँ हिस्से पर <code>0.5 mm</code> पिच की थ्रेड व सिर पर एक सटीक <strong>Taper Nose</strong> बना होता है।</li>
+              <li><strong>4. Tapered Split Adjusting Nut:</strong> Barrel के अंदर स्पिंडल जिस आंतरिक थ्रेड (<em>Split Internal Thread</em>) में घूमता है, उसके बाहरी हिस्से पर <strong>External Taper Threads</strong> कटी होती हैं जिस पर एक <strong>Tapered Nut</strong> चढ़ा होता है। इस नट को कसने या ढीला करने से Split थ्रेड बंद या खुलती है — जिससे पुरानी थ्रेड का घिसाव (Wear / Backlash) ठीक हो जाता है!</li>
+              <li><strong>5. Sleeve / Barrel (स्लीव या बैरल):</strong> यह फ्रेम से जुड़ा स्थिर बेलनाकार हिस्सा है जिस पर चमक (Glare) कम करने के लिए <strong>Satin Chrome Plating</strong> होती है। इसके बीचों-बीच एक क्षैतिज <strong>Datum Line</strong> होती है — जिसके ऊपर हर <code>1 mm</code> के निशान और नीचे ठीक दो लाइनों के बीच <code>0.5 mm</code> के निशान होते हैं।</li>
+              <li><strong>6. Thimble (थिम्बल):</strong> यह नर्ल्ड (Knurled) घूमने वाला बेलनाकार भाग है जिसके भीतर <strong>Hollow Taper</strong> बना होता है जो स्पिंडल की <em>Taper Nose</em> पर सटीकता से बैठता है (ताकि अक्षीय सीध व Zero Setting ठीक हो सके)। इसका आगे वाला किनारा <strong>Bevelled (तिरछा)</strong> होता है और इस पर <strong>0 से 50 बराबर भाग</strong> अंकित होते हैं।</li>
+              <li><strong>7. Ratchet Stop (रैचेट स्टॉप):</strong> थिम्बल के दाएँ सिरे पर लगा छोटा स्प्रिंग-लोडेड क्लच मैकेनिज्म। जैसे ही स्पिंडल जॉब की सतह को छूता है, हल्के निर्धारित दबाव के बाद इसके अंदर का Pawl 'टिक-टिक' आवाज़ के साथ फिसलने (Slip) लगता है। इससे हर कारीगर को <strong>एकसमान दबाव (Uniform Measuring Pressure)</strong> मिलता है।</li>
+              <li><strong>8. Lock Nut / Lock Lever:</strong> थिम्बल और फ्रेम के बीच लगा होता है। रीडिंग लेने के बाद जॉब से माइक्रोमीटर हटाते समय माप न बदले, इसके लिए इसे लॉक कर दिया जाता है।</li>
+            </ul>
           `
         },
         {
-          heading: "Ratchet Stop और Sleeve निशानों का रहस्य",
+          heading: "वर्कशॉप अभ्यास व देखभाल (Care, Cleaning & Storage)",
           html: `
             <ul>
-              <li><strong>Ratchet Stop क्यों जरूरी है?</strong> अगर दो लोग सीधे Thimble घुमाकर एक ही पिन को मापें, तो ज़्यादा ताकत लगाने वाले व्यक्ति की रीडिंग <code>0.02–0.03 mm</code> कम आएगी! Ratchet Stop केवल एक तय हल्के दबाव के बाद फिसलने (Slip) लगता है, जिससे हर व्यक्ति को एक ही रीडिंग मिलती है। (जॉब छूने के बाद केवल <strong>2–3 क्लिक</strong> घुमाएँ)।</li>
-              <li><strong>Sleeve पर ऊपर व नीचे की लाइनें कैसे काम करती हैं?</strong>
+              <li><strong>माप लेने की सही तकनीक:</strong> बड़े अंतर को जल्दी बंद करने के लिए Thimble घुमाएँ, लेकिन जब स्पिंडल जॉब से लगभग 1–2 mm दूर रह जाए तब केवल <strong>Ratchet Stop</strong> का उपयोग करें और जॉब छूने के बाद केवल <strong>2 से 3 क्लिक</strong> घुमाएँ।</li>
+              <li><strong>कागज से सिरे साफ करना:</strong> माप लेने से पहले Anvil और Spindle के बीच एक साफ सूखा कागज दबाकर धीरे से बाहर खींचें ताकि कोई सूक्ष्म धूल या तेल की परत हट जाए।</li>
+              <li><strong>Dismantling व Cleaning सावधानियाँ (NIMI नियम):</strong>
                 <ul>
-                  <li>ऊपर की लाइनें हर <code>1 mm</code> पर (<code>0, 1, 2, 3, 4, 5...</code>) होती हैं।</li>
-                  <li>नीचे की लाइनें ठीक दो ऊपर वाली लाइनों के बीच में होती हैं, जो <strong>0.5 mm (आधा mm)</strong> दर्शाती हैं — ताकि आपको याद रहे कि थिम्बल 1 चक्कर पूरा कर चुका है या 2 चक्कर!</li>
+                  <li>बार-बार माइक्रोमीटर को खोलना-जोड़ना नहीं चाहिए। खोलते समय पुर्जों को किसी <strong>धातु की मेज पर न रखकर Enameled Tray (इनेमल्ड ट्रे)</strong> पर रखें।</li>
+                  <li>पुर्जे साफ करने के लिए <strong>Carbon Tetrachloride (CCl₄)</strong> का उपयोग करें और मापने वाले सिरों को कभी <strong>नंगी उँगलियों (Bare Fingers) से न छुएँ</strong> (हाथ के पसीने से जंग लगता है)।</li>
+                  <li>दोबारा जोड़ते समय थ्रेड पर <strong>पतले तेल (Thin Spindle Oil)</strong> की कुछ बूँदें लगाएँ और लंबे समय के भंडारण में <strong>1–2 mm का गैप</strong> छोड़कर केस में रखें।</li>
                 </ul>
               </li>
             </ul>
             <div class="callout warn">
-              <div class="callout-title">⚠️ आम गलती: सीधे Thimble से कसना</div>
-              <p>कभी भी स्पिंडल को जॉब पर सटाने के लिए सीधे Thimble को कसकर न घुमाएँ — हमेशा आखिरी संपर्क <strong>Ratchet Stop</strong> से ही लें, वरना C-फ्रेम खुल जाएगा और थ्रेड की शुद्धता खराब होगी।</p>
+              <div class="callout-title">⚠️ ये 3 गलतियाँ माइक्रोमीटर को स्थायी रूप से खराब कर देती हैं</div>
+              <p><strong>1.</strong> थिम्बल से ज़ोर लगाकर जॉब कसना (फ्रेम फैल जाता है व थ्रेड घिसती है)। &nbsp;|&nbsp; <strong>2.</strong> चलती हुई Lathe या Grinding मशीन पर माप लेना। &nbsp;|&nbsp; <strong>3.</strong> File, Hammer या Hacksaw के साथ टूलबॉक्स में पटककर रखना।</p>
             </div>
           `
         }
@@ -1415,44 +1412,55 @@ window.ITI_NOTES["tt_5_micrometer"] = {
     },
     {
       id: "5.3",
-      title: "5.3 Least Count, Reading फॉर्मूला व इंटरैक्टिव अभ्यास",
-      summary: "Metric (0.01 mm) व British (0.001\") LC की गणित, 3 Solved Examples और लाइव सिम्युलेटर।",
+      title: "5.3 Least Count, Metric & British Reading गणित व सिम्युलेटर",
+      summary: "Metric (0.01 mm) व British (0.001\") स्केल कैसे पढ़ें, 50–75 mm रेंज के उदाहरण, 47–49 Trap और लाइव प्रैक्टिस सिम्युलेटर।",
       sections: [
         {
-          heading: "Least Count कैसे निकलता है? (5-सेकंड रीडिंग ट्रिक)",
+          heading: "Metric और British Least Count की पूरी व्युत्पत्ति (Derivation)",
           html: `
+            <p><strong>Least Count (अल्पतमांक)</strong> किसी उपकरण से मापी जा सकने वाली सबसे छोटी शुद्ध माप होती है। माइक्रोमीटर में यह दो चीजों पर निर्भर करता है — स्पिंडल थ्रेड की <strong>Pitch</strong> और थिम्बल पर बने <strong>Divisions</strong>:</p>
             <div class="callout formula">
-              <div class="callout-title">📐 Least Count (अल्पतमांक) की पूरी गणित</div>
+              <div class="callout-title">📐 Metric बनाम British Micrometer सूत्र</div>
               <ul>
-                <li><strong>Metric Micrometer:</strong> <code>LC = Pitch / Thimble Divisions = 0.5 mm / 50 = <strong>0.01 mm</strong></code></li>
-                <li><strong>British Micrometer:</strong> Sleeve पर 1 inch में 40 भाग ⇒ <code>1 Pitch = 1/40 = 0.025"</code>; Thimble पर 25 भाग ⇒ <code>LC = 0.025 / 25 = <strong>0.001 inch</strong></code>।</li>
-                <li><strong>Reading सूत्र:</strong> <code>Total Reading = Sleeve Reading + (Thimble Division × 0.01 mm)</code></li>
+                <li><strong>Metric Micrometer (0.01 mm):</strong><br/>
+                <code>Spindle Pitch = 0.5 mm</code> | <code>Thimble Divisions = 50</code><br/>
+                ⇒ <code>LC = Pitch ÷ Thimble Divisions = 0.5 ÷ 50 = <strong>0.01 mm</strong></code></li>
+                <li><strong>British / Inch Micrometer (0.001"):</strong><br/>
+                Sleeve पर <code>1 inch</code> को <strong>10 मुख्य भागों</strong> (<code>0.100"</code> प्रत्येक) में बाँटा जाता है, और हर मुख्य भाग के <strong>4 उप-भाग</strong> होते हैं (कुल <code>40 भाग प्रति इंच</code>)। इसलिए 1 पिच = <code>1/40 inch = <strong>0.025"</strong></code>। थिम्बल पर <strong>25 बराबर भाग</strong> होते हैं:<br/>
+                ⇒ <code>LC = 0.025" ÷ 25 = <strong>0.001 inch</strong></code> (एक हज़ारवाँ इंच)।</li>
               </ul>
             </div>
-            <div class="callout tip">
-              <div class="callout-title">🧠 5-सेकंड ट्रिक: रीडिंग पढ़ते समय कभी धोखा न खाएँ</div>
-              <p><strong>1.</strong> पहले ऊपर की पूरी mm लाइन गिनें (जैसे <code>12 mm</code>)।<br/><strong>2.</strong> देखें कि क्या उसके बाद <strong>नीचे वाली 0.5 mm लाइन</strong> दिख रही है? अगर हाँ, तो <code>+0.50</code> जोड़ें।<br/><strong>3.</strong> <em>सावधानी:</em> यदि Thimble पर <code>47, 48, 49</code> दिख रहा हो और नया ऊपर वाला mm निशान ठीक Thimble के किनारे पर छुआ हो, तो वह पूरा mm अभी खुला नहीं है — पिछला वाला ही गिनें (देखें उदाहरण 3)!</p>
-            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_micrometer_graduations.png", "NIMI चित्र: Metric Outside Micrometer Graduations (Full mm, Half mm, Datum Line व Thimble 0.01 mm)")}
+            ${window.ITI_DIAGRAMS.micrometer_reading_guide}
           `
         },
         {
-          heading: "रीडिंग लेने के 3 पक्के उदाहरण (Step-by-Step)",
+          heading: "Step-by-Step Reading विधि व Solved Numericals (बड़ी रेंज सहित)",
           html: `
+            <p>माइक्रोमीटर पढ़ते समय हमेशा <strong>4 चरणों का क्रम</strong> अपनाएँ ताकि कभी गलती न हो:</p>
+            <ol>
+              <li><strong>चरण 1 — Base Range लिखें:</strong> <code>0–25 mm</code> में Base = <code>0 mm</code>, लेकिन <code>50–75 mm</code> में Base = <code>50.00 mm</code> होता है!</li>
+              <li><strong>चरण 2 — Sleeve के ऊपर वाले पूरे mm गिनें:</strong> Thimble के बेवेल किनारे के ठीक बाईं ओर दिखने वाली अंतिम <code>1 mm</code> रेखा गिनें।</li>
+              <li><strong>चरण 3 — नीचे की 0.50 mm रेखा देखें:</strong> क्या अंतिम ऊपर वाली mm रेखा के <em>आगे</em> नीचे की <code>0.5 mm</code> वाली छोटी रेखा दिख रही है? यदि हाँ, तो <code>+0.50 mm</code> जोड़ें; यदि नहीं दिख रही, तो <code>0.00</code>।</li>
+              <li><strong>चरण 4 — Thimble की रेखा जोड़ें:</strong> Datum Line की बिल्कुल सीध में आने वाली थिम्बल संख्या को <code>0.01 mm</code> से गुणा कर जोड़ दें।</li>
+            </ol>
+
             <div class="callout tip">
-              <div class="callout-title">उदाहरण 1 (जब नीचे वाला 0.5 mm निशान न दिखे):</div>
-              Sleeve पर ऊपर <code>12 mm</code> दिख रहा है (नीचे 0.5 mm नहीं दिख रहा), Thimble की <code>28वीं</code> रेखा Datum line पर है:<br/>
-              ⇒ <code>12.00 + (28 × 0.01) = <strong>12.28 mm</strong></code>
+              <div class="callout-title">📌 4 महत्वपूर्ण Solved Examples (CBT Exam Patterns)</div>
+              <ul>
+                <li><strong>उदाहरण 1 (केवल 1 mm रेखा दिखे):</strong> 0–25 mm माइक्रोमीटर में Sleeve पर <code>12 mm</code> दिख रहा है (0.5 mm की लाइन नहीं दिख रही) और Thimble का <code>28वाँ</code> निशान Datum पर है:<br/>
+                ⇒ <code>12.00 + 0.00 + (28 × 0.01) = <strong>12.28 mm</strong></code></li>
+                <li><strong>उदाहरण 2 (0.5 mm रेखा भी दिखे):</strong> Sleeve पर <code>12 mm</code> के बाद नीचे <code>0.5 mm</code> दिख रहा है और Thimble पर <code>16</code> सीध में है:<br/>
+                ⇒ <code>12.00 + 0.50 + (16 × 0.01) = <strong>12.66 mm</strong></code></li>
+                <li><strong>उदाहरण 3 (50–75 mm बड़ी रेंज — NIMI PYQ!):</strong> 50–75 mm Outside Micrometer में Sleeve पर <code>13 mm</code>, एक <code>0.50 mm</code> उप-भाग और Thimble पर <code>13वाँ</code> डिवीज़न सीध में है:<br/>
+                ⇒ <code>Base (50.00) + 13.00 + 0.50 + (13 × 0.01) = <strong>63.63 mm</strong></code></li>
+                <li><strong>उदाहरण 4 (47–49 Exam Trap!):</strong> यदि Sleeve पर <code>7.50 mm</code> दिख रहा है और Thimble का बेवेल ठीक <code>8 mm</code> की रेखा को छू रहा है, लेकिन Thimble पर <code>47</code> Datum पर है:<br/>
+                ⇒ याद रखें कि <code>8.00 mm</code> तभी पूरा होगा जब Thimble का <code>0</code> Datum पर पहुँचेगा! अभी 3 डिवीज़न बाकी हैं, अतः रीडिंग = <code>7.50 + 0.47 = <strong>7.97 mm</strong></code> होगी (न कि <code>8.47 mm</code>!)।</li>
+                <li><strong>उदाहरण 5 (British Micrometer — 0.001"):</strong> Sleeve पर <code>2</code> बड़ा निशान (<code>0.200"</code>), उसके आगे <code>1</code> छोटा निशान (<code>0.025"</code>) दिख रहा है और Thimble पर <code>12</code> Datum पर है:<br/>
+                ⇒ <code>0.200" + 0.025" + (12 × 0.001") = <strong>0.237 inch</strong></code></li>
+              </ul>
             </div>
-            <div class="callout tip">
-              <div class="callout-title">उदाहरण 2 (जब 0.5 mm निशान भी दिखे):</div>
-              Sleeve पर ऊपर <code>12 mm</code> और उसके आगे नीचे <code>0.5 mm</code> का निशान भी दिख रहा है, Thimble की <code>16वीं</code> रेखा सीध में है:<br/>
-              ⇒ Sleeve = <code>12.50 mm</code> ⇒ <code>12.50 + (16 × 0.01) = <strong>12.66 mm</strong></code>
-            </div>
-            <div class="callout tip">
-              <div class="callout-title">उदाहरण 3 (0.5 mm के बिल्कुल पास की रीडिंग):</div>
-              Sleeve पर <code>7.50 mm</code> दिख रहा है और Thimble की <code>47वीं</code> रेखा सीध में है:<br/>
-              ⇒ <code>7.50 + 0.47 = <strong>7.97 mm</strong></code> (अगले 3 भाग घुमाते ही ठीक 8.00 mm हो जाएगा!)
-            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q85.png", "असली NIMI CBT प्रश्न चित्र: 50–75 mm Outside Micrometer (50 + 13.50 + 0.13 = 63.63 mm)")}
             <div id="micrometerSimMount"></div>
           `
         }
@@ -1460,41 +1468,246 @@ window.ITI_NOTES["tt_5_micrometer"] = {
     },
     {
       id: "5.4",
-      title: "5.4 Zero Error, C-Spanner व Micrometer के प्रकार",
-      summary: "Positive/Negative Zero Error गणित व सुधार, C-Spanner, Depth (उल्टा स्केल), Vernier (0.001 mm) व Thread Micrometer।",
+      title: "5.4 Zero Error (शून्य त्रुटि), C-Spanner समायोजन व मापन त्रुटियाँ",
+      summary: "Positive/Negative Zero Error की पहचान, कारण, गणितीय सुधार, C-Spanner द्वारा Sleeve एडजस्टमेंट व थ्रेड Backlash सुधार।",
       sections: [
         {
-          heading: "Zero Error जाँच, हल उदाहरण व C-Spanner सुधार",
+          heading: "Zero Error क्या है और कैसे जाँचा जाता है?",
           html: `
-            <p><strong>Zero Checking:</strong> माप लेने से पहले Anvil व Spindle को साफ करके Ratchet से धीरे-धीरे मिलाएँ। बड़े Micrometer (जैसे 25–50 mm) में बीच में <strong>25.00 mm का Setting/Test Piece</strong> रखकर चेक करते हैं।</p>
+            <p>किसी भी सटीक माप से पहले Anvil व Spindle के सिरों को कागज से साफ कर Ratchet Stop से धीरे-धीरे मिलाया जाता है (और <code>25–50 mm</code> या बड़े माइक्रोमीटर में बीच में <strong>Setting Piece</strong> रखकर मिलाया जाता है)। आदर्श स्थिति में Sleeve की <strong>Datum Line</strong> ठीक Thimble के <strong>0</strong> निशान से मिलनी चाहिए। यदि ऐसा न हो, तो उपकरण में <strong>Zero Error (शून्य त्रुटि)</strong> है।</p>
+            ${window.ITI_DIAGRAMS.micrometer_zero_error}
             <ul>
-              <li><strong>Positive Zero Error (+):</strong> जब Thimble का <code>0</code> Datum Line से <em>नीचे (पीछे)</em> रह जाए ⇒ स्केल पहले से ही बढ़ा हुआ दिखा रहा है ⇒ <strong>Reading से घटाएँ (−)</strong>।<br/>
-              <em>उदाहरण:</em> यदि Error <code>+0.03 mm</code> है (0 से 3री लाइन Datum पर है) और जॉब की रीडिंग <code>18.45 mm</code> आई, तो <code>सही माप = 18.45 − 0.03 = <strong>18.42 mm</strong></code>।</li>
-              <li><strong>Negative Zero Error (−):</strong> जब Thimble का <code>0</code> Datum Line से <em>ऊपर (आगे)</em> निकल जाए ⇒ स्केल कम पढ़ रहा है ⇒ <strong>Reading में जोड़ें (+)</strong>।<br/>
-              <em>उदाहरण:</em> यदि Thimble का <code>48</code> Datum पर है, तो Error = <code>−(50 − 48) × 0.01 = −0.02 mm</code>। रीडिंग <code>18.45 mm</code> होने पर <code>सही माप = 18.45 + 0.02 = <strong>18.47 mm</strong></code>।</li>
-              <li><strong>C-Spanner Adjustment:</strong> Zero Error को भौतिक रूप से हमेशा के लिए ठीक करने के लिए फ्रेम के साथ मिलने वाले <strong>C-Spanner</strong> को Sleeve के पीछे बने छोटे सुराख में फँसाकर Sleeve को हल्का घुमाया जाता है।</li>
+              <li><strong>Positive Zero Error (+ve):</strong> जब Anvil व Spindle मिलाने पर Thimble का <code>0</code> निशान Datum Line से <strong>नीचे (पीछे)</strong> रह जाए — अर्थात <code>0</code> अभी Datum तक पहुँचा ही नहीं, बल्कि <code>1, 2, 3...</code> जैसी कोई संख्या Datum पर आ गई है। इसका अर्थ है माइक्रोमीटर बिना जॉब के ही <code>+0.03 mm</code> जैसी बढ़ी हुई रीडिंग दिखा रहा है।<br/>
+              <em>सुधार नियम:</em> <strong>Reading में से घटाया (−) जाता है।</strong><br/>
+              <em>उदाहरण:</em> यदि Positive Zero Error = <code>+0.03 mm</code> है और किसी शाफ्ट की Observed Reading = <code>18.45 mm</code> आई, तो:<br/>
+              <code>सही व्यास = 18.45 − (+0.03) = <strong>18.42 mm</strong></code>।</li>
+
+              <li><strong>Negative Zero Error (−ve):</strong> जब Anvil व Spindle मिलाने पर Thimble का <code>0</code> निशान Datum Line को पार कर <strong>ऊपर (आगे)</strong> निकल जाए — अर्थात <code>49, 48, 47...</code> जैसा कोई निशान Datum Line पर आ जाए। इसका अर्थ है माइक्रोमीटर वास्तविक माप से कम पढ़ रहा है।<br/>
+              <em>गणना व सुधार नियम:</em> 50 में से Datum वाली संख्या घटाकर Error निकालते हैं, जैसे <code>48</code> मिलने पर Error = <code>−(50 − 48) × 0.01 = −0.02 mm</code>। इसे <strong>Reading में जोड़ा (+) जाता है।</strong><br/>
+              <em>उदाहरण:</em> यदि Negative Zero Error = <code>−0.02 mm</code> है और Observed Reading = <code>18.45 mm</code> आई, तो:<br/>
+              <code>सही व्यास = 18.45 − (−0.02) = 18.45 + 0.02 = <strong>18.47 mm</strong></code>।</li>
             </ul>
           `
         },
         {
-          heading: "माइक्रोमीटर के 6 मुख्य प्रकार व Exam Recap",
+          heading: "C-Spanner द्वारा Zero Error ठीक करना व सामान्य मापन त्रुटियाँ",
           html: `
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>प्रकार</th><th>विशेष पहचान व उपयोग</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>1. Outside Micrometer</strong></td><td>बाहरी व्यास, तार की मोटाई, शीट की मोटाई मापना।</td></tr>
-                  <tr><td><strong>2. Inside Micrometer</strong></td><td>बड़े सुराख या सिलिंडर का अंदरूनी व्यास (Extension rods के साथ)।</td></tr>
-                  <tr><td><strong>3. Depth Micrometer</strong></td><td>ब्लाइंड होल व स्टेप की गहराई — ध्यान दें: इसमें <strong>Sleeve की रीडिंग उल्टी (25 से 0)</strong> चलती है क्योंकि स्पिंडल अंदर की ओर बढ़ता है!</td></tr>
-                  <tr><td><strong>4. Vernier Micrometer</strong></td><td>Sleeve पर Datum के ऊपर 10 अतिरिक्त Vernier लाइन्स होती हैं ⇒ <strong>LC = 0.001 mm (1 Micron)</strong>।</td></tr>
-                  <tr><td><strong>5. Screw Thread Micrometer</strong></td><td>V-Anvil व 60° Conical Spindle — थ्रेड का <strong>Pitch Diameter</strong> मापने हेतु।</td></tr>
-                  <tr><td><strong>6. Tube / Flange Micrometer</strong></td><td>पाइप की दीवार की मोटाई / गियर दाँते की कॉर्डल मोटाई मापने हेतु।</td></tr>
-                </tbody>
-              </table>
+            <p>यदि Zero Error बहुत कम है तो हम गणना में जोड़-घटाव कर सकते हैं, लेकिन वर्कशॉप में इसे स्थायी रूप से ठीक (Zero Setting) भी किया जाता है:</p>
+            <ol>
+              <li>सबसे पहले Anvil और Spindle को अच्छी तरह साफ करें और Ratchet से 2–3 क्लिक तक मिलाएँ (या बड़े माइक्रोमीटर में Setting Piece लगाएँ), फिर <strong>Lock Nut</strong> कस दें ताकि Spindle न हिले।</li>
+              <li>माइक्रोमीटर बॉक्स के साथ मिलने वाले छोटे अर्ध-चंद्राकार टूल — <strong>C-Spanner (Hook Spanner)</strong> — की नोक को Sleeve के पीछे बने छोटे सुराख (Pin Hole) में फँसाएँ।</li>
+              <li>अब Sleeve को हल्का-सा घुमाकर उसकी <strong>Datum Line</strong> को ठीक Thimble के <code>0</code> की सीध में ले आएँ। (नोट: कुछ आधुनिक माइक्रोमीटर में Thimble की पिछली कैप ढीली कर Thimble घुमाकर Zero सेट किया जाता है)।</li>
+            </ol>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_micrometer_c_spanner.png", "NIMI चित्र: Zero Error व Tapered Nut एडजस्टमेंट के लिए प्रयुक्त Special C-Spanner")}
+            <div class="callout tip">
+              <div class="callout-title">🔧 थ्रेड में ढीलापन (Backlash) व अन्य प्रकारों की Zero जाँच</div>
+              <ul>
+                <li><strong>Backlash सुधार:</strong> यदि Thimble घुमाने पर Spindle तुरंत न चलकर हल्का खाली घूमे (Play), तो Thimble खोलकर <strong>Split Adjusting Nut</strong> को हल्का कसकर थ्रेड की स्नग-फिट वापस लाई जाती है।</li>
+                <li><strong>Depth Micrometer Zero Check:</strong> इसे एक बिल्कुल समतल, साफ <strong>Surface Plate</strong> (या Toolmaker's Flat) पर रखकर Extension Rod नीचे छुआकर Zero जाँचते हैं।</li>
+                <li><strong>Inside Micrometer Zero Check:</strong> Tubular Inside Micrometer का Zero माप <strong>Outside Micrometer</strong> या <strong>Master Setting Ring Gauge</strong> से मिलाया जाता है।</li>
+              </ul>
             </div>
+            <h3>माप में आने वाली 4 मुख्य त्रुटियाँ व Vernier Caliper से तुलना</h3>
+            <ul>
+              <li><strong>1. Parallax Error:</strong> Thimble व Datum Line को तिरछा देखने पर गलत डिवीज़न दिखना (बचाव: ठीक 90° ऊपर से देखें)।</li>
+              <li><strong>2. Thermal Expansion:</strong> C-फ्रेम को अधिक देर नंगे हाथ में पकड़े रहने से शरीर की गर्मी से माप में बदलाव (बचाव: <em>Heat Insulation Pad</em> से पकड़ें)।</li>
+              <li><strong>3. Pressure Error:</strong> Thimble से ज़ोर लगाने पर फ्रेम फैलना (बचाव: हमेशा <em>Ratchet Stop</em> से 2–3 क्लिक लें)।</li>
+              <li><strong>4. Vernier Caliper vs Micrometer:</strong> Vernier (<code>0.02 mm</code>) एक ही टूल में <code>0–150/300 mm</code> तक बाहरी, भीतरी व गहराई तीनों मापता है और तेज़ है; जबकि Micrometer (<code>0.01 mm</code>) दोगुनी सटीकता देता है, लेकिन इसकी रेंज <code>25 mm</code> के स्टेप्स में होती है।</li>
+            </ul>
+          `
+        }
+      ]
+    },
+    {
+      id: "5.5",
+      title: "5.5 Depth Micrometer — बनावट, उल्टा स्केल व Extension Rods",
+      summary: "ब्लाइंड होल, स्लॉट व स्टेप की गहराई मापना, Hardened Base, Reverse Sleeve Graduations (0→25) और Extension Rods से रेंज बढ़ाना।",
+      sections: [
+        {
+          heading: "Depth Micrometer क्या है और इसकी बनावट कैसी होती है?",
+          html: `
+            <p><strong>Depth Micrometer (डेप्थ माइक्रोमीटर)</strong> का उपयोग किसी <strong>ब्लाइंड होल (Blind Hole)</strong>, कीवे (Keyway), स्टेप (Step), शोल्डर या स्लॉट की गहराई को <strong>0.01 mm</strong> की सटीकता से मापने के लिए किया जाता है। जहाँ Depth Vernier Caliper केवल <code>0.02 mm</code> तक मापता है, वहीं Depth Micrometer दोगुनी सटीकता से गहराई मापता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_depth_micrometer.png", "NIMI चित्र (Ex. 1.2.34): Depth Micrometer के मुख्य भाग (Cap, Thimble, Graduated Sleeve, Lock, Stock)")}
+            ${window.ITI_DIAGRAMS.depth_micrometer}
+            <ul>
+              <li><strong>Hardened &amp; Ground Base (Stock):</strong> इसमें C-फ्रेम के बजाय एक चौड़ा, चपटा और कठोर स्टील का आधार (Base) होता है जो जॉब की ऊपरी समतल सतह पर मजबूती से टिकता है।</li>
+              <li><strong>Spindle Head (25 mm Travel):</strong> बेस के बीचों-बीच Sleeve, Thimble और Ratchet Stop लगा होता है। मानक हेड की खुद की चाल केवल <code>25 mm</code> होती है।</li>
+              <li><strong>Interchangeable Extension Rods (विस्तार छड़ें):</strong> 25 mm से अधिक गहराई मापने के लिए इसके सेट में अलग-अलग लंबाई की सटीक लैप्ड छड़ें आती हैं — जैसे <code>0–25 mm</code>, <code>25–50 mm</code>, <code>50–75 mm</code>, <code>75–100 mm</code>, <code>100–125 mm</code>, <code>125–150 mm</code>। ऊपर का Knurled Cap खोलकर जरूरत के अनुसार रॉड बदली जाती है (<em>यह NIMI/AITT CBT का सबसे पसंदीदा प्रश्न है!</em>)।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "सबसे जरूरी अंतर: Depth Micrometer का उल्टा स्केल (Reverse Graduations)",
+          html: `
             <div class="callout exam">
-              <div class="callout-title">🎯 Exam Recap: Micrometer</div>
-              <p>सिद्धांत: <strong>Screw &amp; Nut</strong> | Metric LC: <strong>0.01 mm</strong> | Vernier Micrometer LC: <strong>0.001 mm</strong> | Anvil Tip: <strong>Tungsten Carbide</strong> | समान दबाव: <strong>Ratchet Stop</strong> | उल्टी रीडिंग वाला: <strong>Depth Micrometer</strong>।</p>
+              <div class="callout-title">🎯 Exam Trap: Depth Micrometer उल्टी दिशा में क्यों पढ़ा जाता है?</div>
+              <p>Outside Micrometer में जब Thimble बाहर (दाईं ओर) खुलता है तो माप <code>0 → 25 mm</code> बढ़ती है। लेकिन <strong>Depth Micrometer</strong> में जब Thimble नीचे (जॉब के अंदर) की ओर बढ़ता है, तो Sleeve बाहर निकलने के बजाय <strong>Thimble खुद Sleeve को ढँकता जाता है</strong>! इसलिए गहराई बढ़ने पर नीचे वाला हिस्सा छुपता जाता है — इसी वजह से इसमें:</p>
+              <ul>
+                <li>Sleeve पर नंबर ऊपर (Thimble सिरे) से नीचे (Base की ओर) <strong>उल्टे क्रम</strong> में लिखे होते हैं: <code>0, 5, 10, 15, 20, 25</code> (Thimble जितना नीचे जाएगा, अधिक संख्या ढँकेगी और गहरी माप मिलेगी)।</li>
+                <li>Thimble के <code>0–50</code> नंबर भी Outside Micrometer के विपरीत दिशा में चलते हैं!</li>
+              </ul>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">📌 Depth Micrometer Reading के हल उदाहरण (NIMI Book Example सहित)</div>
+              <ul>
+                <li><strong>उदाहरण 1 (0–25 mm रॉड — NIMI टेक्स्टबुक चित्र):</strong> Thimble द्वारा Sleeve के <code>8 mm</code> व <code>0.50 mm</code> निशान ढँक दिए गए हैं (<code>10 mm</code> अभी दिख रहा है) और Thimble पर <code>3</code> Datum Line की सीध में है:<br/>
+                ⇒ <code>गहराई = 8.00 + 0.50 + (3 × 0.01) = <strong>8.53 mm</strong></code></li>
+                <li><strong>उदाहरण 2 (25–50 mm Extension Rod सहित):</strong> यदि <code>25–50 mm</code> रॉड लगी है, Sleeve पर <code>14.50 mm</code> ढँका हुआ है और Thimble का <code>22वाँ</code> निशान Datum पर है:<br/>
+                ⇒ <code>गहराई = Rod Base (25.00) + 14.50 + (22 × 0.01) = <strong>39.72 mm</strong></code></li>
+              </ul>
+            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_depth_reading.png", "NIMI चित्र: Depth Micrometer का उल्टा स्केल (Thimble द्वारा ढँकी गई रीडिंग = 8.53 mm)")}
+            <div class="callout warn">
+              <div class="callout-title">⚠️ उपयोग में 3 सावधानियाँ</div>
+              <p><strong>1.</strong> बेस और जॉब के किनारे पर कोई Burr (तीखा कण) नहीं होना चाहिए, वरना बेस टेढ़ा रहेगा। &nbsp;|&nbsp; <strong>2.</strong> बेस को दोनों उँगलियों से मजबूती से सतह पर दबाकर रखें ताकि Ratchet घुमाते समय बेस ऊपर न उठ जाए। &nbsp;|&nbsp; <strong>3.</strong> रॉड बदलते समय रॉड के Shoulder और Thimble कैप के अंदर की सीट बिल्कुल साफ रखें वरना Zero बदल जाएगा।</p>
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "5.6",
+      title: "5.6 Inside Micrometer व Three-Point Bore Micrometer",
+      summary: "Tubular Inside Micrometer (Extension Rods, Spacing Collar, Handle), Rocking Method, Jaw-Type Inside व 3-Point Bore Micrometer (120°)।",
+      sections: [
+        {
+          heading: "1. Tubular / Rod-Type Inside Micrometer (बड़े बोर व स्लॉट मापन)",
+          html: `
+            <p><strong>Inside Micrometer</strong> का उपयोग सिलिंडर के बोर (Bore), बड़े छेद के आंतरिक व्यास, समानांतर दीवारों के बीच की दूरी और चौड़े स्लॉट की चौड़ाई मापने के लिए किया जाता है। इसके मुख्य दो प्रकार हैं — पारंपरिक <strong>Tubular (Stick-Type) Inside Micrometer</strong> और आधुनिक <strong>3-Point Bore Micrometer</strong>।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_inside_micrometer_parts.png", "NIMI चित्र: Tubular Inside Micrometer — Micrometer Head, Locking Collar Screw, Spacing Collar, Extension Rod व Handle")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_inside_deep_bore.png", "NIMI चित्र: गहरे बोर (Deep Bore) में Extended Handle की मदद से व्यास व Parallelism जाँच")}
+            ${window.ITI_DIAGRAMS.inside_micrometer}
+            <ul>
+              <li><strong>Micrometer Head &amp; मानक रेंज:</strong> इसमें C-फ्रेम नहीं होता, केवल Sleeve और Thimble वाला एक छोटा हेड होता है (अधिकांश हेड की चाल <code>13 mm</code> होती है)। विभिन्न Extension Rods व Spacing Collars की मदद से यह <code>25–50 mm</code>, <code>50–200 mm</code>, <code>50–300 mm</code>, <code>200–500 mm</code> और <code>200–1000 mm</code> तक की रेंज में उपलब्ध होता है।</li>
+              <li><strong>Spacing Collar (स्पेसिंग कॉलर):</strong> हेड के आगे <code>12 mm</code> (या <code>12.5 mm</code>) की एक सटीक स्टील की अंगूठी (Collar) लगाई जाती है ताकि <code>13 mm</code> के हेड के साथ मिलकर <code>25 mm</code> का पूरा स्टेप बन सके (जैसे <code>50–63 mm</code> में कॉलर जोड़कर <code>62–75 mm</code>)।</li>
+              <li><strong>Extension Rods व Locking Screw:</strong> बड़े बोर मापने के लिए अलग-अलग लंबाई की छड़ें हेड के सिरे पर जोड़ी जाती हैं और <em>Locking Collar Screw</em> से कसी जाती हैं।</li>
+              <li><strong>Extended Handle (हैंडल) व Deep Bore Parallelism Check:</strong> गहरे सिलिंडर बोर की समानांतरता (Parallelism) जाँचने के लिए हैंडल लगाकर बोर के <strong>3 स्थानों (Top, Middle, Bottom)</strong> पर रीडिंग लेते हैं — यदि तीनों रीडिंग बराबर हों, तो बोर बिल्कुल समानांतर है!</li>
+            </ul>
+            <div class="callout tip">
+              <div class="callout-title">🧠 Inside Micrometer से सही माप लेने की "Rocking Method" (NIMI Golden Rule)</div>
+              <p>पारंपरिक Tubular Inside Micrometer में <strong>Ratchet Stop नहीं होता</strong>। मापते समय NIMI का यह मुख्य नियम याद रखें:</p>
+              <ul>
+                <li><strong>गोल बोर (Bore) मापते समय:</strong> माप को <strong>सबसे बड़े मान (Largest Value)</strong> पर सेट करें (जो वृत्त के ठीक केंद्र से गुजरे — जीवा नहीं, बल्कि व्यास हो!)।</li>
+                <li><strong>दो समानांतर समतल सतहों (Flat Parallel Surfaces) के बीच मापते समय:</strong> माप को <strong>सबसे छोटे मान (Smallest Value)</strong> पर सेट करें (जो ठीक 90° सीधी लंबवत दूरी हो!)।</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          heading: "2. Jaw-Type Inside Micrometer व 3-Point Internal (Bore) Micrometer",
+          html: `
+            <ul>
+              <li><strong>Caliper / Jaw-Type Inside Micrometer:</strong> बहुत छोटे बोर (<code>5–30 mm</code> या <code>25–50 mm</code>) में Tubular माइक्रोमीटर फिट नहीं हो सकता, इसलिए इसमें Vernier के भीतरी जबड़ों जैसे दो नुकीले जबड़े होते हैं। इसका Zero चेक करने के लिए <strong>Master Ring Gauge</strong> या Outside Micrometer का उपयोग करते हैं।</li>
+              <li><strong>Three-Point Internal / Bore Micrometer (Holtest):</strong> यह आज के आधुनिक CNC व इंजन बोरिंग वर्कशॉप का सबसे सटीक आंतरिक टूल है। इसमें एक ही बिंदु के बजाय गोलाई पर बराबर <strong>120° के कोण पर 3 Anvils</strong> बाहर निकलती हैं।
+                <ul>
+                  <li><strong>Self-Centering फायदा:</strong> 3 बिंदु होने से यह बोर में अपने-आप केंद्र (Center) में आ जाता है — आपको हाथ से Rocking करने की जरूरत नहीं पड़ती!</li>
+                  <li><strong>सटीकता व रेंज:</strong> इसका Least Count <code>0.005 mm</code> या <code>0.001 mm</code> तक होता है और इसमें <strong>Ratchet Stop</strong> भी लगा होता है।</li>
+                  <li><strong>Zero Calibration:</strong> इसका Zero हमेशा साथ मिलने वाले सटीक <strong>Setting Ring Gauge</strong> के अंदर डालकर चेक किया जाता है।</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="callout exam">
+              <div class="callout-title">🎯 Inside Micrometer — Exam Key Points</div>
+              <p><strong>1.</strong> Tubular Inside Micrometer की रेंज किससे बढ़ती है? → <strong>Extension Rods व Spacing Collar</strong> से। &nbsp;|&nbsp; <strong>2.</strong> 3-Point Bore Micrometer के Anvils कितने कोण पर होते हैं? → <strong>120°</strong> पर, और इसका Zero <strong>Setting Ring Gauge</strong> से चेक होता है।</p>
+            </div>
+          `
+        }
+      ]
+    },
+    {
+      id: "5.7",
+      title: "5.7 Vernier Micrometer (0.001 mm) व Digital Micrometer",
+      summary: "0.001 mm (1 Micron) कैसे मापते हैं, Sleeve पर 10 Vernier डिवीज़न की गणित, Solved PYQ Example व Digital Micrometer के फीचर्स।",
+      sections: [
+        {
+          heading: "Vernier Micrometer (LC = 0.001 mm / 1 Micron)",
+          html: `
+            <p>जब जॉब पर Tolerance <code>0.01 mm</code> से भी कम — जैसे <strong>0.001 mm (1 Micron)</strong> — मापना हो (उदाहरण: Slip Gauge, Fuel Injector Plunger, High-precision Die/Punch), तब सामान्य Micrometer के बजाय <strong>Vernier Micrometer</strong> का उपयोग किया जाता है।</p>
+            <div class="callout exam">
+              <div class="callout-title">🎯 NIMI Exam Highlight: Vernier Micrometer किस धातु का बनता है?</div>
+              <strong>Vernier Micrometer "Invar Steel" (इंवार स्टील — 36% Nickel + 64% Iron) के बनाए जाते हैं!</strong> क्योंकि Invar Steel का ऊष्मीय प्रसार गुणांक (Thermal Expansion) लगभग शून्य होता है — जिससे हाथ की गर्मी से <code>0.001 mm</code> की शुद्धता खराब नहीं होती।
+            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_vernier_micrometer.png", "NIMI चित्र (Ex. 1.6.86): Metric Vernier Micrometer — Sleeve पर Datum के ऊपर 10 Vernier Divisions (LC = 0.001 mm)")}
+            ${window.ITI_DIAGRAMS.vernier_digital_micrometer}
+            <p><strong>इसकी खास बनावट:</strong> बाहर से यह बिल्कुल Outside Micrometer जैसा दिखता है, बस इसमें <strong>Sleeve (Barrel) पर Datum Line के ऊपर की ओर 10 अतिरिक्त समानांतर Vernier Scale की रेखाएँ</strong> (<code>0, 1, 2... 10</code>) अंकित होती हैं (<em>यह NIMI/AITT CBT का बार-बार पूछा जाने वाला प्रश्न है!</em>)।</p>
+            <div class="callout formula">
+              <div class="callout-title">📐 0.001 mm Least Count की गणित</div>
+              <ul>
+                <li>Sleeve पर बने <strong>10 Vernier Divisions</strong> की कुल चौड़ाई, Thimble के <strong>9 Divisions</strong> के बराबर होती है।</li>
+                <li><code>1 Thimble Division (TD) = 0.01 mm</code> &nbsp;|&nbsp; <code>9 TD = 9 × 0.01 = 0.09 mm</code></li>
+                <li>⇒ <code>1 Vernier Division (VSD) = 0.09 ÷ 10 = 0.009 mm</code></li>
+                <li>⇒ <strong>Least Count = 1 TD − 1 VSD = 0.010 − 0.009 = <code>0.001 mm</code></strong> (या सीधे <code>0.01 ÷ 10 = 0.001 mm</code>)।</li>
+              </ul>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">📌 Vernier Micrometer Reading (असली NIMI PYQ उदाहरण!)</div>
+              <p>एक वर्नियर माइक्रोमीटर में Sleeve पर <code>9.0 mm</code> के बाद <code>0.50 mm</code> की रेखा दिख रही है, Thimble का <code>46वाँ</code> निशान Datum Line को पार कर चुका है (<code>46</code> व <code>47</code> के बीच है), और Sleeve की ऊपर वाली <strong>4थी Vernier रेखा</strong> Thimble की किसी एक रेखा से बिल्कुल सीध में मिलती है:<br/>
+              ⇒ <code>Total Reading = 9.00 + 0.50 + (46 × 0.01) + (4 × 0.001) = 9.960 + 0.004 = <strong>9.964 mm</strong></code></p>
+            </div>
+            ${window.ITI_DIAGRAMS.imgCard("images/pyq/pyq_tt_q14.png", "असली NIMI CBT प्रश्न चित्र: Vernier Micrometer Reading (9.00 + 0.50 + 0.46 + 0.004 = 9.964 mm)")}
+          `
+        },
+        {
+          heading: "Digital Micrometer (इलेक्ट्रॉनिक / LCD माइक्रोमीटर)",
+          html: `
+            <p>आधुनिक इंडस्ट्री में रीडिंग पढ़ने की मानवीय गलती (Human Reading Error) खत्म करने के लिए <strong>Digital Micrometer</strong> का व्यापक उपयोग होता है। इसमें थिम्बल की चाल को एक आंतरिक <strong>Rotary Encoder / Capacitive Sensor</strong> मापकर सीधे LCD स्क्रीन पर <code>0.001 mm</code> (या <code>0.00005 inch</code>) तक दिखाता है (Accuracy: <code>±0.001 mm / 0.0001"</code>)।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_digital_micrometer.png", "NIMI चित्र: Feature of Digital Micrometer (0–25 mm, Resolution 0.001 mm)")}
+            <ul>
+              <li><strong>प्रमुख बटन व कार्य:</strong>
+                <ul>
+                  <li><code>ZERO / ABS (Origin):</code> किसी भी स्थान पर शून्य सेट करने (जैसे Master Piece पर रखकर ± Deviation मापने के लिए) व Absolute मोड पर लौटने हेतु।</li>
+                  <li><code>mm / in:</code> एक ही बटन से Metric (mm) और British (inch) में तुरंत बदलने हेतु।</li>
+                  <li><code>HOLD / ON-OFF:</code> माप लॉक करके बाहर पढ़ने और idle रहने पर बंद करने हेतु।</li>
+                </ul>
+              </li>
+              <li><strong>Digital Micrometer रखरखाव व Calibration नियम (NIMI Page 75 &amp; 267):</strong>
+                <ul>
+                  <li>इस पर कभी भी <strong>Electric Engraving Pen या Voltage</strong> न लगाएँ — आंतरिक इलेक्ट्रॉनिक सर्किट जल जाएगा।</li>
+                  <li>यदि स्क्रीन <strong>Flash (चमकना)</strong> करे या खाली दिखे, तो बैटरी (Dead/Low Battery) तुरंत बदलें; बैटरी कवर में पानी जाने पर उसे खोलकर <strong>अधिकतम 40°C</strong> तापमान पर सुखाएँ।</li>
+                  <li><strong>Calibration (अंशांकन):</strong> किसी भी माइक्रोमीटर की स्केल सटीकता जांचने के लिए <strong>Calibrated Slip Gauge</strong> और मापने वाले सिरों की Flatness व Parallelism जांचने के लिए <strong>Calibrated Optical Flat</strong> का उपयोग किया जाता है (BIS / NABL / ISO/IEC 17025 मानक)।</li>
+                </ul>
+              </li>
+            </ul>
+          `
+        }
+      ]
+    },
+    {
+      id: "5.8",
+      title: "5.8 Screw Thread Micrometer व अन्य विशेष Micrometers",
+      summary: "Screw Thread Micrometer (Pitch Dia, V-Anvil, Three-Wire तुलना), Tube, Flange/Disc, Blade, Ball Anvil, Point, Hub व Sheet Micrometer।",
+      sections: [
+        {
+          heading: "1. Screw Thread Micrometer (स्क्रू थ्रेड माइक्रोमीटर)",
+          html: `
+            <p>किसी नट और बोल्ट के सही फिट होने के लिए उसका बाहरी (Major) या भीतरी (Minor) व्यास नहीं, बल्कि <strong>Effective / Pitch Diameter (पिच व्यास)</strong> सबसे महत्वपूर्ण होता है — क्योंकि मिलने वाली थ्रेड्स (Mating Threads) के बीच अधिकतम बल का संचरण इसी <strong>Flanks (Pitch Line)</strong> पर होता है! इसे सीधे मापने के लिए <strong>Screw Thread Micrometer</strong> का उपयोग होता है।</p>
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_screw_thread_micrometer.png", "NIMI चित्र (Ex. 1.6.86-88): Screw Thread Micrometer — Flanks पर V-Anvil व Conical Spindle का संपर्क")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_interchangeable_anvils.png", "NIMI चित्र: अलग-अलग Thread Profile व Pitch के अनुसार Interchangeable Anvils")}
+            ${window.ITI_DIAGRAMS.imgCard("images/diagrams/nimi_three_wire_method.png", "NIMI चित्र: Three-Wire Method — Pitch Line पर 3 सटीक तार (1 तार Spindle पर, 2 तार Anvil पर)")}
+            ${window.ITI_DIAGRAMS.special_micrometers}
+            <ul>
+              <li><strong>विशेष Anvil व Spindle:</strong> इसके फ्रेम पर सपाट Anvil के बजाय एक <strong>V-आकार का Anvil (Double-V)</strong> होता है जो थ्रेड के दो दाँतों (Flanks) पर बैठता है, और Spindle की नोक <strong>60° (Metric/Unified) या 55° (BSW/BSP) शंक्वाकार (Conical)</strong> होती है।</li>
+              <li><strong>Interchangeable Anvils (बदलने योग्य एन्विल):</strong> अलग-अलग Thread Profile और Pitch (जैसे 0.5 mm, 1.0 mm, 1.5 mm, 2.0 mm) के अनुसार इसके Spindle Tip और V-Anvil बदले जा सकते हैं (<em>NIMI PYQ: किस माइक्रोमीटर में Interchangeable Anvils होते हैं? → Screw Thread Micrometer!</em>)।</li>
+              <li><strong>Three-Wire Method (तीन तार विधि — NIMI Detail):</strong> इसमें समान व्यास के 3 सटीक तार (Precision Wires) दो Wire-Holders में लगे होते हैं — <strong>1 तार Spindle वाले होल्डर</strong> में और <strong>2 तार Anvil वाले होल्डर</strong> में लगाए जाते हैं! 60° Metric थ्रेड में <strong>Best Wire Size = <code>0.57735 × Pitch</code></strong> होता है (तार का चयन हमेशा <em>Thread की Pitch</em> पर निर्भर करता है)।</li>
+            </ul>
+          `
+        },
+        {
+          heading: "2. अन्य विशेष Micrometers (Special Purpose Micrometers)",
+          html: `
+            <p>जब जॉब का आकार गोल, खोखला, बहुत पतला या सँकरे खाँचे वाला हो, तो साधारण सपाट Anvil-Spindle वहाँ पहुँच नहीं पाते या गलत माप देते हैं। इसके लिए निम्न विशेष माइक्रोमीटर बनाए जाते हैं:</p>
+            ${window.ITI_DIAGRAMS.micrometer_three_wire_v_anvil}
+            <ul>
+              <li><strong>Tube Micrometer (पाइप की मोटाई मापने हेतु):</strong> यदि आप किसी गोल पाइप या खोखले बुश की दीवार की मोटाई साधारण सपाट Anvil से मापेंगे, तो सपाट Anvil पाइप के अंदर की वक्र (Curved) सतह पर टिक नहीं पाएगा और गलत मोटाई बताएगा। Tube Micrometer में Anvil <strong>बेलनाकार (Cylindrical Pin जैसा, लंबवत या क्षैतिज)</strong> होता है जो पाइप के अंदर डालकर दीवार से केवल एक बिंदु पर संपर्क बनाता है।</li>
+              <li><strong>Flange / Disc Micrometer (गियर दाँत व पतली रिब हेतु):</strong> इसमें Anvil और Spindle दोनों के सिरे पर चौड़ी, पतली <strong>गोलाकार डिस्क (Flanges)</strong> लगी होती हैं। इसका सबसे बड़ा उपयोग <strong>Spur/Helical Gear के दाँतों की Chordal / Span (Base Tangent) मोटाई</strong> मापने, स्लॉट के बीच की दूरी और कागज/शीट की मोटाई मापने में होता है।</li>
+              <li><strong>Blade Micrometer (सँकरे खाँचे / O-Ring Groove हेतु):</strong> इसमें Anvil और Spindle पतली चपटी <strong>ब्लेड (Blade)</strong> के आकार के होते हैं और मापते समय Spindle घूमता नहीं है (Non-rotating)। यह O-Ring के खाँचे, शाफ्ट के पतले अंडरकट या सँकरे कीवे के नीचे का व्यास आसानी से माप लेता है।</li>
+              <li><strong>V-Anvil Micrometer (Odd-Flute Cutting Tools हेतु):</strong> 3-flute या 5-flute Reamer, Tap और Endmill के बाहरी व्यास को साधारण 2-पॉइंट माइक्रोमीटर से नहीं मापा जा सकता! इसके लिए <strong>60° V-Anvil (3-flute हेतु)</strong> या <strong>108° V-Anvil (5-flute हेतु)</strong> वाला माइक्रोमीटर इस्तेमाल होता है।</li>
+              <li><strong>Limit / Snap Micrometer व Dial Indicating Micrometer:</strong> <em>Limit Micrometer</em> में दो सेट-स्पिंडल (GO और NO-GO) होते हैं जिनसे मास प्रोडक्शन में तेजी से पास/फेल जाँच होती है। <em>Dial Indicating Micrometer</em> में रिट्रैक्टेबल एनविल के साथ <code>0.001 mm</code> का डायल लगा होता है।</li>
+              <li><strong>Ball Anvil, Point, Hub व Sheet Metal Micrometer:</strong> <em>Ball Anvil</em> वक्राकार सतह हेतु; <em>Point Micrometer</em> (15°/30° नोक) ट्विस्ट ड्रिल के <strong>Web की मोटाई</strong> मापने हेतु; <em>Hub Micrometer</em> गियर हब के अंदर जाने हेतु; तथा <em>Deep-Throat Sheet Micrometer</em> बड़ी शीट के बीच से मोटाई मापने हेतु।</li>
+            </ul>
+            <div class="callout exam">
+              <div class="callout-title">🎯 अध्याय 5 Complete Viva &amp; CBT Revision Checklist</div>
+              <p><strong>1. सिद्धांत:</strong> Screw &amp; Nut | <strong>2. LC:</strong> Metric <code>0.01 mm</code>, British <code>0.001"</code>, Vernier <code>0.001 mm</code> | <strong>3. टिप:</strong> Tungsten Carbide | <strong>4. दबाव:</strong> Ratchet Stop | <strong>5. उल्टा स्केल:</strong> Depth Micrometer | <strong>6. 120° 3-Anvil:</strong> Bore Micrometer (Setting Ring से जाँच) | <strong>7. Pitch Dia + Interchangeable Anvil:</strong> Screw Thread Micrometer | <strong>8. Gear Chordal Span:</strong> Flange/Disc Micrometer।</p>
             </div>
           `
         }

@@ -2421,6 +2421,7 @@
 
     if (chapterId === "tt_4_calipers") mountVernierSimulator();
     if (chapterId === "tt_5_micrometer") mountMicrometerSimulator();
+    if (chapterId === "tt_6_marking") mountBevelProtractorSimulator();
   }
 
   function mountVernierSimulator() {
@@ -2461,7 +2462,11 @@
     if (!mount) return;
     mount.innerHTML = `
       <div class="sim-box">
-        <strong>🧮 Interactive Micrometer Reading Practice (0–25 mm, LC = 0.01 mm)</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong>🧮 Interactive Micrometer Reading Practice (0–25 mm, LC = 0.01 mm)</strong>
+          <button type="button" class="btn btn-sm" id="mRandomBtn">🎲 Random Practice</button>
+        </div>
+        <div id="mLiveSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px;overflow-x:auto;"></div>
         <div class="sim-controls">
           <label>Sleeve Reading (mm):
             <input type="range" id="mSleeveInput" min="0" max="24.5" step="0.5" value="12.5" />
@@ -2485,6 +2490,53 @@
     const slEl = document.getElementById("mSleeveInput");
     const thEl = document.getElementById("mThimbleInput");
     const zeEl = document.getElementById("mZeroSelect");
+    const svgWrap = document.getElementById("mLiveSvgWrap");
+
+    function drawLiveScale(s, t) {
+      const sleeveLeft = 36;
+      const pxPerMm = 14;
+      const thimbleX = sleeveLeft + 18 + s * pxPerMm;
+      let ticks = "";
+      const maxMm = Math.floor(s);
+      for (let i = 0; i <= 25; i++) {
+        const x = sleeveLeft + 18 + i * pxPerMm;
+        if (x > thimbleX + 1) break;
+        const isFive = i % 5 === 0;
+        const h = isFive ? 22 : 14;
+        const col = i === maxMm ? "#15803d" : "#0f172a";
+        ticks += `<line x1="${x}" y1="62" x2="${x}" y2="${62 - h}" stroke="${col}" stroke-width="${isFive || i === maxMm ? 1.8 : 1.2}"/>`;
+        if (isFive || i === maxMm) {
+          ticks += `<text x="${x}" y="${36}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${i}</text>`;
+        }
+        const halfX = x + pxPerMm * 0.5;
+        if (i < 25 && halfX <= thimbleX + 1) {
+          const isLastHalf = Math.abs(i + 0.5 - s) < 0.01;
+          ticks += `<line x1="${halfX}" y1="62" x2="${halfX}" y2="78" stroke="${isLastHalf ? "#dc2626" : "#334155"}" stroke-width="${isLastHalf ? 2.2 : 1.2}"/>`;
+        }
+      }
+      let thLines = "";
+      for (let off = -4; off <= 4; off++) {
+        const div = (t + off + 50) % 50;
+        const y = 62 - off * 8.5;
+        const isCenter = off === 0;
+        thLines += `<line x1="${thimbleX + 2}" y1="${y}" x2="${thimbleX + (isCenter ? 28 : 18)}" y2="${y}" stroke="${isCenter ? "#dc2626" : "#0f172a"}" stroke-width="${isCenter ? 2.2 : 1.1}"/>`;
+        if (isCenter || div % 5 === 0) {
+          thLines += `<text x="${thimbleX + 33}" y="${y + 3.5}" font-size="${isCenter ? 10.5 : 9}" font-weight="${isCenter ? "800" : "600"}" fill="${isCenter ? "#dc2626" : "#1e293b"}">${div}</text>`;
+        }
+      }
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 560 118" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="20" y="20" width="${Math.max(40, thimbleX - 20)}" height="80" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+          <line x1="20" y1="62" x2="${thimbleX}" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+          ${ticks}
+          <polygon points="${thimbleX},18 ${thimbleX + 28},12 ${thimbleX + 105},12 ${thimbleX + 105},108 ${thimbleX + 28},108 ${thimbleX},102" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+          ${thLines}
+          <rect x="${thimbleX + 62}" y="12" width="43" height="96" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="${thimbleX + 83}" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Thimble</text>
+        </svg>
+      `;
+    }
+
     function updateM() {
       const s = Number(slEl.value);
       const t = Number(thEl.value);
@@ -2495,10 +2547,117 @@
       const corrected = observed - z;
       const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
       document.getElementById("mCalcOut").innerHTML = `Observed = ${s.toFixed(2)} + (${t} × 0.01) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
+      drawLiveScale(s, t);
     }
     slEl.addEventListener("input", updateM);
     thEl.addEventListener("input", updateM);
     zeEl.addEventListener("change", updateM);
+    document.getElementById("mRandomBtn")?.addEventListener("click", () => {
+      slEl.value = (Math.floor(Math.random() * 48) * 0.5).toFixed(1);
+      thEl.value = String(Math.floor(Math.random() * 50));
+      updateM();
+    });
+    updateM();
+  }
+
+  function mountBevelProtractorSimulator() {
+    const mount = document.getElementById("bevelSimMount");
+    if (!mount) return;
+    mount.innerHTML = `
+      <div class="sim-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong>📐 Interactive Vernier Bevel Protractor Practice (LC = 5')</strong>
+          <button type="button" class="btn btn-sm" id="bRandomBtn">🎲 Random Angle</button>
+        </div>
+        <div id="bLiveSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px;overflow-x:auto;"></div>
+        <div class="sim-controls">
+          <label>Main Scale Degree (0°–89°):
+            <input type="range" id="bDegInput" min="0" max="89" step="1" value="41" />
+            <span id="bDegVal">41°</span>
+          </label>
+          <label>Vernier Coinciding Line (0–11 × 5'):
+            <input type="range" id="bMinInput" min="0" max="11" step="1" value="10" />
+            <span id="bMinVal">10 (50')</span>
+          </label>
+          <label>Angle Mode:
+            <select id="bModeSelect" class="status-select">
+              <option value="acute">Acute Angle (&lt; 90°)</option>
+              <option value="obtuse">Obtuse Angle (180° − Reading)</option>
+            </select>
+          </label>
+        </div>
+        <div class="sim-output" id="bCalcOut">Acute Reading = 41° + (10 × 5') = 41° 50'</div>
+      </div>
+    `;
+    const degEl = document.getElementById("bDegInput");
+    const minEl = document.getElementById("bMinInput");
+    const modeEl = document.getElementById("bModeSelect");
+    const svgWrap = document.getElementById("bLiveSvgWrap");
+
+    function drawLiveProtractor(d, mIdx) {
+      const pxPerDeg = 9.5;
+      let mainTicks = "";
+      for (let deg = Math.max(0, d - 16); deg <= Math.min(90, d + 26); deg++) {
+        const x = 280 - (d + (mIdx * 5) / 60 - deg) * pxPerDeg;
+        if (x < 24 || x > 536) continue;
+        const isMajor = deg % 10 === 0;
+        const isMid = deg % 5 === 0;
+        mainTicks += `<line x1="${x.toFixed(1)}" y1="48" x2="${x.toFixed(1)}" y2="${isMajor ? 24 : isMid ? 31 : 37}" stroke="#0f172a" stroke-width="${isMajor ? 1.8 : 1.1}"/>`;
+        if (isMajor) {
+          mainTicks += `<text x="${x.toFixed(1)}" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${deg}°</text>`;
+        }
+      }
+      // 1 VSD = 23/12 deg; Vernier 0 sits at x = 280 (exact angle d + mIdx*5/60)
+      const vStartX = 280;
+      let verTicks = "";
+      for (let v = -12; v <= 12; v++) {
+        const vx = vStartX + v * (23 / 12) * pxPerDeg;
+        if (vx < 24 || vx > 536) continue;
+        const isMatch = v === mIdx;
+        const isLabeled = Math.abs(v) % 3 === 0;
+        verTicks += `<line x1="${vx.toFixed(1)}" y1="52" x2="${vx.toFixed(1)}" y2="${isMatch ? 84 : isLabeled ? 75 : 67}" stroke="${isMatch ? "#dc2626" : "#1d4ed8"}" stroke-width="${isMatch ? 2.4 : 1.2}"/>`;
+        if (isLabeled) {
+          verTicks += `<text x="${vx.toFixed(1)}" y="96" text-anchor="middle" font-size="9.5" font-weight="${isMatch ? "800" : "700"}" fill="${isMatch ? "#dc2626" : "#1e3a8a"}">${Math.abs(v) * 5}</text>`;
+        }
+      }
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 560 112" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="16" y="6" width="528" height="42" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+          <rect x="16" y="52" width="528" height="52" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="16" y1="50" x2="544" y2="50" stroke="#0f172a" stroke-width="1.5"/>
+          ${mainTicks}
+          ${verTicks}
+          <text x="24" y="100" font-size="9.5" font-weight="700" fill="#475569">Vernier (23° = 12 भाग)</text>
+        </svg>
+      `;
+    }
+
+    function updateB() {
+      const d = Number(degEl.value);
+      const mIdx = Number(minEl.value);
+      const mins = mIdx * 5;
+      const mode = modeEl.value;
+      document.getElementById("bDegVal").textContent = `${d}°`;
+      document.getElementById("bMinVal").textContent = `${mIdx} (${mins}')`;
+      if (mode === "acute") {
+        document.getElementById("bCalcOut").innerHTML = `Acute Reading = ${d}° + (${mIdx} × 5') = <strong>${d}° ${mins}'</strong>`;
+      } else {
+        const totalMin = 180 * 60 - (d * 60 + mins);
+        const oDeg = Math.floor(totalMin / 60);
+        const oMin = totalMin % 60;
+        document.getElementById("bCalcOut").innerHTML = `Scale = ${d}° ${mins}' &nbsp;|&nbsp; Obtuse Angle = 180° − ${d}° ${mins}' = <strong>${oDeg}° ${oMin}'</strong>`;
+      }
+      drawLiveProtractor(d, mIdx);
+    }
+    degEl.addEventListener("input", updateB);
+    minEl.addEventListener("input", updateB);
+    modeEl.addEventListener("change", updateB);
+    document.getElementById("bRandomBtn")?.addEventListener("click", () => {
+      degEl.value = String(Math.floor(Math.random() * 88) + 1);
+      minEl.value = String(Math.floor(Math.random() * 12));
+      updateB();
+    });
+    updateB();
   }
 
   // ==================== PHOTO & DIAGRAM ZOOM MODAL ====================

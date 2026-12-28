@@ -3171,5 +3171,760 @@ window.ITI_QUIZZES = [
       "Purchase Committee खरीद प्रक्रिया देखती है।",
       "Sports Committee खेल गतिविधियों के लिए होती है।"
     ]
+  },
+  {
+    id: "tt104", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Depth Micrometer", examYear: "2024 CBT",
+    q: "Depth Micrometer में Sleeve (Barrel) पर अंकित रीडिंग सामान्य Outside Micrometer से किस प्रकार भिन्न होती है?",
+    options: [
+      "दोनों में एक जैसी 0 से 25 बाएँ से दाएँ चलती है",
+      "Depth Micrometer में स्केल उल्टी दिशा (Thimble सिरे से Base की ओर 0 → 25) चलता है",
+      "Depth Micrometer में केवल inch के निशान होते हैं",
+      "Depth Micrometer में Datum Line नहीं होती"
+    ],
+    ans: 1,
+    hint: "जब स्पिंडल छेद में नीचे उतरता है तो Thimble स्लीव को ढँकता जाता है।",
+    exp: "Depth Micrometer में गहराई बढ़ने पर Thimble नीचे खिसककर Sleeve को ढँकता है, इसलिए इसकी रीडिंग उल्टी दिशा (0 से 25) में पढ़ी जाती है।",
+    wrongReasons: [
+      "Outside Micrometer में Thimble खुलने पर स्केल बढ़ता है, जबकि Depth में Thimble आगे बढ़कर स्केल ढँकता है।",
+      "सही: Depth Micrometer का स्केल उल्टी दिशा में (0 → 25) होता है।",
+      "Depth Micrometer Metric (0.01 mm) और British दोनों में उपलब्ध होता है।",
+      "Sleeve पर Datum Line हमेशा मौजूद होती है।"
+    ]
+  },
+  {
+    id: "tt105", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Depth Micrometer", examYear: "2023 CBT",
+    q: "25 mm से अधिक गहराई मापने के लिए Depth Micrometer की रेंज कैसे बढ़ाई जाती है?",
+    options: [
+      "लंबे C-फ्रेम को बदलकर",
+      "अलग-अलग लंबाई की Interchangeable Extension Rods लगाकर",
+      "बड़ा Hardened Base जोड़कर",
+      "Ratchet Stop को पूरा खोलकर"
+    ],
+    ans: 1,
+    hint: "बॉक्स में 0–25, 25–50, 50–75 mm आदि के सेट में छड़ें मिलती हैं।",
+    exp: "Depth Micrometer का स्पिंडल ट्रैवल केवल 25 mm होता है; अधिक गहराई के लिए ऊपर कैप खोलकर विभिन्न लंबाई की Extension Rods लगाई जाती हैं।",
+    wrongReasons: [
+      "Depth Micrometer में C-फ्रेम नहीं होता, सपाट Base होता है।",
+      "सही: Interchangeable Extension Rods से 150 mm या अधिक गहराई मापी जा सकती है।",
+      "Base बदलने से गहराई रेंज नहीं बढ़ती।",
+      "Ratchet Stop केवल दबाव नियंत्रित करता है।"
+    ]
+  },
+  {
+    id: "tt106", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Inside & Bore Micrometer", examYear: "2024 CBT",
+    q: "Three-Point Internal (Bore) Micrometer में Self-Centering के लिए Anvils कितने डिग्री के कोण पर लगी होती हैं और इसका Zero किससे जाँचते हैं?",
+    options: [
+      "90° पर 4 Anvils; Slip Gauge से",
+      "120° पर 3 Anvils; Setting Ring Gauge से",
+      "180° पर 2 Anvils; Surface Plate से",
+      "60° पर 3 Anvils; V-Block से"
+    ],
+    ans: 1,
+    hint: "एक पूरा वृत्त (360°) 3 बराबर हिस्सों में बंटता है और रिंग जैसे मास्टर गेज से सेट होता है।",
+    exp: "3-Point Bore Micrometer में 120° पर 3 Self-Centering Anvils होती हैं और इसका Zero Calibration Master Setting Ring Gauge से किया जाता है।",
+    wrongReasons: [
+      "4 Anvils 90° पर नहीं, बल्कि 3 Anvils 120° पर होती हैं।",
+      "सही: 120° पर 3 Anvils और Setting Ring Gauge से Zero जाँच।",
+      "180° पर 2 बिंदु Tubular Inside Micrometer में होते हैं।",
+      "60° होने पर तीनों बिंदु एक तरफ रहेंगे, केंद्र में नहीं।"
+    ]
+  },
+  {
+    id: "tt107", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Inside Micrometer", examYear: "2022 CBT",
+    q: "पारंपरिक Tubular Inside Micrometer में 13 mm ट्रैवल वाले हेड को 25 mm रेंज स्टेप में पूरा करने के लिए क्या जोड़ा जाता है?",
+    options: ["C-Spanner", "Spacing Collar (12 mm)", "Tungsten Tip", "Heat Insulation Pad"],
+    ans: 1,
+    hint: "13 mm हेड + 12 mm की एक अंगूठी मिलकर 25 mm पूरा करते हैं।",
+    exp: "13 mm स्पिंडल ट्रैवल वाले Tubular Inside Micrometer हेड के साथ 12 mm का Spacing Collar व Extension Rods जोड़कर क्रमशः 25 mm स्टेप पूरे किए जाते हैं।",
+    wrongReasons: [
+      "C-Spanner Zero Error ठीक करने के लिए है।",
+      "सही: Spacing Collar (12 mm) + Extension Rods का उपयोग होता है।",
+      "Tungsten Tip घिसाव रोकने हेतु होती है।",
+      "Heat Pad Outside Micrometer के C-फ्रेम पर होता है।"
+    ]
+  },
+  {
+    id: "tt108", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Screw Thread Micrometer", examYear: "2024 CBT",
+    q: "Screw Thread Micrometer में Interchangeable V-Anvil और Conical Spindle का प्रयोग क्या मापने के लिए किया जाता है?",
+    options: [
+      "थ्रेड का Major Diameter",
+      "थ्रेड का Root (Minor) Diameter",
+      "थ्रेड का Effective / Pitch Diameter",
+      "बोल्ट की कुल लंबाई"
+    ],
+    ans: 2,
+    hint: "V-Anvil और शंक्वाकार टिप थ्रेड के Flanks (पिच लाइन) को छूते हैं।",
+    exp: "Screw Thread Micrometer सीधे थ्रेड के Flanks से संपर्क कर उसका Effective / Pitch Diameter मापता है, और पिच के अनुसार Anvil बदले जा सकते हैं।",
+    wrongReasons: [
+      "Major Diameter सामान्य Outside Micrometer से मापा जाता है।",
+      "Root Diameter मापने के लिए Point/Blade सिरे या Thread Comparator उपयोग होते हैं।",
+      "सही: यह थ्रेड का Pitch / Effective Diameter मापता है।",
+      "लंबाई Steel Rule या Vernier से मापते हैं।"
+    ]
+  },
+  {
+    id: "tt109", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Special Micrometers", examYear: "2023 CBT",
+    q: "पाइप या खोखले बेलनाकार जॉब की दीवार की मोटाई (Wall Thickness) सटीकता से मापने हेतु कौन-सा माइक्रोमीटर उपयोग होता है?",
+    options: ["Blade Micrometer", "Tube Micrometer", "Depth Micrometer", "Vernier Micrometer"],
+    ans: 1,
+    hint: "इसमें पाइप के अंदर जाने के लिए एक बेलनाकार (Cylindrical Pin) Anvil होता है।",
+    exp: "Tube Micrometer में बेलनाकार (Cylindrical) या Ball Anvil होता है जो पाइप की अंदरूनी वक्र सतह से एक बिंदु पर संपर्क कर सही Wall Thickness मापता है।",
+    wrongReasons: [
+      "Blade Micrometer सँकरे खाँचों/O-Ring ग्रूव के लिए होता है।",
+      "सही: Tube Micrometer पाइप दीवार की मोटाई मापने हेतु बनाया गया है।",
+      "Depth Micrometer गहराई मापने के लिए है।",
+      "Vernier Micrometer 0.001 mm बाहरी व्यास हेतु सपाट सिरे वाला होता है।"
+    ]
+  },
+  {
+    id: "tt110", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • Special Micrometers", examYear: "2024 CBT",
+    q: "गियर के दाँतों की Chordal / Span मोटाई तथा पतली रिब (Fin) की मोटाई मापने के लिए किस विशेष माइक्रोमीटर का प्रयोग होता है?",
+    options: ["Flange / Disc Micrometer", "Depth Micrometer", "Inside Micrometer", "V-Anvil Micrometer"],
+    ans: 0,
+    hint: "इसके Anvil और Spindle पर बड़ी चपटी गोलाकार डिस्क लगी होती हैं।",
+    exp: "Flange / Disc Micrometer के सिरों पर चौड़ी डिस्क लगी होती हैं जो गियर दाँतों के बीच आसानी से बैठकर Span / Chordal मोटाई मापती हैं।",
+    wrongReasons: [
+      "सही: Flange / Disc Micrometer गियर दाँतों की स्पैन मोटाई व रिब मापने के काम आता है।",
+      "Depth Micrometer गहराई मापने के लिए है।",
+      "Inside Micrometer बोर के आंतरिक व्यास हेतु है।",
+      "V-Anvil Micrometer 3/5-flute कटर का बाहरी व्यास मापने हेतु है।"
+    ]
+  },
+  {
+    id: "tt111", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Ch 5 • British Micrometer", examYear: "2023 CBT",
+    q: "British Outside Micrometer में Sleeve पर 1 इंच के 40 भाग (1 Pitch = 0.025\") और Thimble पर 25 भाग हों, तो Least Count कितना होगा?",
+    options: ["0.01 inch", "0.025 inch", "0.001 inch", "0.0001 inch"],
+    ans: 2,
+    hint: "LC = Pitch (0.025\") ÷ Thimble Divisions (25)।",
+    exp: "British Micrometer LC = 0.025 / 25 = 0.001 inch होता है।",
+    wrongReasons: [
+      "0.01 inch नहीं (Metric में 0.01 mm होता है)।",
+      "0.025 inch एक पूरे Thimble चक्कर (1 Pitch) की चाल है, 1 डिवीज़न की नहीं।",
+      "सही: 0.025\" ÷ 25 = 0.001 inch।",
+      "0.0001 inch ब्रिटिश Vernier Micrometer का LC होता है।"
+    ]
+  },
+  {
+    id: "tt112", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Textbook Ex. 1.6.86", examYear: "2024 CBT",
+    q: "Vernier Micrometer (LC = 0.001 mm) का फ्रेम व भाग मुख्यतः किस विशेष मिश्रधातु (Alloy) के बनाए जाते हैं ताकि हाथ की गर्मी से माप न बदले?",
+    options: ["Brass (पीतल)", "Invar Steel (इंवार स्टील)", "Mild Steel", "Duralumin"],
+    ans: 1,
+    hint: "36% Nickel + 64% Iron वाली धातु जिसका Thermal Expansion लगभग शून्य होता है।",
+    exp: "NIMI टेक्स्टबुक के अनुसार Vernier Micrometer 'Invar Steel' से बनाए जाते हैं क्योंकि इसका ऊष्मीय प्रसार गुणांक अत्यंत कम होता है।",
+    wrongReasons: [
+      "Brass का तापीय प्रसार अधिक होता है और वह नरम धातु है।",
+      "सही: Invar Steel (36% Ni + 64% Fe) तापमान परिवर्तन से लगभग अप्रभावित रहता है।",
+      "Mild Steel हाथ की गर्मी से फैलकर 0.001 mm में त्रुटि पैदा करेगा।",
+      "Duralumin का तापीय प्रसार बहुत अधिक होता है।"
+    ]
+  },
+  {
+    id: "tt113", subject: "TT", chapterId: "tt_5_micrometer", year: 1, topic: "Micrometer",
+    examTag: "NIMI Textbook Ex. 1.6.87 • Calibration", examYear: "2024 CBT",
+    q: "माइक्रोमीटर के Calibration के दौरान मापने वाले सिरों (Anvil व Spindle) की Flatness व Parallelism किससे जाँची जाती है?",
+    options: ["Steel Rule से", "Calibrated Optical Flat से", "Try Square से", "Depth Micrometer से"],
+    ans: 1,
+    hint: "प्रकाश के व्यतिकरण (Interference bands) द्वारा समतलता जाँचने वाला काँच जैसा मास्टर उपकरण।",
+    exp: "Calibration में माइक्रोमीटर के स्केल की सटीकता Calibrated Slip Gauge से तथा सिरों की Flatness व Parallelism Calibrated Optical Flat से जाँची जाती है।",
+    wrongReasons: [
+      "Steel Rule की सटीकता केवल 0.5 mm होती है।",
+      "सही: Optical Flat से मापने वाली सतहों की समतलता व समानांतरता जाँचते हैं।",
+      "Try Square केवल 90° समकोण की साधारण जाँच करता है।",
+      "Depth Micrometer गहराई मापने का उपकरण है।"
+    ]
+  },
+  {
+    id: "tt114", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.24 • Surface Plate", examYear: "2024 CBT",
+    q: "Cast Iron Surface Plate को स्थिर रखने और आसानी से लेवल (Level) करने के लिए नीचे किस प्रकार का सहारा दिया जाता है?",
+    options: ["Two-point suspension", "Three-point suspension", "Four-corner legs", "Single centre pillar"],
+    ans: 1,
+    hint: "तीन पैर वाली तिपाई कभी डगमगाती नहीं है।",
+    exp: "NIMI के अनुसार Cast Iron Surface Plate में स्थिरता (Steadiness) व लेवलिंग की सुविधा के लिए Three-Point Suspension और नीचे Heavily Ribbed संरचना होती है।",
+    wrongReasons: [
+      "दो बिंदुओं पर कोई समतल प्लेट संतुलित नहीं खड़ी रह सकती।",
+      "सही: Three-point suspension (तीन बिंदुओं का सहारा) हमेशा स्थिर रहता है।",
+      "चार बिंदुओं वाले आधार असमान फर्श पर डगमगाते (Rock) हैं।",
+      "एक केंद्र स्तंभ से किनारों पर झुकाव व कंपन आता है।"
+    ]
+  },
+  {
+    id: "tt115", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.22–23 • Marking Media", examYear: "2024 CBT",
+    q: "फाइल या मशीन्ड की गई स्टील सतह पर स्पष्ट लाल-तांबे जैसी परत बनाने वाला कौन-सा Marking Media जहरीला होता है और उपयोग से पहले सूखना जरूरी है?",
+    options: ["Whitewash", "Prussian Blue", "Copper Sulphate (CuSO₄) घोल", "Cellulose Lacquer"],
+    ans: 2,
+    hint: "CuSO₄ + पानी + नाइट्रिक एसिड की कुछ बूँदों वाला रासायनिक घोल।",
+    exp: "Copper Sulphate (CuSO₄) स्टील पर अच्छी तरह चिपकता है लेकिन यह जहरीला (Poisonous) होता है और गीला रहने पर मार्किंग टूल्स को खराब कर सकता है।",
+    wrongReasons: [
+      "Whitewash रफ कास्टिंग/फोर्जिंग पर लगाया जाता है।",
+      "Prussian Blue नीली रेखा देता है और जहरीला नहीं होता।",
+      "सही: Copper Sulphate घोल जहरीला होता है और मार्किंग से पहले सूखना अनिवार्य है।",
+      "Cellulose Lacquer एक व्यावसायिक शीघ्र सूखने वाला पेंट/लैकर है।"
+    ]
+  },
+  {
+    id: "tt116", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.12 • Divider Care", examYear: "2023 CBT",
+    q: "Divider की नोक को तेज (Sharpen) करने के लिए Grinding Wheel के बजाय Oilstone का उपयोग क्यों किया जाता है?",
+    options: [
+      "Oilstone से नोक तेजी से घिसती है",
+      "Grinding करने से नोक गर्म होकर नरम (Soft) हो जाती है",
+      "Grinding से नोक का कोण 90° हो जाता है",
+      "Oilstone से साइज बड़ा हो जाता है"
+    ],
+    ans: 1,
+    hint: "High Carbon Steel के हार्ड किए गए सिरे अधिक गर्मी से अपना टेम्पर खो देते हैं।",
+    exp: "NIMI Ex. 1.2.12 के अनुसार Divider के पॉइंट को ग्राइंडिंग मशीन पर तेज करने से वे गर्म होकर नरम (Soft) हो जाते हैं, इसलिए हमेशा Oilstone से हल्के हाथ से तेज करें।",
+    wrongReasons: [
+      "Oilstone धीमी और बारीक फिनिश देता है, तेज कटाई नहीं।",
+      "सही: ग्राइंडिंग की गर्मी से स्टील की कठोरता (Hardness) समाप्त हो जाती है।",
+      "कोण हाथ के झुकाव से तय होता है, न कि अपने-आप 90° होता है।",
+      "साइज का इस बात से कोई संबंध नहीं है।"
+    ]
+  },
+  {
+    id: "tt117", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.17 • Try Square", examYear: "2024 CBT",
+    q: "वर्कशॉप में उपयोग होने वाले मानक Try Square की माप सटीकता (Accuracy) लगभग कितनी होती है?",
+    options: ["0.5 mm प्रति 10 mm", "0.02 mm प्रति 10 mm", "0.002 mm प्रति 10 mm लंबाई", "0.1 mm प्रति 100 mm"],
+    ans: 2,
+    hint: "यह अत्यंत सूक्ष्म समकोणता जाँचता है (दो माइक्रोन प्रति 10 mm)।",
+    exp: "NIMI Ex. 1.2.17 के अनुसार Try Square की सटीकता लगभग 0.002 mm प्रति 10 mm लंबाई होती है।",
+    wrongReasons: [
+      "0.5 mm Steel Rule का अल्पतमांक है, Try Square इतना रफ नहीं होता।",
+      "0.02 mm Vernier Caliper का LC है।",
+      "सही: 0.002 mm प्रति 10 mm लंबाई मानक NIMI आँकड़ा है।",
+      "यह गलत मान है।"
+    ]
+  },
+  {
+    id: "tt118", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.19 • Combination Set", examYear: "2024 CBT",
+    q: "Combination Set के किस भाग (Head) की सहायता से किसी बेलनाकार या गोल छड़ के सिरे का केंद्र (Centre) ज्ञात किया जाता है?",
+    options: ["Square Head", "Protractor Head", "Centre Head", "Spirit Level"],
+    ans: 2,
+    hint: "इसके V-आकार के दो तल गोल जॉब को छूते हैं और रूल बीच से गुजरता है।",
+    exp: "Combination Set में Centre Head का उपयोग Rule के साथ गोल जॉब के सिरे का केंद्र निकालने में, Square Head का 90°/45° में, और Protractor Head का 1° कोण मापने में होता है।",
+    wrongReasons: [
+      "Square Head केवल 90° व 45° कोण और स्लॉट गहराई जाँचता है।",
+      "Protractor Head कोणीय मापन (0°–180°) के लिए है।",
+      "सही: Centre Head गोल छड़ का केंद्र खोजने हेतु होता है।",
+      "Spirit Level क्षैतिज समतलता (Horizontal Level) जाँचता है।"
+    ]
+  },
+  {
+    id: "tt119", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.35 • Height Gauge", examYear: "2023 CBT",
+    q: "Vernier Height Gauge में Jaw के नीचे की निचली सतह (Surface Plate के 0 mm स्तर) से माप लेने हेतु किस स्क्राइबर का प्रयोग किया जाता है?",
+    options: ["Straight Scriber", "Offset Scriber", "Bent Scriber", "Pocket Scriber"],
+    ans: 1,
+    hint: "इसका सिरा नीचे की ओर मुड़ा (Offset) होता है ताकि वह बेस के तल तक पहुँच सके।",
+    exp: "Vernier Height Gauge में Offset Scriber लगाने से उसकी नोक ठीक Surface Plate की शून्य (0) सतह को छू सकती है, जिससे निचले स्तरों से सीधी माप मिलती है।",
+    wrongReasons: [
+      "Straight Scriber में Jaw की मोटाई नीचे छूट जाती है।",
+      "सही: Offset Scriber निचली सतह (0 mm) से माप लेने हेतु है।",
+      "Bent Scriber हाथ से पकड़कर मार्किंग करने वाला साधारण स्क्राइबर है।",
+      "Pocket Scriber अलग है (जेब में रखने हेतु नोक उल्टी की जा सकती है)।"
+    ]
+  },
+  {
+    id: "tt120", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.2.36 • Vernier Bevel Protractor", examYear: "2024 CBT",
+    q: "Vernier Bevel Protractor में 5 मिनट (5') का Least Count प्राप्त करने के लिए Main Scale के कितने डिग्री को Vernier Scale के 12 बराबर भागों में बाँटा जाता है?",
+    options: ["11° को 12 भागों में", "23° को 12 भागों में", "24° को 12 भागों में", "45° को 12 भागों में"],
+    ans: 1,
+    hint: "2 MSD (2°) में से 1 VSD घटाने पर 5' (1°/12) बचना चाहिए।",
+    exp: "Main Scale के 23° को 12 बराबर भागों में बाँटने पर 1 VSD = 23°/12 = 1°55' होता है। अतः LC = 2° − 1°55' = 5 मिनट।",
+    wrongReasons: [
+      "11°/12 होने पर LC = 1° − 55' होता, लेकिन Vernier में स्केल बहुत सघन हो जाता।",
+      "सही: 23° Main Scale = 12 Vernier भाग (LC = 2° − 1°55' = 5')।",
+      "24°/12 = 2° हो जाएगा जिससे कोई अंतर (LC) नहीं मिलेगा।",
+      "45° को 12 में नहीं बाँटा जाता।"
+    ]
+  },
+  {
+    id: "tt121", subject: "TT", chapterId: "tt_6_marking", year: 1, topic: "Marking Tools",
+    examTag: "NIMI Ex. 1.6.89 • Dial Test Indicator", examYear: "2024 CBT",
+    q: "Lever Type Dial Test Indicator (DTI) में Stylus की छोटी गति को सुई की घूर्णन गति में बदलने के लिए कौन-सा मैकेनिज्म व धातु प्रयुक्त होती है?",
+    options: [
+      "Rack & Pinion और Brass",
+      "Lever & Scroll मैकेनिज्म और Invar Steel",
+      "Screw & Nut और Mild Steel",
+      "Worm & Wheel और Cast Iron"
+    ],
+    ans: 1,
+    hint: "Plunger type में Rack & Pinion होता है, जबकि Lever type में अलग मैकेनिज्म और तापीय प्रसार-रोधी स्टील होता है।",
+    exp: "NIMI Ex. 1.6.89 के अनुसार Dial Test Indicators Invar Steel के बने होते हैं। Plunger type में Rack & Pinion और Lever type में Lever & Scroll मैकेनिज्म होता है।",
+    wrongReasons: [
+      "Rack & Pinion Plunger Type DTI में होता है, Lever Type में नहीं।",
+      "सही: Lever Type DTI में Lever & Scroll मैकेनिज्म और Invar Steel उपयोग होता है।",
+      "Screw & Nut Micrometer का सिद्धांत है।",
+      "Worm & Wheel भारी गियर रिडक्शन में होता है।"
+    ]
+  },
+  {
+    id: "tt122", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.16 • Pipe & Leg Vice", examYear: "2024 CBT",
+    q: "Pipe Vice गोल पाइप या छड़ को उसकी परिधि पर कितने बिंदुओं (Points) पर पकड़ता है, तथा Leg Vice किस धातु का बनाया जाता है?",
+    options: [
+      "2 बिंदु; Cast Iron",
+      "4 बिंदु; Mild Steel",
+      "3 बिंदु; High Carbon Steel",
+      "6 बिंदु; Brass"
+    ],
+    ans: 1,
+    hint: "V-आकार के ऊपरी व निचले जबड़े गोल सतह को 4 जगह छूते हैं; फोर्जिंग चोट सहने हेतु टफ स्टील चाहिए।",
+    exp: "NIMI Ex. 1.2.16 के अनुसार Pipe Vice गोल कार्य को 4 बिंदुओं पर जकड़ता है, और Forge Shop में हैमरिंग सहने हेतु Leg Vice (तथा Toolmaker's Vice) Mild Steel का बनाया जाता है।",
+    wrongReasons: [
+      "Cast Iron भंगुर होने से Forge Shop की चोट से टूट जाएगा; Pipe Vice 4 बिंदुओं पर पकड़ता है।",
+      "सही: Pipe Vice = 4 points grip | Leg Vice = Mild Steel।",
+      "HCS भंगुर व महंगा होगा और 3 बिंदु नहीं होते।",
+      "Brass नरम धातु है जिससे वाइस नहीं बनती।"
+    ]
+  },
+  {
+    id: "tt123", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.17 • File Cuts", examYear: "2024 CBT",
+    q: "Double Cut File में दाँतों की पहली पंक्ति (Overcut) और दूसरी पंक्ति (Upcut) केंद्र रेखा से क्रमशः कितने कोण पर कटी होती हैं?",
+    options: [
+      "60° और 60°",
+      "70° और 51°",
+      "45° और 90°",
+      "55° और 30°"
+    ],
+    ans: 1,
+    hint: "Single cut 60° पर होता है; Double cut में पहली कटाई अधिक झुकाव (70°) पर होती है।",
+    exp: "NIMI Ex. 1.2.17 के अनुसार Double Cut File में Overcut 70° पर तथा Upcut 51° पर कटा होता है। Single Cut में दाँते 60° पर होते हैं।",
+    wrongReasons: [
+      "60° केवल Single Cut File के दाँतों का कोण है।",
+      "सही: Double Cut में Overcut = 70° और Upcut = 51° होता है।",
+      "45° और 90° मानक फाइल कट कोण नहीं हैं।",
+      "55° व 30° छेनी (Chisel) के पॉइंट कोण हैं।"
+    ]
+  },
+  {
+    id: "tt124", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.18 • New File Cleaning", examYear: "2023 CBT",
+    q: "एक बिल्कुल नई फाइल (New File) के दाँतों में फँसी धातु (Pinning) को साफ करने के लिए क्या प्रयोग करना चाहिए ताकि तेज़ धार जल्दी न घिसे?",
+    options: [
+      "स्टील का File Card (Wire Brush)",
+      "पीतल या ताँबे की पट्टी (Brass or Copper Strip)",
+      "रेती पर तेल लगाकर साफ करना",
+      "एमरी पेपर से घिसना"
+    ],
+    ans: 1,
+    hint: "स्टील के तार नई फाइल की तेज़ कटिंग एज को कुंद कर देते हैं।",
+    exp: "NIMI Ex. 1.2.18 के अनुसार नई फाइलों के दाँत बचाने हेतु उन्हें Steel File Card के बजाय नरम Brass या Copper Strip से साफ करना चाहिए।",
+    wrongReasons: [
+      "Steel File Card पुरानी फाइलों के लिए ठीक है, लेकिन नई फाइल की तेज़ धार को जल्दी घिस देता है।",
+      "सही: नई फाइल के लिए Brass या Copper Strip उपयोग होती है।",
+      "फाइल पर तेल लगाने से वह फिसलती है और कण चिपक जाते हैं।",
+      "Emery paper फाइल के दाँतों को खराब कर देगा।"
+    ]
+  },
+  {
+    id: "tt125", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.18 • Special & Needle Files", examYear: "2024 CBT",
+    q: "Needle Files (IS:3152) में Cut 0 और Cut 2 किस ग्रेड को दर्शाते हैं, तथा 'Fish Back' नाम किस विशेष फाइल का है?",
+    options: [
+      "Rough और Second Cut; Tinker's File",
+      "Bastard और Smooth; Crossing File",
+      "Dead Smooth और Bastard; Barrette File",
+      "Smooth और Rough; Mill Saw File"
+    ],
+    ans: 1,
+    hint: "दोनों तरफ अलग-अलग वक्र (Curves) होने से यह मछली की पीठ जैसी दिखती है।",
+    exp: "Needle Files में Bastard = Cut 0 व Smooth = Cut 2 होता है। Crossing File के दोनों ओर अलग त्रिज्या के वक्र होने के कारण इसे 'Fish Back' File भी कहते हैं।",
+    wrongReasons: [
+      "Tinker's File ऑटोमोबाइल बॉडी फिनिशिंग हेतु नीचे दाँतों वाली फाइल है।",
+      "सही: Cut 0 = Bastard, Cut 2 = Smooth | Crossing File = Fish back file।",
+      "Barrette File में केवल एक चौड़ी सतह पर दाँते होते हैं।",
+      "Mill Saw File लकड़ी आरी के दाँते तेज करने हेतु है।"
+    ]
+  },
+  {
+    id: "tt126", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.18 • Convexity of File", examYear: "2024 CBT",
+    q: "Flat File की सतह को लंबाई में बीच से हल्का उभरा (Convexity) क्यों बनाया जाता है?",
+    options: [
+      "ताकि फाइल का वजन बढ़ सके",
+      "ताकि हाथ की See-saw चाल से किनारे गोल न हों व कम दबाव में सीधी सतह फाइल हो सके",
+      "ताकि केवल गोल छेद फाइल किए जा सकें",
+      "ताकि फाइल को वाइस में पकड़ा जा सके"
+    ],
+    ans: 1,
+    hint: "सपाट फाइल के सभी दाँते एक साथ छूने पर बहुत अधिक बल लगेगा और किनारे गोल कटेंगे।",
+    exp: "Convexity के कारण एक समय में कम दाँते संपर्क में रहते हैं, हीट-ट्रीटमेंट में फाइल Concave नहीं होती, और हाथ के हल्के झुकाव से भी किनारे गोल होने से बचते हैं।",
+    wrongReasons: [
+      "उद्देश्य वजन बढ़ाना नहीं है।",
+      "सही: Convexity से समतल फाइलिंग आसान होती है व किनारों पर अतिरिक्त कटाई रुकती है।",
+      "गोल छेद हेतु Round File होती है।",
+      "फाइल को वाइस में नहीं पकड़ा जाता।"
+    ]
+  },
+  {
+    id: "tt127", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.15 • Hacksaw Teeth Setting", examYear: "2024 CBT",
+    q: "0.8 mm Pitch वाले Fine Hacksaw Blade में किस प्रकार की Teeth Setting की जाती है?",
+    options: ["Staggered Set", "Wave Set", "Single Cut Set", "Rasp Set"],
+    ans: 1,
+    hint: "पतली शीट व कंड्यूट काटने वाले बारीक दाँतों को लहर की तरह क्रमशः मोड़ा जाता है।",
+    exp: "NIMI Ex. 1.2.15 के अनुसार 0.8 mm Pitch ब्लेड में Wave-set, 1.0 mm में Wave या Staggered, तथा 1.0 mm से अधिक (1.4/1.8 mm) में Staggered Set होता है।",
+    wrongReasons: [
+      "Staggered Set > 1.0 mm Pitch वाले मोटे ब्लेड में होता है।",
+      "सही: 0.8 mm Fine Pitch ब्लेड में Wave Set होता है।",
+      "Single Cut File का प्रकार है, Hacksaw setting नहीं।",
+      "Rasp Set नाम की कोई हैकसॉ सेटिंग नहीं होती।"
+    ]
+  },
+  {
+    id: "tt128", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.21 • Cold Chisel Angles", examYear: "2024 CBT",
+    q: "Cold Chisel की कटिंग धार पर हल्की गोलाई ('Crowning') क्यों की जाती है और Mild Steel के लिए Point Angle कितना होता है?",
+    options: [
+      "जॉब में गहरा गड्ढा करने हेतु; 30°",
+      "कोनों को धातु में धँसने व टूटने से बचाने हेतु; 55°",
+      "चिप्स को चमकाने हेतु; 65°",
+      "हथौड़े की चोट रोकने हेतु; 45°"
+    ],
+    ans: 1,
+    hint: "सीधी धार होने पर कोने अटककर टूट जाते हैं; Mild Steel की कठोरता Cast Iron (60°) से थोड़ी कम है।",
+    exp: "NIMI Ex. 1.2.21 के अनुसार Crowning से कोने धातु में धँसकर टूटते नहीं और छेनी सीधी रेखा में चलती है। Mild Steel हेतु Point Angle = 55° (Angle of Inclination = 34.5°)।",
+    wrongReasons: [
+      "30° Aluminium के लिए होता है।",
+      "सही: Crowning कोने टूटने से बचाती है और Mild Steel का Point Angle = 55° होता है।",
+      "65° High Carbon Steel के लिए होता है।",
+      "45° Copper के लिए होता है।"
+    ]
+  },
+  {
+    id: "tt129", subject: "TT", chapterId: "tt_7_basic_fitting", year: 1, topic: "Basic Fitting",
+    examTag: "NIMI Ex. 1.2.14 • Engineer's Hammer", examYear: "2024 CBT",
+    q: "Engineer's Hammer का कौन-सा भाग Case-hardened न होकर नरम (Soft) रखा जाता है तथा Marking कार्य हेतु कितने ग्राम का Hammer उपयोग होता है?",
+    options: [
+      "Face; 500 g",
+      "Cheek; 250 g",
+      "Pein; 750 g",
+      "Eyehole; 125 g"
+    ],
+    ans: 1,
+    hint: "बीच के जिस हिस्से पर वजन छपा होता है, वह झटके सहने के लिए नरम रखा जाता है।",
+    exp: "NIMI Ex. 1.2.14 के अनुसार Hammer का Face व Pein Case-hardened होते हैं जबकि बीच का भाग (Cheek) नरम रहता है व इसी पर वजन अंकित होता है। Marking के लिए 250 g का हैमर उपयुक्त है।",
+    wrongReasons: [
+      "Face को Case-hardened किया जाता है।",
+      "सही: Cheek भाग नरम रखा जाता है व Marking हेतु 250 g का Hammer प्रयोग होता है।",
+      "Pein भाग भी Case-hardened होता है।",
+      "Eyehole हैंडल लगाने का सुराख है और 125 g बहुत हल्का होता है।"
+    ]
+  },
+  {
+    id: "tt130", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Ex. 1.2.26 • Metal Structure & Properties", examYear: "2024 CBT",
+    q: "NIMI के अनुसार किस धातु की आंतरिक संरचना रेशेदार (Fibrous Structure) होती है और किसकी दानेदार (Granular Structure)?",
+    options: [
+      "Fibrous = Cast Iron; Granular = Wrought Iron",
+      "Fibrous = Wrought Iron व Aluminium; Granular = Cast Iron व Bronze",
+      "Fibrous = Brass; Granular = Mild Steel",
+      "दोनों की संरचना एक जैसी होती है"
+    ],
+    ans: 1,
+    hint: "पिटवाँ लोहे में स्लैग की रेशेदार धारियाँ होती हैं जबकि ढलवाँ लोहे में दानेदार क्रिस्टल होते हैं।",
+    exp: "NIMI Ex. 1.2.26 के अनुसार Wrought Iron व Aluminium की संरचना Fibrous होती है, जबकि Cast Iron व Bronze की संरचना Granular होती है।",
+    wrongReasons: [
+      "यह उल्टा क्रम है — Cast Iron दानेदार होता है, रेशेदार नहीं।",
+      "सही: Wrought Iron/Aluminium = Fibrous और Cast Iron/Bronze = Granular।",
+      "गलत विकल्प।",
+      "धातुओं की सूक्ष्म संरचना अलग-अलग होती है।"
+    ]
+  },
+  {
+    id: "tt131", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Ex. 1.6.80 • Blast Furnace", examYear: "2024 CBT",
+    q: "Blast Furnace में Iron Ore और Coke के साथ मिलाया जाने वाला Limestone किस रूप में कार्य करता है और Tuyeres के ऊपर तापमान कितना होता है?",
+    options: [
+      "ईंधन के रूप में; 500°C",
+      "Flux के रूप में (Slag बनाने हेतु); 1000°C से 1700°C",
+      "कूलैंट के रूप में; 250°C",
+      "कठोरता बढ़ाने हेतु; 2500°C"
+    ],
+    ans: 1,
+    hint: "चूना पत्थर अयस्क की अशुद्धियों के साथ मिलकर हल्का स्लैग बनाता है जो पिघले लोहे पर तैरता है।",
+    exp: "Blast Furnace में Limestone Flux का काम करता है और Tuyeres के ठीक ऊपर Melting Zone का तापमान 1000°C से 1700°C रहता है।",
+    wrongReasons: [
+      "ईंधन का काम Coke करता है, Limestone नहीं।",
+      "सही: Limestone = Flux (Slag निर्माण) और Melting Zone तापमान = 1000°C–1700°C।",
+      "गलत विकल्प।",
+      "यह गलत तापमान व कार्य है।"
+    ]
+  },
+  {
+    id: "tt132", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Ex. 1.6.80 • Cast Iron Types", examYear: "2023 CBT",
+    q: "किस प्रकार के Cast Iron को न तो आसानी से मशीन्ड किया जा सकता है न ही वेल्ड किया जा सकता है, तथा इससे ~30 घंटे के Heat Treatment से Malleable Iron बनता है?",
+    options: ["Grey Cast Iron", "White Cast Iron", "Nodular (SG) Cast Iron", "Wrought Iron"],
+    ans: 1,
+    hint: "तेज़ी से ठंडा (Chilled) करने से बना अत्यंत कठोर व घिसाव-रोधी ढलवाँ लोहा।",
+    exp: "NIMI Ex. 1.6.80 के अनुसार White Cast Iron बहुत कठोर होने से मशीनिंग व वेल्डिंग के अयोग्य है; इसी को ~30 घंटे के Heat Treatment से Malleable Cast Iron में बदला जाता है।",
+    wrongReasons: [
+      "Grey Cast Iron आसानी से मशीन्ड होता है और Pre-heating से वेल्ड भी हो सकता है।",
+      "सही: White Cast Iron वेल्ड नहीं हो सकता और इससे Malleable CI बनता है।",
+      "SG Iron बिना किसी Heat Treatment के बनता है।",
+      "Wrought Iron ढलवाँ लोहा नहीं बल्कि 99.9% शुद्ध पिटवाँ लोहा है।"
+    ]
+  },
+  {
+    id: "tt133", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Ex. 1.6.80 • Wrought Iron & Puddling", examYear: "2024 CBT",
+    q: "Wrought Iron (99.9% शुद्ध लोहा) किस भट्टी में तैयार किया जाता है और इसका मुख्य विशेष गुण क्या है?",
+    options: [
+      "Blast Furnace; बहुत भंगुर",
+      "Puddling (Reverberatory) Furnace; गर्म करने पर पिघलता नहीं बल्कि Pasty होता है व Hard/Temper नहीं होता",
+      "Cupola Furnace; आसानी से केस-हार्ड होता है",
+      "Electric Arc Furnace; स्थायी चुंबक बनाने हेतु"
+    ],
+    ans: 1,
+    hint: "कोयले से चलने वाली वह भट्टी जिसमें आग सीधे चार्ज को न छूकर छत से परावर्तित (Reflect) होती है।",
+    exp: "Wrought Iron Puddling (Reverberatory) Furnace या Aston Process से बनता है। यह गर्म होने पर Pasty रहता है (850°C–1350°C फोर्जिंग) और न तो Hardened होता है न Tempered।",
+    wrongReasons: [
+      "Blast Furnace से Pig Iron बनता है।",
+      "सही: Puddling Furnace, Pasty अवस्था व Hard/Temper न होना Wrought Iron की पहचान है।",
+      "Cupola Furnace से Cast Iron बनता है।",
+      "Wrought Iron चुंबकत्व नहीं रोकता, इसलिए केवल Temporary Magnets / Dynamo Core में प्रयोग होता है।"
+    ]
+  },
+  {
+    id: "tt134", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Table 1 • Plain Carbon Steel", examYear: "2024 CBT",
+    q: "NIMI मानक तालिका के अनुसार Hand Files, Drills और Gauges बनाने के लिए Plain Carbon Steel में कार्बन की प्रतिशत मात्रा कितनी होती है?",
+    options: ["0.1% – 0.125%", "0.15% – 0.3%", "0.5% – 0.7%", "1.1% – 1.4%"],
+    ans: 3,
+    hint: "कटिंग टूल्स व गेजेस के लिए उच्चतम कठोरता वाली High Carbon Steel श्रेणी।",
+    exp: "NIMI Table 1 के अनुसार Hand Files, Drills, Gauges व Metal-cutting tools के लिए 1.1% से 1.4% कार्बन वाली High Carbon Steel प्रयुक्त होती है (0.9–1.1% Cold Chisels/Punches हेतु)।",
+    wrongReasons: [
+      "0.1–0.125% Dead Mild Steel है (तार व पतली चादर हेतु)।",
+      "0.15–0.3% Mild Steel है (जनरल वर्कशॉप व स्ट्रक्चर हेतु)।",
+      "0.5–0.7% Medium Carbon Steel है (स्प्रिंग व हैमर हेतु)।",
+      "सही: 1.1%–1.4% कार्बन Hand Files, Drills व Gauges हेतु होता है।"
+    ]
+  },
+  {
+    id: "tt135", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Table 2 & 3 • Brass & Bronze", examYear: "2024 CBT",
+    q: "Severe Deep Drawing के लिए प्रयुक्त 'Cartridge Brass' और भाप वाल्व/पंप बॉडी हेतु 'Admiralty Gun-Metal' की सही संरचना क्या है?",
+    options: [
+      "Cartridge = 60% Cu + 40% Zn | Gun-Metal = 70% Cu + 30% Sn",
+      "Cartridge = 70% Cu + 30% Zn | Gun-Metal = 88% Cu + 10% Sn + 2% Zn",
+      "Cartridge = 58% Cu + 39% Zn + 3% Pb | Gun-Metal = 85% Cu + 15% Zn",
+      "Cartridge = 95% Cu + 5% Zn | Gun-Metal = 96% Cu + 4% Sn"
+    ],
+    ans: 1,
+    hint: "कार्ट्रिज पीतल सबसे अधिक तन्य होता है (70:30); गन मेटल का प्रसिद्ध मानक '88-10-2' है।",
+    exp: "NIMI Table 2 व 3 के अनुसार Cartridge Brass = 70% Cu + 30% Zn (Muntz Metal = 60:40), तथा Admiralty Gun-Metal = 88% Cu + 10% Sn + 2% Zn।",
+    wrongReasons: [
+      "60:40 Muntz Metal होता है जो Hot-working के लिए है।",
+      "सही: Cartridge Brass (70:30) और Admiralty Gun-Metal (88:10:2)।",
+      "58:39:3 Free-cutting brass है।",
+      "95:5 Gilding metal (आभूषण कार्य) है।"
+    ]
+  },
+  {
+    id: "tt136", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "NIMI Ex. 1.6.82 • Non-Ferrous Ores", examYear: "2024 CBT",
+    q: "Copper, Lead, Zinc और Tin के मुख्य अयस्कों (Ores) का सही मिलान चुनें:",
+    options: [
+      "Cu = Bauxite, Pb = Haematite, Zn = Galena, Sn = Blende",
+      "Cu = Malachite/Pyrites, Pb = Galena, Zn = Calamine/Blende, Sn = Cassiterite",
+      "Cu = Galena, Pb = Bauxite, Zn = Cassiterite, Sn = Malachite",
+      "Cu = Siderite, Pb = Limonite, Zn = Magnetite, Sn = Pyrites"
+    ],
+    ans: 1,
+    hint: "सीसा (Lead) का अयस्क Galena, टिन का Tinstone (Cassiterite) और एल्युमिनियम का Bauxite होता है।",
+    exp: "NIMI Ex. 1.6.82 के अनुसार: Copper = Malachite (55%) / Pyrites (32%), Lead = Galena, Zinc = Calamine / Blende, Tin = Cassiterite (Tinstone), Aluminium = Bauxite।",
+    wrongReasons: [
+      "Bauxite एल्युमिनियम का और Haematite लोहे का अयस्क है।",
+      "सही: Malachite (Cu), Galena (Pb), Calamine/Blende (Zn), Cassiterite (Sn)।",
+      "यह गलत जोड़ी है।",
+      "Siderite, Limonite, Magnetite लोहे (Iron) के अयस्क हैं।"
+    ]
+  },
+  {
+    id: "tt137", subject: "TT", chapterId: "tt_8_materials", year: 1, topic: "Materials",
+    examTag: "Heat Treatment • Cooling & Tempering", examYear: "2024 CBT",
+    q: "बिना Quenching किए केवल ~500°C पर अमोनिया गैस (NH₃) द्वारा स्टील की सतह को अत्यंत कठोर बनाने की Case Hardening विधि कौन-सी है, और Normalizing में स्टील कैसे ठंडा होता है?",
+    options: [
+      "Carburizing; पानी में Quenching",
+      "Nitriding; शांत हवा (Still Air) में",
+      "Cyaniding; भट्टी के अंदर धीरे-धीरे",
+      "Tempering; Brine घोल में"
+    ],
+    ans: 1,
+    hint: "अमोनिया गैस में नाइट्रोजन होती है जिससे Quenching की जरूरत नहीं पड़ती और जॉब मुड़ता नहीं।",
+    exp: "Nitriding में 500°C पर NH₃ गैस से सतह कठोर की जाती है (बिना क्वेंचिंग के)। Normalizing में स्टील को शांत हवा (Still Air) में ठंडा करते हैं।",
+    wrongReasons: [
+      "Carburizing ~900°C पर कार्बन स्रोत के साथ होती है।",
+      "सही: Nitriding (NH₃ गैस, बिना Quenching) व Normalizing (Still Air cooling)।",
+      "भट्टी के अंदर धीरे-धीरे ठंडा करना Annealing है।",
+      "Brine (नमक पानी) सबसे तेज़ Quenching (Hardening) माध्यम है।"
+    ]
+  },
+  {
+    id: "tt138", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.45 • Snips & SWG", examYear: "2024 CBT",
+    q: "Straight Snip के कटिंग ब्लेड का कोण (Cutting Angle) कितना होता है, तथा SWG से तार का व्यास कहाँ चेक किया जाता है?",
+    options: [
+      "60°; गोल छेद (Relieving Hole) में",
+      "87°; केवल बाहरी Slot में",
+      "45°; केंद्र के बड़े छेद में",
+      "90°; Vernier द्वारा"
+    ],
+    ans: 1,
+    hint: "स्निप ब्लेड बहुत मजबूत (87°) होते हैं; SWG का गोल छेद केवल रिलीफ के लिए होता है।",
+    exp: "NIMI Ex. 1.3.45 के अनुसार Straight Snips का Cutting Angle 87° होता है और SWG में शीट या तार हमेशा Slot में चेक करते हैं (गोल छेद में नहीं)।",
+    wrongReasons: [
+      "गोल छेद (Relieving Hole) केवल तार या बबर के निकास के लिए होते हैं, मापने हेतु नहीं।",
+      "सही: Snip Cutting Angle = 87° और SWG माप केवल Slot में ली जाती है।",
+      "45° बहुत कमजोर धार होगी जो मुड़ जाएगी।",
+      "SWG में 87° का कोण ब्लेड ग्राइंडिंग हेतु मानक है।"
+    ]
+  },
+  {
+    id: "tt139", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.48 • Stakes", examYear: "2024 CBT",
+    q: "शीट मेटल में तेज 90° मोड़ (Sharp Bends) व डिब्बे के किनारे मोड़ने के लिए कौन-सा Stake, और गोल डिस्क पर Flange उठाने हेतु कौन-सा Stake उपयोग होता है?",
+    options: [
+      "Funnel Stake और Bick Iron",
+      "Hatchet Stake और Half-Moon Stake",
+      "Round Bottom Stake और Creasing Iron",
+      "Tinman's Anvil और Horse"
+    ],
+    ans: 1,
+    hint: "कुल्हाड़ी जैसा तेज बेवेल्ड किनारा और अर्ध-चंद्राकार बेवेल्ड किनारा पहचानें।",
+    exp: "Hatchet Stake तेज 90° मोड़ व किनारे मोड़ने हेतु, जबकि Half-Moon Stake गोल डिस्क के किनारों पर Flanges उठाने हेतु उपयोग होता है।",
+    wrongReasons: [
+      "Funnel Stake कीप/शंकु बनाने और Bick Iron टोंटी व कोनों के लिए है।",
+      "सही: Sharp bends = Hatchet Stake | Disc flanging = Half-Moon Stake।",
+      "Round Bottom Stake गोल तला जोड़ने व Creasing Iron बीडिंग हेतु है।",
+      "Tinman's Anvil चपटा प्लानिशिंग व Horse होल्डर है।"
+    ]
+  },
+  {
+    id: "tt140", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.49 • Seam & Groover Allowance", examYear: "2024 CBT",
+    q: "यदि Hand Groover की चौड़ाई 6 mm है और 0.5 mm मोटी शीट पर Locked Grooved Joint बनाना हो, तो प्रत्येक किनारे का Fold Size (W) कितना होगा?",
+    options: ["5.5 mm", "4.5 mm", "7.5 mm", "3.0 mm"],
+    ans: 1,
+    hint: "NIMI सूत्र: Fold Width = Groover Width − (3 × Sheet Thickness)।",
+    exp: "NIMI Ex. 1.3.49 के अनुसार Fold Size = Groover Width − 3T = 6 − (3 × 0.5) = 6 − 1.5 = 4.5 mm होता है।",
+    wrongReasons: [
+      "6 − 0.5 = 5.5 गलत है क्योंकि जोड़ में 3 मोटाइयाँ समाती हैं।",
+      "सही: 6 − (3 × 0.5) = 4.5 mm।",
+      "7.5 mm ग्रूवर में फिट ही नहीं होगा।",
+      "3.0 mm बहुत ढीला व छोटा हो जाएगा।"
+    ]
+  },
+  {
+    id: "tt141", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.49 • Wiring & Hemming", examYear: "2023 CBT",
+    q: "Edge Stiffening में किस प्रकार की Wiring वक्राकार (Curved) किनारों पर नहीं की जा सकती, तथा Single Hem को 90° कोने पर मोड़ने हेतु कौन-सा Notch काटते हैं?",
+    options: [
+      "Solid Wiring; Square Notch",
+      "False Wiring; Slant Notch (45°)",
+      "Beaded Wiring; Wire Notch",
+      "Curling; Straight Notch"
+    ],
+    ans: 1,
+    hint: "मोड़ने के बाद तार को बाहर खींचकर निकालना गोल किनारे से संभव नहीं होता।",
+    exp: "NIMI Ex. 1.3.49 के अनुसार False Wiring में मोड़ने के बाद तार निकाला जाता है, जो Curved edges पर नहीं हो सकता; Single Hem कोनों पर Slant Notch (45°) काटते हैं।",
+    wrongReasons: [
+      "Solid Wiring वक्र किनारों पर भी हो सकती है (जैसे बाल्टी के ऊपर का किनारा)।",
+      "सही: False Wiring वक्र किनारों पर नहीं होती और Single Hem हेतु Slant Notch काटते हैं।",
+      "गलत विकल्प।",
+      "गलत विकल्प।"
+    ]
+  },
+  {
+    id: "tt142", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.52–55 • Riveting Defects", examYear: "2024 CBT",
+    q: "रिवेटिंग जोड़ में यदि किनारों से रिवेट की दूरी बहुत अधिक रखी जाए तो कौन-सा दोष उत्पन्न होता है, और Fluid-tight joint बनाने हेतु कौन-सा टूल प्रयोग होता है?",
+    options: [
+      "Tearing; Drift",
+      "Gaping; Fullering Tool",
+      "Buckling; Rivet Snap",
+      "Splitting; Pop Riveter"
+    ],
+    ans: 1,
+    hint: "अधिक किनारे की दूरी से प्लेट का बाहरी सिरा ऊपर खुल जाता है; पूरी सतह दबाकर रिसाव रोकते हैं।",
+    exp: "अधिक Edge Distance से 'Gaping' और अधिक Pitch से 'Buckling' होता है। Fullering Tool प्लेट के पूरे किनारे को दबाकर बॉयलर/टैंक को Fluid-tight बनाता है।",
+    wrongReasons: [
+      "Tearing कम Pitch से और Drift छेद मिलाने हेतु है।",
+      "सही: अधिक Edge Distance = Gaping और Fluid-tight joint = Fullering Tool।",
+      "Buckling अधिक Pitch से होता है।",
+      "Splitting कम Edge Distance से होता है।"
+    ]
+  },
+  {
+    id: "tt143", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.50 • Eutectic Solder", examYear: "2024 CBT",
+    q: "Tin और Lead के किस अनुपात वाला Soft Solder 'Eutectic Alloy' कहलाता है जो सबसे कम तापमान (183°C) पर सीधे पिघलता है?",
+    options: [
+      "50% Tin + 50% Lead",
+      "63% Tin + 37% Lead",
+      "40% Tin + 60% Lead",
+      "70% Tin + 30% Lead"
+    ],
+    ans: 1,
+    hint: "यह बिना Plastic अवस्था में रुके सीधे ठोस से द्रव बन जाता है।",
+    exp: "NIMI Ex. 1.3.50 के अनुसार 63% Tin + 37% Lead को Eutectic Solder कहते हैं, जो सभी Tin-Lead मिश्रणों में सबसे कम तापमान 183°C पर पिघलता है।",
+    wrongReasons: [
+      "50:50 Common Solder है (लगभग 212°C तक पिघलता है)।",
+      "सही: 63% Tin + 37% Lead = Eutectic Alloy (183°C)।",
+      "40:60 Coarse Solder है (GI शीट हेतु)।",
+      "70:30 Fine Solder है।"
+    ]
+  },
+  {
+    id: "tt144", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.50 • Soldering Fluxes", examYear: "2024 CBT",
+    q: "Stainless Steel की सोल्डरिंग के लिए कौन-सा Flux उपयोग किया जाता है, जिसे हमेशा प्लास्टिक की बोतल में रखना पड़ता है (काँच में नहीं)?",
+    options: ["Rosin", "Tallow", "Phosphoric Acid", "Borax"],
+    ans: 2,
+    hint: "यह अत्यंत क्रियाशील अकार्बनिक अम्ल काँच (Glass) को भी नुकसान पहुँचाता है।",
+    exp: "NIMI Ex. 1.3.50 के अनुसार Stainless Steel की सोल्डरिंग में Phosphoric Acid उपयोग होता है और यह काँच पर हमला करता है इसलिए इसे Plastic containers में रखते हैं।",
+    wrongReasons: [
+      "Rosin इलेक्ट्रिकल व ताँबा/पीतल हेतु Non-corrosive flux है।",
+      "Tallow लेड (Lead) व प्यूटर की सोल्डरिंग हेतु है।",
+      "सही: Stainless Steel सोल्डरिंग में Phosphoric Acid उपयोग होता है।",
+      "Borax (सुहागा) Brazing का फ्लक्स है।"
+    ]
+  },
+  {
+    id: "tt145", subject: "TT", chapterId: "tt_9_sheet_metal", year: 1, topic: "Sheet Metal",
+    examTag: "NIMI Ex. 1.3.51 • Silver Brazing", examYear: "2024 CBT",
+    q: "रॉक ड्रिल और मिलिंग कटर पर Tungsten Carbide Tips को जोड़ने के लिए कौन-सी विधि उपयोग की जाती है?",
+    options: [
+      "Soft Soldering (63/37)",
+      "Silver Brazing / Hard Soldering (600°C–850°C)",
+      "Gas Cutting",
+      "Sweat Soldering"
+    ],
+    ans: 1,
+    hint: "इसमें 40–60% चाँदी, ताँबा व जस्ता वाली फिलर रॉड से उच्च-मजबूती जोड़ बनता है।",
+    exp: "NIMI Ex. 1.3.51 के अनुसार कटिंग टूल्स व रॉक ड्रिल्स पर Tungsten Carbide Tips जोड़ने हेतु Silver Brazing (600°C–850°C) उपयोग होती है।",
+    wrongReasons: [
+      "Soft Soldering (<450°C) कटिंग टूल की गर्मी व झटके नहीं सह सकती।",
+      "सही: Tungsten Carbide Tips जोड़ने में Silver Brazing प्रयोग होती है।",
+      "Gas Cutting धातु काटने की प्रक्रिया है।",
+      "Sweating पतली शीट पैचिंग की सोल्डरिंग विधि है।"
+    ]
   }
 ];
