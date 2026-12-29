@@ -3926,5 +3926,1588 @@ window.ITI_QUIZZES = [
       "Gas Cutting धातु काटने की प्रक्रिया है।",
       "Sweating पतली शीट पैचिंग की सोल्डरिंग विधि है।"
     ]
+  },
+  {
+      "id": "tt146",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "वर्कशॉप के फर्श पर तेल या ग्रीस गिर जाने पर उसे तुरंत किससे साफ करना चाहिए?",
+      "options": [
+          "पानी और साबुन से धोकर",
+          "लकड़ी के बुरादे (Sawdust) या सूखी रेत से",
+          "पेट्रोल छिड़ककर",
+          "हाथ से पोंछकर खुला छोड़ दें"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "पानी डालने से तेल के ऊपर फिसलन और अधिक बढ़ जाती है।",
+          "सही: Sawdust या सूखी रेत तेल को सोख लेती है जिससे फिसलने की दुर्घटना रुकती है।",
+          "पेट्रोल बेहद ज्वलनशील है और आग लगने का खतरा पैदा करता है।",
+          "तेल खुला छोड़ने से फिसलकर गिरने की गंभीर दुर्घटना हो सकती है।"
+      ]
+  },
+  {
+      "id": "tt147",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "कितने डेसिबल (dB) से अधिक शोर वाले कार्यक्षेत्र में Ear Plugs / Ear Muffs पहनना अनिवार्य होता है?",
+      "options": [
+          "45 dB",
+          "60 dB",
+          "85 dB",
+          "140 dB"
+      ],
+      "ans": 2,
+      "wrongReasons": [
+          "45 dB सामान्य बातचीत से भी कम शांत स्तर है।",
+          "60 dB सामान्य वार्तालाप का स्तर है, इससे कान को नुकसान नहीं होता।",
+          "सही: 85 dB से अधिक लगातार शोर सुनने की क्षमता को नुकसान पहुँचाता है।",
+          "140 dB दर्द की सीमा (Threshold of Pain) है, इससे बहुत पहले सुरक्षा जरूरी है।"
+      ]
+  },
+  {
+      "id": "tt148",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "कितनी ऊँचाई से अधिक पर काम करते समय Safety Harness (सुरक्षा बेल्ट) पहनना अनिवार्य है?",
+      "options": [
+          "0.5 मीटर",
+          "1.8 मीटर (6 फीट)",
+          "5 मीटर",
+          "10 मीटर"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "0.5 मीटर एक सामान्य स्टूल जितनी ऊँचाई है।",
+          "सही: मानक सुरक्षा नियमों के अनुसार 1.8 मीटर (6 फीट) से ऊपर कार्य में Safety Harness अनिवार्य है।",
+          "5 मीटर बहुत देर हो जाएगी — 1.8 मीटर से ही गिरने का गंभीर जोखिम शुरू होता है।",
+          "10 मीटर ऊँचाई पर बिना सुरक्षा के काम करना जानलेवा है।"
+      ]
+  },
+  {
+      "id": "tt149",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "कृत्रिम श्वसन की किस विधि में पीड़ित को 'पीठ के बल' (Supine Position) लिटाया जाता है?",
+      "options": [
+          "Schafer's Method",
+          "Silvester's Method",
+          "Holger-Nielsen Method",
+          "Recovery Position"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Schafer's विधि में पीड़ित को पेट के बल (Prone Position) लिटाया जाता है।",
+          "सही: Silvester's विधि में पीड़ित को पीठ के बल लिटाकर बाहों को ऊपर-नीचे लाया जाता है।",
+          "Holger-Nielsen विधि में भी पीड़ित पेट के बल होता है।",
+          "Recovery Position में घायल को करवट लिटाया जाता है।"
+      ]
+  },
+  {
+      "id": "tt150",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "कचरा पृथक्करण (Waste Segregation) में 'धातु के टुकड़ों (Metal Scrap)' और 'कागज (Waste Paper)' के डस्टबिन का रंग क्रमशः क्या होता है?",
+      "options": [
+          "लाल (Red) और नीला (Blue)",
+          "हरा (Green) और पीला (Yellow)",
+          "काला (Black) और लाल (Red)",
+          "पीला (Yellow) और हरा (Green)"
+      ],
+      "ans": 0,
+      "wrongReasons": [
+          "सही: Metal = Red (लाल) और Paper = Blue (नीला) बिन में डाला जाता है।",
+          "हरा काँच (Glass) के लिए और पीला प्लास्टिक (Plastic) के लिए होता है।",
+          "काला जैविक/खाद्य कचरे के लिए होता है, कागज के लिए लाल नहीं।",
+          "पीला प्लास्टिक और हरा काँच के लिए निर्धारित है।"
+      ]
+  },
+  {
+      "id": "tt151",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "ISO 7010 में Warning Sign (चेतावनी संकेत) का Prefix अक्षर व पीले रंग का न्यूनतम क्षेत्र प्रतिशत कितना होता है?",
+      "options": [
+          "Prefix 'P', कम से कम 35%",
+          "Prefix 'W', कम से कम 50%",
+          "Prefix 'M', कम से कम 50%",
+          "Prefix 'E', कम से कम 35%"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Prefix 'P' और लाल रंग ≥ 35% Prohibition Signs के लिए होता है।",
+          "सही: Warning Sign त्रिभुजाकार होता है, Prefix 'W' और पीली पृष्ठभूमि ≥ 50% होती है।",
+          "Prefix 'M' (नीला ≥ 50%) Mandatory Signs के लिए होता है।",
+          "Prefix 'E' (हरा ≥ 50%) Safe Condition / Emergency Signs के लिए होता है।"
+      ]
+  },
+  {
+      "id": "tt152",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "भारी वजन को जमीन से हाथ से उठाते समय (Manual Lifting) सही मुद्रा क्या होनी चाहिए?",
+      "options": [
+          "पैरों को सीधा रखकर कमर को मोड़ते हुए उठाएँ (Stoop Lifting)",
+          "घुटनों को मोड़कर, पीठ सीधी रखते हुए टाँगों की ताकत से उठाएँ",
+          "वजन को शरीर से जितना दूर हो सके उतना दूर पकड़कर उठाएँ",
+          "तेज झटके के साथ एक ही बार में उठा लें"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Stoop lifting से रीढ़ की हड्डी (Spine) पर 6 गुना अधिक दबाव पड़ता है।",
+          "सही: घुटने मोड़कर और पीठ सीधी रखकर टाँगों की मांसपेशियों से वजन उठाना सबसे सुरक्षित है।",
+          "वजन शरीर के पास होना चाहिए, दूर रखने से कमर पर तनाव बढ़ता है।",
+          "झटके से उठाने पर मांसपेशी खिंच सकती है या डिस्क खिसक सकती है।"
+      ]
+  },
+  {
+      "id": "tt153",
+      "chapterId": "tt_1_safety",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Safety",
+      "q": "ऐसी अनियोजित घटना जिसमें चोट लगते-लगते बाल-बाल बच गई हो (जैसे ऊँचाई से हथौड़ा गिरा पर किसी को नहीं लगा), क्या कहलाती है?",
+      "options": [
+          "Fatal Accident",
+          "Near Miss",
+          "Occupational Disease",
+          "Standardization"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Fatal Accident में मृत्यु होती है।",
+          "सही: बाल-बाल बचने की घटना को 'Near Miss' कहते हैं और इसे रिपोर्ट करना जरूरी होता है।",
+          "Occupational Disease कार्यस्थल से लंबे समय में होने वाली बीमारी है।",
+          "Standardization 5S का चौथा चरण है।"
+      ]
+  },
+  {
+      "id": "tt154",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "घड़ीसाज़ी या फिटर वर्कशॉप में बहुत पतले तार, पिन या सूक्ष्म ड्रिल पकड़ने के लिए किस वाइस का उपयोग किया जाता है?",
+      "options": [
+          "Pipe Vice",
+          "Hand Vice",
+          "Pin Vice",
+          "Leg Vice"
+      ],
+      "ans": 2,
+      "wrongReasons": [
+          "Pipe Vice गोल पाइप को 4 बिंदुओं पर पकड़ने के लिए होता है।",
+          "Hand Vice छोटे स्क्रू व रिवेट पकड़ने हेतु Wing nut वाला वाइस है।",
+          "सही: Pin Vice में Collet Chuck होता है जो पतले तार या पिन को आसानी से पकड़ता है।",
+          "Leg Vice फोर्ज शॉप में भारी हैमरिंग कार्य के लिए होता है।"
+      ]
+  },
+  {
+      "id": "tt155",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "Double-Ended Open Spanner के जबड़े पाने के मुख्य अक्ष (Axis) से कितने डिग्री के कोण पर झुके होते हैं?",
+      "options": [
+          "5°",
+          "15°",
+          "45°",
+          "90°"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "5° कोण तंग जगह में पाना पलटने के लिए पर्याप्त नहीं होता।",
+          "सही: 15° के झुकाव के कारण संकरी जगह में पाने को पलटकर (Flip) नट आसानी से घुमाया जा सकता है।",
+          "45° कोण सामान्य Open-ended spanner में नहीं होता।",
+          "90° पर सिरे होने से बोल्ट घुमाना कठिन होगा।"
+      ]
+  },
+  {
+      "id": "tt156",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "Adjustable Spanner का उपयोग करते समय बल हमेशा किस दिशा में लगाना चाहिए?",
+      "options": [
+          "Movable Jaw (चलने वाले जबड़े) की ओर",
+          "Fixed Jaw (स्थिर जबड़े) की ओर",
+          "हथौड़े से ठोककर किसी भी दिशा में",
+          "पीछे पाइप फँसाकर विपरीत दिशा में"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Movable Jaw पर जोर देने से Worm screw या जबड़ा टूट/ढीला हो सकता है।",
+          "सही: पूरा भार मजबूत Fixed Jaw पर पड़े, इसलिए हमेशा Fixed Jaw की दिशा में खींचें।",
+          "पाने पर कभी हथौड़े से चोट नहीं मारनी चाहिए।",
+          "पाइप (Cheater bar) लगाना असुरक्षित है और टूल तोड़ सकता है।"
+      ]
+  },
+  {
+      "id": "tt157",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "नट-बोल्ट कसते समय किस Spanner से नट के कोने खराब होने की संभावना सबसे कम होती है क्योंकि वह 12 बिंदुओं पर पकड़ बनाता है?",
+      "options": [
+          "Single-ended Open Spanner",
+          "Ring Spanner",
+          "Adjustable Wrench",
+          "Pipe Wrench"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Open Spanner केवल 2 समानांतर फलकों को पकड़ता है और फिसल सकता है।",
+          "सही: Ring Spanner (12-point Bi-hex) नट को चारों तरफ से घेरता है जिससे फिसलन नहीं होती।",
+          "Adjustable Wrench में बैकलेश होने से कोने गोल हो सकते हैं।",
+          "Pipe Wrench के दाँतेदार जबड़े नट-बोल्ट के कोनों को काट/खराब कर देते हैं।"
+      ]
+  },
+  {
+      "id": "tt158",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "Bench Vice का साइज किस आधार पर निर्दिष्ट (Specify) किया जाता है और फिनिश जॉब को बचाने के लिए उस पर क्या लगाते हैं?",
+      "options": [
+          "Spindle की लंबाई; Rubber Pad",
+          "जबड़ों की चौड़ाई (Width of Jaws); Aluminium Soft Jaws",
+          "वाइस का कुल वजन; Steel Plate",
+          "हैंडल की लंबाई; Sandpaper"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Bench Vice का साइज स्पिंडल की लंबाई से नहीं नापा जाता।",
+          "सही: Bench Vice का साइज जबड़ों की चौड़ाई (जैसे 150 mm) से और सुरक्षा हेतु Aluminium/Copper Soft Jaws लगते हैं।",
+          "वजन से Bench Vice की श्रेणी नहीं बताई जाती।",
+          "हैंडल की लंबाई साइज नहीं बताती और Sandpaper जॉब खुरच देगा।"
+      ]
+  },
+  {
+      "id": "tt159",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "Screwdriver (पेचकस) का साइज कैसे लिया जाता है?",
+      "options": [
+          "केवल हैंडल के व्यास से",
+          "Blade की लंबाई और Tip की चौड़ाई से",
+          "कुल वजन (ग्राम) से",
+          "टिप के कोण से"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "हैंडल का व्यास पकड़ने के लिए होता है, साइज निर्धारण के लिए नहीं।",
+          "सही: Screwdriver को उसके Blade की लंबाई और Tip की चौड़ाई से निर्दिष्ट किया जाता है।",
+          "हथौड़े को वजन से बताते हैं, पेचकस को नहीं।",
+          "स्क्रूड्राइवर का साइज कोण से नहीं मापा जाता।"
+      ]
+  },
+  {
+      "id": "tt160",
+      "chapterId": "tt_2_tools_overview",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fitter Tools Overview",
+      "q": "सँकरे स्थान (Restricted Space) में छोटे टैप घुमाने के लिए कौन-सा Tap Wrench सबसे उपयुक्त होता है?",
+      "options": [
+          "Double-ended Adjustable (Bar) Tap Wrench",
+          "T-Handle Tap Wrench",
+          "Pipe Wrench",
+          "Open-ended Spanner"
+      ],
+      "ans": 1,
+      "wrongReasons": [
+          "Bar Type Tap Wrench को घुमाने के लिए चारों तरफ खुली जगह चाहिए।",
+          "सही: T-Handle Tap Wrench एक हाथ से संकरी या गहरी जगह में आसानी से घुमाया जा सकता है।",
+          "Pipe Wrench का उपयोग टैप पर नहीं किया जाता, टैप टूट जाएगा।",
+          "Open-ended spanner टैप को सीध (Alignment) में नहीं रख पाता।"
+      ]
+  },
+  {
+      "id": "tt161",
+      "chapterId": "tt_3_steel_rule",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Steel Rule",
+      "q": "SI प्रणाली में लंबाई की मूल इकाई क्या है, तथा 1 Millimetre (mm) में कितने Micrometre (µm) होते हैं?",
+      "options": [
+          "Centimetre; 100 µm",
+          "Metre; 1000 µm",
+          "Millimetre; 10 µm",
+          "Yard; 1000 µm"
+      ],
+      "ans": 1,
+      "hint": "1 µm = 0.001 mm होता है और NIMI के अनुसार SI की Base Unit मीटर है।",
+      "exp": "SI प्रणाली में लंबाई की मूल इकाई Metre है, इंजीनियरिंग ड्रॉइंग में मानक इकाई mm है तथा 1 mm = 1000 µm (1 µm = 0.001 mm) होता है।",
+      "wrongReasons": [
+          "Centimetre मूल इकाई नहीं है और 1 mm = 1000 µm होता है।",
+          "सही: SI Base Unit Metre है और 1 mm = 1000 µm होता है।",
+          "Millimetre इंजीनियरिंग प्रैक्टिस की इकाई है, SI Base Unit नहीं।",
+          "Yard ब्रिटिश (Imperial) प्रणाली की मूल इकाई है।"
+      ]
+  },
+  {
+      "id": "tt162",
+      "chapterId": "tt_3_steel_rule",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Steel Rule",
+      "q": "NIMI के अनुसार Short Steel Rule Set में होल्डर के साथ कितने छोटे ब्लेड आते हैं और उनकी लंबाई रेंज क्या होती है?",
+      "options": [
+          "3 ब्लेड: 1\" से 3\"",
+          "5 ब्लेड: 1/4\", 3/8\", 1/2\", 3/4\", 1\"",
+          "6 ब्लेड: 10 mm से 60 mm",
+          "4 ब्लेड: 1/8\" से 1/2\""
+      ],
+      "ans": 1,
+      "hint": "NIMI Fig 7 में होल्डर के साथ 5 छोटे ब्लेड दिखाए गए हैं जिन पर 32nds और 64ths अंकित होते हैं।",
+      "exp": "Short Steel Rule Set में 5 छोटे ब्लेड (1/4\", 3/8\", 1/2\", 3/4\" और 1\") स्लॉटेड होल्डर व Knurled Nut के साथ आते हैं।",
+      "wrongReasons": [
+          "3 ब्लेड (1\"–3\") गलत संख्या व साइज है।",
+          "सही: 5 ब्लेड (1/4\" से 1\" तक), एक तरफ 32nds और दूसरी तरफ 64ths अंकित।",
+          "मानक NIMI Short Steel Rule Set इंच साइज (1/4\"–1\") में 5 ब्लेड के साथ आता है।",
+          "इसमें 4 नहीं बल्कि 5 ब्लेड होते हैं।"
+      ]
+  },
+  {
+      "id": "tt163",
+      "chapterId": "tt_3_steel_rule",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Steel Rule",
+      "q": "Steel Rule with Tapered End की चौड़ाई 2 inch के निशान पर 1/2 inch से घटकर सिरे पर कितनी रह जाती है?",
+      "options": [
+          "1/4 inch",
+          "1/8 inch",
+          "1/16 inch",
+          "3/8 inch"
+      ],
+      "ans": 1,
+      "hint": "छोटे छेदों और संकरे स्लॉट में घुसने के लिए सिरा 1/2\" से घटकर एक चौथाई से भी आधा हो जाता है।",
+      "exp": "Tapered End Steel Rule में 2 inch निशान पर 1/2 inch चौड़ाई से टेपर होकर सिरे पर 1/8 inch चौड़ाई होती है, जिससे छोटे छेदों व स्लॉट की माप ली जाती है।",
+      "wrongReasons": [
+          "1/4 inch सिरे की अंतिम चौड़ाई से दोगुनी है।",
+          "सही: 2 inch निशान पर 1/2\" से टेपर होकर सिरे पर 1/8\" चौड़ाई होती है।",
+          "1/16 inch बहुत पतली नोक हो जाएगी जो आसानी से मुड़ सकती है।",
+          "3/8 inch टेपर के बीच की चौड़ाई है, अंतिम सिरे की नहीं।"
+      ]
+  },
+  {
+      "id": "tt164",
+      "chapterId": "tt_3_steel_rule",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Steel Rule",
+      "q": "Foundry (ढलाई) और Pattern Making में पिघली धातु के ठंडा होने पर सिकुड़न की भरपाई के लिए किस Steel Rule का प्रयोग होता है?",
+      "options": [
+          "Flexible Steel Rule",
+          "Narrow Steel Rule",
+          "Shrink Rule",
+          "Circumference Rule"
+      ],
+      "ans": 2,
+      "hint": "इस रूल के निशान वास्तविक मिलीमीटर/इंच से 1%–2% बड़े बने होते हैं।",
+      "exp": "Shrink Rule पर निशान धातु के Shrinkage Allowance के अनुसार वास्तविक से थोड़े बड़े अंकित होते हैं, जिससे पैटर्न थोड़ा बड़ा बनता है और ठंडा होने पर सही साइज मिलता है।",
+      "wrongReasons": [
+          "Flexible Rule वक्राकार (Curved) सतहों पर मोड़कर मापने हेतु होता है।",
+          "Narrow Rule (~5 mm) संकरे Keyways व छोटे छेद मापने हेतु होता है।",
+          "सही: Foundry व Pattern Making में Shrink Rule का प्रयोग होता है।",
+          "Circumference Rule शीट मेटल में व्यास से सीधे परिधि (πD) मापने हेतु होता है।"
+      ]
+  },
+  {
+      "id": "tt165",
+      "chapterId": "tt_3_steel_rule",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Steel Rule",
+      "q": "Steel Measuring Tape के आगे लगा L-आकार का हुक थोड़ा ढीला (आगे-पीछे खिसकने योग्य) क्यों बनाया जाता है?",
+      "options": [
+          "सस्ते निर्माण व रिवेट ढीला होने के कारण",
+          "केवल टेप को केस में अटकने से बचाने के लिए",
+          "हुक की मोटाई के बराबर खिसककर बाहरी व अंदरूनी दोनों माप सटीक देने के लिए",
+          "ताकि हुक आसानी से टूटकर बदला जा सके"
+      ],
+      "ans": 2,
+      "hint": "बाहरी माप में खींचते समय और अंदरूनी माप में दबाते समय हुक की मोटाई का अंतर कौन संतुलित करता है?",
+      "exp": "Floating Zero Hook जानबूझकर अपनी मोटाई (~1 mm) जितना खिसकता है — बाहर से खींचने पर मोटाई जुड़ती है और अंदर दबाने पर मोटाई घटती है, जिससे True Zero माप मिलती है।",
+      "wrongReasons": [
+          "यह निर्माण दोष नहीं बल्कि सटीकता के लिए सोचा-समझा इंजीनियरिंग डिज़ाइन है।",
+          "केस स्टॉप के अलावा इसका मुख्य कार्य बाहरी व अंदरूनी True Zero देना है।",
+          "सही: Floating Hook अपनी मोटाई के बराबर खिसककर बाहरी (Pull) और अंदरूनी (Push) दोनों माप सटीक रखता है।",
+          "इसे बदलने के लिए ढीला नहीं बनाया जाता।"
+      ]
+  },
+  {
+      "id": "tt166",
+      "chapterId": "tt_3_steel_rule",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Steel Rule",
+      "q": "Steel Rule की सटीकता बनाए रखने के लिए NIMI के अनुसार कौन-सी सावधानी आवश्यक है?",
+      "options": [
+          "इसे File व Chisel के साथ एक ही टूलबॉक्स में रखना",
+          "माप लेते समय स्केल को हमेशा चपटा (Flat) रखना",
+          "कटिंग टूल्स से अलग रखना और प्रयोग न होने पर हल्के तेल की परत लगाना",
+          "चलती लेथ चक पर माप लेकर समय बचाना"
+      ],
+      "ans": 2,
+      "hint": "घिसाव और जंग से बचाने के लिए भंडारण नियम याद करें।",
+      "exp": "NIMI नियम के अनुसार Steel Rule को कटिंग टूल्स से अलग रखना चाहिए, किनारों को चोट से बचाना चाहिए और उपयोग न होने पर पतले तेल की परत लगाकर रखना चाहिए।",
+      "wrongReasons": [
+          "File/Chisel के साथ रखने से ग्रेजुएशन व किनारे घिसकर खराब हो जाते हैं।",
+          "चपटा रखने से मोटाई का अंतर आता है; सटीकता हेतु Edgewise (खड़ा) रखना चाहिए।",
+          "सही: कटिंग टूल्स से अलग रखना व पतले तेल की परत लगाकर जंग से बचाना।",
+          "चलती मशीन पर माप लेना गंभीर दुर्घटना का कारण बनता है।"
+      ]
+  },
+  {
+      "id": "tt167",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "साधारण कैलीपर (Ordinary Caliper) का साइज (Specification) किस दूरी से व्यक्त किया जाता है?",
+      "options": [
+          "दोनों टाँगों की नोकों के बीच की अधिकतम दूरी",
+          "पिवट या रिवेट के केंद्र से टाँग की नोक (Point of Leg) तक की दूरी",
+          "कैलीपर की कुल बाहरी लंबाई ऊपर से नीचे तक",
+          "स्प्रिंग के व्यास से टाँग के मध्य तक की दूरी"
+      ],
+      "ans": 1,
+      "hint": "NIMI Fig 1 में ऊपर रिवेट के केंद्र से नीचे टाँग के सिरे तक 'SIZE' दिखाया गया है।",
+      "exp": "साधारण कैलीपर का साइज हमेशा उसके पिवट या रिवेट (Fulcrum) के केंद्र से टाँग की नोक (Point of Leg) तक की सीधी दूरी से नापा जाता है (जैसे 100, 150, 200, 300 mm)।",
+      "wrongReasons": [
+          "दोनों नोकों के बीच की दूरी तो मापने की रेंज/क्षमता है, न कि कैलीपर का नामित साइज।",
+          "सही: Pivot/Rivet के केंद्र से टाँग की नोक तक की दूरी ही कैलीपर का साइज है।",
+          "ऊपरी रिंग/स्प्रिंग के शीर्ष को साइज में नहीं गिना जाता।",
+          "यह गलत मापदंड है।"
+      ]
+  },
+  {
+      "id": "tt168",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "Inside Caliper से ली गई माप को Steel Rule पर सही ढंग से पढ़ने के लिए Steel Rule के 0 सिरे को कहाँ टिकाया जाता है?",
+      "options": [
+          "हवा में हाथ की उँगली पर पकड़कर",
+          "समतल Surface Plate या Angle Plate की सतह से सटाकर",
+          "बेंच वाइस के नर्ल्ड जबड़े के बीच दबाकर",
+          "10 mm के निशान पर रखकर"
+      ],
+      "ans": 1,
+      "hint": "अंदरूनी टाँग बाहर की ओर मुड़ी होने से उँगली के सहारे सही संदर्भ नहीं मिल पाता।",
+      "exp": "Inside Caliper की माप पढ़ने के लिए Steel Rule का 0 सिरा और कैलीपर की एक टाँग दोनों को किसी समतल Surface Plate या Angle Plate पर लंबवत टिकाकर दूसरी टाँग से रीडिंग पढ़ी जाती है।",
+      "wrongReasons": [
+          "उँगली का सहारा Outside Caliper में 0 किनारे पर किया जाता है, Inside Caliper में नहीं।",
+          "सही: Surface Plate या Angle Plate के समतल संदर्भ (Datum) से सटाकर पढ़ा जाता है।",
+          "वाइस में दबाने से स्केल मुड़ या खुरच सकता है।",
+          "10 mm Datum Shift केवल घिसे 0 सिरे के लिए होता है।"
+      ]
+  },
+  {
+      "id": "tt169",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "Firm Joint Caliper की टाँगों को सेट करने के लिए NIMI के अनुसार किस विधि का उपयोग किया जाता है?",
+      "options": [
+          "नर्ल्ड Adjusting Nut को घुमाकर",
+          "लकड़ी की सतह पर हल्की चोट (Tap lightly on wooden surface) लगाकर",
+          "हथौड़े से रिवेट पर तेज़ चोट मारकर",
+          "स्क्रूड्राइवर से टाँगों को मोड़कर"
+      ],
+      "ans": 1,
+      "hint": "Firm Joint में कोई स्क्रू या नट नहीं होता, केवल रिवेट के घर्षण से टाँगें टिकती हैं।",
+      "exp": "Firm Joint Caliper को सेट करने के लिए टाँग को किसी लकड़ी की सतह (Wooden surface) पर हल्के से थपथपाकर खोला या बंद किया जाता है, जबकि Spring Joint में Adjusting Nut होता है।",
+      "wrongReasons": [
+          "Adjusting Nut केवल Spring Joint Caliper में होता है।",
+          "सही: Firm Joint Caliper में लकड़ी की सतह पर हल्का Tap करके सेटिंग की जाती है।",
+          "हथौड़े से रिवेट ठोकने पर जोड़ जाम या खराब हो जाएगा।",
+          "टाँगों को मोड़ने से कैलीपर स्थायी रूप से खराब हो जाएगा।"
+      ]
+  },
+  {
+      "id": "tt170",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "Jenny Caliper के संबंध में कौन-सा कथन सही है?",
+      "options": [
+          "Heel Type से भीतरी किनारों और Bent Leg से बाहरी किनारों के समानांतर लाइन खींचते हैं",
+          "Heel Type से बाहरी किनारों और Bent Leg से भीतरी किनारों के समानांतर लाइन खींचते हैं",
+          "इसका उपयोग केवल छेद का व्यास मापने में होता है",
+          "इसकी दोनों टाँगें बाहर की ओर 90° मुड़ी होती हैं"
+      ],
+      "ans": 1,
+      "hint": "NIMI Fig 2 में (A) Heel Type ब्लॉक के बाहरी किनारे पर व (B) Bent Leg स्टेप के अंदरूनी किनारे पर दिखाया गया है।",
+      "exp": "Jenny (Hermaphrodite / Odd-leg) Caliper में Heel Type (A) बाहरी किनारों के समानांतर लाइन खींचने तथा Bent Leg (B) भीतरी किनारों के समानांतर लाइन खींचने व गोल छड़ का केंद्र निकालने में प्रयुक्त होता है।",
+      "wrongReasons": [
+          "यह क्रम उल्टा है — Heel बाहरी किनारे पर और Bent Leg भीतरी किनारे पर चलता है।",
+          "सही: Heel Type बाहरी किनारों हेतु व Bent Leg भीतरी किनारों हेतु प्रयुक्त होता है।",
+          "यह मापने से अधिक मुख्यतः Marking Tool है (व्यास मापन Inside Caliper से होता है)।",
+          "इसमें एक टाँग सीधी (Divider Point) और दूसरी अंदर मुड़ी/Heel वाली होती है।"
+      ]
+  },
+  {
+      "id": "tt171",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "एक Metric Vernier Caliper में Main Scale के 49 mm (49 MSD) को Vernier Scale के 50 बराबर भागों (50 VSD) में बाँटा गया है — इसका Least Count क्या होगा?",
+      "options": [
+          "0.01 mm",
+          "0.02 mm",
+          "0.05 mm",
+          "0.10 mm"
+      ],
+      "ans": 1,
+      "hint": "सूत्र: LC = 1 MSD − 1 VSD, जहाँ 1 MSD = 1 mm और 1 VSD = 49/50 mm है।",
+      "exp": "1 MSD = 1 mm और 1 VSD = 49/50 = 0.98 mm। अतः Least Count = 1 − 0.98 = 0.02 mm (या 1/50 mm)।",
+      "wrongReasons": [
+          "0.01 mm सामान्य Metric Outside Micrometer या Digital Caliper का LC है।",
+          "सही: 1 − 49/50 = 1/50 = 0.02 mm।",
+          "0.05 mm तब आता है जब 19 MSD = 20 VSD हो (या Dial Caliper में)।",
+          "0.10 mm तब आता है जब 9 MSD = 10 VSD हो।"
+      ]
+  },
+  {
+      "id": "tt172",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "एक Vernier Caliper (LC = 0.02 mm) में Main Scale Reading = 60 mm है और Vernier Scale की 28वीं रेखा Main Scale की रेखा से ठीक मिलती है — कुल रीडिंग क्या होगी?",
+      "options": [
+          "60.28 mm",
+          "60.56 mm",
+          "62.80 mm",
+          "61.40 mm"
+      ],
+      "ans": 1,
+      "hint": "Total Reading = MSR + (VSR × LC) लगाएँ।",
+      "exp": "Reading = 60 + (28 × 0.02) = 60 + 0.56 = 60.56 mm (यह NIMI 1.2.35 Fig 3 का मानक उदाहरण है)।",
+      "wrongReasons": [
+          "60.28 mm में 28 को 0.02 के बजाय 0.01 से गुणा करने की गलती की गई है।",
+          "सही: 60 + (28 × 0.02) = 60.56 mm।",
+          "62.80 mm में दशमलव स्थान गलत (28 × 0.1) रखा गया है।",
+          "61.40 mm गलत गणना है।"
+      ]
+  },
+  {
+      "id": "tt173",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "British (Inch) Vernier Caliper (25-Division प्रकार) का अल्पतमांक (Least Count) कितना होता है?",
+      "options": [
+          "0.025 inch",
+          "0.001 inch",
+          "0.002 inch",
+          "1/64 inch"
+      ],
+      "ans": 1,
+      "hint": "49 उप-भाग (0.025\" प्रत्येक = 1.225\") बराबर 25 VSD ⇒ 1 VSD = 0.049\", और 2 MSD = 0.050\" है।",
+      "exp": "Inch Vernier Caliper में 2 MSD (0.050\") − 1 VSD (0.049\") = 0.001 inch (1/1000 inch) Least Count होता है।",
+      "wrongReasons": [
+          "0.025 inch Main Scale के एक सबसे छोटे उप-भाग का मान है, LC नहीं।",
+          "सही: British Vernier Caliper का Least Count 0.001 inch होता है।",
+          "0.002 inch गलत मान है।",
+          "1/64 inch सामान्य British Steel Rule का Least Count है।"
+      ]
+  },
+  {
+      "id": "tt174",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "एक Vernier Caliper (LC = 0.02 mm) के दोनों जबड़े मिलाने पर Vernier का 0, Main Scale के 0 से बाईं ओर (पीछे) है और 48वीं रेखा सीध में है। यदि Observed Reading = 25.40 mm हो, तो सही माप क्या होगी?",
+      "options": [
+          "25.36 mm",
+          "25.44 mm",
+          "24.44 mm",
+          "25.48 mm"
+      ],
+      "ans": 1,
+      "hint": "जब Vernier का 0 बाईं ओर हो तो Negative Zero Error होता है — मान −(50 − 48) × 0.02 निकालें और रीडिंग में जोड़ें।",
+      "exp": "Negative Zero Error = −(50 − 48) × 0.02 = −0.04 mm। सुधार नियम (N+): True Reading = 25.40 + 0.04 = 25.44 mm।",
+      "wrongReasons": [
+          "25.36 mm तब आता जब इसे Positive Error मानकर घटा दिया जाता।",
+          "सही: Negative Zero Error (−0.04 mm) को Observed Reading में जोड़ने पर 25.44 mm मिलता है।",
+          "24.44 mm में पूरे 1 mm की गणना त्रुटि है।",
+          "25.48 mm तब आता जब 48 की जगह 46वीं रेखा से 0.08 जोड़ा जाता।"
+      ]
+  },
+  {
+      "id": "tt175",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "NIMI Ex. 1.2.37 के अनुसार, जिस Dial Caliper के डायल पर 100 बराबर भाग हैं और सुई 1 पूरे चक्कर में 5 mm चलती है, उसकी रीडिंग यदि Beam पर 25 mm व डायल पर 24 भाग दिखे तो कुल माप क्या होगी?",
+      "options": [
+          "25.24 mm",
+          "26.20 mm",
+          "25.48 mm",
+          "27.40 mm"
+      ],
+      "ans": 1,
+      "hint": "पहले डायल का LC = 5 mm ÷ 100 निकालें, फिर 24 से गुणा कर 25 mm में जोड़ें।",
+      "exp": "डायल LC = 5 / 100 = 0.05 mm। कुल रीडिंग = 25 + (24 × 0.05) = 25 + 1.20 = 26.20 mm (NIMI Fig 2)।",
+      "wrongReasons": [
+          "25.24 mm में 0.05 के बजाय 0.01 से गुणा करने की भूल हुई है।",
+          "सही: 25 + (24 × 0.05) = 26.20 mm।",
+          "25.48 mm तब आता जब LC 0.02 mm होता।",
+          "27.40 mm तब आता जब LC 0.10 mm होता।"
+      ]
+  },
+  {
+      "id": "tt176",
+      "chapterId": "tt_4_calipers",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Calipers",
+      "q": "Digital Caliper (LC = 0.01 mm) के संबंध में NIMI द्वारा दी गई प्रमुख 'Caution' (सावधानी) क्या है?",
+      "options": [
+          "इसे कभी भी 0.01 mm की सटीकता के लिए उपयोग न करें",
+          "पहली बार डिस्प्ले चालू (ON) करने पर हमेशा Zero Position अवश्य सेट करें",
+          "बैटरी बदलने के बाद इसका Rack व Pinion तेल से धोना चाहिए",
+          "माप लेते समय mm/inch बटन दबाए रखना चाहिए"
+      ],
+      "ans": 1,
+      "hint": "Digital Caliper के दोनों बाहरी जबड़े मिलाकर क्या दबाना अनिवार्य है?",
+      "exp": "NIMI Caution के अनुसार जब भी पहली बार Digital Caliper का डिस्प्ले ON किया जाए, दोनों बाहरी जबड़ों को साफ करके मिलाएँ और ZERO बटन दबाकर शून्य स्थिति सेट करें।",
+      "wrongReasons": [
+          "Digital Caliper 0.01 mm की उच्च सटीकता के लिए ही प्रयुक्त होता है।",
+          "सही: पहली बार ON करने पर हमेशा जबड़े मिलाकर ZERO बटन दबाना आवश्यक है।",
+          "Digital Caliper में Rack & Pinion नहीं बल्कि Capacitive Electronic Sensor होता है।",
+          "mm/inch बटन केवल इकाई बदलने के लिए एक बार दबाया जाता है।"
+      ]
+  },
+  {
+      "id": "tt177",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.58 • NCVT CBT",
+      "examYear": "2024 CBT",
+      "q": "Dissolved Acetylene सिलेंडर में किस द्रव में एसिटिलीन गैस को सुरक्षित रूप से घोला जाता है?",
+      "options": [
+          "Kerosene (मिट्टी का तेल)",
+          "Acetone (एसीटोन)",
+          "Turpentine (तारपीन)",
+          "Distilled Water"
+      ],
+      "ans": 1,
+      "hint": "शुद्ध एसिटिलीन उच्च दाब पर विस्फोटक होती है, इसलिए सिलेंडर के 1/3 पोरस मास में यह कार्बनिक द्रव भरा जाता है।",
+      "exp": "NIMI Ex. 1.4.58 के अनुसार Acetylene को 15–16 kg/cm² पर सुरक्षित रखने के लिए सिलेंडर में झरझरे पदार्थ के साथ Acetone भरा जाता है।",
+      "wrongReasons": [
+          "Kerosene में एसिटिलीन घोलकर स्टोर नहीं की जाती।",
+          "सही: Acetone सामान्य दाब/ताप पर अपने आयतन का 25 गुना और 15 kg/cm² पर 375 गुना एसिटिलीन घोल लेता है।",
+          "Turpentine पेंट व मार्किंग मीडिया के काम आता है, गैस स्टोरेज में नहीं।",
+          "पानी Calcium Carbide से क्रिया कर गैस बनाता है, सिलेंडर में नहीं भरा जाता।"
+      ]
+  },
+  {
+      "id": "tt178",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.56 • NCVT CBT",
+      "examYear": "2023 CBT",
+      "q": "ऑक्सीजन सिलेंडर के वाल्व या रेगुलेटर पर तेल या ग्रीस कभी क्यों नहीं लगाना चाहिए?",
+      "options": [
+          "इससे गैस की गंध बदल जाती है",
+          "उच्च दाब पर शुद्ध ऑक्सीजन तेल से क्रिया कर विस्फोट कर सकती है",
+          "रेगुलेटर का पेंट खराब हो जाता है",
+          "थ्रेड ढीली पड़ जाती है"
+      ],
+      "ans": 1,
+      "hint": "ऑक्सीजन स्वयं जलने में अत्यंत तीव्र सहायक है और हाइड्रोकार्बन (तेल) के संपर्क में आते ही बिना माचिस के आग पकड़ लेती है।",
+      "exp": "उच्च दबाव (120–150 kg/cm²) वाली शुद्ध ऑक्सीजन के संपर्क में आते ही तेल/ग्रीस का तीव्र ऑक्सीकरण होकर भीषण विस्फोट हो सकता है।",
+      "wrongReasons": [
+          "गंध बदलना मुख्य कारण नहीं, यह जानलेवा विस्फोट का खतरा है।",
+          "सही: शुद्ध ऑक्सीजन व तेल/ग्रीस का मिलन बिना चिंगारी के भी स्वत: प्रज्वलन (Spontaneous explosion) कर सकता है।",
+          "पेंट खराब होना कोई सुरक्षा कारण नहीं है।",
+          "थ्रेड की पकड़ का इससे संबंध नहीं है।"
+      ]
+  },
+  {
+      "id": "tt179",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.58 • Safety",
+      "examYear": "2024 CBT",
+      "q": "Dissolved Acetylene सिलेंडर के ऊपर व नीचे लगा Safety Fuse Plug लगभग किस तापमान पर पिघलता है?",
+      "options": [
+          "50°C",
+          "100°C",
+          "350°C",
+          "900°C"
+      ],
+      "ans": 1,
+      "hint": "यह पानी के क्वथनांक (Boiling Point) के बराबर तापमान पर पिघलकर सिलेंडर को फटने से बचाता है।",
+      "exp": "NIMI Ex. 1.4.58 के अनुसार DA सिलेंडर का फ्यूज प्लग ~100°C तापमान पर पिघलकर गैस बाहर निकाल देता है ताकि सिलेंडर न फटे।",
+      "wrongReasons": [
+          "50°C बहुत कम है (गर्मियों में वर्कशॉप का तापमान इसके करीब पहुँच सकता है)।",
+          "सही: Safety Fuse Plug लगभग 100°C पर पिघलने वाली मिश्रधातु का बना होता है।",
+          "350°C तक इंतजार करने पर सिलेंडर अंदर अत्यधिक दाब से फट सकता है।",
+          "900°C स्टील का गैस कटिंग तापमान है, फ्यूज प्लग का नहीं।"
+      ]
+  },
+  {
+      "id": "tt180",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.56 • Non-Return Valve",
+      "examYear": "2023 CBT",
+      "q": "गैस वेल्डिंग टॉर्च में Flashback को रोकने के लिए होज़ पाइप के सिरे पर कौन-सा उपकरण लगाया जाता है?",
+      "options": [
+          "Tip Cleaner",
+          "Hose Protector (Non-Return Valve)",
+          "Chipping Hammer",
+          "Spark Lighter"
+      ],
+      "ans": 1,
+      "hint": "इसमें एक स्टील डिस्क वाल्व होता है जो गैस की दिशा उल्टी होते ही तुरंत रास्ता बंद कर देता है।",
+      "exp": "Hose Protector में Non-Return Disc Valve लगा होता है जो गैस का प्रवाह उल्टा (Reverse) होते ही बैठकर Flashback/Backfire रोकता है।",
+      "wrongReasons": [
+          "Tip Cleaner केवल कॉपर नोजल के छिद्र साफ करने के लिए होता है।",
+          "सही: Hose Protector (Non-Return Valve) व Flashback Arrestor उल्टे प्रवाह व लौ को रोकते हैं।",
+          "Chipping Hammer आर्क वेल्डिंग का स्लैग हटाने का टूल है।",
+          "Spark Lighter केवल टॉर्च जलाने हेतु उपयोग होता है।"
+      ]
+  },
+  {
+      "id": "tt181",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.60 • Gas Cutting",
+      "examYear": "2024 CBT",
+      "q": "Oxy-Acetylene Gas Cutting में कटिंग नोजल का बॉडी के साथ कोण कितना होता है और स्लैग उड़ने से बने कट को क्या कहते हैं?",
+      "options": [
+          "120°, Root Gap",
+          "90°, Kerf",
+          "45°, Crater",
+          "60°, Bead"
+      ],
+      "ans": 1,
+      "hint": "कटिंग टॉर्च सीधी समकोण (90°) में झुकती है और आरी के कट जैसी संकरी नाली बनती है।",
+      "exp": "NIMI Ex. 1.4.60: Cutting nozzle का बॉडी से कोण 90° (Welding blowpipe 120°) होता है और स्लैग उड़ने से बने संकरे गैप को 'Kerf' कहते हैं।",
+      "wrongReasons": [
+          "120° Welding blowpipe की नोजल का कोण है और Root Gap जोड़ के बीच का प्रारंभिक गैप है।",
+          "सही: Cutting nozzle कोण = 90° और कटे हुए गैप को Kerf कहते हैं।",
+          "45° बेवेल कट के लिए टॉर्च झुकाने का कोण हो सकता है, नोजल बनावट नहीं।",
+          "60° V-गैप का कोण है और Bead वेल्ड परत को कहते हैं।"
+      ]
+  },
+  {
+      "id": "tt182",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NCVT CBT Repeated • Polarity",
+      "examYear": "2024 CBT",
+      "q": "DC Arc Welding में 'Straight Polarity (DCEN)' में 2/3 ऊष्मा कहाँ उत्पन्न होती है और इसका उपयोग कहाँ होता है?",
+      "options": [
+          "Electrode पर; पतली शीट हेतु",
+          "Workpiece पर; मोटी प्लेट व अधिक Penetration हेतु",
+          "केवल AC मशीन में",
+          "दोनों पर बराबर 50–50%"
+      ],
+      "ans": 1,
+      "hint": "DC में कुल ऊष्मा का 2/3 भाग हमेशा Positive (+) टर्मिनल पर बनता है; DCEN में Electrode (−) और Workpiece (+) होता है।",
+      "exp": "Straight Polarity (DCEN) में Workpiece (+) पर 2/3 (67%) ऊष्मा जाती है, जिससे मोटी प्लेटों में गहरी Penetration मिलती है।",
+      "wrongReasons": [
+          "Electrode पर 2/3 ऊष्मा Reverse Polarity (DCEP) में जाती है।",
+          "सही: DCEN में Job (+) होने से 2/3 गर्मी जॉब पर जाती है, जो मोटी प्लेटों के लिए उत्तम है।",
+          "AC में Polarity निश्चित नहीं होती (50–50% ऊष्मा बँटती है)।",
+          "50–50% ऊष्मा AC वेल्डिंग में होती है, DC Polarity में नहीं।"
+      ]
+  },
+  {
+      "id": "tt183",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.56 • PPE Shade",
+      "examYear": "2023 CBT",
+      "q": "100 से 300 Ampere करंट पर Manual Metal Arc Welding करते समय किस Shade No. का Filter Glass चुनना चाहिए?",
+      "options": [
+          "Shade No. 4–5",
+          "Shade No. 8–9",
+          "Shade No. 10–11",
+          "Shade No. 12–14"
+      ],
+      "ans": 2,
+      "hint": "NIMI Table 1: Up to 100 A = 8–9 | 100–300 A = ? | Above 300 A = 12–14.",
+      "exp": "NIMI Table 1 के अनुसार 100–300 A आर्क वेल्डिंग के लिए Shade No. 10–11 का डार्क फिल्टर ग्लास आवश्यक है।",
+      "wrongReasons": [
+          "Shade 4–5 गैस वेल्डिंग/ब्रेज़िंग गॉगल्स के लिए होता है, आर्क की तेज UV किरणों हेतु नहीं।",
+          "Shade 8–9 का उपयोग 100 A से कम करंट के लिए होता है।",
+          "सही: 100 से 300 A के लिए Shade No. 10–11 अनुशंसित है।",
+          "Shade 12–14 का उपयोग 300 A से ऊपर की भारी वेल्डिंग में होता है।"
+      ]
+  },
+  {
+      "id": "tt184",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.59 • Electrode",
+      "examYear": "2024 CBT",
+      "q": "यदि कोटेड Arc Electrode नमी (Moisture) पकड़ ले, तो उसे उपयोग से पहले किस तापमान पर बेक (Dry) करना चाहिए और कौन-सा दोष रोका जा सकता है?",
+      "options": [
+          "50°C पर; Undercut",
+          "110°C–150°C पर 1 घंटा; Porosity व Cracking",
+          "500°C पर; Arc Blow",
+          "ठंडे पानी में धोकर; Spatter"
+      ],
+      "ans": 1,
+      "hint": "Electrode Drying Oven का तापमान पानी के उबलने (100°C) से थोड़ा ऊपर रखा जाता है।",
+      "exp": "NIMI Ex. 1.4.59: नमी युक्त इलेक्ट्रोड से वेल्ड में हाइड्रोजन आकर Porosity व Cracking पैदा करती है। इन्हें ओवन में 110–150°C पर 1 घंटा सुखाते हैं।",
+      "wrongReasons": [
+          "50°C पर नमी पूरी तरह नहीं निकलती और Undercut करंट/स्पीड का दोष है।",
+          "सही: 110°C–150°C पर 1 घंटे बेकिंग से नमी निकलती है व Porosity/Cracking रुकती है।",
+          "500°C पर फ्लक्स कोटिंग जलकर खराब हो जाएगी।",
+          "पानी में धोने से कोटिंग पूरी तरह गल जाएगी।"
+      ]
+  },
+  {
+      "id": "tt185",
+      "chapterId": "tt_10_welding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Welding",
+      "examTag": "NIMI Ex. 1.4.58 • GMAW/TIG",
+      "examYear": "2023 CBT",
+      "q": "CO₂ / GMAW वेल्डिंग में जब Shielding Gas के रूप में Argon/Helium के बजाय सक्रिय CO₂ गैस उपयोग हो, तो इसे क्या कहते हैं?",
+      "options": [
+          "TIG (GTAW)",
+          "MAG (Metal Active Gas)",
+          "Submerged Arc",
+          "Forge Welding"
+      ],
+      "ans": 1,
+      "hint": "Inert गैस होने पर MIG और Active (सक्रिय CO₂) गैस होने पर 'A' अक्षर वाला नाम पड़ता है।",
+      "exp": "NIMI Ex. 1.4.58: CO₂ आर्क के तापमान पर पूरी तरह निष्क्रिय नहीं रहती बल्कि सक्रिय (Active) हो जाती है, इसलिए इसे MAG Welding भी कहते हैं।",
+      "wrongReasons": [
+          "TIG (GTAW) में Non-consumable Tungsten इलेक्ट्रोड और Argon गैस होती है।",
+          "सही: CO₂ के सक्रिय स्वभाव के कारण इसे MAG (Metal Active Gas) वेल्डिंग कहते हैं।",
+          "Submerged Arc में दानेदार फ्लक्स (Granular flux) ढेर के नीचे आर्क चलती है।",
+          "Forge Welding बिना फिलर के गर्म धातु को पीटकर जोड़ने की पुरानी विधि है।"
+      ]
+  },
+  {
+      "id": "tt186",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.5.62 • Twist Drill",
+      "examYear": "2024 CBT",
+      "q": "ISI के अनुसार Soft & Tough धातुओं (जैसे Aluminium, Copper) में ड्रिलिंग के लिए किस Type का Twist Drill प्रयोग किया जाता है?",
+      "options": [
+          "Type H (10°–13°)",
+          "Type N (18°–30°)",
+          "Type S (35°–40°)",
+          "Flat Drill (0°)"
+      ],
+      "ans": 2,
+      "hint": "Soft का पहला अक्षर 'S' है, जिसमें तेज/बड़ा Helix Angle होता है ताकि नरम धातु के लंबे चिप्स आसानी से बाहर निकलें।",
+      "exp": "NIMI Ex. 1.5.62: Type H (10°–13°) कठोर, Type N (18°–30°) सामान्य और Type S (35°–40°) नरम व लचीली धातुओं हेतु प्रयुक्त होता है।",
+      "wrongReasons": [
+          "Type H (Hard) कठोर व भंगुर धातुओं (जैसे Brass/Cast Iron) के लिए होता है।",
+          "Type N (Normal) सामान्य Low Carbon Steel के लिए प्रयोग किया जाता है।",
+          "सही: Type S (Soft) में 35°–40° का क्विक हेलिक्स कोण होता है (पर पीतल पर कभी न चलाएँ!)।",
+          "Flat Drill में हेलिक्स फ्लूट नहीं होता व चिप निकासी बहुत खराब होती है।"
+      ]
+  },
+  {
+      "id": "tt187",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NCVT CBT Repeated • RPM Numerical",
+      "examYear": "2023 CBT",
+      "q": "यदि 14 mm व्यास के Twist Drill से Mild Steel में 22 m/min की Cutting Speed पर ड्रिल करना हो, तो Spindle RPM कितना होगा? (π = 22/7)",
+      "options": [
+          "250 RPM",
+          "500 RPM",
+          "750 RPM",
+          "1000 RPM"
+      ],
+      "ans": 1,
+      "hint": "सूत्र: N = (V × 1000) / (π × D) में मान रखें।",
+      "exp": "N = (22 × 1000) / ((22/7) × 14) = 22000 / 44 = 500 RPM।",
+      "wrongReasons": [
+          "250 RPM तब आएगा जब व्यास 28 mm या स्पीड 11 m/min हो।",
+          "सही: (22 × 1000) / (44) = 500 RPM।",
+          "750 RPM गलत गणना से प्राप्त होता है।",
+          "1000 RPM तब होगा जब व्यास 7 mm हो।"
+      ]
+  },
+  {
+      "id": "tt188",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.5.72 • Drill Troubles",
+      "examYear": "2024 CBT",
+      "q": "यदि ड्रिलिंग करते समय छिद्र अपने निर्धारित साइज से बड़ा (Oversized Hole) बन रहा है, तो इसका मुख्य कारण क्या है?",
+      "options": [
+          "Cutting speed बहुत कम है",
+          "ड्रिल की दोनों Cutting Lips की लंबाई या कोण असमान हैं",
+          "कूलैंट अधिक उपयोग किया गया है",
+          "स्पिंडल कम RPM पर चल रहा है"
+      ],
+      "ans": 1,
+      "hint": "PYQ चित्र (pyq_tt_q165) याद करें — जब दोनों लिप्स बराबर न हों तो ड्रिल का केंद्र खिसककर बड़ा घेरा काटता है।",
+      "exp": "NIMI Ex. 1.5.72: Unequal lip length, unequal angle या spindle के out-of-centre चलने से छेद हमेशा Oversize बनता है।",
+      "wrongReasons": [
+          "कम कटिंग स्पीड से छेद बड़ा नहीं होता।",
+          "सही: असमान लिप लंबाई या कोण होने से एक एज ज्यादा भार लेकर छेद को बड़ा (Oversized) कर देती है।",
+          "अधिक कूलैंट फिनिश सुधारता है, साइज बड़ा नहीं करता।",
+          "कम RPM से भी छेद बड़ा नहीं बनता।"
+      ]
+  },
+  {
+      "id": "tt189",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.5.66 • Operations",
+      "examYear": "2023 CBT",
+      "q": "Allen Bolt (Socket Head Cap Screw) के सिर को सतह के अंदर छिपाने के लिए किस ऑपरेशन व टूल का उपयोग करते हैं?",
+      "options": [
+          "Countersinking (90°)",
+          "Counterboring (Pilot युक्त टूल)",
+          "Spot Facing",
+          "Reaming"
+      ],
+      "ans": 1,
+      "hint": "Allen Bolt का सिर बेलनाकार (Cylindrical, Flat bottom) होता है और टूल में गाइड के लिए आगे Pilot होता है।",
+      "exp": "NIMI Ex. 1.5.66: Counterboring द्वारा छेद के ऊपरी हिस्से को बेलनाकार व सपाट तल वाला बड़ा किया जाता है ताकि Socket Head Screw बैठ सके।",
+      "wrongReasons": [
+          "Countersinking से शंक्वाकार (Conical) सीट बनती है, बेलनाकार नहीं।",
+          "सही: Counterboring (Pilot युक्त टूल) Allen/Socket head screws को अंदर छिपाने हेतु होता है।",
+          "Spot Facing केवल खुरदुरी सतह पर पतली समतल सीट बनाने हेतु उथला कट लगाता है।",
+          "Reaming पूरे छेद को सटीक साइज व स्मूथ फिनिश देने हेतु होता है।"
+      ]
+  },
+  {
+      "id": "tt190",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.5.67 • Reaming Calculation",
+      "examYear": "2024 CBT",
+      "q": "10 mm Reamer से एक छेद को Ream करने के लिए (Undersize = 0.2 mm, Oversize = 0.05 mm) ड्रिल का साइज कितना होना चाहिए?",
+      "options": [
+          "10.25 mm",
+          "9.95 mm",
+          "9.75 mm",
+          "9.25 mm"
+      ],
+      "ans": 2,
+      "hint": "NIMI सूत्र: Drill Size = Reamed Size − (Undersize + Oversize)।",
+      "exp": "Drill Size = 10 − (0.2 + 0.05) = 10 − 0.25 = 9.75 mm।",
+      "wrongReasons": [
+          "10.25 mm रीमर से बड़ा हो जाएगा, रीमिंग के लिए छेद हमेशा थोड़ा छोटा ड्रिल करते हैं।",
+          "9.95 mm में केवल Oversize (0.05 mm) घटाया गया है, Undersize (0.2 mm) नहीं।",
+          "सही: 10 − (0.2 + 0.05) = 9.75 mm (NIMI Ex. 1.5.67 उदाहरण)।",
+          "9.25 mm में 0.75 mm अलाउंस बचेगा जो रीमर पर अधिक भार डालकर उसे तोड़ देगा।"
+      ]
+  },
+  {
+      "id": "tt191",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.5.67 • Reamer Rule",
+      "examYear": "2023 CBT",
+      "q": "Reamer के बारे में इनमें से कौन-सा कथन सही है?",
+      "options": [
+          "छीलने के बाद बाहर निकालते समय उसे Anti-clockwise घुमाना चाहिए",
+          "इसमें केवल Straight flutes ही होते हैं",
+          "इसे हमेशा केवल Clockwise ही घुमाना चाहिए, निकालते समय भी कभी उल्टा नहीं",
+          "Cast Iron में भारी Lard Oil कूलैंट अनिवार्य है"
+      ],
+      "ans": 2,
+      "hint": "उल्टा घुमाने पर चिप्स दाँतों के पीछे फँसकर कटिंग एज तोड़ देते हैं।",
+      "exp": "Reamer को अंदर घुसाते और बाहर निकालते समय हमेशा केवल Clockwise घुमाया जाता है; कभी भी Anti-clockwise न घुमाएँ।",
+      "wrongReasons": [
+          "Anti-clockwise घुमाने पर रीमर के भंगुर दाँते तुरंत टूट जाते हैं।",
+          "रीमर Straight व Left-hand Helical दोनों फ्लूट्स में आते हैं।",
+          "सही: Reamer को सदैव केवल Clockwise दिशा में ही घुमाया जाता है।",
+          "Cast Iron की रीमिंग सूखी (Dry) की जाती है।"
+      ]
+  },
+  {
+      "id": "tt192",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.2.39 & 1.5.69 • Tapping",
+      "examYear": "2024 CBT",
+      "q": "Blind Hole (बंद छेद) के अंतिम तल तक पूरी गहराई की थ्रेड काटने के लिए कौन-सा Hand Tap उपयोग करते हैं और उस पर कितने रिंग बने होते हैं?",
+      "options": [
+          "Taper Tap (1 Ring)",
+          "Intermediate Tap (2 Rings)",
+          "Bottoming / Plug Tap (3 Rings)",
+          "Gun Tap (0 Rings)"
+      ],
+      "ans": 2,
+      "hint": "इसके आगे मात्र 1–2 थ्रेड चम्फर्ड (~20°) होते हैं ताकि बिल्कुल तली तक चूड़ी कट सके।",
+      "exp": "Bottoming / Plug Tap (Third Tap) पर शैंक पर 3 रिंग (या '3' अंक) होते हैं और यह Blind Hole के तल तक पूरी थ्रेड काटता है।",
+      "wrongReasons": [
+          "Taper Tap (1 Ring) के आगे 6–10 थ्रेड घिसे होते हैं, यह Blind hole के तल तक थ्रेड नहीं काट सकता।",
+          "Intermediate Tap (2 Rings) बीच के कट के लिए होता है।",
+          "सही: Bottoming / Plug Tap (3 Rings) ही Blind hole के अंतिम तल तक थ्रेड काटता है।",
+          "Gun Tap मशीन टैप है जो चिप्स को आगे धकेलता है (Through hole हेतु)।"
+      ]
+  },
+  {
+      "id": "tt193",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NIMI Ex. 1.5.71 • External Threading",
+      "examYear": "2024 CBT",
+      "q": "M12 × 1.75 की बाहरी थ्रेड (External Thread) डाई से काटने के लिए गोल छड़ का Blank Diameter कितना होना चाहिए?",
+      "options": [
+          "10.25 mm",
+          "11.825 mm",
+          "12.00 mm",
+          "12.175 mm"
+      ],
+      "ans": 1,
+      "hint": "NIMI सूत्र: Blank Size = Threads size (D) − 0.1 × Pitch (P)।",
+      "exp": "NIMI Ex. 1.5.71: Blank size = 12 − (0.1 × 1.75) = 12 − 0.175 = 11.825 mm (क्योंकि थ्रेडिंग के दौरान धातु थोड़ी ऊपर उठती है)।",
+      "wrongReasons": [
+          "10.25 mm तो आंतरिक थ्रेड का Tap Drill Size (12 − 1.75) है, बाहरी थ्रेड का Blank Size नहीं!",
+          "सही: 12 − (0.1 × 1.75) = 11.825 mm (NIMI मानक उदाहरण)।",
+          "पूरा 12.00 mm लेने पर थ्रेडिंग में धातु फैलकर नट में फँसेगी।",
+          "12.175 mm (जोड़ने पर) बिल्कुल गलत है, छड़ हमेशा थोड़ी कम व्यास की रखी जाती है।"
+      ]
+  },
+  {
+      "id": "tt194",
+      "chapterId": "tt_11_drilling_threads",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Drilling & Threads",
+      "examTag": "NCVT CBT Repeated • Die Nut & Threads",
+      "examYear": "2023 CBT",
+      "q": "एक ही दिशा में भारी अक्षीय भार (जैसे Quick Release Vice या रेंच) सहने के लिए किस Thread का उपयोग किया जाता है?",
+      "options": [
+          "Acme Thread (29°)",
+          "Buttress Thread (45°)",
+          "BA Thread (47.5°)",
+          "Knuckle Thread"
+      ],
+      "ans": 1,
+      "hint": "PYQ चित्र (pyq_tt_q129) याद करें — इसका आकार आरी के दाँते (Saw tooth) जैसा होता है।",
+      "exp": "Buttress Thread (45° कोण, एक फ्लैंक लंबवत और एक 45° पर) केवल एक दिशा में भारी भार सहने हेतु उपयोग होती है।",
+      "wrongReasons": [
+          "Acme Thread (29°) लेथ के Lead Screw में दोनों दिशाओं में चलाने व Half-nut जोड़ने हेतु काम आती है।",
+          "सही: Buttress Thread (45°) केवल एक दिशा में अत्यधिक दबाव सहने के लिए बनी है।",
+          "BA Thread (47.5°) बहुत छोटे स्क्रू (घड़ी, इलेक्ट्रिकल मीटर) हेतु है।",
+          "Knuckle Thread अर्ध-वृत्ताकार होती है, जो रेलवे कपलिंग व बल्ब होल्डर में काम आती है।"
+      ]
+  },
+  {
+      "id": "tt195",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Grinding",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "कठोर धातु जैसे High Speed Steel (HSS) की ग्राइंडिंग करने के लिए किस प्रकार के Grinding Wheel का चयन किया जाता है?",
+      "options": [
+          "Silicon Carbide, Hard Grade (Q–Z)",
+          "Aluminium Oxide, Soft Grade (A–H)",
+          "Silicon Carbide, Dense Structure",
+          "Rubber Bond, Coarse Grain"
+      ],
+      "ans": 1,
+      "hint": "उच्च तनन सामर्थ्य वाले स्टील के लिए 'A' और कठोर धातु के लिए विपरीत नियम (Soft Grade) याद रखें।",
+      "exp": "HSS उच्च तनन सामर्थ्य वाली कठोर धातु है, इसलिए Aluminium Oxide (A) और Soft Grade (A–H) व्हील चुनते हैं ताकि कुंद कण जल्दी गिरकर नए तेज कण उजागर हों।",
+      "wrongReasons": [
+          "SiC भंगुर/कम तनन धातु (CI/Brass) के लिए है और Hard Grade कठोर धातु पर तुरंत Glaze हो जाएगा।",
+          "सही: Al₂O₃ उच्च तनन स्टील के लिए और Soft Grade कठोर धातु पर खुद को तेज (Self-sharpening) रखता है।",
+          "SiC मुख्यतः Cast Iron, Brass या Carbide के लिए प्रयुक्त होता है, HSS के लिए नहीं।",
+          "Rubber bond पतले कट-ऑफ या फ्लेक्सिबल व्हील के लिए होता है, सामान्य HSS ग्राइंडिंग के लिए Vitrified सही है।"
+      ]
+  },
+  {
+      "id": "tt196",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Grinding",
+      "examTag": "NCVT CBT Pattern • IS:551",
+      "examYear": "2023 CBT",
+      "q": "Grinding Wheel कोड '51 A 46 L 5 V 23' में अक्षर 'L' और 'V' क्रमशः क्या दर्शाते हैं?",
+      "options": [
+          "Grain Size और Structure",
+          "Abrasive और Manufacturer Suffix",
+          "Grade (Medium) और Bond (Vitrified)",
+          "Structure और Bond (Resinoid)"
+      ],
+      "ans": 2,
+      "hint": "Position 3 पर A–Z Grade होता है और Position 5 पर Bond (V = Vitrified)।",
+      "exp": "BIS IS:551 के 7-प्रतीक क्रम में 51=Prefix, A=Abrasive, 46=Grain Size, L=Grade (Medium), 5=Structure, V=Bond (Vitrified), 23=Suffix होता है।",
+      "wrongReasons": [
+          "Grain Size (46) Position 2 पर और Structure (5) Position 4 पर होता है।",
+          "Abrasive ('A') Position 1 पर और Manufacturer Suffix (23) Position 6 पर होता है।",
+          "सही: 'L' Medium Grade (I–P श्रेणी) और 'V' Vitrified Bond को दर्शाता है।",
+          "Resinoid Bond का कोड 'B' होता है, 'V' नहीं।"
+      ]
+  },
+  {
+      "id": "tt197",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Grinding",
+      "examTag": "NCVT CBT Repeated",
+      "examYear": "2024 CBT",
+      "q": "एल्यूमीनियम या सीसा जैसी नरम धातु को ग्राइंड करते समय व्हील के छिद्रों में धातु के कण फँस जाने के दोष को क्या कहते हैं?",
+      "options": [
+          "Glazing (ग्लैज़िंग)",
+          "Loading (लोडिंग)",
+          "Truing (ट्रूइंग)",
+          "Chattering (चैटरिंग)"
+      ],
+      "ans": 1,
+      "hint": "छिद्रों में नरम धातु के कण 'Load' हो जाते हैं / भर जाते हैं।",
+      "exp": "नरम धातु (Aluminium, Lead, Copper) के कण जब ग्राइंडिंग व्हील के छिद्रों में भर जाते हैं तो उसे Loading कहते हैं। ग्लैज़िंग में कण घिसकर चिकने हो जाते हैं।",
+      "wrongReasons": [
+          "Glazing में कठोर धातु पर व्हील के कण घिसकर शीशे जैसे चिकने हो जाते हैं, कण फँसते नहीं।",
+          "सही: नरम धातु के कण व्हील के Pores में फँसना Loading कहलाता है (उपचार: Dressing)।",
+          "Truing कोई दोष नहीं बल्कि व्हील को स्पिंडल के केंद्र (Concentric) में लाने की क्रिया है।",
+          "Chattering टूल/व्हील के कंपन से सतह पर लहरदार निशान पड़ने को कहते हैं।"
+      ]
+  },
+  {
+      "id": "tt198",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Grinding",
+      "examTag": "NCVT Safety • NIMI QB",
+      "examYear": "2023 CBT",
+      "q": "Pedestal Grinder पर कार्य करते समय Tool Rest और Grinding Wheel की सतह के बीच अधिकतम कितना गैप होना चाहिए?",
+      "options": [
+          "2 mm से 3 mm",
+          "8 mm से 10 mm",
+          "12 mm से 15 mm",
+          "शून्य (0 mm — बिल्कुल सटा हुआ)"
+      ],
+      "ans": 0,
+      "hint": "गैप इतना कम हो कि छोटा जॉब भी व्हील और रेस्ट के बीच न फँसे।",
+      "exp": "सुरक्षा के लिए Tool Rest को व्हील से 2–3 mm की दूरी पर सेट करते हैं; अधिक गैप होने पर जॉब अंदर खिंचकर व्हील तोड़ सकता है।",
+      "wrongReasons": [
+          "सही: 2–3 mm गैप सुरक्षित ग्राइंडिंग के लिए मानक NIMI सुरक्षा सीमा है।",
+          "8–10 mm गैप बहुत बड़ा है — इसमें पतला जॉब फँसकर दुर्घटना हो सकती है।",
+          "12–15 mm गैप बेहद खतरनाक है।",
+          "शून्य गैप पर व्हील Tool Rest से रगड़ खाकर टूट जाएगा।"
+      ]
+  },
+  {
+      "id": "tt199",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Scraping",
+      "examTag": "NCVT CBT Pattern • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "छोटे गोल सुराखों के किनारों से Burr हटाने और छोटे बुश स्क्रैप करने के लिए किस Scraper का उपयोग किया जाता है?",
+      "options": [
+          "Flat Scraper",
+          "Hook Scraper",
+          "Triangular (Three-Square) Scraper",
+          "Bull-Nose Scraper"
+      ],
+      "ans": 2,
+      "hint": "इसकी तीनों सतहें Hollow ground होती हैं और सिरा नुकीला तिकोना होता है।",
+      "exp": "Triangular (Three-Square) Scraper की तीन धारें होती हैं और यह छोटे व्यास के गोल सुराखों की डेबरिंग व स्क्रैपिंग के लिए उपयुक्त है।",
+      "wrongReasons": [
+          "Flat Scraper केवल समतल (Flat) सतहों के लिए उपयोग होता है।",
+          "Hook Scraper बड़ी समतल प्लेट के बीच के हिस्से को खुरचने के लिए होता है।",
+          "सही: Triangular Scraper छोटे गोल छिद्रों से Burr हटाने हेतु सर्वोत्तम है।",
+          "Bull-Nose Scraper बड़ी बेलनाकार बेयरिंग सतहों के लिए उपयोग होता है।"
+      ]
+  },
+  {
+      "id": "tt200",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Limits & Fits",
+      "examTag": "NCVT CBT Repeated • Numerical",
+      "examYear": "2024 CBT",
+      "q": "यदि किसी होल का साइज 30.00 +0.05 / −0.00 mm और शाफ्ट का साइज 30.00 −0.02 / −0.06 mm है, तो Maximum Clearance और Fit का प्रकार क्या होगा?",
+      "options": [
+          "0.02 mm — Transition Fit",
+          "0.11 mm — Clearance Fit",
+          "0.07 mm — Interference Fit",
+          "0.05 mm — Clearance Fit"
+      ],
+      "ans": 1,
+      "hint": "Max Clearance = Max Hole − Min Shaft।",
+      "exp": "Max Hole = 30.05 mm, Min Shaft = 29.94 mm ⇒ Max Clearance = 30.05 − 29.94 = 0.11 mm। Min Clearance = 30.00 − 29.98 = +0.02 mm (>0), अतः यह Clearance Fit है।",
+      "wrongReasons": [
+          "0.02 mm Minimum Clearance है, Maximum Clearance नहीं; और दोनों सीमाएँ धनात्मक होने से यह Transition Fit नहीं है।",
+          "सही: 30.05 − 29.94 = 0.11 mm और होल हमेशा शाफ्ट से बड़ा होने के कारण Clearance Fit।",
+          "यहाँ शाफ्ट होल से छोटा है, इसलिए Interference Fit संभव नहीं।",
+          "0.05 mm केवल होल की Tolerance है, Clearance नहीं।"
+      ]
+  },
+  {
+      "id": "tt201",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Limits & Fits",
+      "examTag": "NCVT CBT Repeated • IS:919",
+      "examYear": "2023 CBT",
+      "q": "BIS Limits & Fits प्रणाली (IS:919) में 25 Fundamental Deviations को दर्शाने के लिए किन पाँच अक्षरों का उपयोग नहीं किया जाता?",
+      "options": [
+          "A, E, I, O, U",
+          "I, L, O, Q, W",
+          "J, K, M, N, P",
+          "B, D, F, G, H"
+      ],
+      "ans": 1,
+      "hint": "ये ऐसे अक्षर हैं जो 1, 0 या अन्य संकेतों के साथ भ्रम पैदा कर सकते हैं।",
+      "exp": "IS:919 में भ्रम से बचने के लिए I, L, O, Q और W को छोड़कर बाकी अक्षर + JS, ZA, ZB, ZC मिलाकर 25 Fundamental Deviations होते हैं।",
+      "wrongReasons": [
+          "A, E और U का उपयोग होता है (केवल I और O नहीं होते)।",
+          "सही: I, L, O, Q, W अक्षर BIS Fundamental Deviation श्रेणी में शामिल नहीं हैं।",
+          "J, K, M, N, P सभी Transition/Interference फिट्स में प्रमुखता से उपयोग होते हैं।",
+          "B, D, F, G, H सभी Clearance फिट्स के मुख्य अक्षर हैं।"
+      ]
+  },
+  {
+      "id": "tt202",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Gauges",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "दो Johansson Slip Gauges को आपस में चिपकाकर जोड़ने की विधि क्या कहलाती है और प्रोटेक्टर स्लिप किसके बने होते हैं?",
+      "options": [
+          "Lapping — Cast Iron",
+          "Wringing — Tungsten Carbide",
+          "Honing — Mild Steel",
+          "Seasoning — Brass"
+      ],
+      "ans": 1,
+      "hint": "हल्का दबाकर मोड़ने (Slide & Twist) से वायुमंडलीय दाब व आणविक आकर्षण से स्लिप गेज चिपक जाते हैं।",
+      "exp": "Slip Gauges को Wringing विधि से जोड़ा जाता है और सेट की रक्षा हेतु दोनों सिरों पर कठोर Tungsten Carbide के Protector Slips लगाए जाते हैं।",
+      "wrongReasons": [
+          "Lapping सतह को मिरर फिनिश करने की प्रक्रिया है, जोड़ने की विधि नहीं।",
+          "सही: Wringing विधि से स्लिप गेज जोड़े जाते हैं और Tungsten Carbide के प्रोटेक्टर स्लिप घिसाव रोकते हैं।",
+          "Honing आंतरिक सिलेंडर फिनिशिंग है, स्लिप गेज जोड़ने से संबंधित नहीं।",
+          "Seasoning कास्ट आयरन की आंतरिक स्ट्रेस दूर करने की प्रक्रिया है।"
+      ]
+  },
+  {
+      "id": "tt203",
+      "chapterId": "tt_12_fits_grinding",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Gauges",
+      "examTag": "NCVT CBT Pattern • NIMI QB",
+      "examYear": "2023 CBT",
+      "q": "6 mm से 12 mm जैसे बहुत छोटे ब्लाइंड होल या स्लॉट का आंतरिक व्यास अप्रत्यक्ष (Indirect) रूप से मापने हेतु किस गेज का उपयोग करते हैं?",
+      "options": [
+          "Snap Gauge",
+          "Small Hole Gauge",
+          "Screw Pitch Gauge",
+          "Plain Ring Gauge"
+      ],
+      "ans": 1,
+      "hint": "Telescopic Gauge 8–150 mm के लिए होता है; उससे छोटे होल (3.2–12.7 mm) के लिए Split-Ball वाला गेज चुनें।",
+      "exp": "Small Hole Gauge (3.2–12.7 mm रेंज) में स्प्लिट बॉल सिरा होता है जिसे होल में फैलाकर बाहर निकालते हैं और Outside Micrometer से साइज पढ़ते हैं।",
+      "wrongReasons": [
+          "Snap Gauge बाहरी व्यास (शाफ्ट) की Limit जाँचने का Go/No-Go गेज है।",
+          "सही: Small Hole Gauge छोटे सुराखों की अप्रत्यक्ष माप लेता है जिसे Micrometer पर पढ़ते हैं।",
+          "Screw Pitch Gauge केवल थ्रेड की पिच जाँचने के काम आता है।",
+          "Plain Ring Gauge बाहरी बेलनाकार शाफ्ट की जाँच करता है।"
+      ]
+  },
+  {
+      "id": "tt204",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Lathe",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "Lathe Machine का Bed Close-grained Grey Cast Iron से क्यों बनाया जाता है?",
+      "options": [
+          "यह सबसे हल्का और सस्ता होता है",
+          "इसमें उच्च Compressive Strength होती है और यह कंपन (Vibration) सोखता है",
+          "इसे बिना मशीनिंग किए मोड़ा जा सकता है",
+          "यह विद्युत का सबसे अच्छा सुचालक है"
+      ],
+      "ans": 1,
+      "hint": "कास्ट आयरन में ग्रेफाइट फ्लेक्स होते हैं जो मशीन के झटके व कंपन को दबाते हैं।",
+      "exp": "Grey Cast Iron में उच्च Compressive Strength, उत्तम Wear Resistance (स्व-स्नेहन ग्रेफाइट) और Vibration Damping गुण होते हैं।",
+      "wrongReasons": [
+          "Cast Iron भारी होता है ताकि मशीन स्थिर रहे, हल्का नहीं।",
+          "सही: उच्च संपीड़न सामर्थ्य और कंपन सोखने की क्षमता के कारण Cast Iron बेड के लिए सर्वोत्तम है।",
+          "Cast Iron भंगुर होता है, इसे मोड़ा नहीं जा सकता और बेड-वेज़ को सटीक ग्राइंड/स्क्रैप किया जाता है।",
+          "विद्युत चालकता का लेथ बेड के चयन से कोई संबंध नहीं है।"
+      ]
+  },
+  {
+      "id": "tt205",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Lathe",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "Centre Lathe में Lead Screw पर किस प्रकार की थ्रेड बनी होती है और क्यों?",
+      "options": [
+          "V-Thread (60°) — उच्च घर्षण के लिए",
+          "Buttress Thread — केवल एक दिशा में दबाव के लिए",
+          "Acme Thread (29°/30°) — Half-nut को आसानी से एंगेज/डिसएंगेज करने के लिए",
+          "Whitworth Thread (55°) — पानी रिसाव रोकने के लिए"
+      ],
+      "ans": 2,
+      "hint": "Square थ्रेड की तुलना में इसके तिरछे फ्लैंक Half-nut से आसानी से जुड़ते व अलग होते हैं।",
+      "exp": "Lead Screw पर Acme Thread (29° या Metric 30°) होती है क्योंकि यह ताकतवर होने के साथ Split/Half-nut को आसानी से जोड़ने-छोड़ने देती है।",
+      "wrongReasons": [
+          "V-Thread फास्टनिंग (नट-बोल्ट) के लिए होती है, पॉवर ट्रांसमिशन व हाफ-नट के लिए नहीं।",
+          "Buttress केवल एक दिशा में भार उठाती है, जबकि कैरिज को दोनों ओर चलाना होता है।",
+          "सही: Acme Thread (29°/30°) Half-nut engagement के लिए सर्वाधिक उपयुक्त है।",
+          "Whitworth (BSW) सामान्य फास्टनिंग थ्रेड है, लेथ लीड स्क्रू के लिए नहीं।"
+      ]
+  },
+  {
+      "id": "tt206",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Lathe",
+      "examTag": "NCVT CBT Pattern • NIMI QB",
+      "examYear": "2023 CBT",
+      "q": "एक लंबे पतले शाफ्ट (300 mm लंबाई) के पूरे हिस्से पर नहीं बल्कि 150 mm लंबाई में D=42 mm से d=36 mm का टेपर काटना है। Tailstock Set-over कितना होगा?",
+      "options": [
+          "3 mm",
+          "6 mm",
+          "12 mm",
+          "1.5 mm"
+      ],
+      "ans": 1,
+      "hint": "Offset = [(D − d) / 2] × (Total Length / Taper Length)।",
+      "exp": "Set-over = [(42 − 36)/2] × (300/150) = 3 × 2 = 6 mm। यदि पूरे शाफ्ट पर टेपर होता तो Set-over केवल (D−d)/2 = 3 mm होता।",
+      "wrongReasons": [
+          "3 mm तब होता जब टेपर पूरे 300 mm शाफ्ट पर होता; यहाँ टेपर लंबाई आधी (150 mm) है।",
+          "सही: [(42−36)/2] × (300/150) = 3 × 2 = 6 mm।",
+          "12 mm में (D−d) को 2 से भाग देना छूट गया है।",
+          "1.5 mm गणना में अनुपात उल्टा (150/300) करने की गलती है।"
+      ]
+  },
+  {
+      "id": "tt207",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Lathe",
+      "examTag": "NCVT CBT Repeated • Numerical",
+      "examYear": "2024 CBT",
+      "q": "5 mm पिच वाली Lead Screw के साथ एक लेथ पर 1.5 mm पिच का थ्रेड काटने के लिए Change Gear Ratio (Driver / Driven) क्या होगा?",
+      "options": [
+          "100 / 30",
+          "30 / 100",
+          "50 / 150",
+          "20 / 80"
+      ],
+      "ans": 1,
+      "hint": "DR / DN = Lead of Work / Lead of Lead Screw।",
+      "exp": "DR / DN = 1.5 / 5 = 3 / 10 = (3 × 10) / (10 × 10) = 30 (Driver) / 100 (Driven)।",
+      "wrongReasons": [
+          "100 / 30 में Driver और Driven उलट गए हैं — इससे 16.67 mm पिच कटेगी!",
+          "सही: 1.5 / 5 = 3/10 = 30 Driver / 100 Driven।",
+          "50 / 150 का अनुपात 1/3 है (1.67 mm पिच), 1.5 mm नहीं।",
+          "20 / 80 का अनुपात 1/4 है (1.25 mm पिच)।"
+      ]
+  },
+  {
+      "id": "tt208",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Lathe",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "लेथ पर Knurling ऑपरेशन के संबंध में कौन-सा कथन बिल्कुल सही है?",
+      "options": [
+          "यह एक हाई-स्पीड चिप-कटिंग क्रिया है",
+          "यह Pressing/Forming क्रिया है जिसे टर्निंग की 1/3 गति व भरपूर कूलैंट के साथ करते हैं",
+          "इसमें जॉब का बाहरी व्यास हमेशा घटता है",
+          "इसे बिना टेलस्टॉक सहारे के बहुत पतले शाफ्ट पर तेज RPM पर करना चाहिए"
+      ],
+      "ans": 1,
+      "hint": "Knurling धातु काटती नहीं बल्कि दबाव से पैटर्न उभारती है।",
+      "exp": "Knurling एक Forming (Pressing) ऑपरेशन है जिसमें धातु कटती नहीं बल्कि उभरती है; इसे धीमी गति (टर्निंग की ~1/3) और भरपूर कूलैंट के साथ किया जाता है।",
+      "wrongReasons": [
+          "Knurling में कोई चिप नहीं कटती और न ही इसे हाई-स्पीड पर करते हैं।",
+          "सही: यह Pressing क्रिया है, 1/3 टर्निंग स्पीड व कूलैंट के साथ की जाती है।",
+          "Knurling से सतह उभरने के कारण बाहरी व्यास थोड़ा बढ़ता है, घटता नहीं।",
+          "भारी दबाव के कारण पतले जॉब को Tailstock से सहारा देना आवश्यक है और RPM धीमा रखते हैं।"
+      ]
+  },
+  {
+      "id": "tt209",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Lathe Tool",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2023 CBT",
+      "q": "Brass (पीतल) की टर्निंग करते समय सिंगल-पॉइंट टूल पर कितना Rake Angle रखा जाता है ताकि टूल धातु में खुद अंदर न घुस (Dig in) जाए?",
+      "options": [
+          "+20° Positive Rake",
+          "0° (Zero Rake Angle)",
+          "−15° Negative Rake",
+          "45° Clearance Angle"
+      ],
+      "ans": 1,
+      "hint": "पीतल भंगुर/मध्यम धातु है जिस पर Positive Rake देने से टूल चिपककर अंदर खिंच जाता है।",
+      "exp": "Brass के लिए 0° Rake Angle (और Aluminium के लिए +15° से +20° Positive Rake) रखा जाता है ताकि टूल की नोक जॉब में Dig in न करे।",
+      "wrongReasons": [
+          "+20° Positive Rake Aluminium जैसी नरम व लचीली धातु के लिए होता है।",
+          "सही: Brass की टर्निंग में Digging रोकने हेतु 0° Rake Angle देते हैं।",
+          "Negative Rake कठोर स्टील पर Carbide टूल्स में धार मजबूत रखने हेतु देते हैं।",
+          "45° Clearance रखने से कटिंग एज कागज़ जैसी कमजोर होकर तुरंत टूट जाएगी।"
+      ]
+  },
+  {
+      "id": "tt210",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Fasteners & Bearings",
+      "examTag": "NCVT CBT Pattern • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "टेपर शाफ्ट पर पुल्ली या क्रैंक को सटीकता से जोड़ने के लिए प्रयुक्त अर्ध-वृत्ताकार (Half-moon) चाबी और Taper Pin का मानक टेपर क्या होता है?",
+      "options": [
+          "Feather Key — 1:20 टेपर",
+          "Woodruff Key — 1:50 टेपर",
+          "Gib-head Key — 1:10 टेपर",
+          "Sunk Key — 1:100 टेपर"
+      ],
+      "ans": 1,
+      "hint": "Half-moon आकार वाली चाबी का नाम Woodruff है और पिन का टेपर 1:50 होता है।",
+      "exp": "Woodruff Key अर्ध-वृत्ताकार होती है जो टेपर शाफ्ट में खुद एडजस्ट हो जाती है; मानक Taper Pin का टेपर 1:50 (जबकि Keyway का 1:100) होता है।",
+      "wrongReasons": [
+          "Feather Key आयताकार व समानांतर होती है, अर्ध-वृत्ताकार नहीं; 1:20 Morse taper के करीब है।",
+          "सही: Woodruff Key (अर्ध-वृत्ताकार) और Taper Pin का मानक टेपर 1:50 होता है।",
+          "Gib-head Key में बाहर निकालने के लिए सिर बना होता है और उसका टेपर 1:100 होता है।",
+          "Sunk Key आयताकार होती है; 1:100 चाबी का टेपर है, पिन का नहीं।"
+      ]
+  },
+  {
+      "id": "tt211",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Maintenance",
+      "examTag": "NCVT CBT Repeated • NIMI QB",
+      "examYear": "2024 CBT",
+      "q": "BIS मानक के अनुसार मशीनों पर छपे Daily, Weekly और Monthly स्नेहन (Lubrication) के प्रतीक क्रमशः क्या होते हैं?",
+      "options": [
+          "वर्ग (□), वृत्त (○), त्रिभुज (△)",
+          "वृत्त (○), त्रिभुज (△), वर्ग (□)",
+          "त्रिभुज (△), वर्ग (□), वृत्त (○)",
+          "षट्भुज, तारा, वृत्त"
+      ],
+      "ans": 1,
+      "hint": "भुजाओं की संख्या से याद रखें: 0 कोने (Circle = Daily), 3 कोने (Triangle = Weekly), 4 कोने (Square = Monthly)!",
+      "exp": "BIS के अनुसार Daily = वृत्त (Circle ○), Weekly = त्रिभुज (Triangle △), और Monthly = वर्ग (Square □) होता है।",
+      "wrongReasons": [
+          "वर्ग (□) Monthly के लिए और वृत्त (○) Daily के लिए होता है — यहाँ क्रम गलत है।",
+          "सही: Daily = Circle (○), Weekly = Triangle (△), Monthly = Square (□)।",
+          "त्रिभुज (△) Weekly का प्रतीक है, Daily का नहीं।",
+          "षट्भुज और तारा BIS स्नेहन अंतराल के मानक प्रतीक नहीं हैं।"
+      ]
+  },
+  {
+      "id": "tt212",
+      "chapterId": "tt_13_lathe_maint",
+      "year": 1,
+      "subject": "TT",
+      "topic": "Maintenance",
+      "examTag": "NCVT CBT Pattern • Numerical",
+      "examYear": "2023 CBT",
+      "q": "एक लेथ पर L = 120 mm लंबाई में f = 0.25 mm/rev फीड तथा N = 400 RPM पर एक कट लगाने में कितना Machining Time लगेगा?",
+      "options": [
+          "0.8 मिनट",
+          "1.2 मिनट",
+          "2.4 मिनट",
+          "3.0 मिनट"
+      ],
+      "ans": 1,
+      "hint": "Machining Time T = L / (f × N)।",
+      "exp": "T = 120 / (0.25 × 400) = 120 / 100 = 1.2 मिनट।",
+      "wrongReasons": [
+          "0.8 मिनट गणना की त्रुटि है (120 / 150)।",
+          "सही: T = 120 / (0.25 × 400) = 120 / 100 = 1.2 मिनट।",
+          "2.4 मिनट तब होता जब 2 कट लगाए जाते या f = 0.125 mm/rev होता।",
+          "3.0 मिनट तब आता जब N = 160 RPM या L = 300 mm होता।"
+      ]
   }
 ];

@@ -1632,5 +1632,462 @@ window.ITI_DIAGRAMS = {
       </svg>
       <div class="diagram-caption">चित्र 9B: Pattern Development की 3 विधियाँ — Parallel Line, Radial Line व Triangulation</div>
     </div>
+  `,
+
+  hierarchy_of_control: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hierarchy of Control Inverted Pyramid"><rect x="10" y="10" width="740" height="265" rx="12" fill="var(--bg-card, #ffffff)" stroke="#cbd5e1" stroke-width="1.5"/><text x="380" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">Hierarchy of Control (खतरा नियंत्रण के 5 स्तर)</text><polygon points="40,52 400,52 370,92 70,92" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/><text x="220" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. ELIMINATION (खतरे को जड़ से हटाना)</text><polygon points="70,96 370,96 340,136 100,136" fill="#0d9488" stroke="#134e4a" stroke-width="1.5"/><text x="220" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. SUBSTITUTION (सुरक्षित विकल्प से बदलना)</text><polygon points="100,140 340,140 310,180 130,180" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/><text x="220" y="165" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3. ENGINEERING CONTROL (Guard / Exhaust)</text><polygon points="130,184 310,184 280,224 160,224" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><text x="220" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4. ADMINISTRATIVE (SOP, Sign)</text><polygon points="160,228 280,228 250,264 190,264" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><text x="220" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">5. PPE</text><line x1="425" y1="62" x2="425" y2="254" stroke="#334155" stroke-width="2.5"/><polygon points="425,54 419,68 431,68" fill="#16a34a"/><polygon points="425,262 419,248 431,248" fill="#dc2626"/><text x="442" y="76" font-size="12" font-weight="700" fill="#16a34a">सबसे प्रभावी (Most Effective): मशीन/प्रक्रिया से खतरा ही खत्म</text><text x="442" y="120" font-size="12" font-weight="600" fill="currentColor">तेज जहरीले सॉल्वेंट की जगह सुरक्षित क्लीनर का उपयोग</text><text x="442" y="164" font-size="12" font-weight="600" fill="currentColor">Safety Guard, Interlock, Local Exhaust Ducting लगाना</text><text x="442" y="208" font-size="12" font-weight="600" fill="currentColor">ट्रेनिंग, शिफ्ट रोटेशन, Safety Signs व SOP नियम</text><text x="442" y="250" font-size="12" font-weight="700" fill="#dc2626">अंतिम उपाय (Least Effective): Helmet, Goggles, Gloves, Shoes</text></svg>
+      <div class="diagram-caption">चित्र: कार्यस्थल पर खतरे (Hazard) को नियंत्रित करने के 5 स्तर — सबसे प्रभावी से सबसे अंतिम उपाय</div>
+    </div>
+  `,
+
+  fire_triangle_extinguisher: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fire Triangle and Fire Extinguisher Guide"><rect x="8" y="8" width="744" height="254" rx="12" fill="var(--bg-card, #ffffff)" stroke="#cbd5e1" stroke-width="1.5"/><text x="175" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">Fire Triangle &amp; Tetrahedron</text><polygon points="175,58 75,205 275,205" fill="#fef2f2" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/><polygon points="175,112 135,182 215,182" fill="#fee2e2" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,3"/><text x="175" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">4th: Chain</text><text x="175" y="168" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Reaction</text><text x="108" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c" transform="rotate(-56 108 128)">HEAT (ऊष्मा)</text><text x="242" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb" transform="rotate(56 242 128)">OXYGEN (O₂)</text><text x="175" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">FUEL (ईंधन)</text><text x="175" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Cooling (−Heat) | Starving (−Fuel) | Smothering (−O₂)</text><line x1="348" y1="24" x2="348" y2="246" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4"/><text x="550" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Fire Classes &amp; Extinguisher + PASS विधि</text><rect x="366" y="48" width="370" height="28" rx="6" fill="#eff6ff" stroke="#3b82f6"/><text x="376" y="66" font-size="11.5" font-weight="700" fill="#1e3a8a">Class A (लकड़ी/कागज/कपड़ा) → Water / Foam / ABC Powder</text><rect x="366" y="82" width="370" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="376" y="100" font-size="11.5" font-weight="700" fill="#78350f">Class B (पेट्रोल/तेल/पेंट) → Foam / CO₂ / DCP (पानी ❌)</text><rect x="366" y="116" width="370" height="28" rx="6" fill="#ecfdf5" stroke="#16a34a"/><text x="376" y="134" font-size="11.5" font-weight="700" fill="#14532d">Class C (LPG/गैस) → DCP / CO₂ (पहले वाल्व बंद करें)</text><rect x="366" y="150" width="370" height="28" rx="6" fill="#faf5ff" stroke="#7c3aed"/><text x="376" y="168" font-size="11.5" font-weight="700" fill="#4c1d95">Class D (धातु: Mg, Na, K) → Special Dry Powder / सूखी रेत</text><rect x="366" y="184" width="370" height="28" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="376" y="202" font-size="11.5" font-weight="700" fill="#7f1d1d">Live Electrical Fire → केवल CO₂ / Halon / DCP (Water/Foam ❌)</text><rect x="366" y="220" width="370" height="30" rx="6" fill="#1e293b"/><text x="551" y="239" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">PASS: P-Pull Pin → A-Aim Base → S-Squeeze → S-Sweep</text></svg>
+      <div class="diagram-caption">चित्र: Fire Triangle & Tetrahedron, आग बुझाने के 3 सिद्धांत (Cooling, Starving, Smothering) तथा PASS विधि</div>
+    </div>
+  `,
+
+  spanners_pliers_guide: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spanners Allen Key and Pliers Guide"><rect x="8" y="8" width="744" height="239" rx="12" fill="var(--bg-card, #ffffff)" stroke="#cbd5e1" stroke-width="1.5"/><text x="380" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">Fastening Tools: Spanners, Allen Key &amp; Pliers पहचान</text><rect x="22" y="46" width="170" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><path d="M55,105 L145,105" stroke="#475569" stroke-width="10" stroke-linecap="round"/><circle cx="52" cy="105" r="16" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/><polygon points="34,98 52,98 52,112 34,112" fill="#f8fafc"/><circle cx="148" cy="105" r="18" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/><polygon points="148,96 168,96 168,114 148,114" fill="#f8fafc"/><line x1="32" y1="105" x2="170" y2="105" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,2"/><text x="107" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">1. Open-End Spanner</text><text x="107" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">जबड़े अक्ष से 15° झुके</text><text x="107" y="166" text-anchor="middle" font-size="10.5" fill="#334155">तंग जगह में पलटकर (Flip)</text><text x="107" y="182" text-anchor="middle" font-size="10.5" fill="#334155">नट घुमाने में सहायक</text><text x="107" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Pull करें, Push नहीं!</text><rect x="204" y="46" width="170" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><line x1="242" y1="105" x2="336" y2="105" stroke="#475569" stroke-width="9"/><circle cx="240" cy="105" r="17" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/><circle cx="240" cy="105" r="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2" stroke-dasharray="3,2"/><circle cx="338" cy="105" r="19" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/><circle cx="338" cy="105" r="11" fill="#f8fafc" stroke="#1e293b" stroke-width="2" stroke-dasharray="3,2"/><text x="289" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">2. Ring Spanner</text><text x="289" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">12-Point (Bi-Hex) ग्रिप</text><text x="289" y="166" text-anchor="middle" font-size="10.5" fill="#334155">नट को चारों तरफ से घेरता है</text><text x="289" y="182" text-anchor="middle" font-size="10.5" fill="#334155">नट के कोने नहीं घिसते</text><text x="289" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">High Torque हेतु श्रेष्ठ</text><rect x="386" y="46" width="170" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><rect x="420" y="99" width="90" height="12" rx="4" fill="#64748b"/><path d="M500,82 L532,82 L532,96 L510,96 L510,114 L532,114 L532,126 L500,126 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/><rect x="505" y="100" width="12" height="10" fill="#cbd5e1" stroke="#334155"/><path d="M478,76 L450,76" stroke="#16a34a" stroke-width="2.5"/><polygon points="445,76 454,71 454,81" fill="#16a34a"/><text x="471" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">3. Adjustable Spanner</text><text x="471" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">बल Fixed Jaw की ओर</text><text x="471" y="166" text-anchor="middle" font-size="10.5" fill="#334155">Worm Screw से साइज सेट</text><text x="471" y="182" text-anchor="middle" font-size="10.5" fill="#334155">Movable Jaw पर जोर न दें</text><text x="471" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Cr-V Steel (Drop-forged)</text><rect x="568" y="46" width="170" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><path d="M600,88 L600,118 L660,118" fill="none" stroke="#334155" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><text x="653" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">4. Allen Key &amp; Pliers</text><text x="653" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">Allen Key: 6-कोना L-रेंच</text><text x="653" y="166" text-anchor="middle" font-size="10.5" fill="#334155">Socket Head Cap Screw हेतु</text><text x="653" y="186" text-anchor="middle" font-size="10.5" fill="#334155">Circlip Plier: Int/Ext रिंग</text><text x="653" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Screwdriver: Blade L × Tip W</text></svg>
+      <div class="diagram-caption">चित्र: Open-End (15° Offset), Ring Spanner (12-Point), Adjustable Spanner (Fixed Jaw नियम), Allen Key व Pliers</div>
+    </div>
+  `,
+
+  tt_steel_rule_special_types: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Special Steel Rules Diagram">
+  <!-- 1. Hook Rule -->
+  <g transform="translate(15,15)">
+    <rect x="0" y="0" width="165" height="200" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="82" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. Hook Rule</text>
+    <!-- Pipe/Shoulder -->
+    <path d="M22,60 L58,60 L58,125 L22,125 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+    <!-- Hook + Rule -->
+    <path d="M46,72 L46,54 L148,54 L148,72 L58,72 L58,92 L46,92 Z" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.8"/>
+    <line x1="65" y1="54" x2="65" y2="62" stroke="#0f172a" stroke-width="1.2"/>
+    <line x1="85" y1="54" x2="85" y2="64" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="105" y1="54" x2="105" y2="62" stroke="#0f172a" stroke-width="1.2"/>
+    <line x1="125" y1="54" x2="125" y2="64" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="52" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">90° Hook (0)</text>
+    <text x="82" y="150" text-anchor="middle" font-size="10" fill="#0f172a">छिपे हुए किनारे / पाइप के</text>
+    <text x="82" y="165" text-anchor="middle" font-size="10" fill="#0f172a">अंदरूनी सिरे से 0 माप</text>
+    <text x="82" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Caliper सेट करने में भी सहायक</text>
+  </g>
+
+  <!-- 2. Shrink Rule -->
+  <g transform="translate(190,15)">
+    <rect x="0" y="0" width="165" height="200" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="82" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2. Shrink Rule</text>
+    <!-- Standard vs Shrink compare -->
+    <text x="14" y="46" font-size="9.5" font-weight="700" fill="#334155">Standard (100 mm):</text>
+    <rect x="14" y="52" width="110" height="18" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+    <line x1="124" y1="52" x2="124" y2="100" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="14" y="88" font-size="9.5" font-weight="700" fill="#b45309">Shrink Rule (100 mm):</text>
+    <rect x="14" y="94" width="128" height="18" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
+    <text x="142" y="106" font-size="9" font-weight="700" fill="#dc2626">+1–2%</text>
+    <text x="82" y="138" text-anchor="middle" font-size="10" fill="#0f172a">Foundry / Pattern Making</text>
+    <text x="82" y="154" text-anchor="middle" font-size="9.5" fill="#475569">CI: ~10 mm/m | Brass: ~15 mm/m</text>
+    <text x="82" y="170" text-anchor="middle" font-size="9.5" fill="#475569">Al: ~13 mm/m भत्ता</text>
+    <text x="82" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">धातु सिकुड़ने के बाद सही माप!</text>
+  </g>
+
+  <!-- 3. Keyway Seat Rule -->
+  <g transform="translate(365,15)">
+    <rect x="0" y="0" width="165" height="200" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="82" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">3. Keyway Seat Rule</text>
+    <!-- Cylindrical Shaft -->
+    <ellipse cx="42" cy="88" rx="14" ry="26" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+    <path d="M42,62 L138,62 A14,26 0 0,1 138,114 L42,114" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <!-- L-section rule sitting on shaft -->
+    <path d="M46,62 L134,62 L134,50 L46,50 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6"/>
+    <line x1="46" y1="62" x2="134" y2="62" stroke="#dc2626" stroke-width="2"/>
+    <text x="90" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">90° Box Section</text>
+    <text x="82" y="142" text-anchor="middle" font-size="10" fill="#0f172a">गोल शाफ्ट के अक्ष के</text>
+    <text x="82" y="157" text-anchor="middle" font-size="10" fill="#0f172a">समानांतर (Parallel) लाइन</text>
+    <text x="82" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Keyway मार्किंग हेतु श्रेष्ठ</text>
+  </g>
+
+  <!-- 4. Steel Tape Floating Hook -->
+  <g transform="translate(540,15)">
+    <rect x="0" y="0" width="165" height="200" rx="8" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+    <text x="82" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">4. Steel Tape Hook</text>
+    <!-- Inside vs Outside Hook -->
+    <rect x="18" y="48" width="95" height="16" fill="#fef08a" stroke="#a16207" stroke-width="1.3"/>
+    <path d="M12,48 L18,48 L18,74 L12,74 Z" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="130" y="59" font-size="9" font-weight="700" fill="#15803d">Push (−1mm)</text>
+    <rect x="24" y="88" width="95" height="16" fill="#fef08a" stroke="#a16207" stroke-width="1.3"/>
+    <path d="M16,88 L22,88 L22,114 L16,114 Z" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="134" y="99" font-size="9" font-weight="700" fill="#dc2626">Pull (+1mm)</text>
+    <text x="82" y="142" text-anchor="middle" font-size="10" fill="#0f172a">ढीला रिवेट किया हुक जानबूझकर</text>
+    <text x="82" y="157" text-anchor="middle" font-size="10" fill="#0f172a">~1 mm खिसकता है</text>
+    <text x="82" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9d174d">True Zero Accuracy!</text>
+  </g>
+</svg>
+      <div class="diagram-caption">चित्र: विशेष कार्य हेतु प्रयुक्त Steel Rules — Hook Rule, Shrink Rule, Keyway Seat Rule और Steel Tape का Floating Hook</div>
+    </div>
+  `,
+
+  tt_calipers_comparison: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ordinary Calipers Summary Diagram">
+  <!-- 1. Size & Spring vs Firm -->
+  <g transform="translate(15,15)">
+    <rect x="0" y="0" width="225" height="195" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. साइज व जोड़ (Joint)</text>
+    <!-- Caliper outline -->
+    <circle cx="85" cy="48" r="6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+    <path d="M81,52 Q52,95 72,135" fill="none" stroke="#1e293b" stroke-width="3"/>
+    <path d="M89,52 Q118,95 98,135" fill="none" stroke="#1e293b" stroke-width="3"/>
+    <!-- Size dimension -->
+    <line x1="85" y1="48" x2="152" y2="48" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="72" y1="135" x2="152" y2="135" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="145" y1="48" x2="145" y2="135" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="176" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">SIZE</text>
+    <text x="112" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Pivot Center → Leg Tip</text>
+    <text x="112" y="174" text-anchor="middle" font-size="9.5" fill="#475569">Firm Joint vs Spring Joint (Screw)</text>
+    <text x="112" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">LC ≈ 0.5 mm (Steel Rule द्वारा)</text>
+  </g>
+
+  <!-- 2. Outside vs Inside Transfer -->
+  <g transform="translate(250,15)">
+    <rect x="0" y="0" width="225" height="195" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="112" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">2. Rule पर Transfer विधि</text>
+    <!-- Outside rule transfer -->
+    <rect x="20" y="45" width="185" height="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="57" font-size="9" font-weight="700" fill="#0f172a">0</text>
+    <circle cx="20" cy="45" r="3" fill="#dc2626"/>
+    <text x="112" y="79" text-anchor="middle" font-size="9.5" fill="#0f172a">Outside: 0 सिरे पर उँगली का सहारा</text>
+    <!-- Inside rule transfer -->
+    <rect x="20" y="96" width="10" height="45" fill="#64748b" stroke="#1e293b" stroke-width="1.2"/>
+    <rect x="30" y="108" width="175" height="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+    <text x="34" y="120" font-size="9" font-weight="700" fill="#0f172a">0</text>
+    <text x="112" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Inside: Surface Plate से सटाकर!</text>
+    <text x="112" y="176" text-anchor="middle" font-size="9.5" fill="#475569">Material: HCS / Case Hardened MS</text>
+    <text x="112" y="189" text-anchor="middle" font-size="9.5" fill="#475569">Standard: 100, 150, 200, 300 mm</text>
+  </g>
+
+  <!-- 3. Jenny / Hermaphrodite Caliper -->
+  <g transform="translate(485,15)">
+    <rect x="0" y="0" width="220" height="195" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="110" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">3. Jenny / Odd-Leg Caliper</text>
+    <!-- Jenny shape -->
+    <circle cx="95" cy="48" r="6" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+    <!-- Bent leg -->
+    <path d="M91,52 L68,118 L78,125" fill="none" stroke="#dc2626" stroke-width="3"/>
+    <!-- Straight divider point leg -->
+    <path d="M99,52 L122,126" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <text x="48" y="100" font-size="9.5" font-weight="700" fill="#dc2626">45° Bent</text>
+    <text x="148" y="100" font-size="9.5" font-weight="700" fill="#1d4ed8">Divider Pt</text>
+    <text x="110" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">मुख्यतः Marking Tool!</text>
+    <text x="110" y="164" text-anchor="middle" font-size="9.5" fill="#475569">(A) Heel Type → बाहरी किनारा</text>
+    <text x="110" y="178" text-anchor="middle" font-size="9.5" fill="#475569">(B) Bent Leg → अंदरूनी किनारा</text>
+    <text x="110" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Round Bar Center निकालने हेतु</text>
+  </g>
+</svg>
+      <div class="diagram-caption">चित्र: कैलीपर का साइज माप (Pivot से Tip), Outside/Inside Transfer नियम तथा Jenny Caliper के दोनों प्रकार (Heel व Bent Leg)</div>
+    </div>
+  `,
+
+  tt_vernier_zero_error: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vernier Caliper Zero Error Diagram">
+  <!-- 1. No Zero Error -->
+  <g transform="translate(15,15)">
+    <rect x="0" y="0" width="220" height="195" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="110" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">1. No Zero Error (0.00 mm)</text>
+    <!-- Main Scale -->
+    <rect x="20" y="48" width="180" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+    <line x1="55" y1="54" x2="55" y2="72" stroke="#15803d" stroke-width="2.5"/>
+    <text x="55" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">0 (MS)</text>
+    <line x1="85" y1="60" x2="85" y2="72" stroke="#334155" stroke-width="1.2"/>
+    <line x1="115" y1="60" x2="115" y2="72" stroke="#334155" stroke-width="1.2"/>
+    <!-- Vernier Scale -->
+    <rect x="20" y="72" width="180" height="24" fill="#fef3c7" stroke="#92400e" stroke-width="1.2"/>
+    <line x1="55" y1="72" x2="55" y2="90" stroke="#15803d" stroke-width="2.5"/>
+    <text x="55" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">0 (VS)</text>
+    <line x1="84" y1="72" x2="84" y2="85" stroke="#92400e" stroke-width="1.2"/>
+    <line x1="113" y1="72" x2="113" y2="85" stroke="#92400e" stroke-width="1.2"/>
+    <text x="110" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">दोनों '0' ठीक एक सीध में</text>
+    <text x="110" y="158" text-anchor="middle" font-size="10" fill="#0f172a">True Reading = Observed</text>
+    <text x="110" y="178" text-anchor="middle" font-size="9.5" fill="#475569">कोई सुधार आवश्यक नहीं</text>
+  </g>
+
+  <!-- 2. Positive Zero Error -->
+  <g transform="translate(250,15)">
+    <rect x="0" y="0" width="220" height="195" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="110" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">2. Positive Error (+ve)</text>
+    <!-- Main Scale -->
+    <rect x="20" y="48" width="180" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+    <line x1="55" y1="54" x2="55" y2="72" stroke="#0f172a" stroke-width="2.2"/>
+    <text x="55" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0 (MS)</text>
+    <line x1="95" y1="58" x2="95" y2="72" stroke="#dc2626" stroke-width="1.8"/>
+    <!-- Vernier shifted RIGHT -->
+    <rect x="20" y="72" width="180" height="24" fill="#fee2e2" stroke="#991b1b" stroke-width="1.2"/>
+    <line x1="68" y1="72" x2="68" y2="90" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="68" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">0 (VS दाएँ)</text>
+    <line x1="95" y1="72" x2="95" y2="88" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="110" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">VS '0' आगे (दाईं ओर) है</text>
+    <text x="110" y="146" text-anchor="middle" font-size="10" fill="#0f172a">उदा.: 3री रेखा सीध ⇒ +0.06 mm</text>
+    <text x="110" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">नियम: रीडिंग से घटाएँ (−)</text>
+    <text x="110" y="182" text-anchor="middle" font-size="9.5" fill="#475569">25.40 − 0.06 = 25.34 mm</text>
+  </g>
+
+  <!-- 3. Negative Zero Error -->
+  <g transform="translate(485,15)">
+    <rect x="0" y="0" width="220" height="195" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="110" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">3. Negative Error (−ve)</text>
+    <!-- Main Scale -->
+    <rect x="20" y="48" width="180" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+    <line x1="68" y1="54" x2="68" y2="72" stroke="#0f172a" stroke-width="2.2"/>
+    <text x="68" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">0 (MS)</text>
+    <line x1="105" y1="58" x2="105" y2="72" stroke="#1d4ed8" stroke-width="1.8"/>
+    <!-- Vernier shifted LEFT -->
+    <rect x="20" y="72" width="180" height="24" fill="#dbeafe" stroke="#1e40af" stroke-width="1.2"/>
+    <line x1="52" y1="72" x2="52" y2="90" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="52" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">0 (VS बाएँ)</text>
+    <line x1="105" y1="72" x2="105" y2="88" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="110" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">VS '0' पीछे (बाईं ओर) है</text>
+    <text x="110" y="146" text-anchor="middle" font-size="10" fill="#0f172a">उदा.: 48वीं सीध ⇒ −(50−48)×0.02 = −0.04</text>
+    <text x="110" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">नियम: रीडिंग में जोड़ें (+)</text>
+    <text x="110" y="182" text-anchor="middle" font-size="9.5" fill="#475569">25.40 + 0.04 = 25.44 mm</text>
+  </g>
+</svg>
+      <div class="diagram-caption">चित्र: जबड़े मिलाने पर Zero Error की 3 स्थितियाँ — No Error, Positive Error (घटाएँ −) तथा Negative Error (जोड़ें +)</div>
+    </div>
+  `,
+
+  weld_cylinders_polarity_guide: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gas Cylinders and DC Welding Polarity Comparison"><rect x="8" y="8" width="372" height="284" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="194" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">1. Oxygen vs Acetylene सिलेंडर तुलना</text><rect x="48" y="68" width="54" height="126" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><rect x="65" y="50" width="20" height="20" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><text x="75" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">O₂</text><text x="75" y="144" text-anchor="middle" font-size="10" fill="#cbd5e1">Black</text><text x="75" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Oxygen (7 m³)</text><text x="75" y="228" text-anchor="middle" font-size="10.5" fill="currentColor">120–150 kg/cm²</text><text x="75" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">RH Thread</text><text x="75" y="260" text-anchor="middle" font-size="10" fill="#dc2626">तेल/ग्रीस वर्जित!</text><rect x="228" y="84" width="60" height="110" rx="14" fill="#881337" stroke="#4c0519" stroke-width="2"/><rect x="248" y="66" width="20" height="20" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><line x1="244" y1="74" x2="272" y2="74" stroke="#facc15" stroke-width="3"/><text x="258" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">C₂H₂</text><text x="258" y="148" text-anchor="middle" font-size="10" fill="#fecdd3">Maroon</text><text x="258" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Acetylene (6 m³)</text><text x="258" y="228" text-anchor="middle" font-size="10.5" fill="currentColor">15–16 kg/cm² (Acetone)</text><text x="258" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">LH Thread (Notch)</text><text x="258" y="260" text-anchor="middle" font-size="10" fill="currentColor">Fuse Plug ~100°C</text><rect x="394" y="8" width="378" height="284" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="583" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">2. DC Arc Polarity (2/3 ऊष्मा हमेशा +Ve पर)</text><rect x="410" y="46" width="346" height="108" rx="8" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5"/><text x="424" y="66" font-size="12.5" font-weight="800" fill="#1d4ed8">Straight Polarity (DCEN)</text><text x="424" y="84" font-size="11" fill="currentColor">Electrode (−) → 1/3 ऊष्मा (33%)</text><text x="424" y="102" font-size="11" font-weight="700" fill="#dc2626">Workpiece (+) → 2/3 ऊष्मा (67%)</text><text x="424" y="122" font-size="10.5" fill="currentColor">उपयोग: मोटी प्लेट, गहरी Penetration</text><rect x="652" y="114" width="84" height="18" fill="#64748b" stroke="#0f172a"/><text x="694" y="127" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Job (+)</text><line x1="694" y1="68" x2="694" y2="104" stroke="#334155" stroke-width="5"/><circle cx="694" cy="110" r="6" fill="#f59e0b"/><text x="668" y="82" font-size="12" font-weight="800" fill="#2563eb">(−)</text><rect x="410" y="168" width="346" height="110" rx="8" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.5"/><text x="424" y="188" font-size="12.5" font-weight="800" fill="#b91c1c">Reverse Polarity (DCEP)</text><text x="424" y="206" font-size="11" font-weight="700" fill="#dc2626">Electrode (+) → 2/3 ऊष्मा (67%)</text><text x="424" y="224" font-size="11" fill="currentColor">Workpiece (−) → 1/3 ऊष्मा (33%)</text><text x="424" y="244" font-size="10.5" fill="currentColor">उपयोग: पतली शीट, Cast Iron, Non-ferrous</text><rect x="652" y="236" width="84" height="18" fill="#64748b" stroke="#0f172a"/><text x="694" y="249" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Job (−)</text><line x1="694" y1="190" x2="694" y2="226" stroke="#334155" stroke-width="5"/><circle cx="694" cy="232" r="6" fill="#f59e0b"/><text x="668" y="204" font-size="12" font-weight="800" fill="#dc2626">(+)</text></svg>
+      <div class="diagram-caption">चित्र: (बाएँ) Oxygen बनाम Acetylene सिलेंडर व थ्रेड पहचान; (दाएँ) Straight (DCEN) बनाम Reverse (DCEP) Polarity में 2/3 ऊष्मा वितरण</div>
+    </div>
+  `,
+
+  drill_operations_tap_set: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 780 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drilling Allied Operations and Hand Tap Set"><text x="390" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">A. ड्रिलिंग के बाद 3 प्रमुख ऑपरेशन (Allied Operations)</text><g transform="translate(30,36)"><rect x="0" y="0" width="220" height="115" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><path d="M35,34 L82,34 L98,54 L98,86 L122,86 L122,54 L138,34 L185,34 L185,86 L35,86 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><line x1="82" y1="34" x2="98" y2="54" stroke="#dc2626" stroke-width="2.5"/><line x1="138" y1="34" x2="122" y2="54" stroke="#dc2626" stroke-width="2.5"/><text x="110" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1. Countersinking (शंक्वाकार)</text><text x="110" y="104" text-anchor="middle" font-size="10.5" fill="currentColor">कोण: 75° (Rivet), 80°, 90° (Screw), 120°</text></g><g transform="translate(280,36)"><rect x="0" y="0" width="220" height="115" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><path d="M35,34 L78,34 L78,60 L96,60 L96,86 L124,86 L124,60 L142,60 L142,34 L185,34 L185,86 L35,86 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><rect x="78" y="34" width="64" height="26" fill="none" stroke="#dc2626" stroke-width="2"/><text x="110" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">2. Counterboring (बेलनाकार)</text><text x="110" y="104" text-anchor="middle" font-size="10.5" fill="currentColor">Allen Bolt / Socket Screw सिर छिपाने हेतु</text></g><g transform="translate(530,36)"><rect x="0" y="0" width="220" height="115" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><path d="M35,40 Q55,30 75,38 L75,45 L96,45 L96,86 L124,86 L124,45 L145,45 L145,38 Q165,30 185,40 L185,86 L35,86 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><line x1="75" y1="45" x2="145" y2="45" stroke="#16a34a" stroke-width="2.5"/><text x="110" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">3. Spot Facing (सपाट पैड)</text><text x="110" y="104" text-anchor="middle" font-size="10.5" fill="currentColor">खुरदुरी सतह पर वॉशर/नट हेतु समतल सीट</text></g><text x="390" y="176" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">B. Hand Tap सेट के 3 टैप (Taper Lead व रिंग पहचान)</text><g transform="translate(30,188)"><rect x="0" y="0" width="220" height="106" rx="8" fill="rgba(37,99,235,0.06)" stroke="#94a3b8" stroke-width="1.3"/><rect x="20" y="22" width="55" height="14" fill="#94a3b8" stroke="#1e293b"/><line x1="38" y1="22" x2="38" y2="36" stroke="#dc2626" stroke-width="2.5"/><polygon points="75,20 135,20 188,26 188,32 135,38 75,38" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/><text x="110" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">1. Taper / First Tap (1 Ring)</text><text x="110" y="74" text-anchor="middle" font-size="10.5" fill="currentColor">6–10 थ्रेड चम्फर्ड (~4° टेपर)</text><text x="110" y="90" text-anchor="middle" font-size="10.5" fill="#1d4ed8">कार्य: थ्रेड शुरू व सीधा गाइड करना</text></g><g transform="translate(280,188)"><rect x="0" y="0" width="220" height="106" rx="8" fill="rgba(217,119,6,0.06)" stroke="#94a3b8" stroke-width="1.3"/><rect x="20" y="22" width="55" height="14" fill="#94a3b8" stroke="#1e293b"/><line x1="35" y1="22" x2="35" y2="36" stroke="#dc2626" stroke-width="2.5"/><line x1="42" y1="22" x2="42" y2="36" stroke="#dc2626" stroke-width="2.5"/><polygon points="75,20 158,20 188,24 188,34 158,38 75,38" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/><text x="110" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">2. Intermediate / Second (2 Rings)</text><text x="110" y="74" text-anchor="middle" font-size="10.5" fill="currentColor">3–4 थ्रेड चम्फर्ड (~10° टेपर)</text><text x="110" y="90" text-anchor="middle" font-size="10.5" fill="#b45309">कार्य: थ्रेड को गहरी फिनिश देना</text></g><g transform="translate(530,188)"><rect x="0" y="0" width="220" height="106" rx="8" fill="rgba(22,163,74,0.06)" stroke="#94a3b8" stroke-width="1.3"/><rect x="20" y="22" width="55" height="14" fill="#94a3b8" stroke="#1e293b"/><line x1="32" y1="22" x2="32" y2="36" stroke="#dc2626" stroke-width="2"/><line x1="38" y1="22" x2="38" y2="36" stroke="#dc2626" stroke-width="2"/><line x1="44" y1="22" x2="44" y2="36" stroke="#dc2626" stroke-width="2"/><polygon points="75,20 176,20 188,23 188,35 176,38 75,38" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/><text x="110" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">3. Bottoming / Plug (3 Rings)</text><text x="110" y="74" text-anchor="middle" font-size="10.5" fill="currentColor">1–2 थ्रेड चम्फर्ड (~20° टेपर)</text><text x="110" y="90" text-anchor="middle" font-size="10.5" fill="#15803d">कार्य: Blind Hole के तल तक थ्रेड</text></g></svg>
+      <div class="diagram-caption">चित्र: (ऊपर) Countersinking (शंक्वाकार) बनाम Counterboring (Allen Bolt) बनाम Spot Facing; (नीचे) 1st/2nd/3rd Hand Tap पहचान व रिंग्स</div>
+    </div>
+  `,
+
+  thread_forms_angles_chart: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6 Major Screw Thread Profiles and Angles"><text x="390" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">प्रमुख Screw Threads: क्रॉस-सेक्शन, कोण व उपयोग (100% Exam Chart)</text><g transform="translate(18,36)"><rect x="0" y="0" width="236" height="106" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><polyline points="28,60 55,24 65,24 92,60 112,60 139,24 149,24 176,60 206,60" fill="none" stroke="#2563eb" stroke-width="2.8"/><text x="118" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">60°</text><text x="118" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">1. ISO Metric Thread (60°)</text><text x="118" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">सामान्य नट-बोल्ट (Flat Crest/Root)</text></g><g transform="translate(272,36)"><rect x="0" y="0" width="236" height="106" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><path d="M28,60 Q45,60 55,34 Q63,18 71,34 Q82,60 98,60 Q114,60 125,34 Q133,18 141,34 Q152,60 168,60 L206,60" fill="none" stroke="#2563eb" stroke-width="2.8"/><text x="118" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">55°</text><text x="118" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">2. BSW / BSP Thread (55°)</text><text x="118" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">Round Crest &amp; Root | पाइप (BSP)</text></g><g transform="translate(526,36)"><rect x="0" y="0" width="236" height="106" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><path d="M38,60 Q52,60 60,30 Q66,18 72,30 Q80,60 94,60 Q108,60 116,30 Q122,18 128,30 Q136,60 150,60 L198,60" fill="none" stroke="#2563eb" stroke-width="2.8"/><text x="118" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">47.5°</text><text x="118" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">3. BA Thread (47.5°)</text><text x="118" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">घड़ी, रेडियो व सूक्ष्म इंस्ट्रूमेंट</text></g><g transform="translate(18,158)"><rect x="0" y="0" width="236" height="106" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><polyline points="26,60 44,24 84,24 102,60 128,60 146,24 186,24 204,60" fill="none" stroke="#0d9488" stroke-width="2.8"/><text x="115" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">29°</text><text x="118" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">4. Acme Thread (29°)</text><text x="118" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">लेथ का Lead Screw (Half-Nut)</text></g><g transform="translate(272,158)"><rect x="0" y="0" width="236" height="106" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><polyline points="26,60 50,60 50,24 92,24 92,60 134,60 134,24 176,24 176,60 206,60" fill="none" stroke="#0d9488" stroke-width="2.8"/><text x="113" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">90°</text><text x="118" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">5. Square Thread (90°)</text><text x="118" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">स्क्रू जैक, बेंच वाइस स्पिंडल</text></g><g transform="translate(526,158)"><rect x="0" y="0" width="236" height="106" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.3"/><polyline points="28,60 44,60 44,24 58,24 96,60 116,60 116,24 130,24 168,60 204,60" fill="none" stroke="#0d9488" stroke-width="2.8"/><text x="90" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">45°</text><text x="118" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">6. Buttress Thread (45°)</text><text x="118" y="96" text-anchor="middle" font-size="10.5" fill="currentColor">एक दिशा भारी भार (Quick Vice)</text></g></svg>
+      <div class="diagram-caption">चित्र: ISO Metric (60°), BSW/BSP (55°), BA (47.5°), Acme (29°), Square (90°) व Buttress (45°) थ्रेड प्रोफ़ाइल तुलना</div>
+    </div>
+  `,
+
+  grinding_wheel_code: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BIS Grinding Wheel 7-Symbol Marking Code Decoder">
+  <rect x="8" y="8" width="744" height="279" rx="12" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">BIS Grinding Wheel Marking System (IS: 551) — उदाहरण: 51 A 46 L 5 V 23</text>
+
+  <!-- 7 Boxes -->
+  <g transform="translate(26,54)">
+    <!-- Pos 0 -->
+    <rect x="0" y="0" width="84" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="42" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Pos 0 (Opt.)</text>
+    <text x="42" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">51</text>
+
+    <!-- Pos 1 -->
+    <rect x="96" y="0" width="96" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="144" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">Pos 1: Abrasive</text>
+    <text x="144" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#1d4ed8">A</text>
+
+    <!-- Pos 2 -->
+    <rect x="204" y="0" width="96" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+    <text x="252" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Pos 2: Grain</text>
+    <text x="252" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#15803d">46</text>
+
+    <!-- Pos 3 -->
+    <rect x="312" y="0" width="96" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="360" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Pos 3: Grade</text>
+    <text x="360" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#b45309">L</text>
+
+    <!-- Pos 4 -->
+    <rect x="420" y="0" width="96" height="58" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.2"/>
+    <text x="468" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Pos 4: Structure</text>
+    <text x="468" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#6d28d9">5</text>
+
+    <!-- Pos 5 -->
+    <rect x="528" y="0" width="92" height="58" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="574" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Pos 5: Bond</text>
+    <text x="574" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#b91c1c">V</text>
+
+    <!-- Pos 6 -->
+    <rect x="632" y="0" width="76" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="670" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Pos 6 (Opt.)</text>
+    <text x="670" y="46" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">23</text>
+  </g>
+
+  <!-- Decoder Details -->
+  <g font-size="11.5" fill="currentColor">
+    <text x="42" y="138" font-weight="700" fill="#1d4ed8">1. Abrasive (अपघर्षक):</text>
+    <text x="42" y="155">• A = Al₂O₃ (MS, HSS, Alloy Steel)</text>
+    <text x="42" y="171">• C = SiC (Cast Iron, Brass, Carbide)</text>
+
+    <text x="275" y="138" font-weight="700" fill="#15803d">2. Grain Size (दाने का साइज):</text>
+    <text x="275" y="155">• Coarse (मोटा): 10 – 24</text>
+    <text x="275" y="171">• Medium: 30 – 60 | Fine: 80 – 180</text>
+    <text x="275" y="187">• Very Fine: 220 – 600 (बड़ा नं. = बारीक)</text>
+
+    <text x="520" y="138" font-weight="700" fill="#b45309">3. Grade (कठोरता / Bond Strength):</text>
+    <text x="520" y="155">• A–H = Soft | I–P = Medium | Q–Z = Hard</text>
+    <text x="520" y="171" font-weight="700" fill="#dc2626">• नियम: कठोर धातु → Soft; नरम → Hard</text>
+
+    <line x1="26" y1="202" x2="734" y2="202" stroke="var(--border)" stroke-dasharray="4,4"/>
+
+    <text x="42" y="224" font-weight="700" fill="#6d28d9">4. Structure (कणों के बीच दूरी):</text>
+    <text x="42" y="241">• 0–7 = Dense (कठोर व भंगुर धातु)</text>
+    <text x="42" y="257">• 8–16 = Open (नरम व डक्टाइल धातु)</text>
+
+    <text x="315" y="224" font-weight="700" fill="#b91c1c">5. Bond (बाँधने वाला पदार्थ):</text>
+    <text x="315" y="241">• V = Vitrified (सबसे आम) | B = Resinoid (तेज कट)</text>
+    <text x="315" y="257">• R = Rubber | S = Silicate | E = Shellac | Mg = Magnesia</text>
+
+    <text x="380" y="278" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Exam Trick: "A Grain Grade Structure Bond" → 51 (कंपनी Prefix) + 23 (कंपनी Suffix) वैकल्पिक (Optional) होते हैं!</text>
+  </g>
+</svg>
+      <div class="diagram-caption">चित्र: BIS IS: 551-1966 Grinding Wheel Marking Code डिकोडर (51 A 46 L 5 V 23)</div>
+    </div>
+  `,
+
+  fits_hole_shaft_basis: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hole Basis System H7 vs Shaft Basis System h6 and Deviations">
+  <rect x="8" y="8" width="744" height="304" rx="12" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="380" y="32" text-anchor="middle" font-size="15.5" font-weight="800" fill="currentColor">BIS Hole Basis (H7 स्थिर) बनाम Shaft Basis (h6 स्थिर) और Deviation शब्दावली</text>
+
+  <!-- LEFT: Hole Basis System -->
+  <g transform="translate(24,52)">
+    <rect x="0" y="0" width="350" height="210" rx="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="175" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">1. Hole Basis System (सबसे प्रचलित — H स्थिर)</text>
+
+    <!-- Zero Line -->
+    <line x1="20" y1="125" x2="330" y2="125" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6,3"/>
+    <text x="22" y="119" font-size="10.5" font-weight="700" fill="currentColor">Zero Line (Basic Size, EI = 0)</text>
+
+    <!-- Constant Basic Hole H7 -->
+    <rect x="35" y="92" width="275" height="33" fill="#bfdbfe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="172" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Basic Hole (H7) — EI = 0, ES (+ve)</text>
+
+    <!-- Shafts: g6, k6, p6 -->
+    <rect x="50" y="142" width="65" height="28" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <text x="82" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">g6 (Shaft)</text>
+    <text x="82" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Clearance Fit</text>
+
+    <rect x="145" y="110" width="65" height="28" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <text x="177" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">js6 / k6</text>
+    <text x="177" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Transition Fit</text>
+
+    <rect x="240" y="65" width="65" height="27" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+    <text x="272" y="83" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">p6 (Shaft)</text>
+    <text x="272" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Interference Fit</text>
+
+    <text x="175" y="202" text-anchor="middle" font-size="10.5" fill="currentColor">क्यों लोकप्रिय? Standard Drill/Reamer से Hole (H) बनाना आसान!</text>
+  </g>
+
+  <!-- RIGHT: Shaft Basis System -->
+  <g transform="translate(388,52)">
+    <rect x="0" y="0" width="348" height="210" rx="8" fill="none" stroke="#10b981" stroke-width="1.5"/>
+    <text x="174" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">2. Shaft Basis System (h स्थिर — Bright Bars)</text>
+
+    <!-- Zero Line -->
+    <line x1="20" y1="100" x2="328" y2="100" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6,3"/>
+    <text x="22" y="94" font-size="10.5" font-weight="700" fill="currentColor">Zero Line (Basic Size, es = 0)</text>
+
+    <!-- Constant Basic Shaft h6 -->
+    <rect x="35" y="100" width="275" height="32" fill="#fde68a" fill-opacity="0.75" stroke="#b45309" stroke-width="2"/>
+    <text x="172" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#78350f">Basic Shaft (h6) — es = 0, ei (−ve)</text>
+
+    <!-- Holes: G7, K7, P7 -->
+    <rect x="50" y="55" width="65" height="28" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="82" y="73" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">G7 (Hole)</text>
+    <text x="82" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Clearance Fit</text>
+
+    <rect x="145" y="84" width="65" height="28" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="177" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">J7 / K7</text>
+    <text x="177" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Transition Fit</text>
+
+    <rect x="240" y="138" width="65" height="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+    <text x="272" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">P7 (Hole)</text>
+    <text x="272" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Interference Fit</text>
+
+    <text x="174" y="202" text-anchor="middle" font-size="10.5" fill="currentColor">उपयोग: Bright drawn shafts (एक ही शाफ्ट पर कई Pulley/Bearing)</text>
+  </g>
+
+  <!-- Bottom Formula Bar -->
+  <text x="380" y="282" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Tolerance = Upper Limit − Lower Limit (हमेशा +ve)  |  ES/es = Upper Deviation, EI/ei = Lower Deviation</text>
+  <text x="380" y="300" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Max Clearance = Max Hole − Min Shaft  |  Min Clearance (Allowance) = Min Hole − Max Shaft</text>
+</svg>
+      <div class="diagram-caption">चित्र: Hole Basis (H स्थिर) बनाम Shaft Basis (h स्थिर) व Deviation सूत्र</div>
+    </div>
+  `,
+
+  lathe_tool_taper_geometry: `
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single-Point Lathe Tool Angles and Taper Turning Geometry">
+  <rect x="8" y="8" width="744" height="279" rx="12" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="380" y="32" text-anchor="middle" font-size="15.5" font-weight="800" fill="currentColor">Lathe Single-Point Tool Angles (α + β + γ = 90°) व Taper Turning सूत्र</text>
+
+  <!-- LEFT: Tool Angles -->
+  <g transform="translate(24,48)">
+    <rect x="0" y="0" width="348" height="225" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="174" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">1. Single-Point Cutting Tool Angles</text>
+
+    <!-- Workpiece cylinder edge -->
+    <rect x="28" y="42" width="62" height="135" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="59" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Work</text>
+    <!-- Vertical tangent reference -->
+    <line x1="90" y1="34" x2="90" y2="188" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="1.4"/>
+    <!-- Horizontal centre reference -->
+    <line x1="90" y1="95" x2="295" y2="95" stroke="#0f766e" stroke-dasharray="5,3" stroke-width="1.4"/>
+
+    <!-- Tool wedge -->
+    <polygon points="90,95 275,70 275,158 122,158" fill="#fde68a" stroke="#92400e" stroke-width="2.2"/>
+    <!-- Arcs -->
+    <path d="M 90 135 A 40 40 0 0 0 105 132" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text x="108" y="152" font-size="11" font-weight="800" fill="#dc2626">α (Clearance 6°–8°)</text>
+
+    <path d="M 135 89 A 45 45 0 0 1 138 95" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <text x="155" y="70" font-size="11" font-weight="800" fill="#15803d">γ (Rake Angle)</text>
+
+    <text x="195" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#78350f">β (Lip / Wedge)</text>
+
+    <text x="174" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">• Al = Positive Rake (15°–20°) | Brass = 0° Rake</text>
+    <text x="174" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">• Carbide = Negative Rake | α + β + γ = 90°</text>
+  </g>
+
+  <!-- RIGHT: Taper Turning & Change Gear -->
+  <g transform="translate(388,48)">
+    <rect x="0" y="0" width="348" height="225" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="174" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">2. Taper Turning व Threading Gear Ratio</text>
+
+    <!-- Taper frustum -->
+    <polygon points="72,48 252,66 252,118 72,136" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>
+    <!-- Centre line -->
+    <line x1="48" y1="92" x2="278" y2="92" stroke="#475569" stroke-dasharray="10,4,2,4" stroke-width="1.4"/>
+    <!-- Labels D, d, L, alpha/2 -->
+    <line x1="56" y1="48" x2="56" y2="136" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="45" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">D</text>
+
+    <line x1="266" y1="66" x2="266" y2="118" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="278" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">d</text>
+
+    <line x1="72" y1="150" x2="252" y2="150" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="162" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Taper Length (L)</text>
+
+    <text x="215" y="55" font-size="11.5" font-weight="800" fill="#b45309">α/2 (Half Angle)</text>
+
+    <text x="174" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">tan(α/2) = (D − d) / (2 × L)</text>
+    <text x="174" y="205" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Tailstock Offset = [(D−d)/2] × (Total L / Taper L)</text>
+    <text x="174" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">Threading Gear: DR / DN = Lead of Work / Lead of Lead Screw</text>
+  </g>
+</svg>
+      <div class="diagram-caption">चित्र: सिंगल-पॉइंट लेथ टूल के कोण (α + β + γ = 90°) व Taper / Threading सूत्र</div>
+    </div>
   `
 };

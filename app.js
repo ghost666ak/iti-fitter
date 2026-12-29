@@ -2429,32 +2429,108 @@
     if (!mount) return;
     mount.innerHTML = `
       <div class="sim-box">
-        <strong>🧮 Interactive Vernier Reading Calculator (0.02 mm LC)</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong>🧮 Interactive Vernier Caliper Practice (LC = 0.02 mm)</strong>
+          <button type="button" class="btn btn-sm" id="vRandomBtn">🎲 Random Practice</button>
+        </div>
+        <div id="vLiveSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px;overflow-x:auto;"></div>
         <div class="sim-controls">
           <label>Main Scale Reading (MSR mm):
             <input type="range" id="vMsrInput" min="0" max="60" value="24" />
             <span id="vMsrVal">24 mm</span>
           </label>
-          <label>Vernier Scale Division (VSR 0–49):
+          <label>Vernier Scale Division (VSD 0–49):
             <input type="range" id="vVsrInput" min="0" max="49" value="15" />
             <span id="vVsrVal">15</span>
           </label>
+          <label>Zero Error (mm):
+            <select id="vZeroSelect" class="status-select">
+              <option value="0">No Zero Error (0.00)</option>
+              <option value="0.04">+0.04 mm (Positive)</option>
+              <option value="-0.04">-0.04 mm (Negative)</option>
+            </select>
+          </label>
         </div>
-        <div class="sim-output" id="vCalcOut">Reading = 24 + (15 × 0.02) = 24.30 mm</div>
+        <div class="sim-output" id="vCalcOut">Observed = 24 + (15 × 0.02) = 24.30 mm</div>
       </div>
     `;
     const msrEl = document.getElementById("vMsrInput");
     const vsrEl = document.getElementById("vVsrInput");
+    const zeEl = document.getElementById("vZeroSelect");
+    const svgWrap = document.getElementById("vLiveSvgWrap");
+
+    function drawLiveVernier(m, v) {
+      const leftX = 28;
+      const pxPerMm = 4.55;
+      const totalPosMm = m + v * 0.02;
+      const vZeroX = leftX + totalPosMm * pxPerMm;
+      const matchMm = m + v;
+
+      let mainTicks = "";
+      for (let i = 0; i <= 114; i++) {
+        const x = leftX + i * pxPerMm;
+        const isTen = i % 10 === 0;
+        const isFive = i % 5 === 0;
+        const h = isTen ? 22 : (isFive ? 15 : 10);
+        const isMsr = i === m;
+        const isMatch = i === matchMm;
+        const col = isMatch ? "#dc2626" : (isMsr ? "#15803d" : "#0f172a");
+        mainTicks += `<line x1="${x.toFixed(1)}" y1="54" x2="${x.toFixed(1)}" y2="${54 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2 : (isTen ? 1.5 : 0.9)}"/>`;
+        if (isTen) {
+          mainTicks += `<text x="${x.toFixed(1)}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${i}</text>`;
+        }
+      }
+
+      let vTicks = "";
+      for (let k = 0; k <= 50; k++) {
+        const x = vZeroX + k * 0.98 * pxPerMm;
+        const isMajor = k % 5 === 0;
+        const isMatch = k === v;
+        const h = isMajor ? 18 : 11;
+        const col = isMatch ? "#dc2626" : (k === 0 ? "#15803d" : "#1e293b");
+        vTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2 : (isMajor ? 1.3 : 0.8)}"/>`;
+        if (k % 10 === 0) {
+          vTicks += `<text x="${x.toFixed(1)}" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${k}</text>`;
+        }
+      }
+
+      const matchX = vZeroX + v * 0.98 * pxPerMm;
+      svgWrap.innerHTML = `
+        <svg viewBox="0 0 580 124" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+          <rect x="14" y="10" width="552" height="44" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+          <text x="22" y="21" font-size="8" font-weight="700" fill="#475569">Main Scale (mm)</text>
+          ${mainTicks}
+          <rect x="${(vZeroX - 10).toFixed(1)}" y="60" width="${(50 * 0.98 * pxPerMm + 22).toFixed(1)}" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          ${vTicks}
+          <line x1="${vZeroX.toFixed(1)}" y1="53" x2="${vZeroX.toFixed(1)}" y2="62" stroke="#15803d" stroke-width="2" stroke-dasharray="2,2"/>
+          <line x1="${matchX.toFixed(1)}" y1="30" x2="${matchX.toFixed(1)}" y2="82" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+          <text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Green = 0 mark (MSR: ${m} mm) | Red = Coinciding VSD (${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm)</text>
+        </svg>
+      `;
+    }
+
     function updateV() {
       const m = Number(msrEl.value);
       const v = Number(vsrEl.value);
+      const z = Number(zeEl.value);
       document.getElementById("vMsrVal").textContent = `${m} mm`;
       document.getElementById("vVsrVal").textContent = `${v}`;
-      const ans = (m + v * 0.02).toFixed(2);
-      document.getElementById("vCalcOut").textContent = `Reading = ${m} + (${v} × 0.02) = ${ans} mm`;
+      const observed = m + v * 0.02;
+      const corrected = observed - z;
+      const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
+      document.getElementById("vCalcOut").innerHTML = `Observed = ${m} + (${v} × 0.02) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
+      drawLiveVernier(m, v);
     }
     msrEl.addEventListener("input", updateV);
     vsrEl.addEventListener("input", updateV);
+    zeEl.addEventListener("change", updateV);
+    document.getElementById("vRandomBtn")?.addEventListener("click", () => {
+      msrEl.value = Math.floor(Math.random() * 55);
+      vsrEl.value = Math.floor(Math.random() * 50);
+      zeEl.value = ["0", "0", "0.04", "-0.04"][Math.floor(Math.random() * 4)];
+      updateV();
+    });
+    updateV();
   }
 
   function mountMicrometerSimulator() {
