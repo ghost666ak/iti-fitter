@@ -1,4 +1,4 @@
-const CACHE_NAME = "iti-fitter-pwa-v55";
+const CACHE_NAME = "iti-fitter-pwa-v56";
 const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
 
 const CORE_ASSETS = [
