@@ -7,6 +7,7 @@
   const REMINDER_KEY = "iti_fitter_reminder_v1";
   const PREFS_KEY = "iti_fitter_prefs_v1";
   const YEAR_FILTER_KEY = "iti_fitter_year_v1";
+  const LAST_BACKUP_KEY = "iti_fitter_last_backup_v1";
 
   function loadYearFilter() {
     try {
@@ -22,7 +23,8 @@
       localStorage.setItem(YEAR_FILTER_KEY, val);
     } catch {}
   }
-  const APP_VERSION = "v48";
+  const APP_VERSION = "v65";
+  const REPORT_GITHUB_ISSUES_URL = "https://github.com/ghost666ak/iti-fitter/issues/new";
 
   const SHORTCUT_CATALOG = [
     { view: "dashboard", shortLabel: "होम", label: "डैशबोर्ड (Home)", icon: () => IC.home },
@@ -64,32 +66,108 @@
     } catch {}
   }
 
-  function getDefaultReminder() {
+  const DEFAULT_REMINDER_TITLE = "ITI Fitter — पढ़ाई का समय!";
+  const REMINDER_ICON_OPTIONS = [
+    { id: "default", label: "App Icon", symbol: "" },
+    { id: "book", label: "नोट्स", symbol: "📚" },
+    { id: "tool", label: "ट्रेड", symbol: "🛠️" },
+    { id: "quiz", label: "क्विज़", symbol: "📝" },
+    { id: "bolt", label: "रिवीज़न", symbol: "⚡" },
+    { id: "target", label: "लक्ष्य", symbol: "🎯" }
+  ];
+  const REMINDER_FOCUS_OPTIONS = [
+    { id: "mixed", shortLabel: "Flashcards", label: "Flashcards / Mixed Revision" },
+    { id: "notes", shortLabel: "Notes", label: "Notes पढ़ें (जारी रखें)" },
+    { id: "TT", shortLabel: "Theory", label: "Trade Theory Quiz" },
+    { id: "ES", shortLabel: "ES", label: "Employability Skills Quiz" },
+    { id: "WCS", shortLabel: "WCS+ED", label: "WCS + Engg. Drawing Quiz" },
+    { id: "full_mock", shortLabel: "Full Mock", label: "Full NCVT Mock Test (75 Qs)" },
+    { id: "pyq", shortLabel: "PYQ", label: "CBT PYQ Practice Bank" },
+    { id: "qbank", shortLabel: "Q-Bank", label: "Official Question Bank" },
+    { id: "mistakes", shortLabel: "Mistakes", label: "Mistake Book Quiz" },
+    { id: "quiz", shortLabel: "Custom Sets", label: "Custom Quiz / Saved Sets" },
+    { id: "cheatsheet", shortLabel: "Formulas", label: "Formula Cheat Sheet" },
+    { id: "syllabus", shortLabel: "Syllabus", label: "Syllabus Checklist" }
+  ];
+
+  function createDefaultReminderItem(overrides) {
     return {
+      id: `rem_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       enabled: false,
       time: "20:00",
       days: [0, 1, 2, 3, 4, 5, 6],
       focus: "mixed",
+      title: "",
+      icon: "default",
       message: "ITI Fitter Revision Time! आज का एक टॉपिक पढ़ें और 10 CBT प्रश्न हल करें।",
       lastNotifiedDate: "",
-      dismissedDate: ""
+      dismissedDate: "",
+      ...(overrides || {})
     };
   }
 
-  function loadReminder() {
-    try {
-      const raw = localStorage.getItem(REMINDER_KEY);
-      if (raw) {
-        return { ...getDefaultReminder(), ...JSON.parse(raw) };
-      }
-    } catch {}
-    return getDefaultReminder();
+  function getDefaultReminder() {
+    return createDefaultReminderItem({ id: "rem_primary" });
   }
 
-  function saveReminder(rem) {
+  function normalizeReminderList(raw) {
+    let arr = null;
+    if (Array.isArray(raw)) {
+      arr = raw;
+    } else if (raw && typeof raw === "object") {
+      arr = Array.isArray(raw.reminders) ? raw.reminders : [raw];
+    }
+    if (!arr) return [getDefaultReminder()];
+    return arr
+      .filter((item) => item && typeof item === "object")
+      .map((item, idx) =>
+        createDefaultReminderItem({
+          id: item.id ? String(item.id) : idx === 0 ? "rem_primary" : `rem_${idx}_${Date.now()}`,
+          enabled: Boolean(item.enabled),
+          time: /^\d{2}:\d{2}$/.test(String(item.time || "")) ? String(item.time) : "20:00",
+          days: (() => {
+            const validDays = Array.isArray(item.days)
+              ? [...new Set(item.days.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))]
+              : [];
+            return validDays.length ? validDays : [0, 1, 2, 3, 4, 5, 6];
+          })(),
+          focus: REMINDER_FOCUS_OPTIONS.some((o) => o.id === item.focus) ? item.focus : "mixed",
+          title: typeof item.title === "string" ? item.title : "",
+          icon: REMINDER_ICON_OPTIONS.some((o) => o.id === item.icon) ? item.icon : "default",
+          message: typeof item.message === "string" && item.message.trim() ? item.message : createDefaultReminderItem().message,
+          lastNotifiedDate: typeof item.lastNotifiedDate === "string" ? item.lastNotifiedDate : "",
+          dismissedDate: typeof item.dismissedDate === "string" ? item.dismissedDate : ""
+        })
+      );
+  }
+
+  function loadReminders() {
     try {
-      localStorage.setItem(REMINDER_KEY, JSON.stringify(rem));
+      const raw = localStorage.getItem(REMINDER_KEY);
+      if (raw !== null) {
+        return normalizeReminderList(JSON.parse(raw));
+      }
     } catch {}
+    return [getDefaultReminder()];
+  }
+
+  function saveReminders(list) {
+    try {
+      localStorage.setItem(REMINDER_KEY, JSON.stringify(normalizeReminderList(list)));
+    } catch {}
+  }
+
+  function getReminderDisplayMeta(rem, isTest) {
+    const iconObj = REMINDER_ICON_OPTIONS.find((o) => o.id === (rem && rem.icon)) || REMINDER_ICON_OPTIONS[0];
+    const customTitle = rem && typeof rem.title === "string" ? rem.title.trim() : "";
+    const baseTitle = customTitle || DEFAULT_REMINDER_TITLE;
+    const prefix = iconObj.symbol ? `${iconObj.symbol} ` : "";
+    return {
+      iconSymbol: iconObj.symbol,
+      baseTitle,
+      displayTitle: isTest ? `${prefix}${baseTitle} (Test)` : `${prefix}${baseTitle}`,
+      bannerTitle: customTitle || "पढ़ाई रिमाइंडर (Study Reminder)"
+    };
   }
 
   function getDefaultPrefs() {
@@ -99,11 +177,29 @@
       examHideDetail: false,
       autoMarkReadOnNext: true,
       notesFontSize: "normal", // small | normal | large
-      quizDefaultSource: "official", // official | pyq | all
-      quizDefaultMarks: 2,
+      reduceMotion: false,
+      showDailyGoalCard: true,
+      showStreakBadge: true,
+      streakMinGP: 15,
+      quizDefaultSource: "all", // official | pyq | all
+      quizDefaultTotalQ: 20,
+      quizDefaultTimerOn: true,
+      quizDefaultTimerMin: 15,
+      quizDefaultMarks: 1,
+      quizDefaultNegMarks: 0,
       quizDefaultHints: true,
-      quizDefaultInstant: false
+      quizDefaultInstant: true
     };
+  }
+
+  function getStreakMinGP(prefs) {
+    const p = prefs || loadPrefs();
+    if (p.streakMinGP !== undefined && p.streakMinGP !== null) {
+      const n = Number(p.streakMinGP);
+      return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 15;
+    }
+    if (p.streakRequireGoal === false) return 1;
+    return 15;
   }
 
   function loadPrefs() {
@@ -124,12 +220,19 @@
     const p = prefs || loadPrefs();
     document.documentElement.setAttribute("data-font", p.notesFontSize || "normal");
     document.body.classList.toggle("exam-hide-detail", Boolean(p.examHideDetail));
+    document.body.classList.toggle("reduce-motion", Boolean(p.reduceMotion));
   }
 
   function applyQuizDefaultsToBuilder(prefs) {
     const p = prefs || loadPrefs();
-    state.builder.source = p.quizDefaultSource || "official";
-    state.builder.marksCorrect = Number(p.quizDefaultMarks) || 2;
+    state.builder.source = p.quizDefaultSource || "all";
+    const tot = Number(p.quizDefaultTotalQ);
+    state.builder.totalQ = Number.isFinite(tot) && p.quizDefaultTotalQ !== undefined ? Math.max(1, tot) : 20;
+    state.builder.timerOn = p.quizDefaultTimerOn !== false;
+    const tmin = Number(p.quizDefaultTimerMin);
+    state.builder.timerMin = Number.isFinite(tmin) && p.quizDefaultTimerMin !== undefined ? Math.max(1, tmin) : 15;
+    state.builder.marksCorrect = Number(p.quizDefaultMarks) || 1;
+    state.builder.negMarks = Number(p.quizDefaultNegMarks) || 0;
     state.builder.hintsEnabled = p.quizDefaultHints !== false;
     state.builder.instantFeedback = Boolean(p.quizDefaultInstant);
   }
@@ -193,6 +296,63 @@
     el.textContent = `DGT / NCVT ${getYearModeLabel()} CBT • Offline PWA`;
   }
 
+  function syncYearFilterPills() {
+    const yearSwitch = document.getElementById("yearFilterSwitch");
+    if (!yearSwitch) return;
+    yearSwitch.querySelectorAll(".year-pill").forEach((b) => {
+      const active = b.getAttribute("data-year") === state.yearFilter;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function setYearFilterAndRefresh(nextY) {
+    if (!nextY || (nextY !== "y1" && nextY !== "y2" && nextY !== "mix")) return;
+    if (nextY === state.yearFilter) return;
+    state.yearFilter = nextY;
+    saveYearFilter(nextY);
+    state.flashcardTag = "ALL";
+    state.flashcardFilterMode = "all";
+    state.flashcardBrowseMode = false;
+    state.flashcardOrderIds = null;
+    state.flashcardIdx = 0;
+    state.flashcardFlipped = false;
+    state.flashcardList = filterByYearMode(getAllFlashcardsMerged(), getFlashcardYear);
+    state.selectMode = false;
+    state.selectedChapters = {};
+    state.qbankFilter.page = 1;
+    state.qbankFilter.picked = {};
+    state.qbankFilter.revealed = {};
+    state.qbankFilter.hintsOpen = {};
+    state.pyqFilter.page = 1;
+    state.pyqFilter.picked = {};
+    state.pyqFilter.revealed = {};
+    state.pyqFilter.hintsOpen = {};
+    syncYearFilterPills();
+    syncHeaderBrandSub();
+    renderSubjectTree();
+    updateSidebarProgress();
+    const mainEl = document.getElementById("mainContent");
+    if (state.view === "dashboard") renderDashboard(mainEl);
+    else if (state.view === "qbank") renderQuestionBank(mainEl);
+    else if (state.view === "pyqbank") renderPyqBank(mainEl);
+    else if (state.view === "quiz" && !state.quiz) renderQuizHome(mainEl);
+    else if (state.view === "flashcards") renderFlashcards(mainEl);
+    else if (state.view === "cheatsheet") renderCheatsheet(mainEl);
+    else if (state.view === "syllabus") renderSyllabus(mainEl);
+    else if (state.view === "settings") renderSettings(mainEl);
+    else if (state.view === "notes" && state.currentChapterId) {
+      const visChs = getVisibleChaptersFlat();
+      if (visChs.some((c) => c.id === state.currentChapterId)) {
+        renderChapter(mainEl, state.currentChapterId, state.currentSubSectionId);
+      } else if (visChs.length) {
+        openChapter(visChs[0].id, null);
+      } else {
+        switchView("dashboard");
+      }
+    }
+  }
+
   function getQuestionBank() {
     return [...(window.ITI_QUIZZES || []), ...(window.ITI_OFFICIAL_AITT || [])];
   }
@@ -201,10 +361,17 @@
     return [...(window.ITI_PYQ_BANK || [])];
   }
 
+  function getCustomQuestions() {
+    return Array.isArray(state.progress && state.progress.customQuestions)
+      ? state.progress.customQuestions.map((q) => ({ ...q, custom: true }))
+      : [];
+  }
+
   function getQuizBuilderBank(source) {
     let pool = [];
     if (source === "pyq") pool = dedupeQuestions(getPyqBank());
-    else if (source === "all") pool = dedupeQuestions([...getQuestionBank(), ...getPyqBank()]);
+    else if (source === "custom") pool = dedupeQuestions(getCustomQuestions());
+    else if (source === "all") pool = dedupeQuestions([...getQuestionBank(), ...getPyqBank(), ...getCustomQuestions()]);
     else pool = dedupeQuestions(getQuestionBank());
     return filterByYearMode(pool, getQuestionYear);
   }
@@ -258,7 +425,22 @@
 
   let deferredInstallPrompt = null;
   let isRestoringHistory = false;
+  let suppressNextPopstate = false;
   let lastNonSettingsSnapshot = null;
+
+  let popOverlayTimer = null;
+  function popOverlayHistoryEntry() {
+    if (!history.state || !history.state.overlay) return;
+    isRestoringHistory = true;
+    suppressNextPopstate = true;
+    try { history.back(); } catch {}
+    if (popOverlayTimer) clearTimeout(popOverlayTimer);
+    popOverlayTimer = setTimeout(() => {
+      isRestoringHistory = false;
+      suppressNextPopstate = false;
+      popOverlayTimer = null;
+    }, 300);
+  }
 
   function pushNavHistory(entry) {
     if (isRestoringHistory) return;
@@ -308,6 +490,7 @@
       search: "",
       page: 1,
       revealed: {},
+      picked: {},
       hintsOpen: {}
     },
     pyqFilter: {
@@ -317,10 +500,11 @@
       search: "",
       page: 1,
       revealed: {},
+      picked: {},
       hintsOpen: {}
     },
     builder: {
-      source: "official", // official | pyq | all
+      source: "all", // official | pyq | all
       subjects: ["TT", "ES", "WCS", "ED"],
       chapters: [], // empty = all chapters in selected subjects
       topic: "ALL",
@@ -329,21 +513,33 @@
       pct: { TT: 50, ES: 30, WCS: 10, ED: 10 },
       counts: { TT: 10, ES: 6, WCS: 2, ED: 2 },
       timerOn: true,
-      timerMin: 25,
-      marksCorrect: 2,
+      timerMin: 15,
+      marksCorrect: 1,
       negMarks: 0,
       hintsEnabled: true,
-      instantFeedback: false
+      instantFeedback: true
     },
     flashcardIdx: 0,
     flashcardFlipped: false,
     flashcardTag: "ALL",
-    flashcardFilterMode: "all", // all | due | review | starred | known
+    flashcardFilterMode: "all", // all | due | review | starred | known | custom
     flashcardBrowseMode: false,
     flashcardSearch: "",
     flashcardOrderIds: null,
-    flashcardList: [...window.ITI_FLASHCARDS]
+    flashcardList: [...(window.ITI_FLASHCARDS || [])]
   };
+
+  function getDefaultStudyStats() {
+    return {
+      streak: 0,
+      bestStreak: 0,
+      lastActiveDate: "",
+      dailyDate: "",
+      dailyQuestions: 0,
+      dailyTopics: 0,
+      dailyGoal: 15
+    };
+  }
 
   function getDefaultProgress() {
     const map = {};
@@ -360,6 +556,15 @@
       subSections: {},
       flashcards: {},
       flashcardStars: {},
+      customFlashcards: [],
+      customQuestions: [],
+      savedQuizSets: [],
+      customQuizCategories: [],
+      questionBookmarks: {},
+      wrongQuestionIds: {},
+      chapterNotes: {},
+      questionReports: [],
+      studyStats: getDefaultStudyStats(),
       lastScore: null,
       quizHistory: [],
       checklistChecks: {}
@@ -380,6 +585,15 @@
         subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
         flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
         flashcardStars: parsed.flashcardStars && typeof parsed.flashcardStars === "object" ? parsed.flashcardStars : {},
+        customFlashcards: Array.isArray(parsed.customFlashcards) ? parsed.customFlashcards : [],
+        customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+        savedQuizSets: Array.isArray(parsed.savedQuizSets) ? parsed.savedQuizSets : [],
+        customQuizCategories: Array.isArray(parsed.customQuizCategories) ? parsed.customQuizCategories : [],
+        questionBookmarks: parsed.questionBookmarks && typeof parsed.questionBookmarks === "object" ? parsed.questionBookmarks : {},
+        wrongQuestionIds: parsed.wrongQuestionIds && typeof parsed.wrongQuestionIds === "object" ? parsed.wrongQuestionIds : {},
+        chapterNotes: parsed.chapterNotes && typeof parsed.chapterNotes === "object" ? parsed.chapterNotes : {},
+        questionReports: Array.isArray(parsed.questionReports) ? parsed.questionReports : [],
+        studyStats: { ...getDefaultStudyStats(), ...(parsed.studyStats && typeof parsed.studyStats === "object" ? parsed.studyStats : {}) },
         lastScore: parsed.lastScore || null,
         quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
         checklistChecks: parsed.checklistChecks || {}
@@ -387,6 +601,424 @@
     } catch {
       return getDefaultProgress();
     }
+  }
+
+  function getSyncedStudyStats() {
+    if (!state.progress.studyStats || typeof state.progress.studyStats !== "object") {
+      state.progress.studyStats = getDefaultStudyStats();
+    }
+    const st = state.progress.studyStats;
+    const today = getLocalDateStr();
+    const yest = new Date();
+    yest.setDate(yest.getDate() - 1);
+    const yestStr = getLocalDateStr(yest);
+    let changed = false;
+
+    if (st.dailyDate !== today) {
+      st.dailyDate = today;
+      st.dailyQuestions = 0;
+      st.dailyTopics = 0;
+      changed = true;
+    }
+    if (st.lastActiveDate && st.lastActiveDate !== today && st.lastActiveDate !== yestStr && st.streak !== 0) {
+      st.streak = 0;
+      changed = true;
+    }
+    st.streak = Math.max(0, Math.floor(Number(st.streak) || 0));
+    st.bestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0), st.streak);
+    st.dailyQuestions = Math.max(0, Math.floor(Number(st.dailyQuestions) || 0));
+    st.dailyTopics = Math.max(0, Math.floor(Number(st.dailyTopics) || 0));
+    st.dailyGoal = Math.max(5, Math.floor(Number(st.dailyGoal) || 15));
+    if (changed) saveProgress();
+    return st;
+  }
+
+  const awardedTopicKeysToday = new Set();
+  const awardedFcIdsToday = new Set();
+  let suppressAutoVisitStreak = false;
+
+  function maybeAwardZeroThresholdStreak() {
+    if (suppressAutoVisitStreak || getStreakMinGP() !== 0) return;
+    const st = getSyncedStudyStats();
+    const today = getLocalDateStr();
+    if (st.lastActiveDate === today) return;
+    const yest = new Date();
+    yest.setDate(yest.getDate() - 1);
+    const yestStr = getLocalDateStr(yest);
+    st.streak = st.lastActiveDate === yestStr ? (Number(st.streak) || 0) + 1 : 1;
+    st.lastActiveDate = today;
+    st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
+    saveProgress();
+  }
+
+  function recordStudyActivity(kind, amount) {
+    const rawAmt = Number(amount);
+    if (!Number.isFinite(rawAmt) || rawAmt <= 0) return;
+    const st = getSyncedStudyStats();
+    const today = getLocalDateStr();
+    const yest = new Date();
+    yest.setDate(yest.getDate() - 1);
+    const yestStr = getLocalDateStr(yest);
+
+    const delta = Math.max(1, Math.floor(rawAmt));
+    if (kind === "topic") st.dailyTopics = (Number(st.dailyTopics) || 0) + delta;
+    else st.dailyQuestions = (Number(st.dailyQuestions) || 0) + delta;
+
+    const minGP = getStreakMinGP();
+    const totalToday = (Number(st.dailyQuestions) || 0) + (Number(st.dailyTopics) || 0);
+    if (st.lastActiveDate !== today && totalToday >= minGP) {
+      st.streak = st.lastActiveDate === yestStr ? (Number(st.streak) || 0) + 1 : 1;
+      st.lastActiveDate = today;
+      st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
+    }
+    saveProgress();
+    syncTopbarStreakUI();
+  }
+
+  function getStreakMeta() {
+    const stStats = getSyncedStudyStats();
+    const goalVal = Math.max(5, Number(stStats.dailyGoal) || 15);
+    const minGP = getStreakMinGP();
+    const doneUnits = (Number(stStats.dailyQuestions) || 0) + (Number(stStats.dailyTopics) || 0);
+    const goalPct = Math.min(100, Math.round((doneUnits / goalVal) * 100));
+    const securedToday = stStats.lastActiveDate === getLocalDateStr();
+    const goalDone = doneUnits >= goalVal;
+    const remainForStreak = Math.max(0, minGP - doneUnits);
+    const icon = goalDone ? "🎯" : "🔥";
+    const statusText = securedToday
+      ? "✓ आज पक्का"
+      : (stStats.streak > 0 || doneUnits > 0) && remainForStreak > 0
+      ? `⏳ ${remainForStreak} GP बाकी`
+      : "";
+    return { stStats, goalVal, minGP, doneUnits, goalPct, securedToday, goalDone, remainForStreak, icon, statusText };
+  }
+
+  function closeTopbarStreakPopover() {
+    const pop = document.getElementById("topbarStreakPopover");
+    const btn = document.getElementById("topbarStreakBtn");
+    if (pop) pop.classList.add("hidden");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function renderTopbarStreakPopover() {
+    const pop = document.getElementById("topbarStreakPopover");
+    if (!pop) return;
+    const m = getStreakMeta();
+    const popStatus = m.statusText || "";
+    pop.innerHTML = `
+      <div class="streak-pop-head">
+        <span class="streak-pill-badge ${m.goalDone ? "is-goal-done" : ""}">${m.icon} ${m.stStats.streak} दिन Streak</span>
+        ${popStatus ? `<span class="streak-state-chip ${m.securedToday ? "is-done" : "is-pending"}">${popStatus}</span>` : `<span class="meta-pill-muted">🏆 Best: ${m.stStats.bestStreak} दिन</span>`}
+      </div>
+      <div class="streak-pop-meta">
+        <span>लक्ष्य: <strong>${m.doneUnits} / ${m.goalVal} GP</strong></span>
+        ${m.goalDone ? `<span class="badge badge-green">🎯 पूरा!</span>` : `<span class="meta-pill-muted">🏆 Best: ${m.stStats.bestStreak}</span>`}
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${m.goalPct}%;"></div>
+      </div>
+      <div class="streak-pop-foot">
+        <span>${m.stStats.dailyQuestions} प्रश्न • ${m.stStats.dailyTopics} टॉपिक</span>
+        <button type="button" class="btn btn-sm" id="streakPopSettingsBtn" style="min-height:28px;padding:2px 8px;font-size:0.75rem;">${IC.settings} सेटिंग्स</button>
+      </div>
+    `;
+    document.getElementById("streakPopSettingsBtn")?.addEventListener("click", () => {
+      closeTopbarStreakPopover();
+      activeSettingsTab = "streak";
+      switchView("settings");
+    });
+  }
+
+  function syncTopbarStreakUI() {
+    const wrap = document.getElementById("topbarStreakWrap");
+    const btn = document.getElementById("topbarStreakBtn");
+    const icoEl = document.getElementById("topbarStreakIcon");
+    const numEl = document.getElementById("topbarStreakNum");
+    const pop = document.getElementById("topbarStreakPopover");
+    if (!wrap || !btn) return;
+    const showBadge = loadPrefs().showStreakBadge !== false;
+    wrap.classList.toggle("hidden", !showBadge);
+    if (!showBadge) {
+      closeTopbarStreakPopover();
+      return;
+    }
+    const m = getStreakMeta();
+    if (icoEl) icoEl.textContent = m.icon;
+    if (numEl) numEl.textContent = String(m.stStats.streak);
+    btn.classList.toggle("is-goal-done", m.goalDone);
+    btn.setAttribute(
+      "title",
+      `${m.icon} ${m.stStats.streak} दिन Streak • आज: ${m.doneUnits}/${m.goalVal}${m.goalDone ? " (लक्ष्य पूरा!)" : ""}`
+    );
+    if (pop && !pop.classList.contains("hidden")) {
+      renderTopbarStreakPopover();
+    }
+  }
+
+  function syncDashboardStreakCardDOM() {
+    if (state.view !== "dashboard") return;
+    const m = getStreakMeta();
+
+    const badgeWrap = document.getElementById("dashStreakBadgeWrap");
+    if (badgeWrap) {
+      badgeWrap.classList.toggle("is-goal-done", m.goalDone);
+      const icoEl = document.getElementById("dashStreakIcon");
+      if (icoEl) icoEl.textContent = m.icon;
+      const scEl = document.getElementById("dashStreakCountText");
+      if (scEl) scEl.textContent = String(m.stStats.streak);
+    }
+    const ssEl = document.getElementById("dashStreakStateText");
+    if (ssEl) {
+      ssEl.textContent = m.statusText;
+      ssEl.classList.toggle("hidden", !m.statusText);
+      ssEl.classList.toggle("is-done", m.securedToday);
+      ssEl.classList.toggle("is-pending", !m.securedToday && Boolean(m.statusText));
+    }
+    const qTxtEl = document.getElementById("dashDailyQText");
+    if (qTxtEl) qTxtEl.textContent = `${m.doneUnits} / ${m.goalVal} GP`;
+    const detEl = document.getElementById("dashDailyDetailText");
+    if (detEl) detEl.textContent = `${m.stStats.dailyQuestions} प्रश्न • ${m.stStats.dailyTopics} टॉपिक (+1 GP प्रत्येक)`;
+    const pillEl = document.getElementById("dashGoalDonePill");
+    if (pillEl) pillEl.classList.toggle("hidden", !m.goalDone);
+    const barEl = document.getElementById("dashGoalBarFill");
+    if (barEl) barEl.style.width = `${m.goalPct}%`;
+  }
+
+  function recordQuestionOutcome(qid, isCorrect) {
+    if (qid == null) return;
+    if (!state.progress.wrongQuestionIds || typeof state.progress.wrongQuestionIds !== "object") {
+      state.progress.wrongQuestionIds = {};
+    }
+    const key = String(qid);
+    if (isCorrect) {
+      delete state.progress.wrongQuestionIds[key];
+    } else {
+      state.progress.wrongQuestionIds[key] = (Number(state.progress.wrongQuestionIds[key]) || 0) + 1;
+    }
+  }
+
+  function toggleQuestionBookmark(qid) {
+    if (qid == null) return false;
+    if (!state.progress.questionBookmarks || typeof state.progress.questionBookmarks !== "object") {
+      state.progress.questionBookmarks = {};
+    }
+    const key = String(qid);
+    if (state.progress.questionBookmarks[key]) {
+      delete state.progress.questionBookmarks[key];
+    } else {
+      state.progress.questionBookmarks[key] = true;
+    }
+    saveProgress();
+    return Boolean(state.progress.questionBookmarks[key]);
+  }
+
+  function getAllQuestionsPoolUnique() {
+    return dedupeQuestions([...getQuestionBank(), ...getPyqBank(), ...getCustomQuestions()]);
+  }
+
+  function getAllQuestionsByIdUnique() {
+    const seen = new Set();
+    const out = [];
+    [...getCustomQuestions(), ...getQuestionBank(), ...getPyqBank()].forEach((q) => {
+      const sid = String(q.id);
+      if (!seen.has(sid)) {
+        seen.add(sid);
+        out.push(q);
+      }
+    });
+    return out;
+  }
+
+  function getMistakeQuestions() {
+    const map = state.progress.wrongQuestionIds || {};
+    return filterByYearMode(
+      getAllQuestionsByIdUnique().filter((q) => Boolean(map[String(q.id)])),
+      getQuestionYear
+    );
+  }
+
+  function getBookmarkedQuestions() {
+    const map = state.progress.questionBookmarks || {};
+    return filterByYearMode(
+      getAllQuestionsByIdUnique().filter((q) => Boolean(map[String(q.id)])),
+      getQuestionYear
+    );
+  }
+
+  function openQuestionReportModal(q, quizId) {
+    if (!q) return;
+    if (!Array.isArray(state.progress.questionReports)) state.progress.questionReports = [];
+    const correctTxt = q.options && q.options[q.ans] ? `(${String.fromCharCode(65 + q.ans)}) ${q.options[q.ans]}` : "";
+    const srcStr = `${q.examYear || ""} ${q.examTag || ""}`.trim();
+    const optsSummary = Array.isArray(q.options)
+      ? q.options.map((o, oi) => `(${String.fromCharCode(65 + oi)}) ${o}`).join(" | ")
+      : "";
+    const baseLines = [
+      `QID: ${q.id}`,
+      quizId ? `Quiz ID: ${quizId}` : null,
+      `Subject: ${q.subject} | Topic: ${q.topic || "General"}`,
+      srcStr ? `Source: ${srcStr}` : null,
+      `Question: ${q.q}`,
+      optsSummary ? `Options: ${optsSummary}` : null,
+      `App Answer: ${correctTxt}`
+    ].filter(Boolean);
+
+    const issueTags = ["गलत उत्तर (Wrong Answer)", "हिंदी अनुवाद त्रुटि", "डायग्राम/चित्र समस्या", "टाइपिंग/अन्य संदेह"];
+
+    document.getElementById("photoModalTitle").textContent = `प्रश्न रिपोर्ट / Doubt (QID: ${q.id})`;
+    const body = document.getElementById("photoModalBody");
+    body.innerHTML = `
+      <div class="callout tip" style="margin-top:0;margin-bottom:10px;font-size:0.84rem;">
+        <strong>कहाँ रिपोर्ट होगा?</strong> यह रिपोर्ट सीधे ऐप डेवलपर के <strong>GitHub Issues (ghost666ak/iti-fitter)</strong> पर जाएगी। अगर आप ऑफ़लाइन हैं, तो नीचे <strong>ऑफ़लाइन सेव</strong> या <strong>कॉपी</strong> कर सकते हैं।
+      </div>
+      <div class="report-preview-box">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <span class="badge badge-purple">QID: ${escapeHtml(String(q.id))}</span>
+          ${quizId ? `<span class="badge badge-blue">Quiz ID: ${escapeHtml(quizId)}</span>` : ""}
+          <span class="meta-pill-muted">${escapeHtml(q.subject)} • ${escapeHtml(q.topic || "General")}</span>
+        </div>
+        <div style="font-weight:700;font-size:0.94rem;margin-bottom:6px;white-space:pre-line;">${escapeHtml(q.q)}</div>
+        <div style="font-size:0.84rem;color:var(--success);font-weight:600;">ऐप उत्तर: ${escapeHtml(correctTxt)}</div>
+      </div>
+      <div class="chip-row" style="margin-top:10px;">
+        ${issueTags.map((t) => `<button type="button" class="check-chip" data-rep-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("")}
+      </div>
+      <label class="field-label" style="margin-top:8px;">समस्या / संदेह लिखें (Error or Doubt Note):
+        <textarea id="reportNoteInp" class="field-input cust-fc-textarea" rows="3" placeholder="जैसे: सही उत्तर विकल्प B होना चाहिए / हिंदी अनुवाद में त्रुटि है..."></textarea>
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <a class="btn btn-primary btn-sm" id="ghReportLink" target="_blank" rel="noopener noreferrer">${IC.share} GitHub Issue पर रिपोर्ट करें</a>
+        <button type="button" class="btn btn-sm" id="saveLocalReportBtn">${IC.download} ऑफ़लाइन सेव करें</button>
+        <button type="button" class="btn btn-sm" id="copyReportTextBtn">${IC.copy} कॉपी करें</button>
+      </div>
+      <div id="reportCopyStatus" style="font-size:0.82rem;color:var(--success);margin-top:8px;"></div>
+      <div id="savedReportsListWrap" style="margin-top:12px;"></div>
+    `;
+
+    function buildFullReport() {
+      const note = (document.getElementById("reportNoteInp")?.value || "").trim();
+      return ["=== ITI Fitter Question Report ===", ...baseLines, `Issue / Doubt: ${note || "(यहाँ विवरण लिखें)"}`].join("\n");
+    }
+
+    function syncGhLink() {
+      const gh = document.getElementById("ghReportLink");
+      if (!gh) return;
+      const note = (document.getElementById("reportNoteInp")?.value || "").trim();
+      const title = `Question Report: ${q.id}${quizId ? " (" + quizId + ")" : ""}${note ? " — " + note.slice(0, 45) : ""}`;
+      let bodyTxt = buildFullReport();
+      if (bodyTxt.length > 900) {
+        bodyTxt = bodyTxt.slice(0, 880) + "\n...(truncated — full text copied if needed)";
+      }
+      gh.href = `${REPORT_GITHUB_ISSUES_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(bodyTxt)}`;
+    }
+
+    function renderSavedReportsList() {
+      const wrap = document.getElementById("savedReportsListWrap");
+      if (!wrap) return;
+      const list = state.progress.questionReports || [];
+      if (!list.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `
+        <div style="border-top:1px solid var(--border);padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:0.84rem;">सेव की गई ऑफ़लाइन रिपोर्ट्स (${list.length})</strong>
+            <button type="button" class="btn btn-sm" id="copyAllSavedRepBtn" style="min-height:30px;padding:3px 10px;font-size:0.76rem;">${IC.copy} सभी कॉपी</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;">
+            ${list
+              .slice()
+              .reverse()
+              .map((r, rIdx) => {
+                const origIdx = list.length - 1 - rIdx;
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;font-size:0.8rem;">
+                    <div style="min-width:0;flex:1;">
+                      <strong>${escapeHtml(String(r.qid))}</strong>${r.quizId ? ` (${escapeHtml(r.quizId)})` : ""}: ${escapeHtml(r.note || "No note")}
+                      <span style="color:var(--text-muted);"> • ${escapeHtml(r.date || "")}</span>
+                    </div>
+                    <button type="button" class="btn btn-sm" data-del-saved-rep="${origIdx}" style="min-height:28px;padding:2px 8px;" aria-label="हटाएँ">${IC.trash}</button>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("copyAllSavedRepBtn")?.addEventListener("click", async () => {
+        const allTxt = (state.progress.questionReports || []).map((r) => r.text).join("\n\n");
+        const ok = await copyTextSafe(allTxt);
+        const stEl = document.getElementById("reportCopyStatus");
+        if (stEl) stEl.textContent = ok ? "✅ सभी सेव की गई रिपोर्ट्स कॉपी हो गईं!" : "⚠️ कॉपी नहीं हो सका।";
+      });
+      wrap.querySelectorAll("[data-del-saved-rep]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-del-saved-rep"));
+          state.progress.questionReports.splice(idx, 1);
+          saveProgress();
+          renderSavedReportsList();
+        });
+      });
+    }
+
+    syncGhLink();
+    renderSavedReportsList();
+
+    body.querySelectorAll("[data-rep-tag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById("reportNoteInp");
+        const tag = btn.getAttribute("data-rep-tag");
+        if (inp) {
+          const clean = inp.value.replace(/^([^—\n]+—\s*)/, "").trim();
+          inp.value = clean ? `${tag} — ${clean}` : `${tag} — `;
+          inp.focus();
+          syncGhLink();
+        }
+      });
+    });
+
+    document.getElementById("reportNoteInp")?.addEventListener("input", syncGhLink);
+    document.getElementById("saveLocalReportBtn")?.addEventListener("click", () => {
+      const note = (document.getElementById("reportNoteInp")?.value || "").trim() || "Marked for review";
+      const dup = state.progress.questionReports.some((r) => String(r.qid) === String(q.id) && r.note === note);
+      if (dup) {
+        const stEl = document.getElementById("reportCopyStatus");
+        if (stEl) stEl.textContent = "ℹ️ यह रिपोर्ट पहले से सेव है।";
+        return;
+      }
+      state.progress.questionReports.push({
+        id: `REP-${Date.now()}`,
+        qid: q.id,
+        quizId: quizId || null,
+        subject: q.subject,
+        topic: q.topic,
+        note,
+        text: buildFullReport(),
+        date: new Date().toLocaleDateString("hi-IN")
+      });
+      if (state.progress.questionReports.length > 50) {
+        state.progress.questionReports = state.progress.questionReports.slice(-50);
+      }
+      saveProgress();
+      renderSavedReportsList();
+      const stEl = document.getElementById("reportCopyStatus");
+      if (stEl) stEl.textContent = "✅ रिपोर्ट ऐप में ऑफ़लाइन सेव हो गई! (इंटरनेट मिलने पर GitHub या कॉपी से भेज सकते हैं)";
+    });
+    document.getElementById("copyReportTextBtn")?.addEventListener("click", async () => {
+      const ok = await copyTextSafe(buildFullReport());
+      const stEl = document.getElementById("reportCopyStatus");
+      if (stEl) stEl.textContent = ok ? "✅ रिपोर्ट टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया!" : "⚠️ कॉपी नहीं हो सका।";
+    });
+    showPhotoModalDialog({ focusSelector: "#reportNoteInp" });
+  }
+
+  function getAllFlashcardsMerged() {
+    const builtIn = window.ITI_FLASHCARDS || [];
+    const custom = Array.isArray(state.progress && state.progress.customFlashcards)
+      ? state.progress.customFlashcards.map((c) => ({ ...c, custom: true }))
+      : [];
+    return [...custom, ...builtIn];
   }
 
   function saveProgress() {
@@ -574,10 +1206,18 @@
   function setSubSectionState(chapterId, subId, val) {
     if (!state.progress.subSections) state.progress.subSections = {};
     const key = getSubSectionKey(chapterId, subId);
+    const prev = state.progress.subSections[key];
     if (!val || val === "none") delete state.progress.subSections[key];
     else state.progress.subSections[key] = val;
     state.progress.hasStarted = true;
     saveProgress();
+    if (val === "done" && prev !== "done") {
+      const awardKey = `${getLocalDateStr()}::${key}`;
+      if (!awardedTopicKeysToday.has(awardKey)) {
+        awardedTopicKeysToday.add(awardKey);
+        recordStudyActivity("topic", 1);
+      }
+    }
   }
 
   function stripHtmlToPlain(html) {
@@ -691,12 +1331,14 @@
     if (hasY2Target && state.yearFilter === "y1") {
       state.yearFilter = "y2";
       saveYearFilter("y2");
+      syncYearFilterPills();
       syncHeaderBrandSub();
       renderSubjectTree();
       updateSidebarProgress();
     } else if (hasY1Target && !hasY2Target && state.yearFilter === "y2" && chList.length) {
       state.yearFilter = "y1";
       saveYearFilter("y1");
+      syncYearFilterPills();
       syncHeaderBrandSub();
       renderSubjectTree();
       updateSidebarProgress();
@@ -708,6 +1350,8 @@
     state.builder.chapters = chList;
     state.builder.topic = topic || "ALL";
     state.builder.distMode = "auto";
+    activeQuizTab = "builder";
+    builderAdvOpen = Boolean(chList.length || (topic && topic !== "ALL"));
     state.selectMode = false;
     state.selectedChapters = {};
     closeMobileSidebar(false);
@@ -1195,6 +1839,10 @@
   }
 
   function leaveSettings() {
+    activeShortcutSlot = null;
+    lastShortcutStatusMsg = "";
+    expandedReminderId = null;
+    streakInfoOpen = false;
     if (history.state && history.state.view === "settings" && lastNonSettingsSnapshot) {
       try {
         history.back();
@@ -1223,6 +1871,12 @@
 
   function switchView(viewName) {
     closeKebabMenu();
+    closeTopbarStreakPopover();
+    if (fcAnimTimerId) {
+      clearTimeout(fcAnimTimerId);
+      fcAnimTimerId = null;
+      isFcAnimating = false;
+    }
     if (viewName === "notes-current") {
       const chId = state.progress.lastChapterId || state.currentChapterId || "tt_1_safety";
       const subId = state.fastTrackMode ? null : state.progress.lastSubSectionId || null;
@@ -1230,6 +1884,10 @@
       return;
     }
     if (!isRestoringHistory && !confirmLeaveActiveQuiz(viewName)) return;
+    if (state.view === "settings" && viewName !== "settings") {
+      activeShortcutSlot = null;
+      lastShortcutStatusMsg = "";
+    }
     if (viewName === "settings" && state.view !== "settings") {
       if (state.quiz && state.quiz.timerId) {
         clearInterval(state.quiz.timerId);
@@ -1264,6 +1922,15 @@
 
   function openChapter(chapterId, subSectionId) {
     closeKebabMenu();
+    if (fcAnimTimerId) {
+      clearTimeout(fcAnimTimerId);
+      fcAnimTimerId = null;
+      isFcAnimating = false;
+    }
+    if (state.view === "settings") {
+      activeShortcutSlot = null;
+      lastShortcutStatusMsg = "";
+    }
     if (!isRestoringHistory && !confirmLeaveActiveQuiz("notes")) return;
     const subs = getChapterSubSections(chapterId);
     let resolvedSubId = !state.fastTrackMode && subSectionId && subs.some((s) => s.id === subSectionId)
@@ -1308,13 +1975,14 @@
       ? all.find((c) => c.id === state.progress.lastChapterId)
       : null;
 
+    const firstCh = all[0] || { id: state.currentChapterId || "tt_1_safety", title: "अध्याय" };
     const primaryCtaHtml = !state.progress.hasStarted
-      ? `<button class="btn btn-primary" data-open-ch="${all[0].id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.play} Get Started — शुरू करें (${nextTopic.subTitle || all[0].title})</button>`
-      : `<button class="btn btn-primary" data-open-ch="${nextTopic.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.zap} Next Topic Ready — ${nextTopic.subTitle || nextTopic.title}</button>`;
+      ? `<button class="btn btn-primary" data-open-ch="${firstCh.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.play} शुरू करें (${nextTopic.subTitle || firstCh.title})</button>`
+      : `<button class="btn btn-primary" data-open-ch="${nextTopic.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.zap} अगला टॉपिक: ${nextTopic.subTitle || nextTopic.title}</button>`;
 
     const resumeCtaHtml =
       state.progress.hasStarted && lastCh && (lastCh.id !== nextTopic.id || (state.progress.lastSubSectionId || null) !== (nextTopic.subSectionId || null))
-        ? `<button class="btn" data-open-ch="${lastCh.id}" data-open-sub="${state.fastTrackMode ? "" : (state.progress.lastSubSectionId || "")}">${IC.book} जारी रखें: ${lastCh.title}</button>`
+        ? `<button class="btn" data-open-ch="${lastCh.id}" data-open-sub="${state.fastTrackMode ? "" : (state.progress.lastSubSectionId || "")}">${IC.book} जारी रखें</button>`
         : "";
 
     const weightageHtml = pat.breakdown
@@ -1366,7 +2034,7 @@
       .join("");
 
     const totalBankCount = filterByYearMode(getQuestionBank(), getQuestionYear).length;
-    const totalPyqCount = getPyqBank().length;
+    const totalPyqCount = state.yearFilter === "y2" ? 0 : getPyqBank().length;
     const yrLabel = getYearModeLabel();
     const dashHeading =
       state.yearFilter === "y2"
@@ -1383,20 +2051,64 @@
         : state.yearFilter === "mix"
           ? "14-Day Combined (Year 1 + Year 2) Study Plan"
           : "7-Day Year 1 Fast-Track Exam Sprint Plan";
-    const rem = loadReminder();
+    const rems = loadReminders();
     const todayStr = getLocalDateStr();
-    const showRemBanner = rem.enabled && rem.lastNotifiedDate === todayStr && rem.dismissedDate !== todayStr;
-    const reminderBannerHtml = showRemBanner
-      ? `
-      <div class="reminder-banner">
+    const dueBanners = rems.filter((r) => r.enabled && r.lastNotifiedDate === todayStr && r.dismissedDate !== todayStr);
+    const reminderBannerHtml = dueBanners
+      .map((rem) => {
+        const meta = getReminderDisplayMeta(rem, false);
+        const leadIcon = meta.iconSymbol ? `<span aria-hidden="true">${meta.iconSymbol}</span>` : IC.bell;
+        return `
+      <div class="reminder-banner" data-rem-banner-id="${escapeHtml(String(rem.id))}">
         <div>
-          <strong style="display:flex;align-items:center;gap:6px;">${IC.bell} पढ़ाई रिमाइंडर (Study Reminder)</strong>
+          <strong style="display:flex;align-items:center;gap:6px;">${leadIcon} ${escapeHtml(meta.bannerTitle)}</strong>
           <div style="font-size:0.88rem;margin-top:2px;">${escapeHtml(rem.message)}</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm btn-primary" id="remStartActionBtn">${IC.play} अभी शुरू करें</button>
-          <button class="btn btn-sm" id="remDismissBtn">ठीक है (Dismiss)</button>
+          <button class="btn btn-sm btn-primary" data-rem-start-id="${escapeHtml(String(rem.id))}">${IC.play} अभी शुरू करें</button>
+          <button class="btn btn-sm" data-rem-dismiss-id="${escapeHtml(String(rem.id))}">ठीक है (Dismiss)</button>
         </div>
+      </div>
+    `;
+      })
+      .join("");
+
+    const m = getStreakMeta();
+    const stStats = m.stStats;
+    const goalVal = m.goalVal;
+    const doneUnits = m.doneUnits;
+    const goalPct = m.goalPct;
+    const mistakeCount = getMistakeQuestions().length;
+    const bookmarkCount = getBookmarkedQuestions().length;
+
+    const dashPrefs = loadPrefs();
+    const showGoalCard = dashPrefs.showDailyGoalCard !== false;
+    const showStreak = dashPrefs.showStreakBadge !== false;
+    const goalCardHtml = showGoalCard
+      ? `
+      <div class="card streak-goal-card">
+        <div class="streak-goal-row">
+          <div class="streak-goal-left">
+            ${
+              showStreak
+                ? `<span class="streak-pill-badge ${m.goalDone ? "is-goal-done" : ""}" id="dashStreakBadgeWrap"><span id="dashStreakIcon" aria-hidden="true">${m.icon}</span> <span id="dashStreakCountText">${stStats.streak}</span> दिन</span>`
+                : ""
+            }
+            <span class="streak-goal-label">लक्ष्य: <strong id="dashDailyQText">${doneUnits} / ${goalVal} GP</strong></span>
+          </div>
+          <div class="streak-goal-right">
+            ${
+              showStreak && m.statusText
+                ? `<span class="streak-state-chip ${m.securedToday ? "is-done" : "is-pending"}" id="dashStreakStateText">${m.statusText}</span>`
+                : `<span class="streak-state-chip hidden" id="dashStreakStateText"></span>`
+            }
+            <span class="badge badge-green ${m.goalDone ? "" : "hidden"}" id="dashGoalDonePill">🎯 पूरा!</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dashGoalBarFill" style="width:${goalPct}%;"></div>
+        </div>
+        <div class="streak-goal-sub" id="dashDailyDetailText">${stStats.dailyQuestions} प्रश्न • ${stStats.dailyTopics} टॉपिक (+1 GP प्रत्येक)</div>
       </div>
     `
       : "";
@@ -1410,12 +2122,14 @@
         <div class="hero-cta-row" style="display:flex;flex-wrap:wrap;gap:10px;">
           ${primaryCtaHtml}
           ${resumeCtaHtml}
-          <button class="btn btn-accent" id="dashQBankBtn">${IC.library} Official Question Bank (${totalBankCount})</button>
-          <button class="btn" id="dashPyqBankBtn">${IC.library} CBT PYQ Bank (${totalPyqCount})</button>
-          <button class="btn" id="dashCustomQuizBtn">${IC.sliders} Custom Quiz Builder</button>
+          <button class="btn btn-accent" id="dashQBankBtn">${IC.library} प्रश्न बैंक (${totalBankCount})</button>
+          ${totalPyqCount ? `<button class="btn" id="dashPyqBankBtn">${IC.library} PYQ (${totalPyqCount})</button>` : ""}
+          <button class="btn" id="dashCustomQuizBtn">${IC.sliders} Custom Quiz</button>
           <button class="btn" id="dashFlashBtn">${IC.cards} Flashcards</button>
         </div>
       </section>
+
+      ${goalCardHtml}
 
       <div class="grid-4" style="margin-bottom:18px;">
         <div class="stat-box">
@@ -1459,8 +2173,11 @@
           <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">मोबाइल पर ऑफ़लाइन पढ़ें, प्रगति का बैकअप लें या अगले टॉपिक से शुरू करें:</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button class="btn" data-open-ch="${toolShortcutId}">${IC.ruler} ${toolShortcutLbl}</button>
+            <button class="btn" id="dashReadingChallengeBtn">${IC.zap} Scale Reading Challenge (Vernier / Micrometer)</button>
             <button class="btn" id="dashStartMockBtn">${IC.award} ${mockBtnTitle}</button>
             <button class="btn" id="dashCheatBtn">${IC.noteDoc} Master Formula Cheat Sheet</button>
+            ${mistakeCount ? `<button class="btn btn-danger-outline" id="dashMistakeQuizBtn">❌ Mistake Book Quiz (${mistakeCount})</button>` : ""}
+            ${bookmarkCount ? `<button class="btn" id="dashBookmarkQuizBtn">${IC.star} Bookmarked Questions Quiz (${bookmarkCount})</button>` : ""}
           </div>
           <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
             <button class="btn btn-sm btn-primary" id="copySummaryBtn">${IC.copy} Progress Summary कॉपी</button>
@@ -1480,32 +2197,52 @@
     container.querySelectorAll("[data-open-ch]").forEach((b) => {
       b.addEventListener("click", () => openChapter(b.getAttribute("data-open-ch"), b.getAttribute("data-open-sub") || null));
     });
-    document.getElementById("dashQBankBtn").addEventListener("click", () => switchView("qbank"));
-    document.getElementById("dashPyqBankBtn").addEventListener("click", () => switchView("pyqbank"));
+    document.getElementById("dashQBankBtn")?.addEventListener("click", () => switchView("qbank"));
+    document.getElementById("dashPyqBankBtn")?.addEventListener("click", () => switchView("pyqbank"));
     document.getElementById("dashCustomQuizBtn").addEventListener("click", () => switchView("quiz"));
-    const remStartBtn = document.getElementById("remStartActionBtn");
-    if (remStartBtn) {
-      remStartBtn.addEventListener("click", () => {
-        const curRem = loadReminder();
-        curRem.dismissedDate = getLocalDateStr();
-        saveReminder(curRem);
-        if (curRem.focus === "pyq") switchView("pyqbank");
-        else if (curRem.focus === "TT" || curRem.focus === "ES") {
-          startPresetQuiz(state.yearFilter === "y2" ? `Y2_${curRem.focus}` : curRem.focus);
-        } else if (curRem.focus === "WCS") {
-          startPresetQuiz(state.yearFilter === "y2" ? "Y2_WCS" : "WCS");
-        } else switchView("flashcards");
+    container.querySelectorAll("[data-rem-start-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rid = btn.getAttribute("data-rem-start-id");
+        const list = loadReminders();
+        const target = list.find((r) => String(r.id) === String(rid));
+        if (target) {
+          target.dismissedDate = getLocalDateStr();
+          saveReminders(list);
+          const f = target.focus;
+          if (f === "notes") switchView("notes");
+          else if (f === "pyq") switchView("pyqbank");
+          else if (f === "qbank") switchView("qbank");
+          else if (f === "cheatsheet") switchView("cheatsheet");
+          else if (f === "syllabus") switchView("syllabus");
+          else if (f === "quiz") switchView("quiz");
+          else if (f === "full_mock") startPresetQuiz(state.yearFilter === "y2" ? "Y2_FULL" : "FULL_MOCK");
+          else if (f === "TT" || f === "ES") startPresetQuiz(state.yearFilter === "y2" ? `Y2_${f}` : f);
+          else if (f === "WCS") startPresetQuiz(state.yearFilter === "y2" ? "Y2_WCS" : "WCS");
+          else if (f === "mistakes") {
+            if (getMistakeQuestions().length) launchSpecialQuestionPoolQuiz("mistakes");
+            else {
+              switchView("quiz");
+              showToast("Mistake Book अभी खाली है — Quiz खोल दिया गया।");
+            }
+          } else switchView("flashcards");
+        }
       });
-    }
-    const remDisBtn = document.getElementById("remDismissBtn");
-    if (remDisBtn) {
-      remDisBtn.addEventListener("click", () => {
-        const curRem = loadReminder();
-        curRem.dismissedDate = getLocalDateStr();
-        saveReminder(curRem);
-        renderDashboard(container);
+    });
+    container.querySelectorAll("[data-rem-dismiss-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rid = btn.getAttribute("data-rem-dismiss-id");
+        const list = loadReminders();
+        const target = list.find((r) => String(r.id) === String(rid));
+        if (target) {
+          target.dismissedDate = getLocalDateStr();
+          saveReminders(list);
+          renderDashboard(container);
+        }
       });
-    }
+    });
+    document.getElementById("dashReadingChallengeBtn")?.addEventListener("click", () => openReadingChallengeModal("vernier"));
+    document.getElementById("dashMistakeQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("mistakes"));
+    document.getElementById("dashBookmarkQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("bookmarks"));
     document.getElementById("dashStartMockBtn").addEventListener("click", () => startPresetQuiz(state.yearFilter === "y2" ? "Y2_FULL" : "FULL_MOCK"));
     container.querySelectorAll("[data-sprint-mock]").forEach((b) => {
       b.addEventListener("click", () => startPresetQuiz(b.getAttribute("data-sprint-mock")));
@@ -1518,17 +2255,18 @@
 
   // ==================== QUESTION BANK VIEWS (SHARED RENDERER) ====================
   function renderQuestionBank(container) {
-    const filteredBank = filterByYearMode(getQuestionBank(), getQuestionYear);
+    const filteredBank = filterByYearMode([...getCustomQuestions(), ...getQuestionBank()], getQuestionYear);
     const yrLabel = getYearModeLabel();
     renderBankView(container, {
       bank: filteredBank,
       filterState: state.qbankFilter,
-      title: `Official NIMI & AITT Question Bank (${yrLabel})`,
+      title: `Official NIMI &amp; AITT Question Bank (${yrLabel})`,
       subtitleHtml: (n) =>
         `चुने गए सत्र (<strong>${yrLabel}</strong>) के <strong>${n}</strong> प्रश्न — परीक्षा वर्ष/स्रोत टैग, Hint और व्याख्या सहित। (सभी प्रश्न देखने के लिए साइडबार में Mix चुनें)`,
       yearLabel: "परीक्षा वर्ष / स्रोत (Exam Year)",
       yearAllLabel: "सभी वर्ष / NIMI QB",
       quizPrefix: `Question Bank (${yrLabel})`,
+      allowAddCustom: true,
       rerender: () => renderQuestionBank(container)
     });
   }
@@ -1578,6 +2316,7 @@
   };
 
   function getBankDisplayTopic(q) {
+    if (q && q.custom) return q.topic || "Custom";
     if (q && getQuestionYear(q) === 1) {
       let cid = null;
       if (q.subject === "TT") cid = getStrictTTChapterId(q);
@@ -1596,7 +2335,7 @@
 
     const subjects = ["ALL", "TT", "ES", "WCS", "ED"];
     const subOrder = { TT: 1, ES: 2, WCS: 3, ED: 4 };
-    const years = ["ALL", ...Array.from(new Set(bank.map((q) => q.examYear)))];
+    const years = ["ALL", ...Array.from(new Set(bank.map((q) => q.examYear).filter((y) => y != null && String(y).trim() !== "")))];
     const topicsPool = f.subject === "ALL" ? bank : bank.filter((q) => q.subject === f.subject);
     const topicRankMap = new Map();
     topicsPool.forEach((q) => {
@@ -1616,21 +2355,58 @@
     const topics = ["ALL", ...sortedTopics];
     if (!topics.includes(f.topic)) f.topic = "ALL";
     if (!years.includes(f.year)) f.year = "ALL";
+    if (!Array.isArray(f.sessionKeptIds)) f.sessionKeptIds = [];
+    if (!Array.isArray(f.countedIds)) f.countedIds = [];
+
+    function hasAnyActiveFilter() {
+      return (
+        f.subject !== "ALL" ||
+        f.topic !== "ALL" ||
+        f.year !== "ALL" ||
+        Boolean(f.diagramOnly) ||
+        Boolean(f.bookmarkedOnly) ||
+        Boolean(f.mistakesOnly) ||
+        Boolean(f.search.trim())
+      );
+    }
 
     function getFiltered() {
       const s = f.search.trim().toLowerCase();
+      const bmMap = state.progress.questionBookmarks || {};
+      const wrongMap = state.progress.wrongQuestionIds || {};
+      const keptSet = new Set(f.sessionKeptIds.map(String));
       return bank.filter((q) => {
+        const sid = String(q.id);
         if (f.subject !== "ALL" && q.subject !== f.subject) return false;
         const dispTopic = getBankDisplayTopic(q);
         if (f.topic !== "ALL" && dispTopic !== f.topic) return false;
         if (f.year !== "ALL" && q.examYear !== f.year) return false;
+        if (f.diagramOnly && !q.img && !(Array.isArray(q.optionImgs) && q.optionImgs.some(Boolean))) return false;
+        if (f.bookmarkedOnly && !bmMap[sid] && !keptSet.has(sid)) return false;
+        if (f.mistakesOnly && !wrongMap[sid] && !keptSet.has(sid)) return false;
         if (s) {
-          const hay = `${q.q} ${q.topic} ${dispTopic} ${q.examTag} ${q.options.join(" ")} ${q.exp}`.toLowerCase();
+          const hay = `${q.q || ""} ${q.topic || ""} ${dispTopic} ${q.examTag || ""} ${(q.options || []).join(" ")} ${q.exp || ""}`.toLowerCase();
           if (!hay.includes(s)) return false;
         }
         return true;
       });
     }
+
+    function syncFilterMetaBadges() {
+      const bmMap = state.progress.questionBookmarks || {};
+      const wrongMap = state.progress.wrongQuestionIds || {};
+      const bmEl = document.getElementById("qbBookmarkCount");
+      const wrEl = document.getElementById("qbMistakeCount");
+      if (bmEl) bmEl.textContent = String(bank.filter((q) => bmMap[String(q.id)]).length);
+      if (wrEl) wrEl.textContent = String(bank.filter((q) => wrongMap[String(q.id)]).length);
+      const rstBtn = document.getElementById("qbResetFiltersBtn");
+      if (rstBtn) rstBtn.classList.toggle("hidden", !hasAnyActiveFilter());
+    }
+
+    const bmMap = state.progress.questionBookmarks || {};
+    const wrongMap = state.progress.wrongQuestionIds || {};
+    const bmInBankCount = bank.filter((q) => bmMap[String(q.id)]).length;
+    const wrongInBankCount = bank.filter((q) => wrongMap[String(q.id)]).length;
 
     container.innerHTML = `
       <div class="card">
@@ -1641,32 +2417,49 @@
               ${cfg.subtitleHtml(bank.length)}
             </p>
           </div>
-          <button class="btn btn-accent btn-sm" id="qbStartFilteredQuiz"></button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            ${cfg.allowAddCustom ? `<button type="button" class="btn btn-primary btn-sm" id="qbAddCustomQBtn">${IC.plus} Custom प्रश्न जोड़ें</button>` : ""}
+            <button type="button" class="btn btn-sm" id="qbSaveFilteredSetBtn">${IC.bookmark} Category में सेव करें</button>
+            <button class="btn btn-accent btn-sm" id="qbStartFilteredQuiz"></button>
+          </div>
         </div>
 
         <div class="control-grid">
           <label class="field-label">विषय (Subject)
             <select id="qbSubSel" class="field-select">
-              ${subjects.map((s) => `<option value="${s}" ${f.subject === s ? "selected" : ""}>${s === "ALL" ? "सभी विषय (All)" : s}</option>`).join("")}
+              ${subjects.map((s) => `<option value="${escapeHtml(s)}" ${f.subject === s ? "selected" : ""}>${s === "ALL" ? "सभी विषय (All)" : escapeHtml(s)}</option>`).join("")}
             </select>
           </label>
           <label class="field-label">टॉपिक (Topic)
             <select id="qbTopSel" class="field-select">
-              ${topics.map((t) => `<option value="${t}" ${f.topic === t ? "selected" : ""}>${t === "ALL" ? "सभी टॉपिक (All)" : t}</option>`).join("")}
+              ${topics.map((t) => `<option value="${escapeHtml(t)}" ${f.topic === t ? "selected" : ""}>${t === "ALL" ? "सभी टॉपिक (All)" : escapeHtml(t)}</option>`).join("")}
             </select>
           </label>
           <label class="field-label">${cfg.yearLabel}
             <select id="qbYearSel" class="field-select">
-              ${years.map((y) => `<option value="${y}" ${f.year === y ? "selected" : ""}>${y === "ALL" ? cfg.yearAllLabel : y}</option>`).join("")}
+              ${years.map((y) => `<option value="${escapeHtml(y)}" ${f.year === y ? "selected" : ""}>${y === "ALL" ? cfg.yearAllLabel : escapeHtml(y)}</option>`).join("")}
             </select>
           </label>
           <label class="field-label">खोजें (Search)
-            <input type="search" id="qbSearchInp" class="field-input" value="${f.search.replace(/"/g, "&quot;")}" placeholder="जैसे: Micrometer, Ohm, 118°..." />
+            <input type="search" id="qbSearchInp" class="field-input" value="${escapeHtml(f.search)}" placeholder="जैसे: Micrometer, Ohm, 118°..." />
           </label>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <label class="check-chip" style="min-height:38px;">
+            <input type="checkbox" id="qbDiagramOnlyChk" ${f.diagramOnly ? "checked" : ""} />
+            <span>🖼️ केवल डायग्राम</span>
+          </label>
+          <label class="check-chip" style="min-height:38px;">
+            <input type="checkbox" id="qbBookmarkedOnlyChk" ${f.bookmarkedOnly ? "checked" : ""} />
+            <span>★ Bookmarked (<span id="qbBookmarkCount">${bmInBankCount}</span>)</span>
+          </label>
+          <label class="check-chip" style="min-height:38px;">
+            <input type="checkbox" id="qbMistakesOnlyChk" ${f.mistakesOnly ? "checked" : ""} />
+            <span>❌ Mistake Book (<span id="qbMistakeCount">${wrongInBankCount}</span>)</span>
+          </label>
           <button class="btn btn-sm" id="qbShowAllBtn">${IC.eye} इस पेज के उत्तर खोलें</button>
           <button class="btn btn-sm" id="qbHideAllBtn">${IC.eyeOff} सभी उत्तर छिपाएँ</button>
+          <button class="btn btn-sm ${hasAnyActiveFilter() ? "" : "hidden"}" id="qbResetFiltersBtn">${IC.refresh} फ़िल्टर रीसेट</button>
           <span style="font-size:0.84rem;color:var(--text-muted);">मिलने वाले प्रश्न: <strong id="qbMatchCount">0</strong></span>
         </div>
       </div>
@@ -1678,6 +2471,7 @@
     let lastFiltered = [];
 
     function renderBankResults() {
+      syncFilterMetaBadges();
       const filtered = getFiltered();
       lastFiltered = filtered;
       const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -1694,34 +2488,71 @@
         startQuizBtn.innerHTML = `${IC.play} इन ${filtered.length} प्रश्नों का क्विज़ शुरू करें`;
         startQuizBtn.disabled = filtered.length === 0;
       }
+      const saveFiltBtn = document.getElementById("qbSaveFilteredSetBtn");
+      if (saveFiltBtn) saveFiltBtn.disabled = filtered.length === 0;
 
       const cardsHtml = pageItems.length
         ? pageItems
             .map((q, idx) => {
-              const isRev = Boolean(f.revealed[q.id]);
-              const isHint = Boolean(f.hintsOpen[q.id]);
+              if (!f.picked) f.picked = {};
+              const sid = String(q.id);
+              const safeSid = escapeHtml(sid);
+              const pickedIdx = f.picked[sid] !== undefined ? f.picked[sid] : null;
+              const isRev = Boolean(f.revealed[sid]) || pickedIdx !== null;
+              const isHint = Boolean(f.hintsOpen[sid]);
+              const isPickedRight = pickedIdx !== null && pickedIdx === q.ans;
               const optsHtml = q.options
                 .map((opt, oi) => {
                   const isAns = oi === q.ans;
-                  const cls = isRev ? (isAns ? "correct" : "") : "";
+                  const isPicked = pickedIdx === oi;
+                  let cls = "";
+                  if (isRev) {
+                    if (isAns) cls = "correct";
+                    else if (isPicked) cls = "wrong";
+                  }
+                  const pickTag = isRev
+                    ? isAns
+                      ? `<span class="opt-pick-tag">${isPicked ? "आपका उत्तर ✓" : "सही उत्तर"}</span>`
+                      : isPicked
+                      ? `<span class="opt-pick-tag">आपका उत्तर ✗</span>`
+                      : ""
+                    : "";
                   const reasonTxt = isRev && q.wrongReasons && q.wrongReasons[oi]
-                    ? `<div style="font-size:0.82rem;color:${isAns ? "var(--success)" : "var(--text-muted)"};margin-top:3px;">${escapeHtml(q.wrongReasons[oi])}</div>`
+                    ? `<div style="font-size:0.82rem;color:${isAns ? "var(--success)" : isPicked ? "var(--danger)" : "var(--text-muted)"};margin-top:3px;">${escapeHtml(q.wrongReasons[oi])}</div>`
                     : "";
                   return `
-                    <div class="quiz-option ${cls}" style="cursor:default;flex-direction:column;gap:2px;">
-                      <div class="opt-row"><strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong><span class="opt-text">${escapeHtml(opt)}${renderOptionFigure(q, oi, true)}</span></div>
+                    <div class="quiz-option ${cls}" data-qb-qid="${safeSid}" data-qb-opt="${oi}" role="button" tabindex="0" aria-pressed="${isPicked ? "true" : "false"}" style="flex-direction:column;gap:2px;">
+                      <div class="opt-row">
+                        <strong class="opt-letter">(${String.fromCharCode(65 + oi)})</strong>
+                        <span class="opt-text">${escapeHtml(opt)}${renderOptionFigure(q, oi, true)}</span>
+                        ${pickTag}
+                      </div>
                       ${reasonTxt}
                     </div>
                   `;
                 })
                 .join("");
 
+              const hasExp = Boolean(q.exp && String(q.exp).trim());
+              const expLine = hasExp ? `<div><strong>विस्तृत व्याख्या:</strong> ${escapeHtml(q.exp)}</div>` : "";
+              const expBannerHtml = isRev
+                ? pickedIdx !== null
+                  ? `<div class="callout ${isPickedRight ? "tip" : "exam"}" style="margin-bottom:8px;">
+                      <div class="callout-title">${isPickedRight ? `${IC.checkCircle} बिल्कुल सही!` : `${IC.xCircle} गलत! सही उत्तर (${String.fromCharCode(65 + q.ans)}): ${escapeHtml(q.options[q.ans])}`}</div>
+                      ${expLine}
+                    </div>`
+                  : hasExp
+                  ? `<div class="callout tip" style="margin-bottom:8px;"><strong>विस्तृत व्याख्या:</strong> ${escapeHtml(q.exp)}</div>`
+                  : ""
+                : "";
+
               return `
                 <div class="card">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
                     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
                       <span class="badge badge-blue">${escapeHtml(q.subject)} • ${escapeHtml(getBankDisplayTopic(q))}</span>
-                      <span class="meta-pill-muted">${escapeHtml(q.examYear)} • ${escapeHtml(q.examTag)}</span>
+                      ${q.custom ? `<span class="badge badge-purple">Custom</span>` : ""}
+                      <span class="meta-pill-muted">${escapeHtml(q.examYear || "Custom")} • ${escapeHtml(q.examTag || "Practice")}</span>
                     </div>
                     <span style="font-size:0.78rem;color:var(--text-muted);">#${startIdx + idx + 1}</span>
                   </div>
@@ -1729,10 +2560,15 @@
                   ${renderQuestionFigure(q)}
                   ${isHint && q.hint ? `<div class="hint-box"><strong>Hint:</strong> ${escapeHtml(q.hint)}</div>` : ""}
                   ${optsHtml}
-                  ${isRev ? `<div class="callout tip" style="margin-bottom:8px;"><strong>विस्तृत व्याख्या:</strong> ${escapeHtml(q.exp)}</div>` : ""}
+                  ${expBannerHtml}
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-                    <button class="btn btn-sm" data-qb-hint="${q.id}">${isHint ? IC.eyeOff + " Hint छिपाएँ" : IC.bulb + " Hint देखें"}</button>
-                    <button class="btn btn-sm btn-primary" data-qb-rev="${q.id}">${isRev ? IC.eyeOff + " उत्तर छिपाएँ" : IC.eye + " उत्तर व व्याख्या देखें"}</button>
+                    ${q.hint ? `<button class="btn btn-sm" data-qb-hint="${safeSid}">${isHint ? IC.eyeOff + " Hint छिपाएँ" : IC.bulb + " Hint देखें"}</button>` : ""}
+                    <button class="btn btn-sm btn-primary" data-qb-rev="${safeSid}">${isRev ? IC.eyeOff + " उत्तर छिपाएँ" : IC.eye + (hasExp ? " उत्तर व व्याख्या" : " उत्तर देखें")}</button>
+                    <button class="btn btn-sm ${state.progress.questionBookmarks && state.progress.questionBookmarks[sid] ? "btn-accent" : ""}" data-qb-star="${safeSid}" title="बुकमार्क / सेव करें">${IC.star} ${state.progress.questionBookmarks && state.progress.questionBookmarks[sid] ? "Saved ★" : "Save"}</button>
+                    <button class="btn btn-sm" data-qb-addset="${safeSid}" title="किसी Custom Category / Saved Set में जोड़ें">${IC.bookmark} Category+</button>
+                    <button class="btn btn-sm" data-qb-copy="${safeSid}" title="प्रश्न व उत्तर कॉपी करें">${IC.copy} कॉपी</button>
+                    ${q.custom ? `<button class="btn btn-sm" data-qb-edit="${safeSid}" title="कस्टम प्रश्न संपादित करें">${IC.edit}</button><button class="btn btn-sm" data-qb-del="${safeSid}" title="कस्टम प्रश्न हटाएँ">${IC.trash}</button>` : ""}
+                    <button class="btn btn-sm" data-qb-report="${safeSid}" title="गलती या संदेह रिपोर्ट करें">🚩 रिपोर्ट</button>
                   </div>
                 </div>
               `;
@@ -1772,30 +2608,146 @@
           renderBankResults();
         });
       });
+      resultsEl.querySelectorAll("[data-qb-qid][data-qb-opt]").forEach((optEl) => {
+        const pick = () => {
+          const qid = optEl.getAttribute("data-qb-qid");
+          const oi = Number(optEl.getAttribute("data-qb-opt"));
+          if (!f.picked) f.picked = {};
+          f.picked[qid] = oi;
+          f.revealed[qid] = true;
+          const qObj = pageItems.find((x) => String(x.id) === String(qid));
+          if (qObj) {
+            if (f.mistakesOnly && oi === qObj.ans && !f.sessionKeptIds.includes(String(qid))) {
+              f.sessionKeptIds.push(String(qid));
+            }
+            recordQuestionOutcome(qObj.id, oi === qObj.ans);
+            if (!f.countedIds.includes(String(qid))) {
+              f.countedIds.push(String(qid));
+              recordStudyActivity("question", 1);
+            } else {
+              saveProgress();
+            }
+          }
+          renderBankResults();
+        };
+        optEl.addEventListener("click", pick);
+        optEl.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            pick();
+          }
+        });
+      });
       resultsEl.querySelectorAll("[data-qb-rev]").forEach((b) => {
         b.addEventListener("click", () => {
           const id = b.getAttribute("data-qb-rev");
-          f.revealed[id] = !f.revealed[id];
+          const nextRev = !f.revealed[id];
+          f.revealed[id] = nextRev;
+          if (!nextRev && f.picked) delete f.picked[id];
           renderBankResults();
         });
       });
+      resultsEl.querySelectorAll("[data-qb-copy]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const id = b.getAttribute("data-qb-copy");
+          const item = pageItems.find((x) => String(x.id) === String(id));
+          if (!item) return;
+          const optsTxt = item.options.map((o, oi) => `(${String.fromCharCode(65 + oi)}) ${o}`).join("\n");
+          const txt = `${item.q}\n${optsTxt}\nसही उत्तर: (${String.fromCharCode(65 + item.ans)}) ${item.options[item.ans]}${item.exp ? `\nव्याख्या: ${item.exp}` : ""}`;
+          const ok = await copyTextSafe(txt);
+          showToast(ok ? "प्रश्न क्लिपबोर्ड पर कॉपी हो गया!" : "कॉपी नहीं हो सका।");
+        });
+      });
+      resultsEl.querySelectorAll("[data-qb-star]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.getAttribute("data-qb-star");
+          const on = toggleQuestionBookmark(id);
+          if (f.bookmarkedOnly && !on && !f.sessionKeptIds.includes(String(id))) {
+            f.sessionKeptIds.push(String(id));
+          }
+          showToast(on ? "★ प्रश्न बुकमार्क किया गया!" : "बुकमार्क हटाया गया।");
+          renderBankResults();
+        });
+      });
+      resultsEl.querySelectorAll("[data-qb-addset]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.getAttribute("data-qb-addset");
+          const item = pageItems.find((x) => String(x.id) === String(id));
+          if (!item) return;
+          openSaveSetModal({
+            name: `${item.subject} — ${item.topic || "Custom Collection"}`,
+            category: DEFAULT_SAVED_SET_CATEGORIES[0],
+            questions: [item],
+            preferExisting: (state.progress.savedQuizSets || []).length > 0
+          });
+        });
+      });
+      resultsEl.querySelectorAll("[data-qb-report]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.getAttribute("data-qb-report");
+          const item = pageItems.find((x) => String(x.id) === String(id));
+          if (item) openQuestionReportModal(item, null);
+        });
+      });
+      resultsEl.querySelectorAll("[data-qb-edit]").forEach((b) => {
+        b.addEventListener("click", () => {
+          openCustomQuizAddModal({ editQuestionId: b.getAttribute("data-qb-edit"), onDone: () => cfg.rerender() });
+        });
+      });
+      resultsEl.querySelectorAll("[data-qb-del]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = b.getAttribute("data-qb-del");
+          if (!window.confirm("क्या आप यह कस्टम प्रश्न हटाना चाहते हैं?")) return;
+          if (f.picked) delete f.picked[id];
+          if (f.revealed) delete f.revealed[id];
+          if (f.hintsOpen) delete f.hintsOpen[id];
+          deleteCustomQuestionById(id);
+          showToast("कस्टम प्रश्न हटा दिया गया।");
+          cfg.rerender();
+        });
+      });
     }
+
+    document.getElementById("qbAddCustomQBtn")?.addEventListener("click", () => {
+      openCustomQuizAddModal({ targetSetId: "__NONE__", onDone: () => cfg.rerender() });
+    });
+    document.getElementById("qbSaveFilteredSetBtn")?.addEventListener("click", () => {
+      if (!lastFiltered.length) return;
+      const p = loadPrefs();
+      openSaveSetModal({
+        name: `${cfg.quizPrefix}${f.subject !== "ALL" ? ` - ${f.subject}` : ""}${f.topic !== "ALL" ? ` (${f.topic})` : ""} (${lastFiltered.length} Qs)`,
+        category: DEFAULT_SAVED_SET_CATEGORIES[0],
+        questions: lastFiltered,
+        preferExisting: false,
+        config: {
+          timerOn: p.quizDefaultTimerOn !== false,
+          timerMin: Math.max(5, Math.min(180, lastFiltered.length)),
+          marksCorrect: Number(p.quizDefaultMarks) || 1,
+          negMarks: Number(p.quizDefaultNegMarks) || 0,
+          hintsEnabled: p.quizDefaultHints !== false,
+          instantFeedback: Boolean(p.quizDefaultInstant)
+        }
+      });
+    });
 
     renderBankResults();
 
     document.getElementById("qbSubSel").addEventListener("change", (e) => {
       f.subject = e.target.value;
       f.topic = "ALL";
+      f.sessionKeptIds = [];
       f.page = 1;
       cfg.rerender();
     });
     document.getElementById("qbTopSel").addEventListener("change", (e) => {
       f.topic = e.target.value;
+      f.sessionKeptIds = [];
       f.page = 1;
       renderBankResults();
     });
     document.getElementById("qbYearSel").addEventListener("change", (e) => {
       f.year = e.target.value;
+      f.sessionKeptIds = [];
       f.page = 1;
       renderBankResults();
     });
@@ -1803,31 +2755,67 @@
     let searchDebounceTimer = null;
     document.getElementById("qbSearchInp").addEventListener("input", (e) => {
       f.search = e.target.value;
+      f.sessionKeptIds = [];
       f.page = 1;
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(renderBankResults, 120);
     });
 
+    document.getElementById("qbDiagramOnlyChk")?.addEventListener("change", (e) => {
+      f.diagramOnly = e.target.checked;
+      f.sessionKeptIds = [];
+      f.page = 1;
+      renderBankResults();
+    });
+    document.getElementById("qbBookmarkedOnlyChk")?.addEventListener("change", (e) => {
+      f.bookmarkedOnly = e.target.checked;
+      f.sessionKeptIds = [];
+      f.page = 1;
+      renderBankResults();
+    });
+    document.getElementById("qbMistakesOnlyChk")?.addEventListener("change", (e) => {
+      f.mistakesOnly = e.target.checked;
+      f.sessionKeptIds = [];
+      f.page = 1;
+      renderBankResults();
+    });
+
+    document.getElementById("qbResetFiltersBtn")?.addEventListener("click", () => {
+      f.subject = "ALL";
+      f.topic = "ALL";
+      f.year = "ALL";
+      f.search = "";
+      f.diagramOnly = false;
+      f.bookmarkedOnly = false;
+      f.mistakesOnly = false;
+      f.sessionKeptIds = [];
+      f.page = 1;
+      cfg.rerender();
+    });
+
     document.getElementById("qbShowAllBtn").addEventListener("click", () => {
-      lastPageItems.forEach((q) => (f.revealed[q.id] = true));
+      lastPageItems.forEach((q) => (f.revealed[String(q.id)] = true));
       renderBankResults();
     });
     document.getElementById("qbHideAllBtn").addEventListener("click", () => {
       f.revealed = {};
+      f.picked = {};
+      f.hintsOpen = {};
       renderBankResults();
     });
 
     document.getElementById("qbStartFilteredQuiz").addEventListener("click", () => {
       if (!lastFiltered.length) return;
+      const p = loadPrefs();
       launchQuizWithConfig({
         questions: shuffle(lastFiltered),
         label: `${cfg.quizPrefix} (${f.subject}/${f.year})`,
-        timerOn: true,
+        timerOn: p.quizDefaultTimerOn !== false,
         timerMin: Math.max(5, Math.min(180, lastFiltered.length)),
-        marksCorrect: 2,
-        negMarks: 0,
-        hintsEnabled: true,
-        instantFeedback: false
+        marksCorrect: Number(p.quizDefaultMarks) || 1,
+        negMarks: Number(p.quizDefaultNegMarks) || 0,
+        hintsEnabled: p.quizDefaultHints !== false,
+        instantFeedback: Boolean(p.quizDefaultInstant)
       });
     });
   }
@@ -2167,7 +3155,7 @@
         : "";
 
     const modeBadge = isSubView
-      ? `<span class="badge badge-purple">Detailed Topic</span>`
+      ? `<span class="badge badge-purple">Detailed Topic (${subIdx + 1}/${subs.length})</span>`
       : subs.length
       ? `<span class="badge badge-amber">${state.fastTrackMode ? "Exam Mode Summary" : "Chapter Summary"}</span>`
       : "";
@@ -2266,6 +3254,20 @@
       `;
     }
 
+    const personalNoteVal = (state.progress.chapterNotes && state.progress.chapterNotes[chapterId]) || "";
+    const personalNoteHtml = `
+      <div class="card personal-note-box" id="chapterPersonalNoteCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <strong style="font-size:0.94rem;">📝 मेरा शॉर्ट नोट (Personal Note — ${escapeHtml(note.title.split(":")[0])})</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="personalNoteStatus" style="font-size:0.78rem;color:var(--success);"></span>
+            <button type="button" class="btn btn-sm ${personalNoteVal.trim() ? "" : "hidden"}" id="clearPersonalNoteBtn" style="min-height:28px;padding:2px 8px;font-size:0.75rem;">साफ़ करें</button>
+          </div>
+        </div>
+        <textarea id="chapterPersonalNoteInp" class="field-input cust-fc-textarea" rows="2" placeholder="इस अध्याय के लिए अपने शॉर्टकट, सूत्र या क्लास पॉइंट्स यहाँ लिखें (ऑटो-सेव)...">${escapeHtml(personalNoteVal)}</textarea>
+      </div>
+    `;
+
     container.innerHTML = `
       <div class="card">
         <div class="chapter-header">
@@ -2323,8 +3325,57 @@
           : ""
       }
 
+      ${personalNoteHtml}
       ${footerNavHtml}
     `;
+
+    const pNoteInp = document.getElementById("chapterPersonalNoteInp");
+    const pNoteStatus = document.getElementById("personalNoteStatus");
+    const pClearBtn = document.getElementById("clearPersonalNoteBtn");
+    let pNoteTimer = null;
+    function commitPersonalNote() {
+      if (!pNoteInp) return;
+      if (!state.progress.chapterNotes || typeof state.progress.chapterNotes !== "object") {
+        state.progress.chapterNotes = {};
+      }
+      const val = pNoteInp.value;
+      if (val.trim()) state.progress.chapterNotes[chapterId] = val;
+      else delete state.progress.chapterNotes[chapterId];
+      saveProgress();
+      if (pClearBtn) pClearBtn.classList.toggle("hidden", !val.trim());
+      if (pNoteStatus) pNoteStatus.textContent = val.trim() ? "✓ सेव हो गया" : "";
+    }
+    pNoteInp?.addEventListener("input", () => {
+      if (pClearBtn) pClearBtn.classList.toggle("hidden", !pNoteInp.value.trim());
+      if (pNoteTimer) clearTimeout(pNoteTimer);
+      pNoteTimer = setTimeout(commitPersonalNote, 250);
+    });
+    pNoteInp?.addEventListener("blur", () => {
+      if (pNoteTimer) {
+        clearTimeout(pNoteTimer);
+        pNoteTimer = null;
+        commitPersonalNote();
+      }
+    });
+    pClearBtn?.addEventListener("click", () => {
+      if (pNoteInp && pNoteInp.value.trim() && !window.confirm("क्या आप इस अध्याय का Personal Note साफ़ करना चाहते हैं?")) return;
+      if (pNoteTimer) {
+        clearTimeout(pNoteTimer);
+        pNoteTimer = null;
+      }
+      if (pNoteInp) pNoteInp.value = "";
+      if (state.progress.chapterNotes) delete state.progress.chapterNotes[chapterId];
+      saveProgress();
+      pClearBtn.classList.add("hidden");
+      if (pNoteStatus) pNoteStatus.textContent = "";
+      showToast("अध्याय नोट साफ़ कर दिया गया।");
+    });
+
+    container.querySelectorAll(".diagram-card").forEach((card) => {
+      if (card.querySelector("button, a, input, select, textarea")) return;
+      if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "0");
+      if (!card.hasAttribute("role")) card.setAttribute("role", "button");
+    });
 
     function handleChapterStatusChange(e) {
       state.progress.chapters[chapterId] = e.target.value;
@@ -2367,17 +3418,18 @@
     });
 
     document.getElementById("chapterQuizBtn")?.addEventListener("click", () => {
+      const p = loadPrefs();
       const quizSubset = shuffle(chapterPool).slice(0, CHAPTER_QUIZ_MAX_QS);
       launchQuizWithConfig({
         questions: quizSubset,
         label: `${note.title} — Chapter Quiz`,
         chapterId,
-        timerOn: true,
+        timerOn: p.quizDefaultTimerOn !== false,
         timerMin: Math.max(10, quizSubset.length),
-        marksCorrect: 2,
-        negMarks: 0,
-        hintsEnabled: true,
-        instantFeedback: false
+        marksCorrect: Number(p.quizDefaultMarks) || 1,
+        negMarks: Number(p.quizDefaultNegMarks) || 0,
+        hintsEnabled: p.quizDefaultHints !== false,
+        instantFeedback: Boolean(p.quizDefaultInstant)
       });
     });
 
@@ -2424,6 +3476,231 @@
     if (chapterId === "tt_6_marking") mountBevelProtractorSimulator();
   }
 
+  function renderVernierSvgHtml(m, v, hideLegend) {
+    const leftX = 28;
+    const pxPerMm = 4.55;
+    const totalPosMm = m + v * 0.02;
+    const vZeroX = leftX + totalPosMm * pxPerMm;
+    const matchMm = m + v;
+
+    let mainTicks = "";
+    for (let i = 0; i <= 114; i++) {
+      const x = leftX + i * pxPerMm;
+      const isTen = i % 10 === 0;
+      const isFive = i % 5 === 0;
+      const h = isTen ? 22 : (isFive ? 15 : 10);
+      const isMsr = !hideLegend && i === m;
+      const isMatch = !hideLegend && i === matchMm;
+      const col = isMatch ? "#dc2626" : (isMsr ? "#15803d" : "#0f172a");
+      mainTicks += `<line x1="${x.toFixed(1)}" y1="54" x2="${x.toFixed(1)}" y2="${54 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2 : (isTen ? 1.5 : 0.9)}"/>`;
+      if (isTen) {
+        mainTicks += `<text x="${x.toFixed(1)}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${i}</text>`;
+      }
+    }
+
+    let vTicks = "";
+    for (let k = 0; k <= 50; k++) {
+      const x = vZeroX + k * 0.98 * pxPerMm;
+      const isMajor = k % 5 === 0;
+      const isMatch = !hideLegend && k === v;
+      const h = isMajor ? 18 : 11;
+      const col = isMatch ? "#dc2626" : (k === 0 ? "#15803d" : "#1e293b");
+      vTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2 : (isMajor ? 1.3 : 0.8)}"/>`;
+      if (k % 10 === 0) {
+        vTicks += `<text x="${x.toFixed(1)}" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${k}</text>`;
+      }
+    }
+
+    const matchX = vZeroX + v * 0.98 * pxPerMm;
+    const footerLine = hideLegend
+      ? `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">LC = 0.02 mm • Green '0' से पहले का Main mm + मिलने वाली Vernier लाइन पढ़िए</text>`
+      : `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Green = 0 mark (MSR: ${m} mm) | Red = Coinciding VSD (${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm)</text>`;
+
+    return `
+      <svg viewBox="0 0 580 124" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <rect x="14" y="10" width="552" height="44" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+        <text x="22" y="21" font-size="8" font-weight="700" fill="#475699">Main Scale (mm)</text>
+        ${mainTicks}
+        <rect x="${(vZeroX - 10).toFixed(1)}" y="60" width="${(50 * 0.98 * pxPerMm + 22).toFixed(1)}" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+        ${vTicks}
+        <line x1="${vZeroX.toFixed(1)}" y1="53" x2="${vZeroX.toFixed(1)}" y2="62" stroke="#15803d" stroke-width="2" stroke-dasharray="2,2"/>
+        ${hideLegend ? "" : `<line x1="${matchX.toFixed(1)}" y1="30" x2="${matchX.toFixed(1)}" y2="82" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>`}
+        ${footerLine}
+      </svg>
+    `;
+  }
+
+  function renderMicrometerSvgHtml(s, t) {
+    const sleeveLeft = 36;
+    const pxPerMm = 14;
+    const thimbleX = sleeveLeft + 18 + s * pxPerMm;
+    let ticks = "";
+    const maxMm = Math.floor(s);
+    for (let i = 0; i <= 25; i++) {
+      const x = sleeveLeft + 18 + i * pxPerMm;
+      if (x > thimbleX + 1) break;
+      const isFive = i % 5 === 0;
+      const h = isFive ? 22 : 14;
+      const col = i === maxMm ? "#15803d" : "#0f172a";
+      ticks += `<line x1="${x}" y1="62" x2="${x}" y2="${62 - h}" stroke="${col}" stroke-width="${isFive || i === maxMm ? 1.8 : 1.2}"/>`;
+      if (isFive || i === maxMm) {
+        ticks += `<text x="${x}" y="${36}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${i}</text>`;
+      }
+      const halfX = x + pxPerMm * 0.5;
+      if (i < 25 && halfX <= thimbleX + 1) {
+        const isLastHalf = Math.abs(i + 0.5 - s) < 0.01;
+        ticks += `<line x1="${halfX}" y1="62" x2="${halfX}" y2="78" stroke="${isLastHalf ? "#dc2626" : "#334155"}" stroke-width="${isLastHalf ? 2.2 : 1.2}"/>`;
+      }
+    }
+    let thLines = "";
+    for (let off = -4; off <= 4; off++) {
+      const div = (t + off + 50) % 50;
+      const y = 62 - off * 8.5;
+      const isCenter = off === 0;
+      thLines += `<line x1="${thimbleX + 2}" y1="${y}" x2="${thimbleX + (isCenter ? 28 : 18)}" y2="${y}" stroke="${isCenter ? "#dc2626" : "#0f172a"}" stroke-width="${isCenter ? 2.2 : 1.1}"/>`;
+      if (isCenter || div % 5 === 0) {
+        thLines += `<text x="${thimbleX + 33}" y="${y + 3.5}" font-size="${isCenter ? 10.5 : 9}" font-weight="${isCenter ? "800" : "600"}" fill="${isCenter ? "#dc2626" : "#1e293b"}">${div}</text>`;
+      }
+    }
+    return `
+      <svg viewBox="0 0 560 118" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <rect x="20" y="20" width="${Math.max(40, thimbleX - 20)}" height="80" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+        <line x1="20" y1="62" x2="${thimbleX}" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+        ${ticks}
+        <polygon points="${thimbleX},18 ${thimbleX + 28},12 ${thimbleX + 105},12 ${thimbleX + 105},108 ${thimbleX + 28},108 ${thimbleX},102" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+        ${thLines}
+        <rect x="${thimbleX + 62}" y="12" width="43" height="96" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="${thimbleX + 83}" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Thimble</text>
+      </svg>
+    `;
+  }
+
+  function openReadingChallengeModal(initialTool) {
+    let tool = initialTool === "micrometer" ? "micrometer" : "vernier";
+    let score = 0;
+    let attempts = 0;
+
+    function buildRound() {
+      let svgHtml = "";
+      let answerStr = "";
+      let explain = "";
+      let distractors = [];
+
+      if (tool === "vernier") {
+        const m = 5 + Math.floor(Math.random() * 45);
+        const v = Math.floor(Math.random() * 49) + 1;
+        const val = m + v * 0.02;
+        answerStr = `${val.toFixed(2)} mm`;
+        explain = `MSR = ${m} mm | VSD = ${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm ⇒ ${m} + ${(v * 0.02).toFixed(2)} = ${answerStr}`;
+        svgHtml = renderVernierSvgHtml(m, v, true);
+        distractors = [
+          `${(val + 0.04).toFixed(2)} mm`,
+          `${Math.max(0.02, val - 0.04).toFixed(2)} mm`,
+          `${(m + 1 + v * 0.02).toFixed(2)} mm`,
+          `${(m + v * 0.01).toFixed(2)} mm`
+        ];
+      } else {
+        const s = (2 + Math.floor(Math.random() * 38)) * 0.5;
+        const t = Math.floor(Math.random() * 49) + 1;
+        const val = s + t * 0.01;
+        answerStr = `${val.toFixed(2)} mm`;
+        explain = `Sleeve = ${s.toFixed(2)} mm | Thimble = ${t} × 0.01 = ${(t * 0.01).toFixed(2)} mm ⇒ ${s.toFixed(2)} + ${(t * 0.01).toFixed(2)} = ${answerStr}`;
+        svgHtml = renderMicrometerSvgHtml(s, t);
+        const altHalf = s % 1 === 0 ? s + 0.5 : s - 0.5;
+        distractors = [
+          `${(altHalf + t * 0.01).toFixed(2)} mm`,
+          `${(val + 0.05).toFixed(2)} mm`,
+          `${Math.max(0.01, val - 0.02).toFixed(2)} mm`,
+          `${(s + t * 0.02).toFixed(2)} mm`
+        ];
+      }
+
+      const optsSet = new Set([answerStr]);
+      distractors.forEach((d) => { if (optsSet.size < 4) optsSet.add(d); });
+      const opts = shuffle(Array.from(optsSet));
+      return { svgHtml, answerStr, explain, opts };
+    }
+
+    let round = buildRound();
+
+    function renderChallengeBody() {
+      document.getElementById("photoModalTitle").textContent = "Interactive Scale Reading Challenge";
+      const body = document.getElementById("photoModalBody");
+      body.innerHTML = `
+        <div class="reading-challenge-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div class="segmented-group" role="group" aria-label="Tool Select">
+              <button type="button" class="seg-btn ${tool === "vernier" ? "active" : ""}" data-rc-tool="vernier">Vernier (0.02 mm)</button>
+              <button type="button" class="seg-btn ${tool === "micrometer" ? "active" : ""}" data-rc-tool="micrometer">Micrometer (0.01 mm)</button>
+            </div>
+            <span class="badge badge-blue" id="rcScoreBadge">स्कोर: ${score} / ${attempts}</span>
+          </div>
+          <div id="rcSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;overflow-x:auto;">
+            ${round.svgHtml}
+          </div>
+          <div style="font-weight:700;font-size:0.94rem;margin-bottom:8px;">ऊपर दिए गए स्केल की सही रीडिंग चुनें:</div>
+          <div class="grid-2" id="rcOptsGrid">
+            ${round.opts.map((o, idx) => `<button type="button" class="quiz-option" data-rc-opt="${escapeHtml(o)}"><strong>(${String.fromCharCode(65 + idx)})</strong> <span>${escapeHtml(o)}</span></button>`).join("")}
+          </div>
+          <div id="rcFeedback" style="margin-top:10px;"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" id="rcNextBtn">🎲 अगला स्केल प्रश्न</button>
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll("[data-rc-tool]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const nextTool = b.getAttribute("data-rc-tool");
+          if (nextTool === tool) return;
+          tool = nextTool;
+          round = buildRound();
+          renderChallengeBody();
+          body.querySelector(`[data-rc-tool="${tool}"]`)?.focus();
+        });
+      });
+
+      let answered = false;
+      body.querySelectorAll("[data-rc-opt]").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          attempts++;
+          const picked = b.getAttribute("data-rc-opt");
+          const isRight = picked === round.answerStr;
+          if (isRight) score++;
+          recordStudyActivity("question", 1);
+          syncDashboardStreakCardDOM();
+
+          body.querySelectorAll("[data-rc-opt]").forEach((ob) => {
+            const v = ob.getAttribute("data-rc-opt");
+            ob.disabled = true;
+            ob.setAttribute("aria-disabled", "true");
+            if (ob === b) ob.setAttribute("aria-pressed", "true");
+            if (v === round.answerStr) ob.classList.add("correct");
+            else if (ob === b && !isRight) ob.classList.add("wrong");
+          });
+          const sb = document.getElementById("rcScoreBadge");
+          if (sb) sb.textContent = `स्कोर: ${score} / ${attempts}`;
+          const fb = document.getElementById("rcFeedback");
+          if (fb) {
+            fb.innerHTML = `<div class="callout ${isRight ? "tip" : "exam"}" style="margin:0;"><strong>${isRight ? "✅ बिल्कुल सही!" : `❌ गलत! सही उत्तर: ${escapeHtml(round.answerStr)}`}</strong><br/>${escapeHtml(round.explain)}</div>`;
+          }
+          document.getElementById("rcNextBtn")?.focus();
+        });
+      });
+
+      document.getElementById("rcNextBtn")?.addEventListener("click", () => {
+        round = buildRound();
+        renderChallengeBody();
+        document.getElementById("rcNextBtn")?.focus();
+      });
+    }
+
+    renderChallengeBody();
+    showPhotoModalDialog();
+  }
+
   function mountVernierSimulator() {
     const mount = document.getElementById("vernierSimMount");
     if (!mount) return;
@@ -2459,56 +3736,6 @@
     const zeEl = document.getElementById("vZeroSelect");
     const svgWrap = document.getElementById("vLiveSvgWrap");
 
-    function drawLiveVernier(m, v) {
-      const leftX = 28;
-      const pxPerMm = 4.55;
-      const totalPosMm = m + v * 0.02;
-      const vZeroX = leftX + totalPosMm * pxPerMm;
-      const matchMm = m + v;
-
-      let mainTicks = "";
-      for (let i = 0; i <= 114; i++) {
-        const x = leftX + i * pxPerMm;
-        const isTen = i % 10 === 0;
-        const isFive = i % 5 === 0;
-        const h = isTen ? 22 : (isFive ? 15 : 10);
-        const isMsr = i === m;
-        const isMatch = i === matchMm;
-        const col = isMatch ? "#dc2626" : (isMsr ? "#15803d" : "#0f172a");
-        mainTicks += `<line x1="${x.toFixed(1)}" y1="54" x2="${x.toFixed(1)}" y2="${54 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2 : (isTen ? 1.5 : 0.9)}"/>`;
-        if (isTen) {
-          mainTicks += `<text x="${x.toFixed(1)}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${i}</text>`;
-        }
-      }
-
-      let vTicks = "";
-      for (let k = 0; k <= 50; k++) {
-        const x = vZeroX + k * 0.98 * pxPerMm;
-        const isMajor = k % 5 === 0;
-        const isMatch = k === v;
-        const h = isMajor ? 18 : 11;
-        const col = isMatch ? "#dc2626" : (k === 0 ? "#15803d" : "#1e293b");
-        vTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2 : (isMajor ? 1.3 : 0.8)}"/>`;
-        if (k % 10 === 0) {
-          vTicks += `<text x="${x.toFixed(1)}" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${k}</text>`;
-        }
-      }
-
-      const matchX = vZeroX + v * 0.98 * pxPerMm;
-      svgWrap.innerHTML = `
-        <svg viewBox="0 0 580 124" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
-          <rect x="14" y="10" width="552" height="44" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
-          <text x="22" y="21" font-size="8" font-weight="700" fill="#475569">Main Scale (mm)</text>
-          ${mainTicks}
-          <rect x="${(vZeroX - 10).toFixed(1)}" y="60" width="${(50 * 0.98 * pxPerMm + 22).toFixed(1)}" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-          ${vTicks}
-          <line x1="${vZeroX.toFixed(1)}" y1="53" x2="${vZeroX.toFixed(1)}" y2="62" stroke="#15803d" stroke-width="2" stroke-dasharray="2,2"/>
-          <line x1="${matchX.toFixed(1)}" y1="30" x2="${matchX.toFixed(1)}" y2="82" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
-          <text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Green = 0 mark (MSR: ${m} mm) | Red = Coinciding VSD (${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm)</text>
-        </svg>
-      `;
-    }
-
     function updateV() {
       const m = Number(msrEl.value);
       const v = Number(vsrEl.value);
@@ -2519,7 +3746,7 @@
       const corrected = observed - z;
       const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
       document.getElementById("vCalcOut").innerHTML = `Observed = ${m} + (${v} × 0.02) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
-      drawLiveVernier(m, v);
+      svgWrap.innerHTML = renderVernierSvgHtml(m, v, false);
     }
     msrEl.addEventListener("input", updateV);
     vsrEl.addEventListener("input", updateV);
@@ -2568,51 +3795,6 @@
     const zeEl = document.getElementById("mZeroSelect");
     const svgWrap = document.getElementById("mLiveSvgWrap");
 
-    function drawLiveScale(s, t) {
-      const sleeveLeft = 36;
-      const pxPerMm = 14;
-      const thimbleX = sleeveLeft + 18 + s * pxPerMm;
-      let ticks = "";
-      const maxMm = Math.floor(s);
-      for (let i = 0; i <= 25; i++) {
-        const x = sleeveLeft + 18 + i * pxPerMm;
-        if (x > thimbleX + 1) break;
-        const isFive = i % 5 === 0;
-        const h = isFive ? 22 : 14;
-        const col = i === maxMm ? "#15803d" : "#0f172a";
-        ticks += `<line x1="${x}" y1="62" x2="${x}" y2="${62 - h}" stroke="${col}" stroke-width="${isFive || i === maxMm ? 1.8 : 1.2}"/>`;
-        if (isFive || i === maxMm) {
-          ticks += `<text x="${x}" y="${36}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${i}</text>`;
-        }
-        const halfX = x + pxPerMm * 0.5;
-        if (i < 25 && halfX <= thimbleX + 1) {
-          const isLastHalf = Math.abs(i + 0.5 - s) < 0.01;
-          ticks += `<line x1="${halfX}" y1="62" x2="${halfX}" y2="78" stroke="${isLastHalf ? "#dc2626" : "#334155"}" stroke-width="${isLastHalf ? 2.2 : 1.2}"/>`;
-        }
-      }
-      let thLines = "";
-      for (let off = -4; off <= 4; off++) {
-        const div = (t + off + 50) % 50;
-        const y = 62 - off * 8.5;
-        const isCenter = off === 0;
-        thLines += `<line x1="${thimbleX + 2}" y1="${y}" x2="${thimbleX + (isCenter ? 28 : 18)}" y2="${y}" stroke="${isCenter ? "#dc2626" : "#0f172a"}" stroke-width="${isCenter ? 2.2 : 1.1}"/>`;
-        if (isCenter || div % 5 === 0) {
-          thLines += `<text x="${thimbleX + 33}" y="${y + 3.5}" font-size="${isCenter ? 10.5 : 9}" font-weight="${isCenter ? "800" : "600"}" fill="${isCenter ? "#dc2626" : "#1e293b"}">${div}</text>`;
-        }
-      }
-      svgWrap.innerHTML = `
-        <svg viewBox="0 0 560 118" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
-          <rect x="20" y="20" width="${Math.max(40, thimbleX - 20)}" height="80" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
-          <line x1="20" y1="62" x2="${thimbleX}" y2="62" stroke="#0f172a" stroke-width="1.8"/>
-          ${ticks}
-          <polygon points="${thimbleX},18 ${thimbleX + 28},12 ${thimbleX + 105},12 ${thimbleX + 105},108 ${thimbleX + 28},108 ${thimbleX},102" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
-          ${thLines}
-          <rect x="${thimbleX + 62}" y="12" width="43" height="96" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
-          <text x="${thimbleX + 83}" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Thimble</text>
-        </svg>
-      `;
-    }
-
     function updateM() {
       const s = Number(slEl.value);
       const t = Number(thEl.value);
@@ -2623,7 +3805,7 @@
       const corrected = observed - z;
       const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
       document.getElementById("mCalcOut").innerHTML = `Observed = ${s.toFixed(2)} + (${t} × 0.01) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
-      drawLiveScale(s, t);
+      svgWrap.innerHTML = renderMicrometerSvgHtml(s, t);
     }
     slEl.addEventListener("input", updateM);
     thEl.addEventListener("input", updateM);
@@ -2738,29 +3920,143 @@
 
   // ==================== PHOTO & DIAGRAM ZOOM MODAL ====================
   let lastModalTrigger = null;
-  function showPhotoModalDialog() {
+  function showPhotoModalDialog(opts) {
     const modal = document.getElementById("photoModal");
     if (!modal) return;
     if (!lastModalTrigger && document.activeElement instanceof HTMLElement) {
       lastModalTrigger = document.activeElement;
     }
+    const wasOpen = !modal.classList.contains("hidden");
     modal.classList.remove("hidden");
     document.body.classList.add("overlay-open");
     setTimeout(() => {
-      document.getElementById("closePhotoModalBtn")?.focus();
+      const targetEl = opts && opts.focusSelector ? document.querySelector(opts.focusSelector) : null;
+      (targetEl || document.getElementById("closePhotoModalBtn"))?.focus();
     }, 0);
-    pushNavHistory({ view: state.view, chapterId: state.currentChapterId, subSectionId: state.currentSubSectionId, quizActive: Boolean(state.quiz), overlay: "modal" });
+    if (!wasOpen) {
+      pushNavHistory({ view: state.view, chapterId: state.currentChapterId, subSectionId: state.currentSubSectionId, quizActive: Boolean(state.quiz), overlay: "modal" });
+    }
   }
 
-  window.openImageZoom = function (src, caption) {
+  function renderZoomableModal(caption, contentEl, opts) {
+    const o = opts || {};
     document.getElementById("photoModalTitle").textContent = caption;
-    document.getElementById("photoModalBody").innerHTML = `
-      <div style="text-align:center;">
-        <img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" style="max-width:100%;max-height:75vh;width:auto;height:auto;border-radius:10px;background:#ffffff;object-fit:contain;" />
+    const body = document.getElementById("photoModalBody");
+    body.innerHTML = `
+      <div class="zoom-toolbar">
+        ${typeof o.onBack === "function" ? `<button type="button" class="btn btn-sm" id="zoomBackBtn">${ICON_PREV} ${escapeHtml(o.backLabel || "वापस")}</button>` : ""}
+        <button type="button" class="btn btn-sm" id="zoomOutBtn" aria-label="Zoom Out">−</button>
+        <button type="button" class="btn btn-sm" id="zoomResetBtn" title="Reset Zoom">100%</button>
+        <button type="button" class="btn btn-sm" id="zoomInBtn" aria-label="Zoom In">+</button>
+      </div>
+      <div class="zoom-stage" id="zoomStage">
+        <div class="zoom-target" id="zoomTarget"></div>
       </div>
     `;
+    const target = document.getElementById("zoomTarget");
+    if (target && contentEl) target.appendChild(contentEl);
+
+    if (typeof o.onBack === "function") {
+      document.getElementById("zoomBackBtn")?.addEventListener("click", () => o.onBack());
+    }
+
+    let scale = 100;
+    const applyScale = () => {
+      if (target) target.style.width = `${scale}%`;
+      const resetBtn = document.getElementById("zoomResetBtn");
+      if (resetBtn) resetBtn.textContent = `${scale}%`;
+      const outBtn = document.getElementById("zoomOutBtn");
+      const inBtn = document.getElementById("zoomInBtn");
+      const outDis = scale <= 100;
+      const inDis = scale >= 250;
+      if ((outDis && document.activeElement === outBtn) || (inDis && document.activeElement === inBtn)) {
+        resetBtn?.focus();
+      }
+      if (outBtn) outBtn.disabled = outDis;
+      if (inBtn) inBtn.disabled = inDis;
+    };
+    document.getElementById("zoomInBtn")?.addEventListener("click", () => {
+      scale = Math.min(250, scale + 50);
+      applyScale();
+    });
+    document.getElementById("zoomOutBtn")?.addEventListener("click", () => {
+      scale = Math.max(100, scale - 50);
+      applyScale();
+    });
+    document.getElementById("zoomResetBtn")?.addEventListener("click", () => {
+      scale = 100;
+      applyScale();
+    });
+    applyScale();
     showPhotoModalDialog();
+  }
+
+  window.openImageZoom = function (src, caption, opts) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = caption || "Diagram";
+    img.className = "zoom-modal-img";
+    renderZoomableModal(caption || "Diagram", img, opts);
   };
+
+  window.openSvgZoom = function (svgEl, caption, opts) {
+    if (!svgEl) return;
+    const title = caption || svgEl.getAttribute("aria-label") || "Diagram View";
+    const wrap = document.createElement("div");
+    wrap.className = "diagram-zoom-svg-wrap";
+    const clone = svgEl.cloneNode(true);
+    if (!clone.getAttribute("viewBox")) {
+      const rect = svgEl.getBoundingClientRect();
+      const rawW = svgEl.getAttribute("width");
+      const rawH = svgEl.getAttribute("height");
+      const w = (rawW && !/%$/.test(rawW) ? parseFloat(rawW) : 0) || (rect.width > 50 ? rect.width : 720);
+      const h = (rawH && !/%$/.test(rawH) ? parseFloat(rawH) : 0) || (rect.height > 50 ? rect.height : 300);
+      clone.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    }
+    clone.removeAttribute("width");
+    clone.removeAttribute("height");
+    clone.style.width = "100%";
+    clone.style.maxWidth = "100%";
+    clone.style.height = "auto";
+    clone.style.display = "block";
+    clone.style.margin = "0 auto";
+    wrap.appendChild(clone);
+    renderZoomableModal(title, wrap, opts);
+  };
+
+  function handleDiagramCardOpen(ev) {
+    if (ev.target.closest("#photoModal")) return;
+    if (ev.target.closest("button, a, input, select, textarea, label")) return;
+    const card = ev.target.closest(".diagram-card");
+    if (!card) return;
+    const clickedSvg = ev.target.closest("svg");
+    if (clickedSvg) {
+      const cap = card.querySelector(".diagram-caption")?.textContent?.trim() || clickedSvg.getAttribute("aria-label") || "Diagram";
+      window.openSvgZoom(clickedSvg, cap);
+      return;
+    }
+    const img = card.querySelector("img");
+    if (img) {
+      if (ev.target.closest("img[onclick]")) return;
+      const src = img.getAttribute("src") || img.src;
+      if (!src) return;
+      const cap = card.querySelector(".diagram-caption")?.textContent?.trim() || img.getAttribute("alt") || "Diagram";
+      window.openImageZoom(src, cap);
+      return;
+    }
+    const svg = card.querySelector("svg");
+    if (svg) {
+      const cap = card.querySelector(".diagram-caption")?.textContent?.trim() || svg.getAttribute("aria-label") || "Diagram";
+      window.openSvgZoom(svg, cap);
+    }
+  }
+  document.addEventListener("click", handleDiagramCardOpen);
+  document.addEventListener("keydown", (ev) => {
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target instanceof Element && ev.target.classList.contains("diagram-card")) {
+      ev.preventDefault();
+      handleDiagramCardOpen(ev);
+    }
+  });
 
   function openPhotoModal(title, photos) {
     document.getElementById("photoModalTitle").textContent = `${title} — हस्तलिखित रेफरेंस नोट्स`;
@@ -2779,7 +4075,12 @@
       </div>
     `;
     document.getElementById("photoModalBody").querySelectorAll("[data-zoom-src]").forEach((card) => {
-      const openIt = () => window.openImageZoom && window.openImageZoom(card.getAttribute("data-zoom-src"), card.getAttribute("data-zoom-cap"));
+      const openIt = () =>
+        window.openImageZoom &&
+        window.openImageZoom(card.getAttribute("data-zoom-src"), card.getAttribute("data-zoom-cap"), {
+          backLabel: "सभी पेज",
+          onBack: () => openPhotoModal(title, photos)
+        });
       card.addEventListener("click", openIt);
       card.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
@@ -2801,6 +4102,1542 @@
     });
   }
 
+  function generateQuizId() {
+    const dt = new Date();
+    const ymd = `${String(dt.getFullYear()).slice(-2)}${String(dt.getMonth() + 1).padStart(2, "0")}${String(dt.getDate()).padStart(2, "0")}`;
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "0");
+    return `QZ-${ymd}-${rand}`;
+  }
+
+  function resolveQuestionsByIds(ids) {
+    return resolveQuestionPairsByIds(ids).map((x) => x.q);
+  }
+
+  function resolveQuestionPairsByIds(ids) {
+    if (!Array.isArray(ids) || !ids.length) return [];
+    const byId = new Map();
+    [...getQuestionBank(), ...getPyqBank(), ...getCustomQuestions()].forEach((q) => {
+      byId.set(String(q.id), q);
+    });
+    const out = [];
+    ids.forEach((id, origIdx) => {
+      const found = byId.get(String(id));
+      if (found) out.push({ q: found, origIdx });
+    });
+    return out;
+  }
+
+  function launchSpecialQuestionPoolQuiz(kind) {
+    const pool = kind === "bookmarks" ? getBookmarkedQuestions() : getMistakeQuestions();
+    if (!pool.length) {
+      showToast(kind === "bookmarks" ? "अभी कोई Bookmarked प्रश्न नहीं है।" : "Mistake Book अभी खाली है!");
+      return;
+    }
+    const p = loadPrefs();
+    const isMistake = kind !== "bookmarks";
+
+    function startWithSelection(selectedPool, limitVal, orderMode) {
+      const wrongMap = state.progress.wrongQuestionIds || {};
+      let arranged = orderMode === "most_missed" && isMistake
+        ? [...selectedPool].sort((a, b) => (Number(wrongMap[String(b.id)]) || 0) - (Number(wrongMap[String(a.id)]) || 0))
+        : shuffle(selectedPool);
+      const count = limitVal === "ALL" ? arranged.length : Math.min(arranged.length, Math.max(1, Number(limitVal) || 20));
+      const chosen = arranged.slice(0, count);
+      launchQuizWithConfig({
+        questions: chosen,
+        label: isMistake ? `Mistake Book Practice (${chosen.length} Qs)` : `Bookmarked Questions (${chosen.length} Qs)`,
+        timerOn: p.quizDefaultTimerOn !== false,
+        timerMin: Math.max(5, Math.min(180, chosen.length)),
+        marksCorrect: Number(p.quizDefaultMarks) || 1,
+        negMarks: Number(p.quizDefaultNegMarks) || 0,
+        hintsEnabled: p.quizDefaultHints !== false,
+        instantFeedback: isMistake ? true : Boolean(p.quizDefaultInstant)
+      });
+    }
+
+    if (pool.length <= 20) {
+      startWithSelection(pool, pool.length, isMistake ? "most_missed" : "shuffle");
+      return;
+    }
+
+    const titleText = isMistake
+      ? `❌ Mistake Book सेट करें (${pool.length} प्रश्न उपलब्ध)`
+      : `★ Bookmarked क्विज़ सेट करें (${pool.length} प्रश्न उपलब्ध)`;
+    document.getElementById("photoModalTitle").textContent = titleText;
+    const body = document.getElementById("photoModalBody");
+
+    const subCounts = {
+      ALL: pool.length,
+      TT: pool.filter((q) => q.subject === "TT").length,
+      ES: pool.filter((q) => q.subject === "ES").length,
+      WCS: pool.filter((q) => q.subject === "WCS").length,
+      ED: pool.filter((q) => q.subject === "ED").length
+    };
+    const defaultCount = [10, 20, 25, 50].includes(Number(p.quizDefaultTotalQ)) ? Number(p.quizDefaultTotalQ) : 20;
+
+    body.innerHTML = `
+      <p style="margin-top:0;font-size:0.88rem;color:var(--text-muted);">
+        सूची में <strong>${pool.length}</strong> प्रश्न हैं — एक साथ सभी हल करने के बजाय छोटे सेट (10–25 प्रश्न) चुनना बेहतर रहता है:
+      </p>
+      <div class="control-grid">
+        <label class="field-label">विषय चुनें (Subject)
+          <select id="spPoolSubSel" class="field-select">
+            <option value="ALL">सभी विषय (${subCounts.ALL})</option>
+            ${["TT", "ES", "WCS", "ED"]
+              .filter((s) => subCounts[s] > 0)
+              .map((s) => `<option value="${s}">${s} (${subCounts[s]})</option>`)
+              .join("")}
+          </select>
+        </label>
+        <label class="field-label">प्रश्नों की संख्या (Batch Size)
+          <select id="spPoolLimitSel" class="field-select">
+            <option value="10" ${defaultCount === 10 ? "selected" : ""}>10 प्रश्न (Quick Drill)</option>
+            <option value="20" ${defaultCount === 20 ? "selected" : ""}>20 प्रश्न (Recommended)</option>
+            <option value="25" ${defaultCount === 25 ? "selected" : ""}>25 प्रश्न</option>
+            <option value="50" ${defaultCount === 50 ? "selected" : ""}>50 प्रश्न</option>
+            <option value="ALL">सभी उपलब्ध प्रश्न</option>
+          </select>
+        </label>
+        ${isMistake ? `
+          <label class="field-label">प्रश्नों का क्रम (Order)
+            <select id="spPoolOrderSel" class="field-select">
+              <option value="most_missed">सबसे ज़्यादा गलत हुए पहले</option>
+              <option value="shuffle">रैंडम मिक्स (Shuffle)</option>
+            </select>
+          </label>
+        ` : ""}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        ${isMistake ? `<button type="button" class="btn btn-sm btn-danger-outline" id="spClearPoolBtn">🗑️ Mistake Book साफ़ करें</button>` : `<span></span>`}
+        <button type="button" class="btn btn-primary" id="spStartPoolBtn">${IC.play} क्विज़ शुरू करें</button>
+      </div>
+    `;
+
+    function getSubFilteredPool() {
+      const subVal = document.getElementById("spPoolSubSel")?.value || "ALL";
+      return subVal === "ALL" ? pool : pool.filter((q) => q.subject === subVal);
+    }
+
+    function syncStartBtnLabel() {
+      const subPool = getSubFilteredPool();
+      const limVal = document.getElementById("spPoolLimitSel")?.value || "20";
+      const actual = limVal === "ALL" ? subPool.length : Math.min(subPool.length, Number(limVal) || 20);
+      const btn = document.getElementById("spStartPoolBtn");
+      if (btn) {
+        btn.disabled = actual === 0;
+        btn.innerHTML = `${IC.play} ${actual} प्रश्नों का क्विज़ शुरू करें`;
+      }
+    }
+
+    document.getElementById("spPoolSubSel")?.addEventListener("change", syncStartBtnLabel);
+    document.getElementById("spPoolLimitSel")?.addEventListener("change", syncStartBtnLabel);
+    document.getElementById("spStartPoolBtn")?.addEventListener("click", () => {
+      const subPool = getSubFilteredPool();
+      const limVal = document.getElementById("spPoolLimitSel")?.value || "20";
+      const ordVal = document.getElementById("spPoolOrderSel")?.value || "shuffle";
+      if (!subPool.length) return;
+      closePhotoModal(false);
+      startWithSelection(subPool, limVal, ordVal);
+    });
+    document.getElementById("spClearPoolBtn")?.addEventListener("click", () => {
+      if (!window.confirm("क्या आप Mistake Book के सभी प्रश्न साफ़ करना चाहते हैं?")) return;
+      state.progress.wrongQuestionIds = {};
+      saveProgress();
+      closePhotoModal(true);
+      if (state.view === "dashboard") renderDashboard(document.getElementById("mainContent"));
+      else if (state.view === "quiz" && !state.quiz) renderQuizHome(document.getElementById("mainContent"));
+      showToast("Mistake Book साफ़ कर दी गई।");
+    });
+
+    syncStartBtnLabel();
+    showPhotoModalDialog();
+  }
+
+  function getQuizResultTier(pct) {
+    const p = Number(pct) || 0;
+    function tierSvg(cls, body) {
+      return `<svg class="ui-icon result-tier-svg ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    }
+    if (p >= 100) {
+      return {
+        key: "perfect",
+        label: "Perfect (100%)",
+        svg: tierSvg("tier-perfect", '<path d="M3 7l4.5 4.5L12 5l4.5 6.5L21 7l-2 11H5L3 7z"/><line x1="5" y1="21" x2="19" y2="21"/>')
+      };
+    }
+    if (p > 90) {
+      return {
+        key: "platinum",
+        label: "Platinum (>90%)",
+        svg: tierSvg("tier-platinum", '<polygon points="12 2 19 8 12 22 5 8 12 2"/><line x1="5" y1="8" x2="19" y2="8"/><polyline points="12 2 9 8 12 22 15 8 12 2"/>')
+      };
+    }
+    if (p > 70) {
+      return {
+        key: "gold",
+        label: "Gold (>70%)",
+        svg: tierSvg("tier-gold", '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>')
+      };
+    }
+    if (p >= 33) {
+      return {
+        key: "silver",
+        label: "Silver (33%–70%)",
+        svg: tierSvg("tier-silver", '<circle cx="12" cy="9" r="6"/><polyline points="8.21 13.89 7 22 12 19 17 22 15.79 13.88"/><polyline points="9.5 9 11 10.5 14.5 7.5"/>')
+      };
+    }
+    return {
+      key: "practice",
+      label: "कमज़ोर प्रदर्शन (<33%)",
+      svg: tierSvg("tier-practice", '<path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>')
+    };
+  }
+
+  let showAllQuizHistory = false;
+  let selectedSavedSetCategory = "ALL";
+  let showCustomQuestionsManager = false;
+  let activeQuizTab = "builder"; // builder | sets | mocks
+  let builderAdvOpen = false;
+
+  const DEFAULT_SAVED_SET_CATEGORIES = [
+    "Mock Test",
+    "अभ्यास (Practice)",
+    "कमज़ोर विषय (Weak Topics)",
+    "अंतिम दोहराव (Revision)"
+  ];
+
+  function ensureCustomQuizStores() {
+    if (!Array.isArray(state.progress.customQuestions)) state.progress.customQuestions = [];
+    if (!Array.isArray(state.progress.savedQuizSets)) state.progress.savedQuizSets = [];
+    if (!Array.isArray(state.progress.customQuizCategories)) state.progress.customQuizCategories = [];
+  }
+
+  function getAllSavedSetCategories() {
+    ensureCustomQuizStores();
+    const out = [];
+    const seen = new Set();
+    const addCat = (c) => {
+      const clean = String(c || "").trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push(clean);
+    };
+    DEFAULT_SAVED_SET_CATEGORIES.forEach(addCat);
+    state.progress.customQuizCategories.forEach(addCat);
+    state.progress.savedQuizSets.forEach((s) => addCat(s && s.category));
+    return out;
+  }
+
+  function ensureSavedSetCategory(catName) {
+    ensureCustomQuizStores();
+    const clean = String(catName || "").trim();
+    if (!clean) return DEFAULT_SAVED_SET_CATEGORIES[0];
+    const all = getAllSavedSetCategories();
+    const existing = all.find((c) => c.toLowerCase() === clean.toLowerCase());
+    if (existing) return existing;
+    state.progress.customQuizCategories.push(clean);
+    return clean;
+  }
+
+  function isCustomSavedCategory(catName) {
+    const clean = String(catName || "").trim().toLowerCase();
+    return !DEFAULT_SAVED_SET_CATEGORIES.some((d) => d.toLowerCase() === clean);
+  }
+
+  function normalizeCustomCategoryStore() {
+    ensureCustomQuizStores();
+    const seen = new Set();
+    state.progress.customQuizCategories = state.progress.customQuizCategories
+      .map((c) => String(c || "").trim())
+      .filter((c) => {
+        if (!c || !isCustomSavedCategory(c)) return false;
+        const key = c.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+  }
+
+  function renderCategorySelectOptionsHtml(selectedCat) {
+    const cats = getAllSavedSetCategories();
+    const selLower = String(selectedCat || "").trim().toLowerCase();
+    return [
+      ...cats.map((c) => {
+        const isSel = c.toLowerCase() === selLower;
+        return `<option value="${escapeHtml(c)}" ${isSel ? "selected" : ""}>${escapeHtml(c)}${isCustomSavedCategory(c) ? " (Custom)" : ""}</option>`;
+      }),
+      `<option value="__NEW__">+ नई Custom Category बनाएँ...</option>`
+    ].join("");
+  }
+
+  function bindCategoryPickerPair(selId, newWrapId, newInpId) {
+    const sel = document.getElementById(selId);
+    const wrap = document.getElementById(newWrapId);
+    const inp = document.getElementById(newInpId);
+    if (!sel || !wrap) return () => "";
+    const sync = () => {
+      const isNew = sel.value === "__NEW__";
+      wrap.classList.toggle("hidden", !isNew);
+      if (isNew && inp) setTimeout(() => inp.focus(), 20);
+    };
+    sel.addEventListener("change", sync);
+    sync();
+    return (commit = true) => {
+      if (sel.value === "__NEW__") {
+        const customVal = (inp ? inp.value : "").trim();
+        if (!customVal) return "";
+        return commit ? ensureSavedSetCategory(customVal) : customVal;
+      }
+      return commit ? ensureSavedSetCategory(sel.value) : String(sel.value || "").trim();
+    };
+  }
+
+  function deleteCustomQuestionById(qid) {
+    ensureCustomQuizStores();
+    const sid = String(qid);
+    state.progress.customQuestions = state.progress.customQuestions.filter((q) => String(q.id) !== sid);
+    state.progress.savedQuizSets.forEach((setObj) => {
+      if (Array.isArray(setObj.questionIds)) {
+        setObj.questionIds = setObj.questionIds.filter((id) => String(id) !== sid);
+      }
+    });
+    if (state.progress.questionBookmarks) delete state.progress.questionBookmarks[sid];
+    if (state.progress.wrongQuestionIds) delete state.progress.wrongQuestionIds[sid];
+    saveProgress();
+  }
+
+  function selectQuestionsFromBuilder(b) {
+    const bank = getQuizBuilderBank(b.source);
+    const pool = getBuilderFilteredPool(bank, b);
+    if (!pool.length) return [];
+
+    let chosen = [];
+    if (b.distMode === "auto") {
+      chosen = shuffle(pool).slice(0, Math.min(Math.max(1, Number(b.totalQ) || 1), pool.length));
+    } else if (b.distMode === "count") {
+      b.subjects.forEach((s) => {
+        const subPool = shuffle(pool.filter((q) => q.subject === s));
+        const want = Math.min(Math.max(0, Number(b.counts[s]) || 0), subPool.length);
+        chosen.push(...subPool.slice(0, want));
+      });
+    } else if (b.distMode === "pct") {
+      const totalTarget = Math.min(Math.max(1, Number(b.totalQ) || 1), pool.length);
+      const activeSubs = b.subjects.filter((s) => (Number(b.pct[s]) || 0) > 0);
+      const sumPct = activeSubs.reduce((acc, s) => acc + (Number(b.pct[s]) || 0), 0);
+      if (!sumPct) return [];
+      const pickedIds = new Set();
+      activeSubs.forEach((s) => {
+        const share = Math.round((totalTarget * (Number(b.pct[s]) || 0)) / sumPct);
+        const subPool = shuffle(pool.filter((q) => q.subject === s));
+        subPool.slice(0, share).forEach((q) => {
+          if (chosen.length < totalTarget && !pickedIds.has(String(q.id))) {
+            chosen.push(q);
+            pickedIds.add(String(q.id));
+          }
+        });
+      });
+      if (chosen.length < totalTarget) {
+        const positiveSubPool = pool.filter((q) => activeSubs.includes(q.subject) && !pickedIds.has(String(q.id)));
+        shuffle(positiveSubPool)
+          .slice(0, totalTarget - chosen.length)
+          .forEach((q) => {
+            chosen.push(q);
+            pickedIds.add(String(q.id));
+          });
+      }
+      if (chosen.length < totalTarget) {
+        shuffle(pool.filter((q) => !pickedIds.has(String(q.id))))
+          .slice(0, totalTarget - chosen.length)
+          .forEach((q) => chosen.push(q));
+      }
+    }
+    return chosen;
+  }
+
+  function getBuilderSelectedCount(b, pool) {
+    if (!pool.length) return 0;
+    if (b.distMode === "count") {
+      return b.subjects.reduce((sum, s) => {
+        const subLen = pool.filter((q) => q.subject === s).length;
+        return sum + Math.min(Math.max(0, Number(b.counts[s]) || 0), subLen);
+      }, 0);
+    }
+    if (b.distMode === "pct") {
+      const sumPct = b.subjects.reduce((acc, s) => acc + Math.max(0, Number(b.pct[s]) || 0), 0);
+      if (sumPct <= 0) return 0;
+    }
+    return Math.min(Math.max(1, Number(b.totalQ) || 1), pool.length);
+  }
+
+  function openManageCategoriesModal(onChanged) {
+    ensureCustomQuizStores();
+    document.getElementById("photoModalTitle").textContent = "🏷️ Saved Set Categories";
+    const body = document.getElementById("photoModalBody");
+
+    function renderModalInner() {
+      normalizeCustomCategoryStore();
+      const sets = state.progress.savedQuizSets || [];
+      const customCats = getAllSavedSetCategories().filter((c) => isCustomSavedCategory(c));
+      const countByCat = (cat) => sets.filter((s) => (s.category || "").toLowerCase() === cat.toLowerCase()).length;
+
+      body.innerHTML = `
+        <p style="margin-top:0;font-size:0.84rem;color:var(--text-muted);">
+          अपने Saved Quiz Sets के लिए नई Custom Category जोड़ें, नाम बदलें या हटाएँ।
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;">
+          <input type="text" id="newCatMgrInp" class="field-input" style="flex:1;min-width:180px;" placeholder="जैसे: NIMI Final, Workshop Viva, Chapter 5..." />
+          <button type="button" class="btn btn-primary btn-sm" id="addCatMgrBtn">${IC.plus} जोड़ें</button>
+        </div>
+        <div style="font-weight:700;font-size:0.84rem;margin-bottom:6px;">डिफ़ॉल्ट Categories:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          ${DEFAULT_SAVED_SET_CATEGORIES.map((c) => `<span class="badge badge-blue">${escapeHtml(c)} (${countByCat(c)})</span>`).join("")}
+        </div>
+        <div style="font-weight:700;font-size:0.84rem;margin-bottom:6px;">Custom Categories (${customCats.length}):</div>
+        <div class="saved-sets-list">
+          ${
+            customCats.length
+              ? customCats
+                  .map(
+                    (c, idx) => `
+                  <div class="cq-cat-row">
+                    <input type="text" class="field-input" data-rename-cat-inp="${idx}" value="${escapeHtml(c)}" style="flex:1;min-width:150px;min-height:36px;padding:6px 10px;" />
+                    <span class="meta-pill-muted">${countByCat(c)} सेट</span>
+                    <button type="button" class="btn btn-sm" data-rename-cat-btn="${idx}" data-old-cat="${escapeHtml(c)}">${IC.check} बदलें</button>
+                    <button type="button" class="btn btn-sm btn-danger-outline" data-del-cat-btn="${escapeHtml(c)}" title="हटाएँ">${IC.trash}</button>
+                  </div>
+                `
+                  )
+                  .join("")
+              : `<div style="font-size:0.85rem;color:var(--text-muted);">अभी कोई Custom Category नहीं जोड़ी गई है।</div>`
+          }
+        </div>
+        <div id="catMgrMsg" style="font-size:0.83rem;color:var(--danger);margin-top:8px;"></div>
+      `;
+
+      const addNewCat = () => {
+        const val = (document.getElementById("newCatMgrInp")?.value || "").trim();
+        const msgEl = document.getElementById("catMgrMsg");
+        if (!val) {
+          if (msgEl) msgEl.textContent = "कृपया Category का नाम लिखें।";
+          return;
+        }
+        const finalCat = ensureSavedSetCategory(val);
+        normalizeCustomCategoryStore();
+        saveProgress();
+        renderModalInner();
+        if (onChanged) onChanged();
+        showToast(`✅ Category "${finalCat}" जोड़ दी गई!`);
+      };
+
+      document.getElementById("addCatMgrBtn")?.addEventListener("click", addNewCat);
+      document.getElementById("newCatMgrInp")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addNewCat();
+        }
+      });
+
+      body.querySelectorAll("[data-rename-cat-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-rename-cat-btn");
+          const oldName = btn.getAttribute("data-old-cat");
+          const inp = body.querySelector(`[data-rename-cat-inp="${idx}"]`);
+          const newNameRaw = (inp ? inp.value : "").trim();
+          const msgEl = document.getElementById("catMgrMsg");
+          if (!newNameRaw) {
+            if (msgEl) msgEl.textContent = "नया नाम खाली नहीं हो सकता।";
+            return;
+          }
+          const existingMatch = getAllSavedSetCategories().find((c) => c.toLowerCase() === newNameRaw.toLowerCase());
+          const finalName = existingMatch && existingMatch.toLowerCase() !== oldName.toLowerCase() ? existingMatch : newNameRaw;
+          state.progress.customQuizCategories = state.progress.customQuizCategories.map((c) =>
+            c.toLowerCase() === oldName.toLowerCase() ? finalName : c
+          );
+          (state.progress.savedQuizSets || []).forEach((s) => {
+            if ((s.category || "").toLowerCase() === oldName.toLowerCase()) s.category = finalName;
+          });
+          if (selectedSavedSetCategory.toLowerCase() === oldName.toLowerCase()) {
+            selectedSavedSetCategory = finalName;
+          }
+          normalizeCustomCategoryStore();
+          saveProgress();
+          renderModalInner();
+          if (onChanged) onChanged();
+          showToast(`Category "${finalName}" अपडेट हो गई।`);
+        });
+      });
+
+      body.querySelectorAll("[data-del-cat-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delName = btn.getAttribute("data-del-cat-btn");
+          if (!window.confirm(`क्या आप Custom Category "${delName}" हटाना चाहते हैं?`)) return;
+          state.progress.customQuizCategories = (state.progress.customQuizCategories || []).filter(
+            (c) => c.toLowerCase() !== delName.toLowerCase()
+          );
+          (state.progress.savedQuizSets || []).forEach((s) => {
+            if ((s.category || "").toLowerCase() === delName.toLowerCase()) {
+              s.category = "अभ्यास (Practice)";
+            }
+          });
+          if (selectedSavedSetCategory.toLowerCase() === delName.toLowerCase()) {
+            selectedSavedSetCategory = "ALL";
+          }
+          normalizeCustomCategoryStore();
+          saveProgress();
+          renderModalInner();
+          if (onChanged) onChanged();
+          showToast(`Category "${delName}" हटा दी गई।`);
+        });
+      });
+    }
+
+    renderModalInner();
+    showPhotoModalDialog();
+  }
+
+  function addQuestionIdsToSavedSet(setObj, newIds) {
+    if (!setObj) return 0;
+    if (!Array.isArray(setObj.questionIds)) setObj.questionIds = [];
+    const seen = new Set(setObj.questionIds.map(String));
+    let added = 0;
+    (newIds || []).forEach((id) => {
+      const sid = String(id);
+      if (!seen.has(sid)) {
+        seen.add(sid);
+        setObj.questionIds.push(id);
+        added++;
+      }
+    });
+    setObj.updatedAt = Date.now();
+    return added;
+  }
+
+  function resolveDirectIdsOrQuizId(rawText) {
+    const tokens = String(rawText || "")
+      .split(/[\s,;]+/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    if (!tokens.length) return [];
+
+    const byId = new Map();
+    [...getQuestionBank(), ...getPyqBank(), ...getCustomQuestions()].forEach((q) => {
+      byId.set(String(q.id).toLowerCase(), q);
+    });
+    const histList = state.progress.quizHistory || [];
+    const out = [];
+    const seen = new Set();
+
+    tokens.forEach((tok) => {
+      const low = tok.toLowerCase();
+      if (low.startsWith("qz-")) {
+        const histMatch = histList.find((h) => String(h.quizId || "").toLowerCase() === low);
+        if (histMatch && Array.isArray(histMatch.questionIds)) {
+          resolveQuestionsByIds(histMatch.questionIds).forEach((q) => {
+            if (!seen.has(String(q.id))) {
+              seen.add(String(q.id));
+              out.push(q);
+            }
+          });
+        }
+      } else {
+        const q = byId.get(low);
+        if (q && !seen.has(String(q.id))) {
+          seen.add(String(q.id));
+          out.push(q);
+        }
+      }
+    });
+    return out;
+  }
+
+  function renderQuestionFinderPanel(rootEl, opts) {
+    if (!rootEl) return { refreshMatches: () => {} };
+    const o = opts || {};
+    let finderSrc = "all";
+    let finderSub = "ALL";
+    let finderQuery = "";
+
+    function getPoolForSource() {
+      const offSet = new Set(getQuestionBank().map((q) => String(q.id)));
+      const pyqSet = new Set(getPyqBank().map((q) => String(q.id)));
+      const custSet = new Set(getCustomQuestions().map((q) => String(q.id)));
+      let pool = [];
+      if (finderSrc === "official") pool = dedupeQuestions(getQuestionBank());
+      else if (finderSrc === "pyq") pool = dedupeQuestions(getPyqBank());
+      else if (finderSrc === "custom") pool = dedupeQuestions(getCustomQuestions());
+      else pool = getAllQuestionsPoolUnique();
+
+      return pool.map((q) => {
+        const sid = String(q.id);
+        const srcTag = custSet.has(sid) ? "Custom" : pyqSet.has(sid) && !offSet.has(sid) ? "PYQ" : "Official";
+        return { q, srcTag };
+      });
+    }
+
+    function getExistingIdSet() {
+      return typeof o.getExistingIds === "function" ? o.getExistingIds() : new Set();
+    }
+
+    rootEl.innerHTML = `
+      <div class="finder-id-bar">
+        <input type="text" id="finderDirectIdInp" class="field-input" placeholder="⚡ QID या Quiz ID (जैसे: tt12, pyq5, QZ-...)" />
+        <button type="button" class="btn btn-primary btn-sm" id="finderAddByIdBtn">${IC.plus} ID जोड़ें</button>
+      </div>
+      <div id="finderIdMsg" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;"></div>
+
+      <div class="control-grid" style="margin-top:0;">
+        <label class="field-label">स्रोत (Bank)
+          <select id="finderSrcSel" class="field-select">
+            <option value="all">सभी (Official + PYQ + Custom)</option>
+            <option value="official">Official NIMI &amp; AITT</option>
+            <option value="pyq">CBT PYQ Bank</option>
+            <option value="custom">मेरे Custom प्रश्न</option>
+          </select>
+        </label>
+        <label class="field-label">विषय (Subject)
+          <select id="finderSubSel" class="field-select">
+            <option value="ALL">सभी विषय</option>
+            <option value="TT">Trade Theory (TT)</option>
+            <option value="ES">Employability Skills (ES)</option>
+            <option value="WCS">WCS</option>
+            <option value="ED">Engg. Drawing (ED)</option>
+          </select>
+        </label>
+        <label class="field-label">खोजें (Keyword / QID)
+          <input type="search" id="finderSearchInp" class="field-input" placeholder="Micrometer, Lathe, QID..." />
+        </label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0 8px;">
+        <span id="finderCountLbl" style="font-size:0.82rem;color:var(--text-muted);"></span>
+        <button type="button" class="btn btn-sm" id="finderAddBulkBtn">${IC.plus} नए जोड़ें</button>
+      </div>
+      <div id="finderResultsWrap" style="display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;"></div>
+    `;
+
+    let lastMatches = [];
+
+    function renderMatches() {
+      const existing = getExistingIdSet();
+      const qStr = finderQuery.trim().toLowerCase();
+      const all = getPoolForSource().filter(({ q }) => {
+        if (finderSub !== "ALL" && q.subject !== finderSub) return false;
+        if (qStr) {
+          const hay = `${q.id} ${q.q} ${q.topic || ""} ${q.examTag || ""} ${(q.options || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(qStr)) return false;
+        }
+        return true;
+      });
+      lastMatches = all.slice(0, 25);
+      const newMatches = lastMatches.filter(({ q }) => !existing.has(String(q.id)));
+
+      const cntLbl = document.getElementById("finderCountLbl");
+      if (cntLbl) {
+        cntLbl.textContent = all.length > 25
+          ? `${all.length} में से पहले 25 प्रश्न`
+          : `${all.length} प्रश्न`;
+      }
+      const bulkBtn = document.getElementById("finderAddBulkBtn");
+      if (bulkBtn) {
+        bulkBtn.disabled = newMatches.length === 0;
+        bulkBtn.innerHTML = newMatches.length
+          ? `${IC.plus} ${newMatches.length} नए जोड़ें`
+          : `${IC.check} सभी जोड़े गए`;
+      }
+
+      const wrap = document.getElementById("finderResultsWrap");
+      if (!wrap) return;
+      wrap.innerHTML = lastMatches.length
+        ? lastMatches
+            .map(({ q, srcTag }, idx) => {
+              const inSet = existing.has(String(q.id));
+              return `
+                <div class="saved-q-pick-row">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:3px;">
+                      <span class="badge ${srcTag === "PYQ" ? "badge-amber" : srcTag === "Custom" ? "badge-purple" : "badge-blue"}">${srcTag}</span>
+                      <span class="meta-pill-muted">${escapeHtml(q.subject)} • Y${getQuestionYear(q)} • ${escapeHtml(String(q.id))}</span>
+                    </div>
+                    <div>${escapeHtml(q.q.length > 105 ? q.q.slice(0, 105) + "…" : q.q)}</div>
+                  </div>
+                  <button type="button" class="btn btn-sm ${inSet ? "" : "btn-primary"}" data-finder-pick="${idx}" ${inSet ? "disabled" : ""} style="min-height:30px;padding:3px 10px;flex-shrink:0;">
+                    ${inSet ? "✓ जोड़ा गया" : "+ जोड़ें"}
+                  </button>
+                </div>
+              `;
+            })
+            .join("")
+        : `<div style="font-size:0.84rem;color:var(--text-muted);padding:8px;">कोई प्रश्न नहीं मिला।</div>`;
+
+      wrap.querySelectorAll("[data-finder-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-finder-pick"));
+          const hit = lastMatches[idx];
+          if (!hit || typeof o.onAddQuestions !== "function") return;
+          if (o.onAddQuestions([hit.q])) renderMatches();
+        });
+      });
+    }
+
+    const triggerDirectIdAdd = () => {
+      const raw = document.getElementById("finderDirectIdInp")?.value || "";
+      const msgEl = document.getElementById("finderIdMsg");
+      const matched = resolveDirectIdsOrQuizId(raw);
+      if (!matched.length) {
+        if (msgEl) {
+          msgEl.style.color = "var(--danger)";
+          msgEl.textContent = "कोई मान्य QID या Quiz ID (QZ-...) नहीं मिला।";
+        }
+        return;
+      }
+      if (typeof o.onAddQuestions === "function" && o.onAddQuestions(matched)) {
+        document.getElementById("finderDirectIdInp").value = "";
+        if (msgEl) {
+          msgEl.style.color = "var(--success)";
+          msgEl.textContent = `✓ ${matched.length} प्रश्न जोड़े गए।`;
+        }
+        renderMatches();
+      }
+    };
+
+    document.getElementById("finderAddByIdBtn")?.addEventListener("click", triggerDirectIdAdd);
+    document.getElementById("finderDirectIdInp")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        triggerDirectIdAdd();
+      }
+    });
+
+    document.getElementById("finderSrcSel")?.addEventListener("change", (e) => {
+      finderSrc = e.target.value;
+      renderMatches();
+    });
+    document.getElementById("finderSubSel")?.addEventListener("change", (e) => {
+      finderSub = e.target.value;
+      renderMatches();
+    });
+    let finderTimer = null;
+    document.getElementById("finderSearchInp")?.addEventListener("input", (e) => {
+      finderQuery = e.target.value;
+      if (finderTimer) clearTimeout(finderTimer);
+      finderTimer = setTimeout(renderMatches, 140);
+    });
+    document.getElementById("finderAddBulkBtn")?.addEventListener("click", () => {
+      const existing = getExistingIdSet();
+      const newMatches = lastMatches.filter(({ q }) => !existing.has(String(q.id)));
+      if (!newMatches.length || typeof o.onAddQuestions !== "function") return;
+      if (o.onAddQuestions(newMatches.map((x) => x.q))) renderMatches();
+    });
+
+    renderMatches();
+    return { refreshMatches: renderMatches };
+  }
+
+  function openSaveSetModal(opts) {
+    ensureCustomQuizStores();
+    const qs = Array.isArray(opts && opts.questions) ? opts.questions : [];
+    if (!qs.length) {
+      showToast("सेव करने के लिए कम से कम 1 प्रश्न होना आवश्यक है।");
+      return;
+    }
+    const existingSets = state.progress.savedQuizSets || [];
+    const defaultName = (opts && opts.name) || `Custom Set (${qs.length} Qs)`;
+    const defaultCat = (opts && opts.category) || DEFAULT_SAVED_SET_CATEGORIES[0];
+    const cfg = (opts && opts.config) || {};
+    let mode = opts && opts.preferExisting && existingSets.length ? "existing" : "new";
+
+    document.getElementById("photoModalTitle").textContent = "🔖 Saved Set में सेव करें";
+    const body = document.getElementById("photoModalBody");
+    body.innerHTML = `
+      <p style="margin-top:0;font-size:0.86rem;color:var(--text-muted);">
+        <strong>${qs.length} प्रश्न</strong> चुने गए हैं — इन्हें नए सेट में सेव करें या मौजूदा सेट में जोड़ें।
+      </p>
+      ${
+        existingSets.length
+          ? `<div class="filter-pill-row" style="margin:10px 0;">
+              <button type="button" class="settings-tab-btn ${mode === "new" ? "active" : ""}" id="saveModeNewBtn">+ नया सेट बनाएँ</button>
+              <button type="button" class="settings-tab-btn ${mode === "existing" ? "active" : ""}" id="saveModeExistingBtn">मौजूदा सेट में जोड़ें (${existingSets.length})</button>
+            </div>`
+          : ""
+      }
+      <div id="saveExistingSetWrap" class="${mode === "existing" ? "" : "hidden"}">
+        <label class="field-label">किस सेट में जोड़ें?
+          <select id="saveExistingSetSel" class="field-select">
+            ${existingSets.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} [${escapeHtml(s.category || "Practice")}] (${(s.questionIds || []).length} Qs)</option>`).join("")}
+          </select>
+        </label>
+      </div>
+      <div id="saveNewSetWrap" class="${mode === "new" ? "" : "hidden"}">
+        <label class="field-label" style="margin-top:6px;">सेट का नाम (Set Name) *
+          <input type="text" id="saveSetNameInp" class="field-input" value="${escapeHtml(defaultName)}" placeholder="जैसे: PYQ Micrometer Collection" />
+        </label>
+        <label class="field-label" style="margin-top:10px;">Category *
+          <select id="saveSetCatSel" class="field-select">
+            ${renderCategorySelectOptionsHtml(defaultCat)}
+          </select>
+        </label>
+        <div id="saveSetNewCatWrap" class="hidden" style="margin-top:8px;">
+          <label class="field-label">नई Custom Category का नाम *
+            <input type="text" id="saveSetNewCatInp" class="field-input" placeholder="जैसे: PYQ Special, Viva Revision..." />
+          </label>
+        </div>
+      </div>
+      <div id="saveSetErr" style="font-size:0.83rem;color:var(--danger);margin-top:8px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="btn btn-primary btn-sm" id="confirmSaveSetBtn">${IC.check} सेव करें</button>
+        <button type="button" class="btn btn-sm" id="cancelSaveSetBtn">रद्द करें</button>
+      </div>
+    `;
+
+    const existingWrap = document.getElementById("saveExistingSetWrap");
+    const newWrap = document.getElementById("saveNewSetWrap");
+    const btnNew = document.getElementById("saveModeNewBtn");
+    const btnEx = document.getElementById("saveModeExistingBtn");
+    const errEl = document.getElementById("saveSetErr");
+    const clearErr = () => { if (errEl) errEl.textContent = ""; };
+
+    const syncMode = (nextMode) => {
+      mode = nextMode;
+      clearErr();
+      if (existingWrap) existingWrap.classList.toggle("hidden", mode !== "existing");
+      if (newWrap) newWrap.classList.toggle("hidden", mode !== "new");
+      if (btnNew) btnNew.classList.toggle("active", mode === "new");
+      if (btnEx) btnEx.classList.toggle("active", mode === "existing");
+    };
+    btnNew?.addEventListener("click", () => syncMode("new"));
+    btnEx?.addEventListener("click", () => syncMode("existing"));
+
+    const resolveCategory = bindCategoryPickerPair("saveSetCatSel", "saveSetNewCatWrap", "saveSetNewCatInp");
+    document.getElementById("saveSetNameInp")?.addEventListener("input", clearErr);
+    document.getElementById("saveSetNewCatInp")?.addEventListener("input", clearErr);
+    document.getElementById("saveSetCatSel")?.addEventListener("change", clearErr);
+    document.getElementById("cancelSaveSetBtn")?.addEventListener("click", () => closePhotoModal(true));
+
+    const handleConfirmSave = () => {
+      if (mode === "existing") {
+        const sid = document.getElementById("saveExistingSetSel")?.value;
+        const target = state.progress.savedQuizSets.find((s) => String(s.id) === String(sid));
+        if (!target) {
+          if (errEl) errEl.textContent = "कृपया एक मान्य सेट चुनें।";
+          return;
+        }
+        const added = addQuestionIdsToSavedSet(target, qs.map((q) => q.id));
+        saveProgress();
+        closePhotoModal(true);
+        selectedSavedSetCategory = target.category || "ALL";
+        if (opts && typeof opts.onSaved === "function") opts.onSaved(target);
+        if (state.view === "quiz" && !state.quiz) renderQuizHome(document.getElementById("mainContent"));
+        showToast(added ? `✅ "${target.name}" (${target.category}) में ${added} प्रश्न जोड़े गए!` : `ये सभी प्रश्न पहले से "${target.name}" में मौजूद हैं।`);
+        return;
+      }
+
+      const nameVal = (document.getElementById("saveSetNameInp")?.value || "").trim();
+      const catPreview = resolveCategory(false);
+      if (!nameVal) {
+        if (errEl) errEl.textContent = "⚠️ कृपया Saved Set का नाम लिखें।";
+        document.getElementById("saveSetNameInp")?.focus();
+        return;
+      }
+      if (!catPreview) {
+        if (errEl) errEl.textContent = "⚠️ कृपया Custom Category का नाम लिखें।";
+        document.getElementById("saveSetNewCatInp")?.focus();
+        return;
+      }
+      const catVal = resolveCategory(true);
+      const uniqueIds = Array.from(new Map(qs.map((q) => [String(q.id), q.id])).values());
+      const newSet = {
+        id: `SET_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: nameVal,
+        category: catVal,
+        questionIds: uniqueIds,
+        config: {
+          timerOn: cfg.timerOn !== false,
+          timerMin: Number(cfg.timerMin) || Math.max(5, uniqueIds.length),
+          marksCorrect: Number(cfg.marksCorrect) || 1,
+          negMarks: Number(cfg.negMarks) || 0,
+          hintsEnabled: cfg.hintsEnabled !== false,
+          instantFeedback: Boolean(cfg.instantFeedback)
+        },
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.progress.savedQuizSets.unshift(newSet);
+      saveProgress();
+      closePhotoModal(true);
+      selectedSavedSetCategory = catVal;
+      if (opts && typeof opts.onSaved === "function") opts.onSaved(newSet);
+      if (state.view === "quiz" && !state.quiz) {
+        renderQuizHome(document.getElementById("mainContent"));
+      }
+      showToast(`✅ "${nameVal}" (${catVal}) Saved Sets में सेव हो गया!`);
+    };
+
+    document.getElementById("confirmSaveSetBtn")?.addEventListener("click", handleConfirmSave);
+    [document.getElementById("saveSetNameInp"), document.getElementById("saveSetNewCatInp")].forEach((inp) => {
+      inp?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleConfirmSave();
+        }
+      });
+    });
+    showPhotoModalDialog();
+  }
+
+  function openEditSavedSetModal(setId, onUpdated, initialDraft) {
+    ensureCustomQuizStores();
+    const setObj = state.progress.savedQuizSets.find((s) => String(s.id) === String(setId));
+    if (!setObj) return;
+
+    const draft = initialDraft
+      ? {
+          name: initialDraft.name,
+          category: initialDraft.category,
+          questionIds: [...(initialDraft.questionIds || [])],
+          config: { ...(initialDraft.config || {}) }
+        }
+      : {
+          name: setObj.name,
+          category: setObj.category || DEFAULT_SAVED_SET_CATEGORIES[0],
+          questionIds: [...(setObj.questionIds || [])],
+          config: { ...(setObj.config || {}) }
+        };
+
+    document.getElementById("photoModalTitle").textContent = "✏️ Saved Set संपादित करें";
+    const body = document.getElementById("photoModalBody");
+
+    function renderEditModalBody() {
+      const resolvedQs = resolveQuestionsByIds(draft.questionIds || []);
+      const cfg = draft.config || {};
+      const timerLabel = cfg.timerOn !== false ? `${Number(cfg.timerMin) || 15} मिनट` : "No Timer";
+      const markLabel = `+${Number(cfg.marksCorrect) || 1} / ${Number(cfg.negMarks) ? `-${Number(cfg.negMarks)}` : "0"}`;
+
+      body.innerHTML = `
+        <div class="control-grid" style="margin-top:0;">
+          <label class="field-label">सेट का नाम (Set Name) *
+            <input type="text" id="editSetNameInp" class="field-input" value="${escapeHtml(draft.name)}" />
+          </label>
+          <label class="field-label">Category *
+            <select id="editSetCatSel" class="field-select">
+              ${renderCategorySelectOptionsHtml(draft.category || DEFAULT_SAVED_SET_CATEGORIES[0])}
+            </select>
+          </label>
+        </div>
+        <div id="editSetNewCatWrap" class="hidden" style="margin-bottom:8px;">
+          <label class="field-label">नई Custom Category का नाम *
+            <input type="text" id="editSetNewCatInp" class="field-input" placeholder="नई Custom Category लिखें..." />
+          </label>
+        </div>
+
+        <details class="cq-adv-details">
+          <summary>
+            <span>⚙️ टाइमर व मार्किंग सेटिंग्स</span>
+            <span class="meta-pill-muted">${timerLabel} • ${markLabel}${cfg.instantFeedback ? " • Instant" : ""}</span>
+          </summary>
+          <div class="control-grid" style="margin-top:4px;">
+            <label class="field-label">टाइमर (Timer)
+              <select id="editSetTimerOnSel" class="field-select">
+                <option value="1" ${cfg.timerOn !== false ? "selected" : ""}>Timer ON</option>
+                <option value="0" ${cfg.timerOn === false ? "selected" : ""}>No Timer</option>
+              </select>
+            </label>
+            <label class="field-label">समय (मिनट)
+              <input type="number" id="editSetTimerMinInp" class="field-input" min="1" max="180" value="${Number(cfg.timerMin) || 15}" />
+            </label>
+            <label class="field-label">सही अंक (Marks/Q)
+              <select id="editSetMarksSel" class="field-select">
+                <option value="1" ${(!cfg.marksCorrect || Number(cfg.marksCorrect) === 1) ? "selected" : ""}>+1 Mark (NIMI Drill)</option>
+                <option value="2" ${Number(cfg.marksCorrect) === 2 ? "selected" : ""}>+2 Marks (NCVT CBT)</option>
+                <option value="4" ${Number(cfg.marksCorrect) === 4 ? "selected" : ""}>+4 Marks</option>
+              </select>
+            </label>
+            <label class="field-label">Negative Marking
+              <select id="editSetNegSel" class="field-select">
+                <option value="0" ${!cfg.negMarks ? "selected" : ""}>0 (No Negative)</option>
+                <option value="0.25" ${Number(cfg.negMarks) === 0.25 ? "selected" : ""}>-0.25</option>
+                <option value="0.33" ${Number(cfg.negMarks) === 0.33 ? "selected" : ""}>-0.33</option>
+                <option value="0.5" ${Number(cfg.negMarks) === 0.5 ? "selected" : ""}>-0.50</option>
+                <option value="1" ${Number(cfg.negMarks) === 1 ? "selected" : ""}>-1.00</option>
+              </select>
+            </label>
+          </div>
+          <div class="chip-row" style="margin-bottom:10px;">
+            <label class="check-chip">
+              <input type="checkbox" id="editSetHintsChk" ${cfg.hintsEnabled !== false ? "checked" : ""} />
+              <span>${IC.bulb} Hints उपलब्ध</span>
+            </label>
+            <label class="check-chip">
+              <input type="checkbox" id="editSetInstantChk" ${cfg.instantFeedback ? "checked" : ""} />
+              <span>${IC.zap} Instant Feedback</span>
+            </label>
+          </div>
+        </details>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 6px;">
+          <strong>सेट के प्रश्न (<span id="editSetQCount">${resolvedQs.length}</span>)</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="editSetFindFromBankBtn">${IC.search} Bank / ID से जोड़ें</button>
+            <button type="button" class="btn btn-sm" id="editSetAddCustomQBtn">${IC.plus} नया प्रश्न लिखें</button>
+          </div>
+        </div>
+        <div id="editSetFinderWrap" class="hidden" style="margin-bottom:10px;padding:10px;border:1px solid var(--border);border-radius:10px;"></div>
+        <div id="editSetQuestionsWrap" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;"></div>
+        <div id="editSetErr" style="font-size:0.83rem;color:var(--danger);margin-top:8px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="saveEditSetBtn">${IC.check} बदलाव सेव करें</button>
+          <button type="button" class="btn btn-sm" id="cancelEditSetBtn">रद्द करें</button>
+        </div>
+      `;
+
+      function renderSetQuestionsList() {
+        const listQs = resolveQuestionsByIds(draft.questionIds || []);
+        const cntEl = document.getElementById("editSetQCount");
+        if (cntEl) cntEl.textContent = String(listQs.length);
+        const listEl = document.getElementById("editSetQuestionsWrap");
+        if (!listEl) return;
+        listEl.innerHTML = listQs.length
+          ? listQs
+              .map(
+                (q, qi) => `
+              <div class="saved-q-pick-row">
+                <div style="min-width:0;flex:1;">
+                  <span class="badge badge-blue" style="margin-right:4px;">Q${qi + 1} • ${escapeHtml(q.subject)}</span>
+                  ${q.custom ? `<span class="badge badge-purple" style="margin-right:4px;">Custom</span>` : ""}
+                  <span>${escapeHtml(q.q.length > 90 ? q.q.slice(0, 90) + "…" : q.q)}</span>
+                </div>
+                <button type="button" class="btn btn-sm" data-rm-set-qid="${escapeHtml(String(q.id))}" title="सेट से हटाएँ" style="min-height:28px;padding:2px 8px;">✕</button>
+              </div>
+            `
+              )
+              .join("")
+          : `<div style="font-size:0.84rem;color:var(--text-muted);">इस सेट में अभी कोई प्रश्न नहीं है — ऊपर "+ नया प्रश्न लिखें" या "Bank / ID से जोड़ें" उपयोग करें।</div>`;
+        listEl.querySelectorAll("[data-rm-set-qid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const rmId = btn.getAttribute("data-rm-set-qid");
+            draft.questionIds = (draft.questionIds || []).filter((id) => String(id) !== String(rmId));
+            renderSetQuestionsList();
+            if (finderApi) finderApi.refreshMatches();
+          });
+        });
+      }
+
+      let finderApi = null;
+      renderSetQuestionsList();
+
+      const resolveCat = bindCategoryPickerPair("editSetCatSel", "editSetNewCatWrap", "editSetNewCatInp");
+      const errEl = document.getElementById("editSetErr");
+      const clearErr = () => { if (errEl) errEl.textContent = ""; };
+      document.getElementById("editSetNameInp")?.addEventListener("input", clearErr);
+      document.getElementById("editSetNewCatInp")?.addEventListener("input", clearErr);
+      document.getElementById("editSetCatSel")?.addEventListener("change", clearErr);
+
+      const snapshotDraftEdits = () => {
+        const draftName = (document.getElementById("editSetNameInp")?.value || "").trim();
+        const draftCat = resolveCat(false);
+        if (draftName) draft.name = draftName;
+        if (draftCat) draft.category = draftCat;
+        draft.config = {
+          timerOn: document.getElementById("editSetTimerOnSel")?.value === "1",
+          timerMin: Math.min(180, Math.max(1, Number(document.getElementById("editSetTimerMinInp")?.value) || 15)),
+          marksCorrect: Number(document.getElementById("editSetMarksSel")?.value) || 1,
+          negMarks: Number(document.getElementById("editSetNegSel")?.value) || 0,
+          hintsEnabled: Boolean(document.getElementById("editSetHintsChk")?.checked),
+          instantFeedback: Boolean(document.getElementById("editSetInstantChk")?.checked)
+        };
+      };
+
+      document.getElementById("cancelEditSetBtn")?.addEventListener("click", () => closePhotoModal(true));
+      document.getElementById("editSetFindFromBankBtn")?.addEventListener("click", () => {
+        const finderWrap = document.getElementById("editSetFinderWrap");
+        if (!finderWrap) return;
+        const opening = finderWrap.classList.contains("hidden");
+        finderWrap.classList.toggle("hidden", !opening);
+        if (opening) {
+          finderApi = renderQuestionFinderPanel(finderWrap, {
+            getExistingIds: () => new Set((draft.questionIds || []).map(String)),
+            onAddQuestions: (qsToAdd) => {
+              const seen = new Set(draft.questionIds.map(String));
+              let added = 0;
+              qsToAdd.forEach((q) => {
+                if (!seen.has(String(q.id))) {
+                  seen.add(String(q.id));
+                  draft.questionIds.push(q.id);
+                  added++;
+                }
+              });
+              renderSetQuestionsList();
+              showToast(added ? `✅ ${added} प्रश्न सूची में जोड़े गए ("बदलाव सेव करें" दबाएँ)।` : "ये प्रश्न पहले से सूची में हैं।");
+              return true;
+            }
+          });
+        }
+      });
+      document.getElementById("editSetAddCustomQBtn")?.addEventListener("click", () => {
+        snapshotDraftEdits();
+        openCustomQuizAddModal({
+          targetSetId: "__NONE__",
+          hideSetSelector: true,
+          onDone: (savedQId) => {
+            if (savedQId && !draft.questionIds.map(String).includes(String(savedQId))) {
+              draft.questionIds.push(savedQId);
+            }
+          },
+          onCloseReturn: () => openEditSavedSetModal(setObj.id, onUpdated, draft)
+        });
+      });
+      document.getElementById("saveEditSetBtn")?.addEventListener("click", () => {
+        const nameVal = (document.getElementById("editSetNameInp")?.value || "").trim();
+        const catPreview = resolveCat(false);
+        if (!nameVal) {
+          if (errEl) errEl.textContent = "⚠️ कृपया सेट का नाम लिखें।";
+          document.getElementById("editSetNameInp")?.focus();
+          return;
+        }
+        if (!catPreview) {
+          if (errEl) errEl.textContent = "⚠️ कृपया Custom Category का नाम लिखें।";
+          document.getElementById("editSetNewCatInp")?.focus();
+          return;
+        }
+        const catVal = resolveCat(true);
+        setObj.name = nameVal;
+        setObj.category = catVal;
+        setObj.questionIds = [...draft.questionIds];
+        setObj.config = {
+          timerOn: document.getElementById("editSetTimerOnSel")?.value === "1",
+          timerMin: Math.min(180, Math.max(1, Number(document.getElementById("editSetTimerMinInp")?.value) || 15)),
+          marksCorrect: Number(document.getElementById("editSetMarksSel")?.value) || 1,
+          negMarks: Number(document.getElementById("editSetNegSel")?.value) || 0,
+          hintsEnabled: Boolean(document.getElementById("editSetHintsChk")?.checked),
+          instantFeedback: Boolean(document.getElementById("editSetInstantChk")?.checked)
+        };
+        setObj.updatedAt = Date.now();
+        saveProgress();
+        closePhotoModal(true);
+        if (onUpdated) onUpdated();
+        showToast(`✅ "${nameVal}" अपडेट हो गया!`);
+      });
+    }
+
+    renderEditModalBody();
+    showPhotoModalDialog();
+  }
+
+  function openCustomQuizAddModal(opts) {
+    ensureCustomQuizStores();
+    const o = opts || {};
+    const editId = o.editQuestionId || null;
+    const editingQ = editId
+      ? state.progress.customQuestions.find((q) => String(q.id) === String(editId))
+      : null;
+
+    let activeTargetSetId = o.targetSetId || (state.progress.savedQuizSets.length ? state.progress.savedQuizSets[0].id : "__NEW__");
+    let modalTab = !editingQ && o.initialTab === "find" ? "find" : "write";
+    let addedCountInSession = 0;
+    const draftNewSet = { name: "", cat: DEFAULT_SAVED_SET_CATEGORIES[0], newCat: "" };
+    const draftWrite = {
+      sub: editingQ ? editingQ.subject : "TT",
+      yr: editingQ ? getQuestionYear(editingQ) : (state.yearFilter === "y2" ? 2 : 1),
+      topic: editingQ ? (editingQ.topic || "") : "",
+      q: editingQ ? editingQ.q : "",
+      opts: editingQ && Array.isArray(editingQ.options) ? [...editingQ.options] : ["", "", "", ""],
+      ans: editingQ ? editingQ.ans : 0,
+      hint: editingQ ? (editingQ.hint || "") : "",
+      exp: editingQ ? (editingQ.exp || "") : ""
+    };
+
+    function snapshotCurrentInputs() {
+      const sn = document.getElementById("cqSetNameInp");
+      const sc = document.getElementById("cqSetCatSel");
+      const snc = document.getElementById("cqNewCatInp");
+      if (sn) draftNewSet.name = sn.value;
+      if (sc) draftNewSet.cat = sc.value;
+      if (snc) draftNewSet.newCat = snc.value;
+      const qInp = document.getElementById("cqQuestionInp");
+      if (qInp) {
+        draftWrite.sub = document.getElementById("cqSubSel")?.value || draftWrite.sub;
+        draftWrite.yr = Number(document.getElementById("cqYearSel")?.value) === 2 ? 2 : 1;
+        draftWrite.topic = document.getElementById("cqTopicInp")?.value || "";
+        draftWrite.q = qInp.value;
+        draftWrite.opts = [
+          document.getElementById("cqOpt0")?.value || "",
+          document.getElementById("cqOpt1")?.value || "",
+          document.getElementById("cqOpt2")?.value || "",
+          document.getElementById("cqOpt3")?.value || ""
+        ];
+        draftWrite.ans = Math.min(3, Math.max(0, Number(document.getElementById("cqAnsSel")?.value) || 0));
+        draftWrite.hint = document.getElementById("cqHintInp")?.value || "";
+        draftWrite.exp = document.getElementById("cqExpInp")?.value || "";
+      }
+    }
+
+    function closeOrReturn() {
+      if (typeof o.onCloseReturn === "function") o.onCloseReturn();
+      else closePhotoModal(true);
+    }
+
+    document.getElementById("photoModalTitle").textContent = editingQ
+      ? "✏️ कस्टम प्रश्न संपादित करें"
+      : "➕ Custom Quiz / प्रश्न जोड़ें";
+    const body = document.getElementById("photoModalBody");
+
+    function ensureTargetSetExists(resolveNewSetCatFn, errEl) {
+      if (activeTargetSetId === "__NEW__") {
+        const setNameInp = document.getElementById("cqSetNameInp");
+        const newCatInp = document.getElementById("cqNewCatInp");
+        const setName = (setNameInp?.value || "").trim();
+        const catPreview = resolveNewSetCatFn(false);
+        if (!setName) {
+          if (errEl) errEl.textContent = "⚠️ कृपया नए Saved Set का नाम लिखें।";
+          setNameInp?.focus();
+          showToast("⚠️ पहले नए Set का नाम लिखें।");
+          return null;
+        }
+        if (!catPreview) {
+          if (errEl) errEl.textContent = "⚠️ कृपया नई Custom Category का नाम लिखें।";
+          newCatInp?.focus();
+          showToast("⚠️ पहले Custom Category का नाम लिखें।");
+          return null;
+        }
+        const setCat = resolveNewSetCatFn(true);
+        const created = {
+          id: `SET_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name: setName,
+          category: setCat,
+          questionIds: [],
+          config: {
+            timerOn: true,
+            timerMin: 15,
+            marksCorrect: Number(loadPrefs().quizDefaultMarks) || 1,
+            negMarks: Number(loadPrefs().quizDefaultNegMarks) || 0,
+            hintsEnabled: true,
+            instantFeedback: false
+          },
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+        state.progress.savedQuizSets.unshift(created);
+        activeTargetSetId = created.id;
+        selectedSavedSetCategory = setCat;
+        return created;
+      }
+      if (activeTargetSetId === "__NONE__") return false;
+      return state.progress.savedQuizSets.find((s) => String(s.id) === String(activeTargetSetId)) || null;
+    }
+
+    function renderForm() {
+      const sets = state.progress.savedQuizSets || [];
+      const curSet = sets.find((s) => String(s.id) === String(activeTargetSetId));
+      const defaultYr = draftWrite.yr;
+      const qOpts = draftWrite.opts;
+
+      const modeTabsHtml = editingQ || o.hideSetSelector
+        ? ""
+        : `
+          <div class="filter-pill-row" style="margin-bottom:10px;">
+            <button type="button" class="settings-tab-btn ${modalTab === "write" ? "active" : ""}" id="cqTabWriteBtn">✍️ नया प्रश्न लिखें</button>
+            <button type="button" class="settings-tab-btn ${modalTab === "find" ? "active" : ""}" id="cqTabFindBtn">${IC.search} Bank / PYQ / ID से जोड़ें</button>
+          </div>
+        `;
+
+      const setSectionHtml = editingQ || o.hideSetSelector
+        ? ""
+        : `
+          <div style="padding:10px 12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);margin-bottom:10px;">
+            <label class="field-label">किस Saved Set में जोड़ें?
+              <select id="cqTargetSetSel" class="field-select">
+                <option value="__NEW__" ${activeTargetSetId === "__NEW__" ? "selected" : ""}>+ नया Saved Set बनाएँ</option>
+                ${sets.map((s) => `<option value="${escapeHtml(s.id)}" ${String(activeTargetSetId) === String(s.id) ? "selected" : ""}>${escapeHtml(s.name)} [${escapeHtml(s.category || "Practice")}] (${(s.questionIds || []).length} Qs)</option>`).join("")}
+                ${modalTab === "write" ? `<option value="__NONE__" ${activeTargetSetId === "__NONE__" ? "selected" : ""}>सिर्फ Custom Bank में सेव करें (बिना Set)</option>` : ""}
+              </select>
+            </label>
+            <div id="cqNewSetFields" class="${activeTargetSetId === "__NEW__" ? "" : "hidden"}" style="margin-top:8px;">
+              <div class="control-grid" style="margin-top:0;">
+                <label class="field-label">सेट का नाम (Set Name) *
+                  <input type="text" id="cqSetNameInp" class="field-input" value="${escapeHtml(draftNewSet.name)}" placeholder="जैसे: मेरी PYQ + NIMI Special Quiz" />
+                </label>
+                <label class="field-label">Category *
+                  <select id="cqSetCatSel" class="field-select">
+                    ${renderCategorySelectOptionsHtml(draftNewSet.cat === "__NEW__" ? DEFAULT_SAVED_SET_CATEGORIES[0] : draftNewSet.cat)}
+                  </select>
+                </label>
+              </div>
+              <div id="cqNewCatWrap" class="${draftNewSet.cat === "__NEW__" ? "" : "hidden"}" style="margin-top:6px;">
+                <label class="field-label">नई Custom Category लिखें *
+                  <input type="text" id="cqNewCatInp" class="field-input" value="${escapeHtml(draftNewSet.newCat)}" placeholder="जैसे: Exam Booster, PYQ Revision..." />
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+
+      const writeBodyHtml = `
+        <div class="control-grid" style="margin-top:0;">
+          <label class="field-label">विषय (Subject)
+            <select id="cqSubSel" class="field-select">
+              <option value="TT" ${draftWrite.sub === "TT" ? "selected" : ""}>Trade Theory (TT)</option>
+              <option value="ES" ${draftWrite.sub === "ES" ? "selected" : ""}>Employability Skills (ES)</option>
+              <option value="WCS" ${draftWrite.sub === "WCS" ? "selected" : ""}>WCS</option>
+              <option value="ED" ${draftWrite.sub === "ED" ? "selected" : ""}>Engg. Drawing (ED)</option>
+            </select>
+          </label>
+          <label class="field-label">वर्ष (Year)
+            <select id="cqYearSel" class="field-select">
+              <option value="1" ${defaultYr === 1 ? "selected" : ""}>Year 1</option>
+              <option value="2" ${defaultYr === 2 ? "selected" : ""}>Year 2</option>
+            </select>
+          </label>
+          <label class="field-label">टॉपिक / टैग (Topic)
+            <input type="text" id="cqTopicInp" class="field-input" value="${escapeHtml(draftWrite.topic)}" placeholder="जैसे: Micrometer, Lathe..." />
+          </label>
+        </div>
+
+        <label class="field-label" style="margin-top:8px;">प्रश्न लिखें (Question) *
+          <textarea id="cqQuestionInp" class="field-input cust-fc-textarea" rows="2" placeholder="जैसे: बाहरी माइक्रोमीटर (Outside Micrometer) का अल्पतमांक (Least Count) क्या होता है?">${escapeHtml(draftWrite.q)}</textarea>
+        </label>
+
+        <div class="cq-opt-grid">
+          <label class="field-label">विकल्प A *
+            <input type="text" id="cqOpt0" class="field-input" value="${escapeHtml(qOpts[0] || "")}" placeholder="Option A" />
+          </label>
+          <label class="field-label">विकल्प B *
+            <input type="text" id="cqOpt1" class="field-input" value="${escapeHtml(qOpts[1] || "")}" placeholder="Option B" />
+          </label>
+          <label class="field-label">विकल्प C *
+            <input type="text" id="cqOpt2" class="field-input" value="${escapeHtml(qOpts[2] || "")}" placeholder="Option C" />
+          </label>
+          <label class="field-label">विकल्प D *
+            <input type="text" id="cqOpt3" class="field-input" value="${escapeHtml(qOpts[3] || "")}" placeholder="Option D" />
+          </label>
+        </div>
+
+        <div class="control-grid" style="margin-top:4px;">
+          <label class="field-label">सही उत्तर *
+            <select id="cqAnsSel" class="field-select">
+              <option value="0" ${draftWrite.ans === 0 ? "selected" : ""}>विकल्प A</option>
+              <option value="1" ${draftWrite.ans === 1 ? "selected" : ""}>विकल्प B</option>
+              <option value="2" ${draftWrite.ans === 2 ? "selected" : ""}>विकल्प C</option>
+              <option value="3" ${draftWrite.ans === 3 ? "selected" : ""}>विकल्प D</option>
+            </select>
+          </label>
+          <label class="field-label">Hint (वैकल्पिक)
+            <input type="text" id="cqHintInp" class="field-input" value="${escapeHtml(draftWrite.hint)}" placeholder="संकेत..." />
+          </label>
+        </div>
+
+        <label class="field-label" style="margin-top:6px;">सही व्याख्या (Explanation — वैकल्पिक)
+          <input type="text" id="cqExpInp" class="field-input" value="${escapeHtml(draftWrite.exp)}" placeholder="क्यों सही है इसकी संक्षिप्त व्याख्या..." />
+        </label>
+
+        <div id="cqFormErr" style="font-size:0.83rem;color:var(--danger);margin-top:8px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          ${!editingQ ? `<button type="button" class="btn btn-accent btn-sm" id="cqSaveAddAnotherBtn">${IC.plus} सेव व एक और</button>` : ""}
+          <button type="button" class="btn btn-primary btn-sm" id="cqSaveCloseBtn">${IC.check} ${editingQ ? "बदलाव सेव करें" : "सेव करके बंद करें"}</button>
+          <button type="button" class="btn btn-sm" id="cqCancelBtn">${typeof o.onCloseReturn === "function" ? `${ICON_PREV} वापस सेट पर` : "बंद करें"}</button>
+        </div>
+      `;
+
+      const findBodyHtml = `
+        <div id="cqFormErr" style="font-size:0.83rem;color:var(--danger);margin-bottom:8px;"></div>
+        <div id="cqBankFinderWrap"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="cqFinderDoneBtn">${IC.check} ${typeof o.onCloseReturn === "function" ? "वापस सेट पर" : "हो गया"}</button>
+        </div>
+      `;
+
+      body.innerHTML = `
+        <div id="cqAddedBanner" class="callout tip ${addedCountInSession > 0 ? "" : "hidden"}" style="margin-top:0;margin-bottom:10px;">
+          ${addedCountInSession > 0 ? `✅ <strong>${addedCountInSession} प्रश्न</strong> सेव हो चुके हैं${curSet ? ` ("${escapeHtml(curSet.name)}")` : ""}।` : ""}
+        </div>
+        ${modeTabsHtml}
+        ${setSectionHtml}
+        ${modalTab === "find" && !editingQ ? findBodyHtml : writeBodyHtml}
+      `;
+
+      let finderCtrl = null;
+      const errEl = document.getElementById("cqFormErr");
+      const clearErr = () => { if (errEl) errEl.textContent = ""; };
+
+      document.getElementById("cqTabWriteBtn")?.addEventListener("click", () => {
+        snapshotCurrentInputs();
+        modalTab = "write";
+        renderForm();
+      });
+      document.getElementById("cqTabFindBtn")?.addEventListener("click", () => {
+        snapshotCurrentInputs();
+        modalTab = "find";
+        if (activeTargetSetId === "__NONE__") {
+          activeTargetSetId = state.progress.savedQuizSets.length ? state.progress.savedQuizSets[0].id : "__NEW__";
+        }
+        renderForm();
+      });
+
+      const targetSel = document.getElementById("cqTargetSetSel");
+      const newSetWrap = document.getElementById("cqNewSetFields");
+      let resolveNewSetCat = () => DEFAULT_SAVED_SET_CATEGORIES[0];
+      if (targetSel && newSetWrap) {
+        const catSelEl = document.getElementById("cqSetCatSel");
+        if (catSelEl && draftNewSet.cat === "__NEW__") catSelEl.value = "__NEW__";
+        resolveNewSetCat = bindCategoryPickerPair("cqSetCatSel", "cqNewCatWrap", "cqNewCatInp");
+        document.getElementById("cqSetNameInp")?.addEventListener("input", clearErr);
+        document.getElementById("cqNewCatInp")?.addEventListener("input", clearErr);
+        document.getElementById("cqSetCatSel")?.addEventListener("change", clearErr);
+        targetSel.addEventListener("change", () => {
+          activeTargetSetId = targetSel.value;
+          clearErr();
+          newSetWrap.classList.toggle("hidden", activeTargetSetId !== "__NEW__");
+          if (finderCtrl) finderCtrl.refreshMatches();
+        });
+      }
+
+      if (modalTab === "find" && !editingQ) {
+        document.getElementById("cqFinderDoneBtn")?.addEventListener("click", closeOrReturn);
+        finderCtrl = renderQuestionFinderPanel(document.getElementById("cqBankFinderWrap"), {
+          getExistingIds: () => {
+            const target = state.progress.savedQuizSets.find((s) => String(s.id) === String(activeTargetSetId));
+            return new Set((target && target.questionIds ? target.questionIds : []).map(String));
+          },
+          onAddQuestions: (qsToAdd) => {
+            clearErr();
+            const targetSet = ensureTargetSetExists(resolveNewSetCat, errEl);
+            if (!targetSet) return false;
+            const added = addQuestionIdsToSavedSet(targetSet, qsToAdd.map((q) => q.id));
+            addedCountInSession += added;
+            saveProgress();
+            const banner = document.getElementById("cqAddedBanner");
+            if (banner && addedCountInSession > 0) {
+              banner.classList.remove("hidden");
+              banner.innerHTML = `✅ <strong>${addedCountInSession} प्रश्न</strong> सेव हो चुके हैं ("${escapeHtml(targetSet.name)}")।`;
+            }
+            if (typeof o.onDone === "function") o.onDone(null, targetSet);
+            if (state.view === "quiz" && !state.quiz) {
+              renderQuizHome(document.getElementById("mainContent"));
+            }
+            showToast(added ? `✅ "${targetSet.name}" (${targetSet.category}) में ${added} प्रश्न जोड़े गए!` : `ये प्रश्न पहले से "${targetSet.name}" में हैं।`);
+            if (newSetWrap && activeTargetSetId !== "__NEW__") {
+              newSetWrap.classList.add("hidden");
+            }
+            if (targetSel) {
+              let opt = Array.from(targetSel.options).find((item) => item.value === targetSet.id);
+              if (!opt) {
+                opt = document.createElement("option");
+                opt.value = targetSet.id;
+                targetSel.insertBefore(opt, targetSel.options[1] || null);
+              }
+              opt.textContent = `${targetSet.name} [${targetSet.category}] (${targetSet.questionIds.length} Qs)`;
+              targetSel.value = targetSet.id;
+            }
+            return true;
+          }
+        });
+        return;
+      }
+
+      document.getElementById("cqCancelBtn")?.addEventListener("click", closeOrReturn);
+      ["cqQuestionInp", "cqOpt0", "cqOpt1", "cqOpt2", "cqOpt3"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", clearErr);
+      });
+
+      function saveEntry(keepAddingAnother) {
+        clearErr();
+        const qTxt = (document.getElementById("cqQuestionInp")?.value || "").trim();
+        const o0 = (document.getElementById("cqOpt0")?.value || "").trim();
+        const o1 = (document.getElementById("cqOpt1")?.value || "").trim();
+        const o2 = (document.getElementById("cqOpt2")?.value || "").trim();
+        const o3 = (document.getElementById("cqOpt3")?.value || "").trim();
+
+        if (!qTxt || !o0 || !o1 || !o2 || !o3) {
+          if (errEl) errEl.textContent = "⚠️ कृपया प्रश्न और चारों विकल्प (A, B, C, D) भरें।";
+          return;
+        }
+
+        let targetSet = null;
+        if (!editingQ) {
+          const resSet = ensureTargetSetExists(resolveNewSetCat, errEl);
+          if (resSet === null) return;
+          targetSet = resSet || null;
+        }
+
+        const sub = document.getElementById("cqSubSel")?.value || "TT";
+        const yr = Number(document.getElementById("cqYearSel")?.value) === 2 ? 2 : 1;
+        const topicRaw = (document.getElementById("cqTopicInp")?.value || "").trim();
+        const topicFinal = topicRaw || (targetSet && targetSet.category) || "Custom";
+        const ans = Math.min(3, Math.max(0, Number(document.getElementById("cqAnsSel")?.value) || 0));
+        const hintTxt = (document.getElementById("cqHintInp")?.value || "").trim();
+        const expTxt = (document.getElementById("cqExpInp")?.value || "").trim();
+
+        let savedQId = editingQ ? editingQ.id : `CQ_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        if (editingQ) {
+          editingQ.subject = sub;
+          editingQ.year = yr;
+          editingQ.topic = topicFinal;
+          editingQ.q = qTxt;
+          editingQ.options = [o0, o1, o2, o3];
+          editingQ.ans = ans;
+          editingQ.hint = hintTxt;
+          editingQ.exp = expTxt || `सही उत्तर विकल्प (${String.fromCharCode(65 + ans)}) है।`;
+          editingQ.custom = true;
+          editingQ.examYear = "Custom";
+          editingQ.examTag = "My Question";
+        } else {
+          state.progress.customQuestions.unshift({
+            id: savedQId,
+            subject: sub,
+            topic: topicFinal,
+            year: yr,
+            examYear: "Custom",
+            examTag: "My Question",
+            q: qTxt,
+            options: [o0, o1, o2, o3],
+            ans,
+            hint: hintTxt,
+            exp: expTxt || `सही उत्तर विकल्प (${String.fromCharCode(65 + ans)}) है।`,
+            custom: true,
+            createdAt: Date.now()
+          });
+          if (targetSet) {
+            addQuestionIdsToSavedSet(targetSet, [savedQId]);
+          }
+        }
+
+        saveProgress();
+        if (typeof o.onDone === "function") o.onDone(savedQId, targetSet);
+        const switchedToMix = (yr === 2 && state.yearFilter === "y1") || (yr === 1 && state.yearFilter === "y2");
+        if (switchedToMix) {
+          setYearFilterAndRefresh("mix");
+        } else if (state.view === "quiz" && !state.quiz) {
+          renderQuizHome(document.getElementById("mainContent"));
+        }
+
+        if (keepAddingAnother && !editingQ) {
+          addedCountInSession++;
+          draftWrite.q = "";
+          draftWrite.opts = ["", "", "", ""];
+          draftWrite.hint = "";
+          draftWrite.exp = "";
+          renderForm();
+          setTimeout(() => document.getElementById("cqQuestionInp")?.focus(), 20);
+          showToast("✅ प्रश्न सेव हो गया! अगला प्रश्न जोड़ें।");
+        } else {
+          closeOrReturn();
+          showToast(
+            editingQ
+              ? "✅ कस्टम प्रश्न अपडेट हो गया!"
+              : switchedToMix
+                ? "✅ प्रश्न सेव हो गया (दिखाने हेतु सत्र Mix किया गया)!"
+                : "✅ कस्टम प्रश्न सेव हो गया!"
+          );
+        }
+      }
+
+      document.getElementById("cqSaveAddAnotherBtn")?.addEventListener("click", () => saveEntry(true));
+      document.getElementById("cqSaveCloseBtn")?.addEventListener("click", () => saveEntry(false));
+    }
+
+    renderForm();
+    showPhotoModalDialog();
+  }
+
   // ==================== MANUAL QUIZ BUILDER & CBT ENGINE ====================
   function renderQuizHome(container) {
     if (state.quiz) {
@@ -2811,7 +5648,6 @@
     const b = state.builder;
     if (!Array.isArray(b.chapters)) b.chapters = [];
     const bank = getQuizBuilderBank(b.source);
-    const officialLen = getQuestionBank().length;
     const pyqLen = getPyqBank().length;
     const subNames = { TT: "Trade Theory", ES: "Employability Skills", WCS: "WCS", ED: "Engg. Drawing" };
     const availBySub = {
@@ -2826,9 +5662,36 @@
       return ch && b.subjects.includes(normalizeQuizSubjectId(ch.subjectId));
     });
     const selectedPool = getBuilderFilteredPool(bank, b);
-    const availChapters = allChapters.filter((c) => b.subjects.includes(normalizeQuizSubjectId(c.subjectId)) && !b.chapters.includes(c.id));
+    const poolAvailBySub = {
+      TT: selectedPool.filter((q) => q.subject === "TT").length,
+      ES: selectedPool.filter((q) => q.subject === "ES").length,
+      WCS: selectedPool.filter((q) => q.subject === "WCS").length,
+      ED: selectedPool.filter((q) => q.subject === "ED").length
+    };
+    const pickerChapters = allChapters.filter((c) => b.subjects.includes(normalizeQuizSubjectId(c.subjectId)));
     const allTopics = ["ALL", ...Array.from(new Set(bank.filter((q) => b.subjects.includes(q.subject)).map((q) => q.topic)))];
     if (!allTopics.includes(b.topic)) b.topic = "ALL";
+    const chQuery = (b.chapterSearch || "").trim().toLowerCase();
+
+    function renderChapterPickerListHtml(items) {
+      if (!items.length) {
+        return `<div style="padding:10px;font-size:0.84rem;color:var(--text-muted);">कोई अध्याय नहीं मिला।</div>`;
+      }
+      return items
+        .map((c) => {
+          const isChk = b.chapters.includes(c.id);
+          return `
+            <label class="ch-picker-item ${isChk ? "checked" : ""}">
+              <input type="checkbox" data-picker-ch="${escapeHtml(c.id)}" ${isChk ? "checked" : ""} />
+              <span><strong>${escapeHtml(c.subjectId)}:</strong> ${escapeHtml(c.title)}</span>
+            </label>
+          `;
+        })
+        .join("");
+    }
+    const visiblePickerChapters = chQuery
+      ? pickerChapters.filter((c) => `${c.subjectId} ${c.title}`.toLowerCase().includes(chQuery))
+      : pickerChapters;
 
     const y1Presets = [
       { key: "FULL_MOCK", title: "Full NIMI CBT Mock (75 Qs | 150 Marks)", desc: "38 TT + 25 ES + 6 WCS + 6 ED • 120 मिनट • कोई Negative Marking नहीं", primary: true },
@@ -2857,6 +5720,7 @@
           ? [...y2Presets, ...y1Presets]
           : y1Presets;
 
+    const pctSum = b.subjects.reduce((acc, s) => acc + Math.max(0, Number(b.pct[s]) || 0), 0);
     const distDetailHtml =
       b.distMode === "pct"
         ? `
@@ -2865,14 +5729,14 @@
             .filter((s) => b.subjects.includes(s))
             .map(
               (s) => `
-            <label class="field-label">${subNames[s]} % (उपलब्ध: ${availBySub[s]})
-              <input type="number" class="field-input" data-pct-sub="${s}" min="0" max="100" value="${b.pct[s]}" />
+            <label class="field-label">${subNames[s]} % (फ़िल्टर उपलब्ध: ${poolAvailBySub[s]})
+              <input type="number" class="field-input" data-pct-sub="${s}" min="0" max="100" value="${Number(b.pct[s]) || 0}" />
             </label>
           `
             )
             .join("")}
         </div>
-        <div style="font-size:0.82rem;color:var(--text-muted);">प्रतिशत के आधार पर प्रत्येक विषय के प्रश्न स्वतः विभाजित होंगे।</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">कुल प्रतिशत: <strong id="bldPctSumVal">${pctSum}%</strong> (अनुपात स्वतः समायोजित होगा)</div>
       `
         : b.distMode === "count"
         ? `
@@ -2881,8 +5745,8 @@
             .filter((s) => b.subjects.includes(s))
             .map(
               (s) => `
-            <label class="field-label">${subNames[s]} प्रश्न संख्या (Max ${availBySub[s]})
-              <input type="number" class="field-input" data-cnt-sub="${s}" min="0" max="${availBySub[s]}" value="${Math.min(b.counts[s], availBySub[s])}" />
+            <label class="field-label">${subNames[s]} संख्या (Max ${poolAvailBySub[s]})
+              <input type="number" class="field-input" data-cnt-sub="${s}" min="0" max="${poolAvailBySub[s]}" value="${Math.min(Math.max(0, Number(b.counts[s]) || 0), poolAvailBySub[s])}" />
             </label>
           `
             )
@@ -2891,33 +5755,170 @@
       `
         : "";
 
-    const historyHtml = state.progress.quizHistory.length
-      ? state.progress.quizHistory
-          .slice(-5)
-          .reverse()
-          .map((h) => `<li><strong>${escapeHtml(h.label)}</strong>: ${escapeHtml(h.scoreText || (h.score + "/" + h.total))} (${escapeHtml(String(h.pct))}%) — <span style="color:var(--text-muted);">${escapeHtml(h.date)}</span></li>`)
+    const histList = state.progress.quizHistory || [];
+    const visibleHist = (showAllQuizHistory ? histList : histList.slice(-5)).slice().reverse();
+    const historyHtml = visibleHist.length
+      ? visibleHist
+          .map((h, revIdx) => {
+            const origIdx = histList.length - 1 - revIdx;
+            const qid = h.quizId || `QZ-LEG-${origIdx + 1}`;
+            const savedPairs = resolveQuestionPairsByIds(h.questionIds);
+            const hasSavedQs = savedPairs.length > 0;
+            const wrongCount = hasSavedQs && Array.isArray(h.answers)
+              ? savedPairs.filter(({ q, origIdx: qi }) => h.answers[qi] !== q.ans).length
+              : 0;
+            const histTier = getQuizResultTier(h.pct);
+            return `
+              <div class="quiz-history-item">
+                <div class="quiz-history-top">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                      <span class="badge badge-purple quiz-id-pill">${escapeHtml(qid)}</span>
+                      <span class="badge ${Number(h.pct) >= 33 ? "badge-green" : "badge-red"}">${escapeHtml(String(h.pct))}%</span>
+                      <span class="result-tier-badge tier-${histTier.key}">${histTier.svg} <span>${histTier.label}</span></span>
+                      <span class="meta-pill-muted">${escapeHtml(h.scoreText || (h.score + "/" + h.total))} • ${escapeHtml(h.date || "")}</span>
+                    </div>
+                    <strong style="font-size:0.92rem;display:block;">${escapeHtml(h.label)}</strong>
+                  </div>
+                  <div class="quiz-history-actions">
+                    ${hasSavedQs ? `<button type="button" class="btn btn-sm" data-hist-review="${origIdx}" title="उत्तर व गलतियाँ देखें">${IC.eye} समीक्षा</button>` : ""}
+                    ${hasSavedQs ? `<button type="button" class="btn btn-sm btn-primary" data-hist-retake="${origIdx}" title="यही क्विज़ फिर से दें">${IC.refresh} फिर से दें</button>` : ""}
+                    ${hasSavedQs && wrongCount > 0 ? `<button type="button" class="btn btn-sm btn-accent" data-hist-retry-wrong="${origIdx}" title="इस क्विज़ के केवल गलत/छोड़े प्रश्न दोहराएँ">${IC.zap} गलत (${wrongCount})</button>` : ""}
+                    ${hasSavedQs ? `<button type="button" class="btn btn-sm" data-hist-addcat="${origIdx}" title="Saved Set में सेव करें">${IC.bookmark} Set+</button>` : ""}
+                    <button type="button" class="btn btn-sm" data-hist-del="${origIdx}" aria-label="इतिहास से हटाएँ" title="हटाएँ">${IC.trash}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
           .join("")
-      : "<li>अभी कोई क्विज़ पूरा नहीं किया गया है।</li>";
+      : `<div style="color:var(--text-muted);font-size:0.9rem;">अभी कोई क्विज़ पूरा नहीं किया गया है।</div>`;
 
-    container.innerHTML = `
-      <div class="card">
-        <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.sliders} <span>Manual Quiz Builder &amp; CBT Test Center (${getYearModeLabel()})</span></h1>
-        <p style="color:var(--text-muted);margin-bottom:0;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के अनुसार विषय, अध्याय, टॉपिक, प्रश्नों की संख्या और टाइमर चुनकर क्विज़ बनाएँ।</p>
-      </div>
+    ensureCustomQuizStores();
+    const savedSets = state.progress.savedQuizSets || [];
+    const customQs = state.progress.customQuestions || [];
+    const savedSetCategories = getAllSavedSetCategories().filter(
+      (c) =>
+        isCustomSavedCategory(c) ||
+        savedSets.some((s) => (s.category || "").toLowerCase() === c.toLowerCase())
+    );
+    if (
+      selectedSavedSetCategory !== "ALL" &&
+      !savedSetCategories.some((c) => c.toLowerCase() === selectedSavedSetCategory.toLowerCase())
+    ) {
+      selectedSavedSetCategory = "ALL";
+    }
+    const visibleSavedSets =
+      selectedSavedSetCategory === "ALL"
+        ? savedSets
+        : savedSets.filter((s) => (s.category || "").toLowerCase() === selectedSavedSetCategory.toLowerCase());
 
-      <!-- Custom Manual Quiz Builder -->
+    const savedSetsHtml = visibleSavedSets.length
+      ? visibleSavedSets
+          .map((setObj) => {
+            const setQs = resolveQuestionsByIds(setObj.questionIds || []);
+            const hasCustom = setQs.some((q) => q.custom);
+            const cfg = setObj.config || {};
+            const catLbl = setObj.category || "अभ्यास (Practice)";
+            return `
+              <div class="saved-set-item">
+                <div class="saved-set-top">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                      <span class="badge ${isCustomSavedCategory(catLbl) ? "badge-purple" : "badge-blue"}">${IC.tag} ${escapeHtml(catLbl)}</span>
+                      <span class="badge ${setQs.length ? "badge-green" : "badge-amber"}">${setQs.length} प्रश्न</span>
+                      ${hasCustom ? `<span class="badge badge-amber">Custom Qs</span>` : ""}
+                      <span class="meta-pill-muted">${cfg.timerOn !== false ? `${Number(cfg.timerMin) || 15} मिनट` : "No Timer"} • +${Number(cfg.marksCorrect) || 1}${Number(cfg.negMarks) ? ` / -${Number(cfg.negMarks)}` : ""}</span>
+                    </div>
+                    <strong style="font-size:0.94rem;display:block;">${escapeHtml(setObj.name)}</strong>
+                    ${!setQs.length ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">खाली सेट — "+ जोड़ें" से प्रश्न डालें।</div>` : ""}
+                  </div>
+                  <div class="saved-set-actions">
+                    <button type="button" class="btn btn-sm btn-primary" data-saved-start="${escapeHtml(setObj.id)}" ${setQs.length ? "" : "disabled"} title="यह सेट शुरू करें">${IC.play} शुरू करें</button>
+                    <button type="button" class="btn btn-sm" data-saved-addq="${escapeHtml(setObj.id)}" title="इस सेट में नया या Bank का प्रश्न जोड़ें">${IC.plus} जोड़ें</button>
+                    <button type="button" class="btn btn-sm" data-saved-edit="${escapeHtml(setObj.id)}" title="नाम, Category व प्रश्न बदलें">${IC.edit}</button>
+                    <button type="button" class="btn btn-sm" data-saved-del="${escapeHtml(setObj.id)}" aria-label="सेट हटाएँ" title="हटाएँ">${IC.trash}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<div style="color:var(--text-muted);font-size:0.88rem;">${
+          savedSets.length
+            ? "इस Category में अभी कोई Saved Set नहीं है।"
+            : "अभी कोई Saved Set नहीं है — '+ नया Set' से बनाएँ या Custom Quiz से सेव करें।"
+        }</div>`;
+
+    const customQListHtml = customQs.length
+      ? customQs
+          .map((q) => {
+            const ansTxt = q.options && q.options[q.ans] ? `(${String.fromCharCode(65 + q.ans)}) ${q.options[q.ans]}` : "";
+            return `
+              <div class="custom-q-item">
+                <div class="custom-q-top">
+                  <div style="min-width:0;flex:1;">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px;">
+                      <span class="badge badge-purple">${escapeHtml(q.subject)} • Y${getQuestionYear(q)}</span>
+                      <span class="badge badge-blue">${escapeHtml(q.topic || "Custom")}</span>
+                    </div>
+                    <strong style="font-size:0.9rem;display:block;">${escapeHtml(q.q)}</strong>
+                    <div style="font-size:0.8rem;color:var(--success);margin-top:3px;">उत्तर: ${escapeHtml(ansTxt)}</div>
+                  </div>
+                  <div class="custom-q-actions">
+                    <button type="button" class="btn btn-sm" data-cq-addset="${escapeHtml(String(q.id))}" title="किसी Saved Set में जोड़ें">${IC.bookmark} Set+</button>
+                    <button type="button" class="btn btn-sm" data-cq-edit="${escapeHtml(String(q.id))}" title="संपादित करें">${IC.edit}</button>
+                    <button type="button" class="btn btn-sm" data-cq-del="${escapeHtml(String(q.id))}" title="हटाएँ">${IC.trash}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<div style="color:var(--text-muted);font-size:0.88rem;">अभी कोई कस्टम प्रश्न नहीं जोड़ा गया है।</div>`;
+
+    const plannedCount = getBuilderSelectedCount(b, selectedPool);
+    const hasAdvFilters = b.chapters.length > 0 || b.topic !== "ALL" || b.distMode !== "auto";
+    const advIsOpen = builderAdvOpen || hasAdvFilters || b.chapterPickerOpen;
+    const advSummaryParts = [
+      b.chapters.length ? `${b.chapters.length} अध्याय` : "सभी अध्याय",
+      b.topic === "ALL" ? "सभी टॉपिक" : b.topic,
+      `+${b.marksCorrect}/${b.negMarks > 0 ? `-${b.negMarks}` : "0"}`,
+      b.instantFeedback ? "Instant" : null
+    ].filter(Boolean);
+
+    const tabDefs = [
+      { id: "builder", label: "🛠️ Custom Quiz" },
+      { id: "sets", label: `🔖 Saved Sets (${savedSets.length})` },
+      { id: "mocks", label: `📝 Mock Tests & इतिहास` }
+    ];
+
+    const builderTabHtml = `
       <div class="card" style="border:2px solid var(--primary-soft);">
-        <h2 class="title-with-icon" style="margin-top:0;color:var(--primary);font-size:1.18rem;">${IC.sliders} <span>Custom / Manual Quiz बनाएँ (${getYearModeLabel()})</span></h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 class="title-with-icon" style="margin:0;color:var(--primary);font-size:1.15rem;">${IC.sliders} <span>Custom Quiz बनाएँ</span></h2>
+          ${hasAdvFilters ? `<button type="button" class="btn btn-sm" id="resetBuilderFiltersBtn">${IC.refresh} फ़िल्टर रीसेट</button>` : ""}
+        </div>
 
-        <label class="field-label" style="margin-bottom:10px;">0. प्रश्न बैंक स्रोत (Question Bank Source)
+        <label class="field-label" style="margin-bottom:8px;">प्रश्न स्रोत (Source)
           <select id="bldSourceSel" class="field-select">
             <option value="official" ${b.source === "official" ? "selected" : ""}>Official NIMI &amp; AITT (${getQuizBuilderBank("official").length} Qs — ${getYearModeLabel()})</option>
-            <option value="pyq" ${b.source === "pyq" ? "selected" : ""}>CBT PYQ Bank (${getQuizBuilderBank("pyq").length} Qs — ${state.yearFilter === "y2" ? "Year 1 Only" : getYearModeLabel()})</option>
+            <option value="pyq" ${b.source === "pyq" ? "selected" : ""}>CBT PYQ Bank (${getQuizBuilderBank("pyq").length} Qs${state.yearFilter === "y2" ? " — केवल Year 1 में" : ` — ${getYearModeLabel()}`})</option>
+            <option value="custom" ${b.source === "custom" ? "selected" : ""}>मेरे कस्टम प्रश्न (${getQuizBuilderBank("custom").length} Qs — ${getYearModeLabel()})</option>
             <option value="all" ${b.source === "all" ? "selected" : ""}>Combined All (${getQuizBuilderBank("all").length} Qs — ${getYearModeLabel()})</option>
           </select>
         </label>
 
-        <div style="font-weight:700;font-size:0.88rem;margin-bottom:4px;">1. विषय चुनें (Subjects):</div>
+        ${
+          state.yearFilter === "y2" && b.source === "pyq"
+            ? `<div class="callout warn" style="margin:8px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span>CBT PYQ Bank के प्रश्न Year 1 सत्र के हैं।</span>
+                <button type="button" class="btn btn-sm" id="bldSwitchMixForPyqBtn">Mix (All) पर स्विच करें</button>
+              </div>`
+            : ""
+        }
+
+        <div style="font-weight:700;font-size:0.86rem;margin:10px 0 4px;">विषय चुनें (Subjects):</div>
         <div class="chip-row">
           ${["TT", "ES", "WCS", "ED"]
             .map(
@@ -2931,119 +5932,208 @@
             .join("")}
         </div>
 
-        <div style="margin:10px 0 4px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <span style="font-weight:700;font-size:0.86rem;">अध्याय फ़िल्टर (Chapter Filter — Optional):</span>
-            ${b.chapters.length ? `<button type="button" class="btn btn-sm" id="bldClearChaptersBtn" style="min-height:30px;padding:3px 10px;font-size:0.76rem;">सभी अध्याय दिखाएँ (Clear)</button>` : ""}
-          </div>
-          <div class="chip-row">
-            ${
-              b.chapters.length
-                ? b.chapters
-                    .map((cid) => {
-                      const chObj = allChapters.find((c) => c.id === cid);
-                      const lbl = chObj ? chObj.title : cid;
-                      return `<button type="button" class="check-chip" data-remove-bld-ch="${cid}" title="फ़िल्टर हटाएँ" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary);">${lbl} ✕</button>`;
-                    })
-                    .join("")
-                : `<span style="font-size:0.82rem;color:var(--text-muted);">अभी सभी चुने गए विषयों के अध्याय शामिल हैं।</span>`
-            }
-            ${
-              availChapters.length
-                ? `<select id="bldAddChapterSel" class="field-select" style="width:auto;min-width:min(210px,100%);min-height:40px;padding:6px 10px;">
-                    <option value="">+ किसी अध्याय को फ़िल्टर में जोड़ें...</option>
-                    ${availChapters.map((c) => `<option value="${c.id}">${c.subjectId}: ${c.title}</option>`).join("")}
-                  </select>`
-                : ""
-            }
-          </div>
-        </div>
-
-        <div class="control-grid">
-          <label class="field-label">2. टॉपिक फ़िल्टर (Topic)
-            <select id="bldTopicSel" class="field-select">
-              ${allTopics.map((t) => `<option value="${t}" ${b.topic === t ? "selected" : ""}>${t === "ALL" ? "सभी चुने गए टॉपिक (All)" : t}</option>`).join("")}
-            </select>
-          </label>
-
-          <label class="field-label">3. विभाजन तरीका (Distribution)
-            <select id="bldDistMode" class="field-select">
-              <option value="auto" ${b.distMode === "auto" ? "selected" : ""}>Auto Mix (समानुपातिक)</option>
-              <option value="pct" ${b.distMode === "pct" ? "selected" : ""}>Subject-wise % (प्रतिशत से)</option>
-              <option value="count" ${b.distMode === "count" ? "selected" : ""}>Subject-wise संख्या (Exact Count)</option>
-            </select>
-          </label>
-
+        <div class="control-grid" style="margin-bottom:4px;">
           ${
             b.distMode !== "count"
               ? `
-            <label class="field-label">4. कुल प्रश्न (Max उपलब्ध: ${selectedPool.length})
-              <input type="number" id="bldTotalQ" class="field-input" min="1" max="${Math.max(1, selectedPool.length)}" value="${Math.min(b.totalQ, Math.max(1, selectedPool.length))}" />
+            <label class="field-label">प्रश्नों की संख्या (Max ${selectedPool.length})
+              <input type="number" id="bldTotalQ" class="field-input" min="1" max="${Math.max(1, selectedPool.length)}" value="${Math.min(Math.max(1, b.totalQ), Math.max(1, selectedPool.length))}" />
             </label>
           `
               : ""
           }
-        </div>
-
-        ${distDetailHtml}
-
-        <div class="control-grid">
-          <label class="field-label">5. टाइमर (Timer)
+          <label class="field-label">टाइमर (Timer)
             <select id="bldTimerOn" class="field-select">
               <option value="1" ${b.timerOn ? "selected" : ""}>⏱️ Timer ON</option>
-              <option value="0" ${!b.timerOn ? "selected" : ""}>♾️ No Timer (बिना टाइमर)</option>
+              <option value="0" ${!b.timerOn ? "selected" : ""}>♾️ No Timer</option>
             </select>
           </label>
-
           ${
             b.timerOn
               ? `
-            <label class="field-label">टाइमर समय (मिनट में)
+            <label class="field-label">समय (मिनट में)
               <input type="number" id="bldTimerMin" class="field-input" min="1" max="180" value="${b.timerMin}" />
             </label>
           `
               : ""
           }
-
-          <label class="field-label">6. सही उत्तर अंक (Marks/Q)
-            <select id="bldMarksPos" class="field-select">
-              <option value="1" ${b.marksCorrect === 1 ? "selected" : ""}>+1 Mark (NIMI Standard Drill)</option>
-              <option value="2" ${b.marksCorrect === 2 ? "selected" : ""}>+2 Marks (NCVT CBT Pattern)</option>
-              <option value="4" ${b.marksCorrect === 4 ? "selected" : ""}>+4 Marks</option>
-            </select>
-          </label>
-
-          <label class="field-label">7. Negative Marking (गलत उत्तर पर)
-            <select id="bldMarksNeg" class="field-select">
-              <option value="0" ${b.negMarks === 0 ? "selected" : ""}>No Negative (0) — NCVT CBT नियम</option>
-              <option value="0.25" ${b.negMarks === 0.25 ? "selected" : ""}>-0.25 Mark</option>
-              <option value="0.33" ${b.negMarks === 0.33 ? "selected" : ""}>-0.33 (1/3) Mark</option>
-              <option value="0.5" ${b.negMarks === 0.5 ? "selected" : ""}>-0.50 Mark</option>
-              <option value="1" ${b.negMarks === 1 ? "selected" : ""}>-1.00 Mark</option>
-            </select>
-          </label>
         </div>
 
-        <div class="chip-row">
-          <label class="check-chip">
-            <input type="checkbox" id="bldHintsChk" ${b.hintsEnabled ? "checked" : ""} />
-            <span>${IC.bulb} Hints उपलब्ध रखें</span>
-          </label>
-          <label class="check-chip">
-            <input type="checkbox" id="bldInstantChk" ${b.instantFeedback ? "checked" : ""} />
-            <span>${IC.zap} Instant Practice (क्लिक करते ही बताएं सही/गलत क्यों हुआ)</span>
-          </label>
-        </div>
-
-        <div style="margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
-          <button class="btn btn-primary" id="startCustomQuizBtn" ${selectedPool.length ? "" : "disabled"}>
-            ${IC.play} Custom Quiz शुरू करें
+        <div class="builder-adv-box">
+          <button type="button" class="builder-adv-toggle" id="toggleBuilderAdvBtn" aria-expanded="${advIsOpen ? "true" : "false"}">
+            <span>⚙️ अध्याय, टॉपिक, विभाजन व अंक (Advanced)</span>
+            <span class="builder-adv-meta">${escapeHtml(advSummaryParts.join(" • "))} ${advIsOpen ? IC.chevronDown : IC.chevronRight}</span>
           </button>
-          ${!selectedPool.length ? `<span style="font-size:0.84rem;color:var(--danger);font-weight:600;">कृपया ऊपर कम से कम 1 विषय चुनें।</span>` : ""}
+          <div class="builder-adv-body ${advIsOpen ? "" : "hidden"}" id="builderAdvBody">
+            <div style="margin:10px 0 4px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <span style="font-weight:700;font-size:0.84rem;">अध्याय फ़िल्टर (Optional):</span>
+                ${b.chapters.length ? `<button type="button" class="btn btn-sm" id="bldClearChaptersBtn" style="min-height:28px;padding:2px 8px;font-size:0.75rem;">Clear</button>` : ""}
+              </div>
+              <div class="chip-row" id="bldChChipsRow">
+                ${
+                  b.chapters.length
+                    ? b.chapters
+                        .map((cid) => {
+                          const chObj = allChapters.find((c) => c.id === cid);
+                          const lbl = chObj ? chObj.title : cid;
+                          return `<button type="button" class="check-chip" data-remove-bld-ch="${escapeHtml(cid)}" title="फ़िल्टर हटाएँ" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary);">${escapeHtml(lbl)} ✕</button>`;
+                        })
+                        .join("")
+                    : `<span style="font-size:0.8rem;color:var(--text-muted);">सभी चुने गए विषयों के अध्याय शामिल हैं।</span>`
+                }
+                ${
+                  pickerChapters.length
+                    ? `<div class="ch-picker" id="bldChapterPicker">
+                        <button type="button" class="field-select ch-picker-trigger" id="bldChapterPickerBtn" aria-expanded="${b.chapterPickerOpen ? "true" : "false"}" aria-haspopup="listbox">
+                          <span>${b.chapters.length ? `+ अध्याय (${b.chapters.length})` : "+ अध्याय चुनें..."}</span>
+                          ${IC.chevronDown}
+                        </button>
+                        <div class="ch-picker-dropdown ${b.chapterPickerOpen ? "" : "hidden"}" id="bldChapterDropdown" role="listbox" aria-multiselectable="true">
+                          <div class="ch-picker-toolbar">
+                            <input type="search" id="bldChSearchInp" class="field-input" value="${escapeHtml(b.chapterSearch || "")}" placeholder="अध्याय खोजें..." autocomplete="off" />
+                            <button type="button" class="btn btn-sm" id="bldChDoneBtn">ठीक है</button>
+                          </div>
+                          <div class="ch-picker-list" id="bldChList">
+                            ${renderChapterPickerListHtml(visiblePickerChapters)}
+                          </div>
+                        </div>
+                      </div>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="control-grid">
+              <label class="field-label">टॉपिक फ़िल्टर (Topic)
+                <select id="bldTopicSel" class="field-select">
+                  ${allTopics.map((t) => `<option value="${escapeHtml(t)}" ${b.topic === t ? "selected" : ""}>${t === "ALL" ? "सभी टॉपिक (All)" : escapeHtml(t)}</option>`).join("")}
+                </select>
+              </label>
+
+              <label class="field-label">विभाजन तरीका (Distribution)
+                <select id="bldDistMode" class="field-select">
+                  <option value="auto" ${b.distMode === "auto" ? "selected" : ""}>Auto Mix (समानुपातिक)</option>
+                  <option value="pct" ${b.distMode === "pct" ? "selected" : ""}>Subject-wise % (प्रतिशत)</option>
+                  <option value="count" ${b.distMode === "count" ? "selected" : ""}>Subject-wise संख्या (Count)</option>
+                </select>
+              </label>
+
+              <label class="field-label">सही अंक (Marks/Q)
+                <select id="bldMarksPos" class="field-select">
+                  <option value="1" ${b.marksCorrect === 1 ? "selected" : ""}>+1 Mark (NIMI Drill)</option>
+                  <option value="2" ${b.marksCorrect === 2 ? "selected" : ""}>+2 Marks (NCVT CBT)</option>
+                  <option value="4" ${b.marksCorrect === 4 ? "selected" : ""}>+4 Marks</option>
+                </select>
+              </label>
+
+              <label class="field-label">Negative Marking
+                <select id="bldMarksNeg" class="field-select">
+                  <option value="0" ${b.negMarks === 0 ? "selected" : ""}>0 (No Negative)</option>
+                  <option value="0.25" ${b.negMarks === 0.25 ? "selected" : ""}>-0.25</option>
+                  <option value="0.33" ${b.negMarks === 0.33 ? "selected" : ""}>-0.33</option>
+                  <option value="0.5" ${b.negMarks === 0.5 ? "selected" : ""}>-0.50</option>
+                  <option value="1" ${b.negMarks === 1 ? "selected" : ""}>-1.00</option>
+                </select>
+              </label>
+            </div>
+
+            ${distDetailHtml}
+
+            <div class="chip-row" style="margin-bottom:0;">
+              <label class="check-chip">
+                <input type="checkbox" id="bldHintsChk" ${b.hintsEnabled ? "checked" : ""} />
+                <span>${IC.bulb} Hints</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" id="bldInstantChk" ${b.instantFeedback ? "checked" : ""} />
+                <span>${IC.zap} Instant Practice</span>
+              </label>
+            </div>
+          </div>
         </div>
+
+        <div class="builder-summary-bar">
+          <div class="builder-summary-meta" id="bldLiveSummary"></div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn" id="saveBuilderSetBtn" ${plannedCount ? "" : "disabled"}>
+              ${IC.bookmark} Set में सेव करें
+            </button>
+            <button type="button" class="btn btn-primary" id="startCustomQuizBtn" ${plannedCount ? "" : "disabled"}>
+              ${IC.play} क्विज़ शुरू करें
+            </button>
+          </div>
+        </div>
+        ${!selectedPool.length ? `<div style="margin-top:8px;font-size:0.84rem;color:var(--danger);font-weight:600;">${b.source === "custom" ? "इस सत्र/स्रोत में अभी कस्टम प्रश्न नहीं हैं — ऊपर '+ Custom Quiz / प्रश्न जोड़ें' से जोड़ें।" : "कृपया कम से कम 1 विषय चुनें या फ़िल्टर बदलें।"}</div>` : ""}
+      </div>
+    `;
+
+    const setsTabHtml = `
+      <div class="card" id="savedQuizSetsCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.bookmark} <span>मेरे Saved Quiz Sets (${savedSets.length})</span></h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" id="savedCardAddCustomBtn">${IC.plus} नया Set</button>
+            <button type="button" class="btn btn-sm" id="savedCardManageCatsBtn">${IC.tag} Categories</button>
+          </div>
+        </div>
+        <div class="filter-pill-row" style="margin-bottom:10px;">
+          <button type="button" class="settings-tab-btn ${selectedSavedSetCategory === "ALL" ? "active" : ""}" data-saved-cat-filter="ALL">सभी (${savedSets.length})</button>
+          ${savedSetCategories
+            .map((cat) => {
+              const cnt = savedSets.filter((s) => (s.category || "").toLowerCase() === cat.toLowerCase()).length;
+              const isAct = selectedSavedSetCategory.toLowerCase() === cat.toLowerCase();
+              return `<button type="button" class="settings-tab-btn ${isAct ? "active" : ""}" data-saved-cat-filter="${escapeHtml(cat)}">${escapeHtml(cat)} (${cnt})</button>`;
+            })
+            .join("")}
+        </div>
+        <div class="saved-sets-list">${savedSetsHtml}</div>
       </div>
 
-      <!-- Quick Presets -->
+      <div class="card" id="customQuestionsCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 class="title-with-icon" style="margin:0;">${IC.edit} <span>मेरे कस्टम प्रश्न (${customQs.length})</span></h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${customQs.length ? `<button type="button" class="btn btn-sm btn-primary" id="startAllCustomQsBtn">${IC.play} अभ्यास करें</button><button type="button" class="btn btn-sm" id="saveAllCustomQsSetBtn">${IC.bookmark} Set में सेव</button>` : ""}
+            <button type="button" class="btn btn-sm" id="toggleCustomQsBtn">${showCustomQuestionsManager ? "सूची छिपाएँ" : `सूची देखें (${customQs.length})`}</button>
+            <button type="button" class="btn btn-sm btn-accent" id="addCustomQStandaloneBtn">${IC.plus} नया प्रश्न</button>
+          </div>
+        </div>
+        ${showCustomQuestionsManager ? `<div class="custom-q-list" style="margin-top:10px;">${customQListHtml}</div>` : ""}
+      </div>
+    `;
+
+    const mocksTabHtml = `
+      ${(() => {
+        const mLen = getMistakeQuestions().length;
+        const bLen = getBookmarkedQuestions().length;
+        if (!mLen && !bLen) return "";
+        return `
+          <div class="grid-2">
+            ${mLen ? `
+              <div class="card" style="border-left:4px solid var(--danger);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <h3 style="margin-top:0;">❌ Mistake Book (${mLen} प्रश्न)</h3>
+                  <p style="font-size:0.86rem;color:var(--text-muted);">गलत हुए प्रश्नों का रिवीज़न टेस्ट (सही हल करने पर स्वतः हटते हैं)।</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-danger-outline" id="qbMistakeQuizBtn" style="flex:1;">${IC.zap} Mistake Book क्विज़ शुरू करें</button>
+                  <button type="button" class="btn btn-sm" id="qbClearMistakesBtn" title="Mistake Book साफ़ करें">${IC.trash}</button>
+                </div>
+              </div>
+            ` : ""}
+            ${bLen ? `
+              <div class="card" style="border-left:4px solid var(--accent);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <h3 style="margin-top:0;">★ Bookmarked Questions (${bLen} प्रश्न)</h3>
+                  <p style="font-size:0.86rem;color:var(--text-muted);">Save ★ किए गए महत्वपूर्ण प्रश्नों का अभ्यास सेट।</p>
+                </div>
+                <button type="button" class="btn btn-accent" id="qbBookmarkQuizBtn">${IC.star} Bookmarked क्विज़ शुरू करें</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      })()}
       <div class="grid-2">
         ${presetBtns
           .map(
@@ -3061,125 +6151,583 @@
       </div>
 
       <div class="card">
-        <h3 class="title-with-icon" style="margin-top:0;">${IC.chart} <span>हाल के क्विज़ स्कोर</span></h3>
-        <ul>${historyHtml}</ul>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 class="title-with-icon" style="margin:0;">${IC.chart} <span>क्विज़ स्कोर इतिहास (${histList.length})</span></h3>
+          ${histList.length > 5 ? `<button type="button" class="btn btn-sm" id="toggleAllHistBtn">${showAllQuizHistory ? "केवल हाल के 5 दिखाएँ" : `सभी ${histList.length} दिखाएँ`}</button>` : ""}
+        </div>
+        <div class="quiz-history-list">${historyHtml}</div>
       </div>
     `;
 
-    // Builder Listeners
-    document.getElementById("bldSourceSel").addEventListener("change", (e) => {
-      b.source = e.target.value;
-      b.topic = "ALL";
-      renderQuizHome(container);
-    });
-    container.querySelectorAll("[data-bld-sub]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        const s = cb.getAttribute("data-bld-sub");
-        if (cb.checked && !b.subjects.includes(s)) b.subjects.push(s);
-        else if (!cb.checked) b.subjects = b.subjects.filter((x) => x !== s);
-        renderQuizHome(container);
-      });
-    });
-    document.getElementById("bldClearChaptersBtn")?.addEventListener("click", () => {
-      b.chapters = [];
-      renderQuizHome(container);
-    });
-    container.querySelectorAll("[data-remove-bld-ch]").forEach((btn) => {
+    container.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+          <div style="flex:1;min-width:220px;">
+            <h1 class="title-with-icon" style="margin:0;font-size:1.35rem;">${IC.quiz} <span>CBT क्विज़ व Custom Sets (${getYearModeLabel()})</span></h1>
+            <p style="color:var(--text-muted);margin:4px 0 0;font-size:0.88rem;">Custom Quiz बनाएँ, अपने Saved Sets व्यवस्थित करें, या NIMI/PYQ Mock Tests दें।</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="openCustomQuizAddBtn">${IC.plus} Custom Quiz / प्रश्न जोड़ें</button>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Quiz Center Tabs">
+          ${tabDefs
+            .map(
+              (t) => `<button type="button" class="settings-tab-btn ${activeQuizTab === t.id ? "active" : ""}" id="quizTabBtn-${t.id}" role="tab" aria-controls="quizTabPanel" aria-selected="${activeQuizTab === t.id ? "true" : "false"}" data-quiz-tab="${t.id}">${t.label}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div id="quizTabPanel" role="tabpanel" aria-labelledby="quizTabBtn-${activeQuizTab}">
+        ${activeQuizTab === "builder" ? builderTabHtml : activeQuizTab === "sets" ? setsTabHtml : mocksTabHtml}
+      </div>
+    `;
+
+    const quizTabBtns = Array.from(container.querySelectorAll("[data-quiz-tab]"));
+    quizTabBtns.forEach((btn, tIdx) => {
       btn.addEventListener("click", () => {
-        const cid = btn.getAttribute("data-remove-bld-ch");
-        b.chapters = b.chapters.filter((x) => x !== cid);
+        activeQuizTab = btn.getAttribute("data-quiz-tab") || "builder";
         renderQuizHome(container);
       });
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const nextIdx = (tIdx + (e.key === "ArrowRight" ? 1 : -1) + quizTabBtns.length) % quizTabBtns.length;
+          const nextTab = quizTabBtns[nextIdx].getAttribute("data-quiz-tab") || "builder";
+          activeQuizTab = nextTab;
+          renderQuizHome(container);
+          document.getElementById(`quizTabBtn-${nextTab}`)?.focus();
+        }
+      });
     });
-    document.getElementById("bldAddChapterSel")?.addEventListener("change", (e) => {
-      const cid = e.target.value;
-      if (cid && !b.chapters.includes(cid)) {
-        b.chapters.push(cid);
-        renderQuizHome(container);
+
+    document.getElementById("openCustomQuizAddBtn")?.addEventListener("click", () => {
+      openCustomQuizAddModal({
+        targetSetId: "__NEW__",
+        onDone: () => {
+          activeQuizTab = "sets";
+        }
+      });
+    });
+
+    function getLivePool() {
+      return getBuilderFilteredPool(bank, b);
+    }
+
+    function syncBuilderSummaryUI() {
+      const livePool = getLivePool();
+      const cnt = getBuilderSelectedCount(b, livePool);
+      const sumEl = document.getElementById("bldLiveSummary");
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <span class="badge badge-blue">उपलब्ध: ${livePool.length}</span>
+          <span class="badge ${cnt > 0 ? "badge-green" : "badge-red"}">चुने गए: ${cnt} प्रश्न</span>
+          <span class="meta-pill-muted">${b.timerOn ? `${b.timerMin} मिनट` : "No Timer"} • +${b.marksCorrect}/${b.negMarks > 0 ? `-${b.negMarks}` : "0"}</span>
+        `;
       }
-    });
-    document.getElementById("bldTopicSel").addEventListener("change", (e) => {
-      b.topic = e.target.value;
-      renderQuizHome(container);
-    });
-    document.getElementById("bldDistMode").addEventListener("change", (e) => {
-      b.distMode = e.target.value;
-      renderQuizHome(container);
-    });
-    const totEl = document.getElementById("bldTotalQ");
-    if (totEl) {
-      totEl.addEventListener("change", (e) => {
-        const maxQ = Math.max(1, selectedPool.length);
-        b.totalQ = Math.min(maxQ, Math.max(1, Number(e.target.value) || 1));
-        e.target.value = String(b.totalQ);
+      const advMeta = document.querySelector("#toggleBuilderAdvBtn .builder-adv-meta");
+      if (advMeta) {
+        const parts = [
+          b.chapters.length ? `${b.chapters.length} अध्याय` : "सभी अध्याय",
+          b.topic === "ALL" ? "सभी टॉपिक" : b.topic,
+          `+${b.marksCorrect}/${b.negMarks > 0 ? `-${b.negMarks}` : "0"}`,
+          b.instantFeedback ? "Instant" : null
+        ].filter(Boolean);
+        advMeta.innerHTML = `${escapeHtml(parts.join(" • "))} ${advIsOpen ? IC.chevronDown : IC.chevronRight}`;
+      }
+      const startBtn = document.getElementById("startCustomQuizBtn");
+      const saveBtn = document.getElementById("saveBuilderSetBtn");
+      if (startBtn) startBtn.disabled = cnt === 0;
+      if (saveBtn) saveBtn.disabled = cnt === 0;
+      const pctEl = document.getElementById("bldPctSumVal");
+      if (pctEl) {
+        const curPctSum = b.subjects.reduce((acc, s) => acc + Math.max(0, Number(b.pct[s]) || 0), 0);
+        pctEl.textContent = `${curPctSum}%`;
+      }
+    }
+
+    if (activeQuizTab === "builder") {
+      syncBuilderSummaryUI();
+
+      document.getElementById("bldSourceSel")?.addEventListener("change", (e) => {
+        b.source = e.target.value;
+        b.topic = "ALL";
+        renderQuizHome(container);
+      });
+      document.getElementById("bldSwitchMixForPyqBtn")?.addEventListener("click", () => {
+        setYearFilterAndRefresh("mix");
+      });
+      document.getElementById("resetBuilderFiltersBtn")?.addEventListener("click", () => {
+        b.chapters = [];
+        b.topic = "ALL";
+        b.distMode = "auto";
+        b.chapterPickerOpen = false;
+        b.chapterSearch = "";
+        renderQuizHome(container);
+      });
+      document.getElementById("toggleBuilderAdvBtn")?.addEventListener("click", () => {
+        builderAdvOpen = !advIsOpen;
+        renderQuizHome(container);
+      });
+
+      container.querySelectorAll("[data-bld-sub]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const s = cb.getAttribute("data-bld-sub");
+          if (cb.checked && !b.subjects.includes(s)) b.subjects.push(s);
+          else if (!cb.checked) b.subjects = b.subjects.filter((x) => x !== s);
+          renderQuizHome(container);
+        });
+      });
+      document.getElementById("bldClearChaptersBtn")?.addEventListener("click", () => {
+        b.chapters = [];
+        renderQuizHome(container);
+      });
+      container.querySelectorAll("[data-remove-bld-ch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = btn.getAttribute("data-remove-bld-ch");
+          b.chapters = b.chapters.filter((x) => x !== cid);
+          renderQuizHome(container);
+        });
+      });
+      document.getElementById("bldChapterPickerBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        b.chapterPickerOpen = !b.chapterPickerOpen;
+        renderQuizHome(container);
+        if (b.chapterPickerOpen) {
+          setTimeout(() => document.getElementById("bldChSearchInp")?.focus(), 20);
+        }
+      });
+      document.getElementById("bldChDoneBtn")?.addEventListener("click", () => {
+        b.chapterPickerOpen = false;
+        renderQuizHome(container);
+      });
+      function syncChapterChipsWithoutWipingDropdown() {
+        const pickerTrigSpan = document.querySelector("#bldChapterPickerBtn > span");
+        if (pickerTrigSpan) {
+          pickerTrigSpan.textContent = b.chapters.length ? `+ अध्याय (${b.chapters.length})` : "+ अध्याय चुनें...";
+        }
+        const livePool = getLivePool();
+        const totInp = document.getElementById("bldTotalQ");
+        if (totInp) {
+          totInp.max = String(Math.max(1, livePool.length));
+        }
+        syncBuilderSummaryUI();
+      }
+      function bindPickerCheckboxes(rootEl) {
+        if (!rootEl) return;
+        rootEl.querySelectorAll("[data-picker-ch]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const cid = cb.getAttribute("data-picker-ch");
+            if (cb.checked && !b.chapters.includes(cid)) b.chapters.push(cid);
+            else if (!cb.checked) b.chapters = b.chapters.filter((x) => x !== cid);
+            cb.closest(".ch-picker-item")?.classList.toggle("checked", cb.checked);
+            b.chapterPickerOpen = true;
+            syncChapterChipsWithoutWipingDropdown();
+          });
+        });
+      }
+      document.getElementById("bldChSearchInp")?.addEventListener("input", (e) => {
+        b.chapterSearch = e.target.value;
+        const q = b.chapterSearch.trim().toLowerCase();
+        const listEl = document.getElementById("bldChList");
+        if (!listEl) return;
+        const filtered = q
+          ? pickerChapters.filter((c) => `${c.subjectId} ${c.title}`.toLowerCase().includes(q))
+          : pickerChapters;
+        listEl.innerHTML = renderChapterPickerListHtml(filtered);
+        bindPickerCheckboxes(listEl);
+      });
+      bindPickerCheckboxes(document.getElementById("bldChList"));
+
+      document.getElementById("bldTopicSel")?.addEventListener("change", (e) => {
+        b.topic = e.target.value;
+        renderQuizHome(container);
+      });
+      document.getElementById("bldDistMode")?.addEventListener("change", (e) => {
+        b.distMode = e.target.value;
+        builderAdvOpen = true;
+        renderQuizHome(container);
+      });
+
+      const totEl = document.getElementById("bldTotalQ");
+      if (totEl) {
+        totEl.addEventListener("input", (e) => {
+          const maxQ = Math.max(1, getLivePool().length);
+          const raw = Number(e.target.value);
+          if (Number.isFinite(raw) && raw > 0) {
+            b.totalQ = Math.min(maxQ, Math.floor(raw));
+            syncBuilderSummaryUI();
+          }
+        });
+        totEl.addEventListener("change", (e) => {
+          const maxQ = Math.max(1, getLivePool().length);
+          b.totalQ = Math.min(maxQ, Math.max(1, Math.floor(Number(e.target.value) || 1)));
+          e.target.value = String(b.totalQ);
+          syncBuilderSummaryUI();
+        });
+      }
+
+      container.querySelectorAll("[data-pct-sub]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          b.pct[inp.getAttribute("data-pct-sub")] = Math.max(0, Number(e.target.value) || 0);
+          syncBuilderSummaryUI();
+        });
+      });
+      container.querySelectorAll("[data-cnt-sub]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const sub = inp.getAttribute("data-cnt-sub");
+          const maxSub = poolAvailBySub[sub] || 0;
+          b.counts[sub] = Math.min(maxSub, Math.max(0, Math.floor(Number(e.target.value) || 0)));
+          syncBuilderSummaryUI();
+        });
+        inp.addEventListener("change", (e) => {
+          const sub = inp.getAttribute("data-cnt-sub");
+          const maxSub = poolAvailBySub[sub] || 0;
+          const clamped = Math.min(maxSub, Math.max(0, Math.floor(Number(e.target.value) || 0)));
+          b.counts[sub] = clamped;
+          e.target.value = String(clamped);
+          syncBuilderSummaryUI();
+        });
+      });
+
+      document.getElementById("bldTimerOn")?.addEventListener("change", (e) => {
+        b.timerOn = e.target.value === "1";
+        renderQuizHome(container);
+      });
+      const tmEl = document.getElementById("bldTimerMin");
+      if (tmEl) {
+        tmEl.addEventListener("input", (e) => {
+          const raw = Number(e.target.value);
+          if (Number.isFinite(raw) && raw > 0) {
+            b.timerMin = Math.min(180, Math.floor(raw));
+            syncBuilderSummaryUI();
+          }
+        });
+        tmEl.addEventListener("change", (e) => {
+          b.timerMin = Math.min(180, Math.max(1, Math.floor(Number(e.target.value) || 10)));
+          e.target.value = String(b.timerMin);
+          syncBuilderSummaryUI();
+        });
+      }
+
+      document.getElementById("bldMarksPos")?.addEventListener("change", (e) => {
+        b.marksCorrect = Number(e.target.value);
+        syncBuilderSummaryUI();
+      });
+      document.getElementById("bldMarksNeg")?.addEventListener("change", (e) => {
+        b.negMarks = Number(e.target.value);
+        syncBuilderSummaryUI();
+      });
+      document.getElementById("bldHintsChk")?.addEventListener("change", (e) => {
+        b.hintsEnabled = e.target.checked;
+        syncBuilderSummaryUI();
+      });
+      document.getElementById("bldInstantChk")?.addEventListener("change", (e) => {
+        b.instantFeedback = e.target.checked;
+        syncBuilderSummaryUI();
+      });
+
+      document.getElementById("startCustomQuizBtn")?.addEventListener("click", startCustomQuizFromBuilder);
+      document.getElementById("saveBuilderSetBtn")?.addEventListener("click", () => {
+        const chosen = selectQuestionsFromBuilder(b);
+        if (!chosen.length) {
+          showToast("कोई प्रश्न नहीं मिला — कृपया विषय/फ़िल्टर जाँचें।");
+          return;
+        }
+        const subLbl = b.subjects.join("+") || "Mix";
+        openSaveSetModal({
+          name: `Custom ${subLbl} (${chosen.length} Qs)`,
+          category: DEFAULT_SAVED_SET_CATEGORIES[0],
+          questions: chosen,
+          config: {
+            timerOn: b.timerOn,
+            timerMin: b.timerMin,
+            marksCorrect: b.marksCorrect,
+            negMarks: b.negMarks,
+            hintsEnabled: b.hintsEnabled,
+            instantFeedback: b.instantFeedback
+          },
+          onSaved: () => {
+            activeQuizTab = "sets";
+          }
+        });
       });
     }
 
-    container.querySelectorAll("[data-pct-sub]").forEach((inp) => {
-      inp.addEventListener("input", (e) => { b.pct[inp.getAttribute("data-pct-sub")] = Math.max(0, Number(e.target.value) || 0); });
-    });
-    container.querySelectorAll("[data-cnt-sub]").forEach((inp) => {
-      inp.addEventListener("input", (e) => { b.counts[inp.getAttribute("data-cnt-sub")] = Math.max(0, Number(e.target.value) || 0); });
-    });
+    if (activeQuizTab === "sets") {
+      document.getElementById("savedCardAddCustomBtn")?.addEventListener("click", () => {
+        openCustomQuizAddModal({ targetSetId: "__NEW__" });
+      });
+      document.getElementById("savedCardManageCatsBtn")?.addEventListener("click", () => {
+        openManageCategoriesModal(() => renderQuizHome(container));
+      });
+      document.getElementById("addCustomQStandaloneBtn")?.addEventListener("click", () => {
+        openCustomQuizAddModal({ targetSetId: "__NONE__" });
+      });
+      document.getElementById("startAllCustomQsBtn")?.addEventListener("click", () => {
+        if (!customQs.length) return;
+        const p = loadPrefs();
+        launchQuizWithConfig({
+          questions: shuffle(customQs),
+          label: `मेरे कस्टम प्रश्न (${customQs.length} Qs)`,
+          chapterId: null,
+          timerOn: p.quizDefaultTimerOn !== false,
+          timerMin: Math.max(5, Math.min(180, customQs.length)),
+          marksCorrect: Number(p.quizDefaultMarks) || 1,
+          negMarks: Number(p.quizDefaultNegMarks) || 0,
+          hintsEnabled: p.quizDefaultHints !== false,
+          instantFeedback: Boolean(p.quizDefaultInstant)
+        });
+      });
+      document.getElementById("saveAllCustomQsSetBtn")?.addEventListener("click", () => {
+        if (!customQs.length) return;
+        const p = loadPrefs();
+        openSaveSetModal({
+          name: `मेरे कस्टम प्रश्न (${customQs.length} Qs)`,
+          category: DEFAULT_SAVED_SET_CATEGORIES[0],
+          questions: customQs,
+          preferExisting: false,
+          config: {
+            timerOn: p.quizDefaultTimerOn !== false,
+            timerMin: Math.max(5, Math.min(180, customQs.length)),
+            marksCorrect: Number(p.quizDefaultMarks) || 1,
+            negMarks: Number(p.quizDefaultNegMarks) || 0,
+            hintsEnabled: p.quizDefaultHints !== false,
+            instantFeedback: Boolean(p.quizDefaultInstant)
+          }
+        });
+      });
+      document.getElementById("toggleCustomQsBtn")?.addEventListener("click", () => {
+        showCustomQuestionsManager = !showCustomQuestionsManager;
+        renderQuizHome(container);
+      });
 
-    document.getElementById("bldTimerOn").addEventListener("change", (e) => {
-      b.timerOn = e.target.value === "1";
-      renderQuizHome(container);
-    });
-    const tmEl = document.getElementById("bldTimerMin");
-    if (tmEl) {
-      tmEl.addEventListener("change", (e) => {
-        b.timerMin = Math.min(180, Math.max(1, Number(e.target.value) || 10));
-        e.target.value = String(b.timerMin);
+      container.querySelectorAll("[data-saved-cat-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSavedSetCategory = btn.getAttribute("data-saved-cat-filter") || "ALL";
+          renderQuizHome(container);
+        });
+      });
+      container.querySelectorAll("[data-saved-start]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-saved-start");
+          const setObj = (state.progress.savedQuizSets || []).find((s) => String(s.id) === String(sid));
+          if (!setObj) return;
+          const setQs = resolveQuestionsByIds(setObj.questionIds || []);
+          if (!setQs.length) {
+            showToast("इस सेट में कोई सक्रिय प्रश्न नहीं मिला।");
+            return;
+          }
+          const cfg = setObj.config || {};
+          launchQuizWithConfig({
+            questions: shuffle(setQs),
+            label: `${setObj.name} [${setObj.category || "Saved"}]`,
+            chapterId: null,
+            timerOn: cfg.timerOn !== false,
+            timerMin: Number(cfg.timerMin) || Math.max(5, setQs.length),
+            marksCorrect: Number(cfg.marksCorrect) || 1,
+            negMarks: Number(cfg.negMarks) || 0,
+            hintsEnabled: cfg.hintsEnabled !== false,
+            instantFeedback: Boolean(cfg.instantFeedback)
+          });
+        });
+      });
+      container.querySelectorAll("[data-saved-addq]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openCustomQuizAddModal({ targetSetId: btn.getAttribute("data-saved-addq") });
+        });
+      });
+      container.querySelectorAll("[data-saved-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openEditSavedSetModal(btn.getAttribute("data-saved-edit"), () => renderQuizHome(container));
+        });
+      });
+      container.querySelectorAll("[data-saved-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-saved-del");
+          if (!window.confirm("क्या आप यह Saved Quiz Set हटाना चाहते हैं?")) return;
+          state.progress.savedQuizSets = (state.progress.savedQuizSets || []).filter((s) => String(s.id) !== String(sid));
+          saveProgress();
+          renderQuizHome(container);
+          showToast("Saved Set हटा दिया गया।");
+        });
+      });
+      container.querySelectorAll("[data-cq-addset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-cq-addset");
+          const qObj = (state.progress.customQuestions || []).find((q) => String(q.id) === String(qid));
+          if (!qObj) return;
+          openSaveSetModal({
+            name: `${qObj.subject} — ${qObj.topic || "Custom Pick"}`,
+            category: DEFAULT_SAVED_SET_CATEGORIES[0],
+            questions: [qObj],
+            preferExisting: (state.progress.savedQuizSets || []).length > 0
+          });
+        });
+      });
+      container.querySelectorAll("[data-cq-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openCustomQuizAddModal({ editQuestionId: btn.getAttribute("data-cq-edit") });
+        });
+      });
+      container.querySelectorAll("[data-cq-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-cq-del");
+          if (!window.confirm("क्या आप यह कस्टम प्रश्न हटाना चाहते हैं?")) return;
+          deleteCustomQuestionById(qid);
+          renderQuizHome(container);
+          showToast("कस्टम प्रश्न हटा दिया गया।");
+        });
       });
     }
 
-    document.getElementById("bldMarksPos").addEventListener("change", (e) => { b.marksCorrect = Number(e.target.value); });
-    document.getElementById("bldMarksNeg").addEventListener("change", (e) => { b.negMarks = Number(e.target.value); });
-    document.getElementById("bldHintsChk").addEventListener("change", (e) => { b.hintsEnabled = e.target.checked; });
-    document.getElementById("bldInstantChk").addEventListener("change", (e) => { b.instantFeedback = e.target.checked; });
+    if (activeQuizTab === "mocks") {
+      document.getElementById("qbMistakeQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("mistakes"));
+      document.getElementById("qbClearMistakesBtn")?.addEventListener("click", () => {
+        if (!window.confirm("क्या आप Mistake Book के सभी प्रश्न साफ़ करना चाहते हैं?")) return;
+        state.progress.wrongQuestionIds = {};
+        saveProgress();
+        renderQuizHome(container);
+        showToast("Mistake Book साफ़ कर दी गई।");
+      });
+      document.getElementById("qbBookmarkQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("bookmarks"));
+      container.querySelectorAll("[data-start-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => startPresetQuiz(btn.getAttribute("data-start-preset")));
+      });
+      document.getElementById("toggleAllHistBtn")?.addEventListener("click", () => {
+        showAllQuizHistory = !showAllQuizHistory;
+        renderQuizHome(container);
+      });
 
-    document.getElementById("startCustomQuizBtn").addEventListener("click", startCustomQuizFromBuilder);
-    container.querySelectorAll("[data-start-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => startPresetQuiz(btn.getAttribute("data-start-preset")));
-    });
+      container.querySelectorAll("[data-hist-review]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-hist-review"));
+          const h = (state.progress.quizHistory || [])[idx];
+          const savedPairs = h ? resolveQuestionPairsByIds(h.questionIds) : [];
+          if (!h || !savedPairs.length) {
+            showToast("इस पुराने क्विज़ के प्रश्न सेव नहीं हैं।");
+            return;
+          }
+          const savedQs = savedPairs.map((x) => x.q);
+          const alignedAnswers = Array.isArray(h.answers)
+            ? savedPairs.map(({ origIdx }) => (h.answers[origIdx] !== undefined ? h.answers[origIdx] : null))
+            : new Array(savedQs.length).fill(null);
+          const cfg = h.config || {};
+          state.quiz = {
+            quizId: h.quizId || `QZ-LEG-${idx + 1}`,
+            label: h.label,
+            chapterId: cfg.chapterId || null,
+            autoStatusUpdate: null,
+            suggestRevision: false,
+            questions: savedQs,
+            answers: alignedAnswers,
+            flagged: new Array(savedQs.length).fill(false),
+            hintShown: new Array(savedQs.length).fill(false),
+            inspectedOpts: new Array(savedQs.length).fill(null).map(() => ({})),
+            resultExpanded: {},
+            resultFilter: "all",
+            idx: 0,
+            submitted: true,
+            timerOn: Boolean(cfg.timerOn),
+            timerMin: Number(cfg.timerMin) || Math.max(5, savedQs.length),
+            remainingSec: 0,
+            marksCorrect: Number(cfg.marksCorrect) || 1,
+            negMarks: Number(cfg.negMarks) || 0,
+            hintsEnabled: cfg.hintsEnabled !== false,
+            instantFeedback: Boolean(cfg.instantFeedback),
+            legacyScoreText: !h.config ? h.scoreText : null,
+            legacyPct: !h.config && h.pct !== undefined ? h.pct : null,
+            paletteOpen: false,
+            timerId: null
+          };
+          state.view = "quiz";
+          pushNavHistory({ view: "quiz", chapterId: null, quizActive: true, overlay: null });
+          setActiveNavTabs();
+          renderQuizResult(container);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      container.querySelectorAll("[data-hist-retake]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-hist-retake"));
+          const h = (state.progress.quizHistory || [])[idx];
+          const savedQs = h ? resolveQuestionsByIds(h.questionIds) : [];
+          if (!h || !savedQs.length) return;
+          const cfg = h.config || {};
+          launchQuizWithConfig({
+            questions: savedQs,
+            label: h.label,
+            chapterId: cfg.chapterId || null,
+            timerOn: cfg.timerOn !== false,
+            timerMin: Number(cfg.timerMin) || Math.max(5, savedQs.length),
+            marksCorrect: Number(cfg.marksCorrect) || 1,
+            negMarks: Number(cfg.negMarks) || 0,
+            hintsEnabled: cfg.hintsEnabled !== false,
+            instantFeedback: Boolean(cfg.instantFeedback)
+          });
+        });
+      });
+
+      container.querySelectorAll("[data-hist-retry-wrong]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-hist-retry-wrong"));
+          const h = (state.progress.quizHistory || [])[idx];
+          const savedPairs = h ? resolveQuestionPairsByIds(h.questionIds) : [];
+          if (!h || !savedPairs.length) return;
+          const wrongQs = Array.isArray(h.answers)
+            ? savedPairs.filter(({ q, origIdx }) => h.answers[origIdx] !== q.ans).map((x) => x.q)
+            : [];
+          if (!wrongQs.length) return;
+          const cfg = h.config || {};
+          launchQuizWithConfig({
+            questions: shuffle(wrongQs),
+            label: `${h.label} — Weak Review (${wrongQs.length} Qs)`,
+            chapterId: null,
+            timerOn: Boolean(cfg.timerOn),
+            timerMin: Math.max(5, wrongQs.length),
+            marksCorrect: Number(cfg.marksCorrect) || 1,
+            negMarks: Number(cfg.negMarks) || 0,
+            hintsEnabled: cfg.hintsEnabled !== false,
+            instantFeedback: true
+          });
+        });
+      });
+
+      container.querySelectorAll("[data-hist-addcat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-hist-addcat"));
+          const h = (state.progress.quizHistory || [])[idx];
+          const savedQs = h ? resolveQuestionsByIds(h.questionIds) : [];
+          if (!h || !savedQs.length) return;
+          const cfg = h.config || {};
+          openSaveSetModal({
+            name: h.label || `Quiz Set (${savedQs.length} Qs)`,
+            category: DEFAULT_SAVED_SET_CATEGORIES[0],
+            questions: savedQs,
+            config: cfg
+          });
+        });
+      });
+
+      container.querySelectorAll("[data-hist-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-hist-del"));
+          if (!window.confirm("क्या आप यह क्विज़ इतिहास से हटाना चाहते हैं?")) return;
+          state.progress.quizHistory.splice(idx, 1);
+          saveProgress();
+          renderQuizHome(container);
+          showToast("क्विज़ इतिहास से हटा दिया गया।");
+        });
+      });
+    }
   }
 
   function startCustomQuizFromBuilder() {
     const b = state.builder;
-    const bank = getQuizBuilderBank(b.source);
-    const pool = getBuilderFilteredPool(bank, b);
-    if (!pool.length) return;
-
-    let chosen = [];
-    if (b.distMode === "auto") {
-      chosen = shuffle(pool).slice(0, Math.min(b.totalQ, pool.length));
-    } else if (b.distMode === "count") {
-      b.subjects.forEach((s) => {
-        const subPool = shuffle(pool.filter((q) => q.subject === s));
-        const want = Math.min(b.counts[s] || 0, subPool.length);
-        chosen.push(...subPool.slice(0, want));
-      });
-      if (!chosen.length) chosen = shuffle(pool).slice(0, Math.min(10, pool.length));
-    } else if (b.distMode === "pct") {
-      const totalTarget = Math.min(b.totalQ, pool.length);
-      const sumPct = b.subjects.reduce((acc, s) => acc + (b.pct[s] || 0), 0) || 1;
-      const pickedIds = new Set();
-      b.subjects.forEach((s) => {
-        const share = Math.round((totalTarget * (b.pct[s] || 0)) / sumPct);
-        const subPool = shuffle(pool.filter((q) => q.subject === s));
-        subPool.slice(0, share).forEach((q) => {
-          if (chosen.length < totalTarget) {
-            chosen.push(q);
-            pickedIds.add(q.id);
-          }
-        });
-      });
-      if (chosen.length < totalTarget) {
-        shuffle(pool.filter((q) => !pickedIds.has(q.id)))
-          .slice(0, totalTarget - chosen.length)
-          .forEach((q) => chosen.push(q));
-      }
+    const chosen = selectQuestionsFromBuilder(b);
+    if (!chosen.length) {
+      showToast("कम से कम 1 प्रश्न चुनें।");
+      return;
     }
 
     launchQuizWithConfig({
@@ -3275,8 +6823,8 @@
       label,
       timerOn: true,
       timerMin,
-      marksCorrect: 2,
-      negMarks: 0,
+      marksCorrect: Number(loadPrefs().quizDefaultMarks) || 1,
+      negMarks: Number(loadPrefs().quizDefaultNegMarks) || 0,
       hintsEnabled: true,
       instantFeedback: false
     });
@@ -3285,15 +6833,18 @@
   function launchQuizWithConfig(cfg) {
     if (state.quiz && state.quiz.timerId) clearInterval(state.quiz.timerId);
     state.quiz = {
+      quizId: cfg.quizId || generateQuizId(),
       label: cfg.label,
       chapterId: cfg.chapterId || null,
       autoStatusUpdate: null,
       suggestRevision: false,
       questions: cfg.questions,
       answers: new Array(cfg.questions.length).fill(null),
+      flagged: new Array(cfg.questions.length).fill(false),
       hintShown: new Array(cfg.questions.length).fill(false),
       inspectedOpts: new Array(cfg.questions.length).fill(null).map(() => ({})),
       resultExpanded: {},
+      resultFilter: "all",
       idx: 0,
       submitted: false,
       timerOn: cfg.timerOn,
@@ -3334,7 +6885,7 @@
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
-  function renderActiveQuiz(container) {
+  function renderActiveQuiz(container, restoreFocusSelector) {
     const qz = state.quiz;
     if (!qz) return;
     if (qz.submitted) {
@@ -3345,6 +6896,10 @@
     const item = qz.questions[qz.idx];
     const selected = qz.answers[qz.idx];
     const answeredCount = qz.answers.filter((a) => a !== null).length;
+    if (!Array.isArray(qz.flagged)) qz.flagged = new Array(qz.questions.length).fill(false);
+    const isFlagged = Boolean(qz.flagged[qz.idx]);
+    const flaggedCount = qz.flagged.filter(Boolean).length;
+    const progressPct = qz.questions.length ? Math.round((answeredCount / qz.questions.length) * 100) : 0;
     const showInstant = qz.instantFeedback && selected !== null;
     if (!qz.inspectedOpts) qz.inspectedOpts = new Array(qz.questions.length).fill(null).map(() => ({}));
     const inspectedMap = qz.inspectedOpts[qz.idx] || {};
@@ -3371,9 +6926,12 @@
         const whyBoxHtml = isInspected
           ? `<div class="opt-why-wrong"><strong>(${String.fromCharCode(65 + i)}) गलत क्यों है:</strong> ${escapeHtml(wrongText)}</div>`
           : "";
-        const expAttr = showInstant && i !== item.ans ? ` aria-expanded="${isInspected ? "true" : "false"}"` : "";
+        const isLockedCorrect = showInstant && i === item.ans;
+        const interactiveAttrs = isLockedCorrect
+          ? `style="flex-direction:column;cursor:default;"`
+          : `role="button" tabindex="0" aria-pressed="${selected === i ? "true" : "false"}"${showInstant && i !== item.ans ? ` aria-expanded="${isInspected ? "true" : "false"}"` : ""} style="flex-direction:column;"`;
         return `
-          <div class="quiz-option ${cls}" data-opt="${i}" role="button" tabindex="0" aria-pressed="${selected === i ? "true" : "false"}"${expAttr} style="flex-direction:column;">
+          <div class="quiz-option ${cls}" data-opt="${i}" ${interactiveAttrs}>
             <div class="opt-row">
               <strong class="opt-letter">(${String.fromCharCode(65 + i)})</strong>
               <span class="opt-text">${escapeHtml(opt)}</span>
@@ -3404,8 +6962,14 @@
 
     const paletteHtml = qz.questions
       .map((_, i) => {
-        const cls = i === qz.idx ? "current" : qz.answers[i] !== null ? "answered" : "";
-        const stLbl = i === qz.idx ? "वर्तमान प्रश्न" : qz.answers[i] !== null ? "उत्तर दिया" : "अनुत्तरित";
+        const isFlg = Boolean(qz.flagged && qz.flagged[i]);
+        const cls = [
+          i === qz.idx ? "current" : "",
+          isFlg ? "flagged" : qz.answers[i] !== null ? "answered" : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+        const stLbl = i === qz.idx ? "वर्तमान प्रश्न" : isFlg ? "समीक्षा हेतु चिह्नित" : qz.answers[i] !== null ? "उत्तर दिया" : "अनुत्तरित";
         return `<button class="q-num-btn ${cls}" data-jump="${i}" ${i === qz.idx ? 'aria-current="step"' : ""} aria-label="प्रश्न ${i + 1} (${stLbl})">${i + 1}</button>`;
       })
       .join("");
@@ -3423,6 +6987,7 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
               <span class="badge badge-blue">${escapeHtml(item.subject)} • ${escapeHtml(item.topic)}</span>
               <span class="meta-pill-muted">${escapeHtml(item.examYear)} • ${markingInfo}</span>
+              <span class="meta-pill-muted">Quiz: ${escapeHtml(qz.quizId || "—")} • QID: ${escapeHtml(String(item.id))}</span>
             </div>
             <h2 style="margin:6px 0 0;font-size:1.08rem;">${qz.label} — प्रश्न ${qz.idx + 1} / ${qz.questions.length}</h2>
           </div>
@@ -3431,12 +6996,19 @@
             <button class="btn btn-sm" id="quitQuizBtn">${IC.close} बाहर निकलें</button>
           </div>
         </div>
+        <div class="progress-track quiz-progress-track" style="margin-top:10px;height:6px;" title="पूर्ण: ${answeredCount}/${qz.questions.length}">
+          <div class="progress-fill" style="width:${progressPct}%;"></div>
+        </div>
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
-          <div style="font-size:1.06rem;font-weight:700;white-space:pre-line;flex:1;min-width:0;">Q${qz.idx + 1}. ${escapeHtml(item.q)}</div>
-          ${qz.hintsEnabled && item.hint ? `<button class="btn btn-sm" id="toggleQuizHintBtn" style="flex-shrink:0;white-space:nowrap;">${qz.hintShown[qz.idx] ? IC.eyeOff + " Hint छिपाएँ" : IC.bulb + " Hint"}</button>` : ""}
+        <div class="quiz-q-header">
+          <div class="quiz-q-text">Q${qz.idx + 1}. ${escapeHtml(item.q)}</div>
+          <div class="quiz-q-actions">
+            <button class="btn btn-sm ${state.progress.questionBookmarks && state.progress.questionBookmarks[String(item.id)] ? "btn-accent" : ""}" id="toggleQuizStarBtn" title="प्रश्न बुकमार्क करें">${IC.bookmark} ${state.progress.questionBookmarks && state.progress.questionBookmarks[String(item.id)] ? "Saved" : "Save"}</button>
+            <button class="btn btn-sm ${isFlagged ? "btn-accent" : ""}" id="toggleQuizFlagBtn" aria-pressed="${isFlagged ? "true" : "false"}" title="बाद में समीक्षा के लिए मार्क करें">${IC.star} ${isFlagged ? "Review Marked" : "Review"}</button>
+            ${qz.hintsEnabled && item.hint ? `<button class="btn btn-sm" id="toggleQuizHintBtn" style="white-space:nowrap;">${qz.hintShown[qz.idx] ? IC.eyeOff + " Hint छिपाएँ" : IC.bulb + " Hint"}</button>` : ""}
+          </div>
         </div>
         ${renderQuestionFigure(item)}
         ${hintHtml}
@@ -3459,7 +7031,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <button type="button" class="btn btn-sm" id="togglePaletteBtn" aria-expanded="${qz.paletteOpen ? "true" : "false"}">
-            Question Palette (${answeredCount} / ${qz.questions.length}) ${qz.paletteOpen ? IC.chevronDown : IC.chevronRight}
+            Question Palette (${answeredCount} / ${qz.questions.length}${flaggedCount ? ` • ${flaggedCount} Review` : ""}) ${qz.paletteOpen ? IC.chevronDown : IC.chevronRight}
           </button>
           <button class="btn btn-success btn-sm" id="submitQuizBtnTop">${IC.checkCircle} सबमिट करें</button>
         </div>
@@ -3475,7 +7047,7 @@
           if (!qz.inspectedOpts) qz.inspectedOpts = new Array(qz.questions.length).fill(null).map(() => ({}));
           if (!qz.inspectedOpts[qz.idx]) qz.inspectedOpts[qz.idx] = {};
           qz.inspectedOpts[qz.idx][optIdx] = !qz.inspectedOpts[qz.idx][optIdx];
-          renderActiveQuiz(container);
+          renderActiveQuiz(container, `[data-opt="${optIdx}"]`);
           return;
         }
         qz.answers[qz.idx] = optIdx;
@@ -3484,7 +7056,7 @@
           if (!qz.inspectedOpts[qz.idx]) qz.inspectedOpts[qz.idx] = {};
           if (optIdx !== item.ans) qz.inspectedOpts[qz.idx][optIdx] = true;
         }
-        renderActiveQuiz(container);
+        renderActiveQuiz(container, qz.instantFeedback && optIdx === item.ans ? "#nextQBtn, #submitQuizBtn" : `[data-opt="${optIdx}"]`);
       };
       el.addEventListener("click", pickOpt);
       el.addEventListener("keydown", (ev) => {
@@ -3495,24 +7067,37 @@
       });
     });
 
+    document.getElementById("toggleQuizStarBtn")?.addEventListener("click", () => {
+      const on = toggleQuestionBookmark(item.id);
+      showToast(on ? "★ प्रश्न बुकमार्क किया गया!" : "बुकमार्क हटाया गया।");
+      renderActiveQuiz(container, "#toggleQuizStarBtn");
+    });
+
+    document.getElementById("toggleQuizFlagBtn")?.addEventListener("click", () => {
+      if (!Array.isArray(qz.flagged)) qz.flagged = new Array(qz.questions.length).fill(false);
+      qz.flagged[qz.idx] = !qz.flagged[qz.idx];
+      renderActiveQuiz(container, "#toggleQuizFlagBtn");
+    });
+
     const hBtn = document.getElementById("toggleQuizHintBtn");
     if (hBtn) {
       hBtn.addEventListener("click", () => {
         qz.hintShown[qz.idx] = !qz.hintShown[qz.idx];
-        renderActiveQuiz(container);
+        renderActiveQuiz(container, "#toggleQuizHintBtn");
       });
     }
 
     container.querySelectorAll("[data-jump]").forEach((b) => {
       b.addEventListener("click", () => {
-        qz.idx = Number(b.getAttribute("data-jump"));
-        renderActiveQuiz(container);
+        const jIdx = Number(b.getAttribute("data-jump"));
+        qz.idx = jIdx;
+        renderActiveQuiz(container, `[data-jump="${jIdx}"]`);
       });
     });
 
     document.getElementById("togglePaletteBtn")?.addEventListener("click", () => {
       qz.paletteOpen = !qz.paletteOpen;
-      renderActiveQuiz(container);
+      renderActiveQuiz(container, "#togglePaletteBtn");
     });
     const pBtn = document.getElementById("prevQBtn");
     if (pBtn) pBtn.addEventListener("click", () => { if (qz.idx > 0) { qz.idx--; renderActiveQuiz(container); } });
@@ -3521,8 +7106,11 @@
     document.getElementById("clearOptBtn").addEventListener("click", () => {
       if (qz.instantFeedback && qz.answers[qz.idx] !== null) return;
       qz.answers[qz.idx] = null;
-      renderActiveQuiz(container);
+      renderActiveQuiz(container, "#clearOptBtn");
     });
+    if (restoreFocusSelector) {
+      container.querySelector(restoreFocusSelector)?.focus();
+    }
     function confirmSubmitQuiz() {
       const unanswered = qz.answers.filter((a) => a === null).length;
       if (unanswered > 0 && !window.confirm(`अभी ${unanswered} प्रश्न बाकी हैं। क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?`)) {
@@ -3557,25 +7145,49 @@
     let correct = 0;
     let wrong = 0;
     qz.questions.forEach((q, i) => {
-      if (qz.answers[i] === q.ans) correct++;
-      else if (qz.answers[i] !== null) wrong++;
+      if (qz.answers[i] === null) return;
+      const isRight = qz.answers[i] === q.ans;
+      if (isRight) correct++;
+      else wrong++;
+      recordQuestionOutcome(q.id, isRight);
     });
+    const attemptedCount = correct + wrong;
+    if (attemptedCount > 0) {
+      recordStudyActivity("question", attemptedCount);
+    }
 
     const marksPerQ = Math.max(0.25, Number(qz.marksCorrect) || 1);
-    const rawMarks = correct * marksPerQ - wrong * qz.negMarks;
+    const negPerQ = Math.max(0, Number(qz.negMarks) || 0);
+    const rawMarks = correct * marksPerQ - wrong * negPerQ;
     const maxMarks = Math.max(1, qz.questions.length * marksPerQ);
     const pct = Math.max(0, Math.round((rawMarks / maxMarks) * 100));
 
+    if (!qz.quizId) qz.quizId = generateQuizId();
     state.progress.hasStarted = true;
     state.progress.lastScore = { pct, label: `${rawMarks.toFixed(2).replace(/\.00$/, "")}/${maxMarks} (${qz.label})` };
     state.progress.quizHistory.push({
+      quizId: qz.quizId,
       label: qz.label,
       score: correct,
       total: qz.questions.length,
       scoreText: `${rawMarks.toFixed(2).replace(/\.00$/, "")}/${maxMarks} Marks`,
       pct,
-      date: new Date().toLocaleDateString("hi-IN")
+      date: new Date().toLocaleDateString("hi-IN"),
+      questionIds: qz.questions.map((q) => q.id),
+      answers: [...qz.answers],
+      config: {
+        chapterId: qz.chapterId || null,
+        timerOn: Boolean(qz.timerOn),
+        timerMin: Number(qz.timerMin) || Math.max(5, qz.questions.length),
+        marksCorrect: Number(qz.marksCorrect) || 1,
+        negMarks: Number(qz.negMarks) || 0,
+        hintsEnabled: qz.hintsEnabled !== false,
+        instantFeedback: Boolean(qz.instantFeedback)
+      }
     });
+    if (state.progress.quizHistory.length > 50) {
+      state.progress.quizHistory = state.progress.quizHistory.slice(-50);
+    }
     if (qz.chapterId) {
       const curSt = state.progress.chapters[qz.chapterId] || "not_started";
       if (pct === 100) {
@@ -3636,25 +7248,38 @@
 
     const total = qz.questions.length;
     const marksPerQ = Math.max(0.25, Number(qz.marksCorrect) || 1);
-    const marks = correct * marksPerQ - wrong * qz.negMarks;
+    const negPerQ = Math.max(0, Number(qz.negMarks) || 0);
+    const marks = correct * marksPerQ - wrong * negPerQ;
     const maxMarks = Math.max(1, total * marksPerQ);
-    const pct = Math.max(0, Math.round((marks / maxMarks) * 100));
+    const calcPct = Math.max(0, Math.round((marks / maxMarks) * 100));
+    const pct = qz.legacyPct !== null && qz.legacyPct !== undefined ? Number(qz.legacyPct) : calcPct;
+    const scoreDisplayText = qz.legacyScoreText ? qz.legacyScoreText : `${marks.toFixed(2).replace(/\.00$/, "")} / ${maxMarks} Marks`;
 
     const subHtml = Object.entries(subStats)
       .map(([k, v]) => `<span class="badge badge-blue">${k}: ${v.right}/${v.total}</span>`)
       .join(" ");
 
     if (!qz.resultExpanded) qz.resultExpanded = {};
-    const reviewHtml = qz.questions
-      .map((q, i) => {
-        const userAns = qz.answers[i];
-        const isRight = userAns === q.ans;
+    if (!qz.resultFilter) qz.resultFilter = "all";
+    const wrongOrSkippedQs = qz.questions.filter((q, i) => qz.answers[i] !== q.ans);
+
+    const reviewEntries = qz.questions
+      .map((q, i) => ({ q, i, userAns: qz.answers[i], isRight: qz.answers[i] === q.ans }))
+      .filter((entry) => {
+        if (qz.resultFilter === "wrong") return !entry.isRight;
+        if (qz.resultFilter === "correct") return entry.isRight;
+        return true;
+      });
+
+    const reviewHtml = reviewEntries.length
+      ? reviewEntries
+          .map(({ q, i, userAns, isRight }) => {
         const isExpanded = Boolean(qz.resultExpanded[i]);
         const badgeText = isRight
-          ? `सही (+${qz.marksCorrect})`
+          ? `सही (+${marksPerQ})`
           : userAns === null
           ? "छोड़ा (0)"
-          : `गलत (${qz.negMarks > 0 ? "-" + qz.negMarks : "0"})`;
+          : `गलत (${negPerQ > 0 ? "-" + negPerQ : "0"})`;
 
         const wrongWhyHtml =
           !isRight && userAns !== null && q.wrongReasons && q.wrongReasons[userAns]
@@ -3695,7 +7320,10 @@
         <div class="card" style="border-left:5px solid ${isRight ? "var(--success)" : userAns === null ? "var(--text-muted)" : "var(--danger)"};">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <div style="flex:1;min-width:0;">
-              <span class="badge badge-purple">${escapeHtml(q.examTag)} (${escapeHtml(q.examYear)})</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="badge badge-purple">${escapeHtml(q.examTag)} (${escapeHtml(q.examYear)})</span>
+                <span class="meta-pill-muted">QID: ${escapeHtml(String(q.id))}</span>
+              </div>
               <strong style="display:block;margin-top:4px;white-space:pre-line;">Q${i + 1}. ${escapeHtml(q.q)}</strong>
             </div>
             <span class="badge ${isRight ? "badge-green" : "badge-red"}" style="flex-shrink:0;">${badgeText}</span>
@@ -3707,16 +7335,20 @@
             ${!isExpanded ? wrongWhyHtml : ""}
             <div style="margin-top:8px;color:var(--text-muted);background:var(--surface-alt);padding:8px 10px;border-radius:8px;"><strong>सही व्याख्या:</strong> ${escapeHtml(q.exp)}</div>
             ${allOptsHtml}
-            <div style="margin-top:8px;">
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm" data-res-toggle="${i}" aria-expanded="${isExpanded ? "true" : "false"}">
                 ${isExpanded ? IC.eyeOff + " विकल्प छिपाएँ" : IC.eye + " सभी विकल्प व गलत कारण देखें"}
               </button>
+              <button type="button" class="btn btn-sm ${state.progress.questionBookmarks && state.progress.questionBookmarks[String(q.id)] ? "btn-accent" : ""}" data-res-star="${q.id}">${IC.star} ${state.progress.questionBookmarks && state.progress.questionBookmarks[String(q.id)] ? "Saved ★" : "Save"}</button>
+              <button type="button" class="btn btn-sm" data-res-addset="${i}" title="किसी Custom Category / Set में जोड़ें">${IC.bookmark} Category+</button>
+              <button type="button" class="btn btn-sm" data-res-report="${i}">🚩 रिपोर्ट</button>
             </div>
           </div>
         </div>
       `;
       })
-      .join("");
+      .join("")
+      : `<div class="card" style="color:var(--text-muted);">इस फ़िल्टर श्रेणी में कोई प्रश्न नहीं है।</div>`;
 
     let statusBannerHtml = "";
     if (qz.autoStatusUpdate === "mastered") {
@@ -3737,21 +7369,83 @@
       `;
     }
 
+    const resTier = getQuizResultTier(pct);
     container.innerHTML = `
-      <div class="hero-card">
-        <h1 class="title-with-icon" style="margin-top:0;">${IC.award} <span>परिणाम: ${marks.toFixed(2).replace(/\.00$/, "")} / ${maxMarks} Marks (${pct}%)</span></h1>
+      <div class="hero-card tier-${resTier.key}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-purple quiz-id-pill">Quiz ID: ${escapeHtml(qz.quizId || "—")}</span>
+            <span class="result-tier-badge tier-${resTier.key}">${resTier.svg} <span>${resTier.label}</span></span>
+          </div>
+          <button type="button" class="btn btn-sm" id="copyQuizFeedbackBtn">${IC.copy} Quiz ID व रिपोर्ट कॉपी</button>
+        </div>
+        <h1 class="title-with-icon" style="margin-top:0;">${resTier.svg} <span>परिणाम: ${escapeHtml(scoreDisplayText)} (${pct}%)</span></h1>
         <p>सही: <strong>${correct}</strong> | गलत: <strong>${wrong}</strong> | छोड़े गए: <strong>${skipped}</strong> &nbsp;|&nbsp; ${pct >= 33 ? "पासिंग सीमा (33%) से ऊपर!" : "अभी 33% से कम है — कमजोर टॉपिक दोहराएँ!"}</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${subHtml}</div>
         ${statusBannerHtml}
         ${weakTopics.size ? `<div class="callout warn"><strong>दोहराने योग्य टॉपिक:</strong> ${Array.from(weakTopics).join(" • ")}</div>` : ""}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
           <button class="btn btn-primary" id="retakeQuizBtn">${IC.refresh} फिर से टेस्ट दें</button>
+          ${wrongOrSkippedQs.length ? `<button class="btn btn-accent" id="retryWrongQuizBtn">${IC.zap} केवल गलत/छोड़े (${wrongOrSkippedQs.length}) दोहराएँ</button>` : ""}
+          <button type="button" class="btn" id="saveResultAsSetBtn">${IC.bookmark} Saved Set में सेव करें</button>
           ${qz.chapterId ? `<button class="btn" id="backChapterBtn">${IC.book} अध्याय पर वापस जाएं</button>` : ""}
           <button class="btn" id="backQuizHomeBtn">${IC.sliders} Quiz Builder / अन्य टेस्ट</button>
         </div>
       </div>
+
+      <div class="card" style="padding:12px 16px;">
+        <div class="filter-pill-row" role="tablist" aria-label="Result Review Filter">
+          <button type="button" class="settings-tab-btn ${qz.resultFilter === "all" ? "active" : ""}" data-res-filter="all">सभी प्रश्न (${total})</button>
+          <button type="button" class="settings-tab-btn ${qz.resultFilter === "wrong" ? "active" : ""}" data-res-filter="wrong">गलत / छोड़े गए (${wrong + skipped})</button>
+          <button type="button" class="settings-tab-btn ${qz.resultFilter === "correct" ? "active" : ""}" data-res-filter="correct">सही (${correct})</button>
+        </div>
+      </div>
       ${reviewHtml}
     `;
+
+    container.querySelectorAll("[data-res-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        qz.resultFilter = btn.getAttribute("data-res-filter") || "all";
+        renderQuizResult(container);
+      });
+    });
+
+    document.getElementById("copyQuizFeedbackBtn")?.addEventListener("click", async () => {
+      const wrongIds = wrongOrSkippedQs.map((q) => q.id);
+      const txt = `Quiz ID: ${qz.quizId || "—"} | ${qz.label} | Score: ${marks.toFixed(2).replace(/\.00$/, "")}/${maxMarks} (${pct}%) | QIDs (${qz.questions.length}): ${qz.questions.map((q) => q.id).join(", ")}${wrongIds.length ? ` | Wrong/Skipped QIDs: ${wrongIds.join(", ")}` : ""}`;
+      const ok = await copyTextSafe(txt);
+      showToast(ok ? `Quiz ID (${qz.quizId}) और विवरण कॉपी हो गया!` : "कॉपी नहीं हो सका।");
+    });
+
+    document.getElementById("saveResultAsSetBtn")?.addEventListener("click", () => {
+      openSaveSetModal({
+        name: qz.label || `Quiz Set (${qz.questions.length} Qs)`,
+        category: DEFAULT_SAVED_SET_CATEGORIES[0],
+        questions: qz.questions,
+        config: {
+          timerOn: qz.timerOn,
+          timerMin: qz.timerMin || Math.max(5, qz.questions.length),
+          marksCorrect: qz.marksCorrect,
+          negMarks: qz.negMarks,
+          hintsEnabled: qz.hintsEnabled,
+          instantFeedback: qz.instantFeedback
+        }
+      });
+    });
+
+    document.getElementById("retryWrongQuizBtn")?.addEventListener("click", () => {
+      launchQuizWithConfig({
+        questions: shuffle(wrongOrSkippedQs),
+        label: `${qz.label} — Weak Review (${wrongOrSkippedQs.length} Qs)`,
+        chapterId: null,
+        timerOn: qz.timerOn,
+        timerMin: Math.max(5, wrongOrSkippedQs.length),
+        marksCorrect: qz.marksCorrect,
+        negMarks: qz.negMarks,
+        hintsEnabled: qz.hintsEnabled,
+        instantFeedback: true
+      });
+    });
 
     container.querySelectorAll("[data-res-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3761,14 +7455,46 @@
       });
     });
 
+    container.querySelectorAll("[data-res-star]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.getAttribute("data-res-star");
+        const on = toggleQuestionBookmark(qid);
+        showToast(on ? "★ प्रश्न बुकमार्क किया गया!" : "बुकमार्क हटाया गया।");
+        renderQuizResult(container);
+      });
+    });
+
+    container.querySelectorAll("[data-res-addset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-res-addset"));
+        const qObj = qz.questions[idx];
+        if (!qObj) return;
+        openSaveSetModal({
+          name: `${qObj.subject} — ${qObj.topic || "Custom Pick"}`,
+          category: DEFAULT_SAVED_SET_CATEGORIES[0],
+          questions: [qObj],
+          preferExisting: (state.progress.savedQuizSets || []).length > 0
+        });
+      });
+    });
+
+    container.querySelectorAll("[data-res-report]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-res-report"));
+        const qObj = qz.questions[idx];
+        if (qObj) openQuestionReportModal(qObj, qz.quizId || null);
+      });
+    });
+
     const markRevBtn = document.getElementById("markNeedsRevBtn");
     if (markRevBtn && qz.chapterId) {
       markRevBtn.addEventListener("click", () => {
         state.progress.chapters[qz.chapterId] = "needs_revision";
+        qz.suggestRevision = false;
+        qz.autoStatusUpdate = "needs_revision";
         saveProgress();
         renderSubjectTree();
-        markRevBtn.disabled = true;
-        markRevBtn.textContent = "✓ Needs Revision सेट किया गया";
+        renderQuizResult(container);
       });
     }
 
@@ -3795,29 +7521,37 @@
     }
     document.getElementById("backQuizHomeBtn").addEventListener("click", () => {
       state.quiz = null;
+      if (history.state && history.state.quizActive) {
+        replaceNavHistory({ view: "quiz", chapterId: null, subSectionId: null, quizActive: false, overlay: null });
+      }
       renderQuizHome(container);
     });
   }
 
   // ==================== FLASHCARDS ====================
+  let customFcFormOpen = false;
+  let editingCustomFcId = null;
+
   function getActiveFlashcardsDeck() {
-    const yearPool = filterByYearMode(window.ITI_FLASHCARDS || [], getFlashcardYear);
+    const yearPool = filterByYearMode(getAllFlashcardsMerged(), getFlashcardYear);
     const fcStatusMap = state.progress.flashcards || {};
     const fcStarsMap = state.progress.flashcardStars || {};
 
     let orderedPool = [...yearPool];
     if (Array.isArray(state.flashcardOrderIds) && state.flashcardOrderIds.length) {
-      const byId = new Map(yearPool.map((c) => [c.id, c]));
+      const byId = new Map(yearPool.map((c) => [String(c.id), c]));
       const arranged = [];
       const used = new Set();
       state.flashcardOrderIds.forEach((id) => {
-        if (byId.has(id) && !used.has(id)) {
-          arranged.push(byId.get(id));
-          used.add(id);
+        const key = String(id);
+        if (byId.has(key) && !used.has(key)) {
+          arranged.push(byId.get(key));
+          used.add(key);
         }
       });
       yearPool.forEach((c) => {
-        if (!used.has(c.id)) arranged.push(c);
+        const key = String(c.id);
+        if (!used.has(key)) arranged.push(c);
       });
       orderedPool = arranged;
     }
@@ -3829,13 +7563,15 @@
     const knownCount = yearPool.filter((c) => fcStatusMap[c.id] === "known").length;
     const reviewCount = yearPool.filter((c) => fcStatusMap[c.id] === "review").length;
     const starredCount = yearPool.filter((c) => Boolean(fcStarsMap[c.id])).length;
+    const customCount = yearPool.filter((c) => Boolean(c.custom)).length;
 
     const modeCounts = {
       all: tagPool.length,
       due: tagPool.filter((c) => fcStatusMap[c.id] !== "known").length,
       review: tagPool.filter((c) => fcStatusMap[c.id] === "review").length,
       starred: tagPool.filter((c) => Boolean(fcStarsMap[c.id])).length,
-      known: tagPool.filter((c) => fcStatusMap[c.id] === "known").length
+      known: tagPool.filter((c) => fcStatusMap[c.id] === "known").length,
+      custom: tagPool.filter((c) => Boolean(c.custom)).length
     };
 
     const mode = state.flashcardFilterMode || "all";
@@ -3844,6 +7580,7 @@
       if (mode === "review") return fcStatusMap[c.id] === "review";
       if (mode === "starred") return Boolean(fcStarsMap[c.id]);
       if (mode === "known") return fcStatusMap[c.id] === "known";
+      if (mode === "custom") return Boolean(c.custom);
       return true;
     });
 
@@ -3854,7 +7591,7 @@
       list,
       fcStatusMap,
       fcStarsMap,
-      stats: { total: yearPool.length, known: knownCount, review: reviewCount, starred: starredCount },
+      stats: { total: yearPool.length, known: knownCount, review: reviewCount, starred: starredCount, custom: customCount },
       modeCounts
     };
   }
@@ -3914,6 +7651,9 @@
   };
 
   function getFlashcardNoteTarget(card) {
+    if (card && card.custom && !card.ch && !FLASHCARD_TAG_FALLBACK[card.tag]) {
+      return null;
+    }
     const ch = (card && card.ch && window.ITI_NOTES[card.ch]) ? card.ch : (FLASHCARD_TAG_FALLBACK[card && card.tag] || "tt_1_safety");
     const sub = card && card.sub ? card.sub : null;
     const note = window.ITI_NOTES[ch];
@@ -3925,14 +7665,10 @@
   function openFlashcardDetailedNotes(ch, sub) {
     if (!ch || !window.ITI_NOTES[ch]) return;
     const isY2 = /^(tt2|es2|wcs2|ed2|pr2)_/.test(ch);
-    if (isY2 && state.yearFilter === "y1") {
+    if ((isY2 && state.yearFilter === "y1") || (!isY2 && state.yearFilter === "y2")) {
       state.yearFilter = "mix";
       saveYearFilter("mix");
-      document.querySelectorAll("#yearFilterSwitch .year-pill").forEach((b) => {
-        const active = b.getAttribute("data-year") === "mix";
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-      });
+      syncYearFilterPills();
       syncHeaderBrandSub();
       updateSidebarProgress();
     }
@@ -4009,6 +7745,11 @@
     state.progress.flashcards[cardId] = rating;
     state.progress.hasStarted = true;
     saveProgress();
+    const fcAwardKey = `${getLocalDateStr()}::${cardId}`;
+    if (!awardedFcIdsToday.has(fcAwardKey)) {
+      awardedFcIdsToday.add(fcAwardKey);
+      recordStudyActivity("question", 1);
+    }
 
     const prevLen = state.flashcardList.length;
     const motionBox = document.getElementById("fcMotionBox");
@@ -4055,63 +7796,79 @@
       { id: "due", label: "अभ्यास बाकी", count: modeCounts.due },
       { id: "review", label: "दोहराएँ", count: modeCounts.review },
       { id: "starred", label: "★ Starred", count: modeCounts.starred },
-      { id: "known", label: "✓ पक्का याद", count: modeCounts.known }
+      { id: "known", label: "✓ पक्का याद", count: modeCounts.known },
+      { id: "custom", label: "मेरे कार्ड (Custom)", count: modeCounts.custom }
     ];
+
+    const editingCard = editingCustomFcId
+      ? (state.progress.customFlashcards || []).find((c) => String(c.id) === String(editingCustomFcId))
+      : null;
+    const tagSuggestions = Array.from(new Set(["Custom", "Formula", "Safety", "Micrometer", "WCS", "ED", "ES", ...tags.filter((t) => t !== "ALL")]));
+    const chOptions = getAllChaptersFlat();
+
+    const customEditorHtml = customFcFormOpen
+      ? `
+      <div class="card custom-fc-editor" id="customFcEditorCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 class="title-with-icon" style="margin:0;font-size:1.1rem;color:var(--primary);">
+            ${editingCard ? IC.edit : IC.plus}
+            <span>${editingCard ? "कस्टम फ्लैशकार्ड संपादित करें (Edit)" : "नया कस्टम फ्लैशकार्ड बनाएँ (Create Custom Card)"}</span>
+          </h2>
+          <button type="button" class="icon-btn" id="closeCustomFcFormBtn" aria-label="बंद करें">${IC.close}</button>
+        </div>
+        <div class="control-grid" style="margin-top:0;">
+          <label class="field-label">प्रश्न / सामने का भाग (Front — Question) *
+            <textarea id="custFcQInp" class="field-input cust-fc-textarea" rows="2" placeholder="जैसे: Vernier Bevel Protractor का Least Count कितना होता है?">${escapeHtml(editingCard ? editingCard.q : "")}</textarea>
+          </label>
+          <label class="field-label">उत्तर / पीछे का भाग (Back — Answer) *
+            <textarea id="custFcAInp" class="field-input cust-fc-textarea" rows="2" placeholder="जैसे: 5 मिनट (5') — Main scale 1° और Vernier 23° को 12 भागों में बाँटा जाता है।">${escapeHtml(editingCard ? editingCard.a : "")}</textarea>
+          </label>
+        </div>
+        <div class="control-grid">
+          <label class="field-label">टैग / श्रेणी (Tag)
+            <input type="text" id="custFcTagInp" class="field-input" list="custFcTagList" value="${escapeHtml(editingCard ? editingCard.tag : (state.flashcardTag !== "ALL" ? state.flashcardTag : "Custom"))}" placeholder="Custom, Formula, Micrometer..." />
+            <datalist id="custFcTagList">
+              ${tagSuggestions.map((t) => `<option value="${escapeHtml(t)}"></option>`).join("")}
+            </datalist>
+          </label>
+          <label class="field-label">वर्ष (Year)
+            <select id="custFcYearSel" class="field-select">
+              <option value="1" ${(editingCard ? editingCard.year : (state.yearFilter === "y2" ? 2 : 1)) === 1 ? "selected" : ""}>Year 1</option>
+              <option value="2" ${(editingCard ? editingCard.year : (state.yearFilter === "y2" ? 2 : 1)) === 2 ? "selected" : ""}>Year 2</option>
+            </select>
+          </label>
+          <label class="field-label">संबंधित अध्याय (Link Chapter — Optional)
+            <select id="custFcChSel" class="field-select">
+              <option value="">कोई नहीं (Optional)</option>
+              ${chOptions.map((c) => `<option value="${escapeHtml(c.id)}" ${editingCard && editingCard.ch === c.id ? "selected" : ""}>${escapeHtml(c.subjectId)}: ${escapeHtml(c.title)}</option>`).join("")}
+            </select>
+          </label>
+        </div>
+        <div id="custFcFormErr" style="font-size:0.82rem;color:var(--danger);margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="saveCustomFcBtn">${IC.check} ${editingCard ? "बदलाव सेव करें" : "कार्ड सेव करें"}</button>
+          <button type="button" class="btn btn-sm" id="cancelCustomFcBtn">रद्द करें</button>
+        </div>
+      </div>
+    `
+      : "";
 
     let bodyHtml = "";
     if (state.flashcardBrowseMode) {
-      const q = (state.flashcardSearch || "").trim().toLowerCase();
-      const browseItems = q
-        ? list.filter((c) => `${c.q} ${c.a} ${c.tag}`.toLowerCase().includes(q))
-        : list;
       bodyHtml = `
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <strong>डेक सूची (${browseItems.length} कार्ड) — किसी भी कार्ड पर क्लिक कर अभ्यास खोलें</strong>
+            <strong>डेक सूची (<span id="fcBrowseCount">${list.length}</span> कार्ड) — किसी भी कार्ड पर क्लिक कर अभ्यास खोलें</strong>
             <input type="search" id="fcBrowseSearchInp" class="field-input" style="max-width:280px;min-height:38px;padding:6px 12px;" value="${escapeHtml(state.flashcardSearch || "")}" placeholder="कार्ड खोजें..." />
           </div>
-          ${
-            browseItems.length
-              ? browseItems
-                  .map((c) => {
-                    const st = fcStatusMap[c.id];
-                    const star = fcStarsMap[c.id];
-                    const stBadge =
-                      st === "known"
-                        ? `<span class="badge badge-green">✓ याद</span>`
-                        : st === "review"
-                        ? `<span class="badge badge-amber">↻ दोहराएँ</span>`
-                        : `<span class="badge badge-blue">नया</span>`;
-                    return `
-                      <div class="fc-browse-item" data-fc-jump-id="${c.id}" role="button" tabindex="0">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                            <span class="badge badge-purple">${escapeHtml(c.tag)}</span>
-                            ${stBadge}
-                          </div>
-                          ${star ? `<span style="color:#f59e0b;font-weight:800;">★</span>` : ""}
-                        </div>
-                        <div style="font-weight:700;font-size:0.94rem;margin-bottom:4px;">${escapeHtml(c.q)}</div>
-                        <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(c.a)}</div>
-                        ${(() => {
-                          const nt = getFlashcardNoteTarget(c);
-                          return `<div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;">
-                            <button type="button" class="fc-icon-btn" data-fc-copy-id="${c.id}" aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
-                            <button type="button" class="fc-icon-btn" data-fc-share-id="${c.id}" aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
-                            <button type="button" class="fc-notes-link-btn" data-fc-open-notes="${escapeHtml(nt.ch)}::${escapeHtml(nt.sub || "")}" title="${escapeHtml(nt.label)}">${IC.book} विस्तृत नोट्स</button>
-                          </div>`;
-                        })()}
-                      </div>
-                    `;
-                  })
-                  .join("")
-              : `<div style="color:var(--text-muted);padding:12px 0;">इस फ़िल्टर में कोई कार्ड नहीं मिला।</div>`
-          }
+          <div id="fcBrowseListWrap"></div>
         </div>
       `;
     } else if (!list.length) {
       const modeTitle =
-        state.flashcardFilterMode === "due"
+        state.flashcardFilterMode === "custom"
+          ? "आपने अभी कोई कस्टम फ्लैशकार्ड नहीं बनाया है!"
+          : state.flashcardFilterMode === "due"
           ? "इस विषय के सभी कार्ड पक्के याद (Mastered) हो चुके हैं!"
           : state.flashcardFilterMode === "review"
           ? "दोहराने (Needs Revision) के लिए कोई कार्ड बाकी नहीं है!"
@@ -4123,9 +7880,10 @@
           <div class="card" style="text-align:center;padding:28px 20px;">
             <div style="color:var(--success);margin-bottom:8px;">${IC.award}</div>
             <h2 style="margin:0 0 8px;font-size:1.2rem;">${modeTitle}</h2>
-            <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">आप "सभी" फ़िल्टर पर जाकर पूरा डेक दोबारा रिवाइज़ कर सकते हैं।</p>
+            <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">${state.flashcardFilterMode === "custom" ? "अपने खुद के सूत्र, टूल परिभाषा या याद रखने वाले बिंदु कार्ड के रूप में जोड़ें।" : "आप \"सभी\" फ़िल्टर पर जाकर पूरा डेक दोबारा रिवाइज़ कर सकते हैं।"}</p>
             <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="btn btn-primary" id="fcEmptyShowAllBtn">${IC.cards} सभी कार्ड देखें (${modeCounts.all})</button>
+              ${state.flashcardFilterMode === "custom" ? `<button type="button" class="btn btn-primary" id="fcEmptyCreateCustomBtn">${IC.plus} नया कार्ड बनाएँ</button>` : ""}
+              <button type="button" class="btn ${state.flashcardFilterMode === "custom" ? "" : "btn-primary"}" id="fcEmptyShowAllBtn">${IC.cards} सभी कार्ड देखें (${modeCounts.all})</button>
               ${state.flashcardTag !== "ALL" ? `<button type="button" class="btn" id="fcEmptyAllTagsBtn">सभी विषय चुनें</button>` : ""}
             </div>
           </div>
@@ -4143,6 +7901,11 @@
           : curSt === "review"
           ? `<span class="badge badge-amber">↻ दोहराना है</span>`
           : `<span class="badge badge-blue">नया कार्ड</span>`;
+      const customChip = card.custom ? `<span class="badge badge-purple">Custom</span>` : "";
+      const customCardBtns = card.custom
+        ? `<button type="button" class="fc-icon-btn" data-fc-edit-id="${escapeHtml(String(card.id))}" aria-label="Edit flashcard" title="संपादित करें">${IC.edit}</button>
+           <button type="button" class="fc-icon-btn fc-del-btn" data-fc-del-id="${escapeHtml(String(card.id))}" aria-label="Delete flashcard" title="हटाएँ">${IC.trash}</button>`
+        : "";
       const posPct = list.length ? Math.round(((state.flashcardIdx + 1) / list.length) * 100) : 100;
       const enterCls = state.flashcardEnterDir === "next" ? "fc-enter-next" : state.flashcardEnterDir === "prev" ? "fc-enter-prev" : "";
       state.flashcardEnterDir = null;
@@ -4160,7 +7923,9 @@
         `
         : "";
 
-      const notesLinkHtml = `<button type="button" class="fc-notes-link-btn" data-fc-open-notes="${escapeHtml(noteTarget.ch)}::${escapeHtml(noteTarget.sub || "")}" title="${escapeHtml(noteTarget.label)}">${IC.book} विस्तृत नोट्स पढ़ें ${ICON_NEXT}</button>`;
+      const notesLinkHtml = noteTarget
+        ? `<button type="button" class="fc-notes-link-btn" data-fc-open-notes="${escapeHtml(noteTarget.ch)}::${escapeHtml(noteTarget.sub || "")}" title="${escapeHtml(noteTarget.label)}">${IC.book} विस्तृत नोट्स पढ़ें ${ICON_NEXT}</button>`
+        : "";
 
       bodyHtml = `
         <div class="flashcard-wrap">
@@ -4174,10 +7939,12 @@
                 <div class="fc-card-top">
                   <div class="fc-card-meta">
                     <span class="badge badge-blue">${escapeHtml(card.tag)}</span>
+                    ${customChip}
                     ${stChip}
                   </div>
                   <div class="fc-card-counter-wrap">
                     <span class="fc-counter">${state.flashcardIdx + 1} / ${list.length}</span>
+                    ${customCardBtns}
                     <button type="button" class="fc-icon-btn" data-fc-copy-btn aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
                     <button type="button" class="fc-icon-btn" data-fc-share-btn aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
                     <button type="button" class="fc-star-btn ${isStarred ? "starred" : ""}" data-fc-star-btn aria-label="Star card" aria-pressed="${isStarred ? "true" : "false"}" title="${isStarred ? "Star हटाएँ" : "Star करें (Important)"}">
@@ -4199,9 +7966,11 @@
                   <div class="fc-card-meta">
                     <span class="badge badge-green">उत्तर (Answer)</span>
                     <span class="badge badge-purple">${escapeHtml(card.tag)}</span>
+                    ${customChip}
                   </div>
                   <div class="fc-card-counter-wrap">
                     <span class="fc-counter">${state.flashcardIdx + 1} / ${list.length}</span>
+                    ${customCardBtns}
                     <button type="button" class="fc-icon-btn" data-fc-copy-btn aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
                     <button type="button" class="fc-icon-btn" data-fc-share-btn aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
                     <button type="button" class="fc-star-btn ${isStarred ? "starred" : ""}" data-fc-star-btn aria-label="Star card" aria-pressed="${isStarred ? "true" : "false"}" title="${isStarred ? "Star हटाएँ" : "Star करें (Important)"}">
@@ -4250,6 +8019,7 @@
             <h1 class="title-with-icon" style="margin:0;font-size:1.38rem;">${IC.cards} <span>Active Recall Flashcards (${getYearModeLabel()})</span></h1>
           </div>
           <div class="fc-hero-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="openAddCustomFcBtn">${IC.plus} नया कार्ड बनाएँ</button>
             <button type="button" class="btn btn-sm" id="shuffleFcBtn">${IC.shuffle} Shuffle</button>
             <button type="button" class="btn btn-sm ${state.flashcardBrowseMode ? "btn-primary" : ""}" id="toggleFcBrowseBtn">${IC.listCheck} ${state.flashcardBrowseMode ? "कार्ड मोड" : "सूची (List)"}</button>
             <button type="button" class="btn btn-sm" id="resetFcProgBtn" title="इस सत्र की Flashcard प्रगति रीसेट करें">${IC.refresh} रीसेट</button>
@@ -4260,6 +8030,7 @@
           <span class="badge badge-green">✓ Mastered: ${stats.known} / ${stats.total} (${masteryPct}%)</span>
           <span class="badge badge-amber">↻ दोहराएँ: ${stats.review}</span>
           <span class="badge badge-purple">★ Starred:&nbsp;<span id="fcStatStarCount">${stats.starred}</span></span>
+          ${stats.custom ? `<span class="badge badge-blue">✎ मेरे कार्ड: ${stats.custom}</span>` : ""}
         </div>
         <div class="fc-mastery-track">
           <div class="fc-mastery-fill" style="width:${masteryPct}%"></div>
@@ -4283,8 +8054,125 @@
         </div>
       </div>
 
+      ${customEditorHtml}
       ${bodyHtml}
     `;
+
+    // Custom Flashcard Create / Edit / Delete handlers
+    function openCustomForm(editId) {
+      editingCustomFcId = editId || null;
+      customFcFormOpen = true;
+      renderFlashcards(container);
+      setTimeout(() => document.getElementById("custFcQInp")?.focus(), 20);
+    }
+
+    document.getElementById("openAddCustomFcBtn")?.addEventListener("click", () => {
+      if (customFcFormOpen && !editingCustomFcId) {
+        customFcFormOpen = false;
+        renderFlashcards(container);
+      } else {
+        openCustomForm(null);
+      }
+    });
+    document.getElementById("fcEmptyCreateCustomBtn")?.addEventListener("click", () => openCustomForm(null));
+    document.getElementById("closeCustomFcFormBtn")?.addEventListener("click", () => {
+      customFcFormOpen = false;
+      editingCustomFcId = null;
+      renderFlashcards(container);
+    });
+    document.getElementById("cancelCustomFcBtn")?.addEventListener("click", () => {
+      customFcFormOpen = false;
+      editingCustomFcId = null;
+      renderFlashcards(container);
+    });
+    document.getElementById("saveCustomFcBtn")?.addEventListener("click", () => {
+      const qVal = (document.getElementById("custFcQInp")?.value || "").trim();
+      const aVal = (document.getElementById("custFcAInp")?.value || "").trim();
+      const tagVal = (document.getElementById("custFcTagInp")?.value || "").trim() || "Custom";
+      const yrVal = Number(document.getElementById("custFcYearSel")?.value) === 2 ? 2 : 1;
+      const chVal = document.getElementById("custFcChSel")?.value || "";
+      const errEl = document.getElementById("custFcFormErr");
+      if (!qVal || !aVal) {
+        if (errEl) errEl.textContent = "⚠️ कृपया प्रश्न (Front) और उत्तर (Back) दोनों लिखें।";
+        return;
+      }
+      if (!Array.isArray(state.progress.customFlashcards)) state.progress.customFlashcards = [];
+
+      let targetId = editingCustomFcId;
+      if (editingCustomFcId) {
+        const idx = state.progress.customFlashcards.findIndex((c) => String(c.id) === String(editingCustomFcId));
+        if (idx >= 0) {
+          state.progress.customFlashcards[idx] = {
+            ...state.progress.customFlashcards[idx],
+            q: qVal,
+            a: aVal,
+            tag: tagVal,
+            year: yrVal,
+            ch: chVal || undefined,
+            custom: true
+          };
+        }
+      } else {
+        targetId = `cust_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        state.progress.customFlashcards.unshift({
+          id: targetId,
+          q: qVal,
+          a: aVal,
+          tag: tagVal,
+          year: yrVal,
+          ch: chVal || undefined,
+          custom: true,
+          createdAt: Date.now()
+        });
+      }
+      saveProgress();
+      customFcFormOpen = false;
+      const wasEditing = Boolean(editingCustomFcId);
+      editingCustomFcId = null;
+      if ((yrVal === 2 && state.yearFilter === "y1") || (yrVal === 1 && state.yearFilter === "y2")) {
+        state.yearFilter = "mix";
+        saveYearFilter("mix");
+        syncYearFilterPills();
+        syncHeaderBrandSub();
+        updateSidebarProgress();
+      }
+      state.flashcardTag = "ALL";
+      if (state.flashcardFilterMode === "known" || state.flashcardFilterMode === "starred" || state.flashcardFilterMode === "review") {
+        state.flashcardFilterMode = "all";
+      }
+      state.flashcardFlipped = false;
+      const { list: nextList } = getActiveFlashcardsDeck();
+      const newIdx = nextList.findIndex((c) => String(c.id) === String(targetId));
+      if (newIdx >= 0) state.flashcardIdx = newIdx;
+      renderFlashcards(container);
+      showToast(wasEditing ? "✅ कस्टम फ्लैशकार्ड अपडेट हो गया!" : "✅ नया कस्टम फ्लैशकार्ड सेव हो गया!");
+    });
+
+    container.querySelectorAll("[data-fc-edit-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCustomForm(btn.getAttribute("data-fc-edit-id"));
+      });
+    });
+
+    container.querySelectorAll("[data-fc-del-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const delId = btn.getAttribute("data-fc-del-id");
+        if (!window.confirm("क्या आप यह कस्टम फ्लैशकार्ड हटाना चाहते हैं?")) return;
+        state.progress.customFlashcards = (state.progress.customFlashcards || []).filter((c) => String(c.id) !== String(delId));
+        if (state.progress.flashcards) delete state.progress.flashcards[delId];
+        if (state.progress.flashcardStars) delete state.progress.flashcardStars[delId];
+        if (String(editingCustomFcId) === String(delId)) {
+          customFcFormOpen = false;
+          editingCustomFcId = null;
+        }
+        saveProgress();
+        state.flashcardFlipped = false;
+        renderFlashcards(container);
+        showToast("कस्टम फ्लैशकार्ड हटा दिया गया।");
+      });
+    });
 
     // Mode, Tag & Header Actions
     container.querySelectorAll("[data-fc-mode]").forEach((b) => {
@@ -4333,61 +8221,137 @@
     });
 
     if (state.flashcardBrowseMode) {
+      const bindEditDelBtns = (rootEl) => {
+        if (!rootEl) return;
+        rootEl.querySelectorAll("[data-fc-edit-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openCustomForm(btn.getAttribute("data-fc-edit-id"));
+          });
+        });
+        rootEl.querySelectorAll("[data-fc-del-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const delId = btn.getAttribute("data-fc-del-id");
+            if (!window.confirm("क्या आप यह कस्टम फ्लैशकार्ड हटाना चाहते हैं?")) return;
+            state.progress.customFlashcards = (state.progress.customFlashcards || []).filter((c) => String(c.id) !== String(delId));
+            if (state.progress.flashcards) delete state.progress.flashcards[delId];
+            if (state.progress.flashcardStars) delete state.progress.flashcardStars[delId];
+            if (String(editingCustomFcId) === String(delId)) {
+              customFcFormOpen = false;
+              editingCustomFcId = null;
+            }
+            saveProgress();
+            state.flashcardFlipped = false;
+            renderFlashcards(container);
+            showToast("कस्टम फ्लैशकार्ड हटा दिया गया।");
+          });
+        });
+      };
+
+      const renderBrowseList = () => {
+        const wrap = document.getElementById("fcBrowseListWrap");
+        const cntEl = document.getElementById("fcBrowseCount");
+        const q = (state.flashcardSearch || "").trim().toLowerCase();
+        const browseItems = q
+          ? list.filter((c) => `${c.q} ${c.a} ${c.tag}`.toLowerCase().includes(q))
+          : list;
+        if (cntEl) cntEl.textContent = String(browseItems.length);
+        if (!wrap) return;
+        wrap.innerHTML = browseItems.length
+          ? browseItems
+              .map((c) => {
+                const st = fcStatusMap[c.id];
+                const star = fcStarsMap[c.id];
+                const stBadge =
+                  st === "known"
+                    ? `<span class="badge badge-green">✓ याद</span>`
+                    : st === "review"
+                    ? `<span class="badge badge-amber">↻ दोहराएँ</span>`
+                    : `<span class="badge badge-blue">नया</span>`;
+                const customActions = c.custom
+                  ? `<button type="button" class="fc-icon-btn" data-fc-edit-id="${escapeHtml(String(c.id))}" aria-label="Edit flashcard" title="संपादित करें">${IC.edit}</button>
+                     <button type="button" class="fc-icon-btn fc-del-btn" data-fc-del-id="${escapeHtml(String(c.id))}" aria-label="Delete flashcard" title="हटाएँ">${IC.trash}</button>`
+                  : "";
+                const nt = getFlashcardNoteTarget(c);
+                return `
+                  <div class="fc-browse-item" data-fc-jump-id="${escapeHtml(String(c.id))}" role="button" tabindex="0">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                        <span class="badge badge-purple">${escapeHtml(c.tag)}</span>
+                        ${c.custom ? `<span class="badge badge-amber">Custom</span>` : ""}
+                        ${stBadge}
+                      </div>
+                      ${star ? `<span style="color:#f59e0b;font-weight:800;">★</span>` : ""}
+                    </div>
+                    <div style="font-weight:700;font-size:0.94rem;margin-bottom:4px;">${escapeHtml(c.q)}</div>
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">${escapeHtml(c.a)}</div>
+                    <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;">
+                      ${customActions}
+                      <button type="button" class="fc-icon-btn" data-fc-copy-id="${escapeHtml(String(c.id))}" aria-label="Copy flashcard" title="कॉपी करें">${IC.copy}</button>
+                      <button type="button" class="fc-icon-btn" data-fc-share-id="${escapeHtml(String(c.id))}" aria-label="Share flashcard" title="शेयर करें">${IC.share}</button>
+                      ${nt ? `<button type="button" class="fc-notes-link-btn" data-fc-open-notes="${escapeHtml(nt.ch)}::${escapeHtml(nt.sub || "")}" title="${escapeHtml(nt.label)}">${IC.book} विस्तृत नोट्स</button>` : ""}
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div style="color:var(--text-muted);padding:12px 0;">इस फ़िल्टर में कोई कार्ड नहीं मिला।</div>`;
+
+        bindEditDelBtns(wrap);
+        wrap.querySelectorAll("[data-fc-copy-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const cid = btn.getAttribute("data-fc-copy-id");
+            const cObj = getAllFlashcardsMerged().find((x) => String(x.id) === String(cid));
+            copyFlashcard(cObj);
+          });
+        });
+        wrap.querySelectorAll("[data-fc-share-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const cid = btn.getAttribute("data-fc-share-id");
+            const cObj = getAllFlashcardsMerged().find((x) => String(x.id) === String(cid));
+            shareFlashcard(cObj);
+          });
+        });
+        wrap.querySelectorAll("[data-fc-open-notes]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const [ch, sub] = (btn.getAttribute("data-fc-open-notes") || "").split("::");
+            openFlashcardDetailedNotes(ch, sub || null);
+          });
+        });
+        wrap.querySelectorAll("[data-fc-jump-id]").forEach((el) => {
+          const jump = (e) => {
+            if (e && e.target && e.target.closest && e.target.closest("[data-fc-open-notes], [data-fc-copy-id], [data-fc-share-id], [data-fc-edit-id], [data-fc-del-id]")) return;
+            const id = el.getAttribute("data-fc-jump-id");
+            const idx = list.findIndex((c) => String(c.id) === String(id));
+            if (idx >= 0) state.flashcardIdx = idx;
+            state.flashcardBrowseMode = false;
+            state.flashcardFlipped = false;
+            renderFlashcards(container);
+          };
+          el.addEventListener("click", jump);
+          el.addEventListener("keydown", (ev) => {
+            if (ev.target && ev.target.closest && ev.target.closest("[data-fc-open-notes], [data-fc-copy-id], [data-fc-share-id], [data-fc-edit-id], [data-fc-del-id]")) return;
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              ev.stopPropagation();
+              jump(ev);
+            }
+          });
+        });
+      };
+
+      renderBrowseList();
       const bSearch = document.getElementById("fcBrowseSearchInp");
       if (bSearch) {
         bSearch.addEventListener("input", (e) => {
           state.flashcardSearch = e.target.value;
-          const pos = bSearch.selectionStart;
-          renderFlashcards(container);
-          const reInp = document.getElementById("fcBrowseSearchInp");
-          if (reInp) {
-            reInp.focus();
-            try { reInp.setSelectionRange(pos, pos); } catch {}
-          }
+          renderBrowseList();
         });
       }
-      container.querySelectorAll("[data-fc-copy-id]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const cid = Number(btn.getAttribute("data-fc-copy-id"));
-          const cObj = (window.ITI_FLASHCARDS || []).find((x) => x.id === cid);
-          copyFlashcard(cObj);
-        });
-      });
-      container.querySelectorAll("[data-fc-share-id]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const cid = Number(btn.getAttribute("data-fc-share-id"));
-          const cObj = (window.ITI_FLASHCARDS || []).find((x) => x.id === cid);
-          shareFlashcard(cObj);
-        });
-      });
-      container.querySelectorAll("[data-fc-open-notes]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const [ch, sub] = (btn.getAttribute("data-fc-open-notes") || "").split("::");
-          openFlashcardDetailedNotes(ch, sub || null);
-        });
-      });
-      container.querySelectorAll("[data-fc-jump-id]").forEach((el) => {
-        const jump = (e) => {
-          if (e && e.target && e.target.closest && e.target.closest("[data-fc-open-notes], [data-fc-copy-id], [data-fc-share-id]")) return;
-          const id = Number(el.getAttribute("data-fc-jump-id"));
-          const idx = list.findIndex((c) => c.id === id);
-          if (idx >= 0) state.flashcardIdx = idx;
-          state.flashcardBrowseMode = false;
-          state.flashcardFlipped = false;
-          renderFlashcards(container);
-        };
-        el.addEventListener("click", jump);
-        el.addEventListener("keydown", (ev) => {
-          if (ev.target && ev.target.closest && ev.target.closest("[data-fc-open-notes], [data-fc-copy-id], [data-fc-share-id]")) return;
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            jump(ev);
-          }
-        });
-      });
       return;
     }
 
@@ -4424,7 +8388,7 @@
 
     if (card3d) {
       card3d.addEventListener("click", (e) => {
-        if (e.target.closest("[data-fc-star-btn], [data-fc-copy-btn], [data-fc-share-btn], [data-fc-open-notes]")) return;
+        if (e.target.closest("[data-fc-star-btn], [data-fc-copy-btn], [data-fc-share-btn], [data-fc-open-notes], [data-fc-edit-id], [data-fc-del-id]")) return;
         if (suppressNextClick) {
           suppressNextClick = false;
           return;
@@ -4432,9 +8396,10 @@
         flipFlashcardDOM();
       });
       card3d.addEventListener("keydown", (e) => {
-        if (e.target.closest("[data-fc-star-btn], [data-fc-copy-btn], [data-fc-share-btn], [data-fc-open-notes]")) return;
+        if (e.target.closest("[data-fc-star-btn], [data-fc-copy-btn], [data-fc-share-btn], [data-fc-open-notes], [data-fc-edit-id], [data-fc-del-id]")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
+          e.stopPropagation();
           flipFlashcardDOM();
         }
       });
@@ -4511,6 +8476,7 @@
       peekNextEl.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
+          ev.stopPropagation();
           navigateFlashcard("next", container);
         }
       });
@@ -4524,53 +8490,161 @@
   }
 
   // ==================== MASTER FORMULA CHEAT SHEET ====================
+  let cheatsheetSearchQuery = "";
+
   function renderCheatsheet(container) {
     const visibleSheets = filterByYearMode(window.ITI_CHEATSHEET || [], (s) => s.year || 1);
-    const cardsHtml = visibleSheets.map(
-      (sec) => `
-      <div class="card">
-        <h2 style="margin-top:0;font-size:1.15rem;color:var(--primary);">${sec.title}</h2>
-        <div class="table-wrap">
-          <table>
-            <tbody>
-              ${sec.items.map(([k, v]) => `<tr><th style="width:42%;">${k}</th><td><strong>${v}</strong></td></tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `
-    ).join("");
+
+    function renderCheatCards(query) {
+      const q = (query || "").trim().toLowerCase();
+      let totalRows = 0;
+      const cardsHtml = visibleSheets
+        .map((sec) => {
+          const titleMatches = !q || sec.title.toLowerCase().includes(q);
+          const matchedItems = titleMatches
+            ? sec.items
+            : sec.items.filter(([k, v]) => `${k} ${v}`.toLowerCase().includes(q));
+          if (!matchedItems.length) return "";
+          totalRows += matchedItems.length;
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h2 style="margin:0;font-size:1.15rem;color:var(--primary);">${sec.title}</h2>
+                <span class="meta-pill-muted">${matchedItems.length} सूत्र</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <tbody>
+                    ${matchedItems.map(([k, v]) => `<tr><th style="width:42%;">${k}</th><td><strong>${v}</strong></td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const area = document.getElementById("csCardsArea");
+      const cntEl = document.getElementById("csMatchCount");
+      const clrBtn = document.getElementById("csClearSearchBtn");
+      if (cntEl) cntEl.textContent = String(totalRows);
+      if (clrBtn) clrBtn.classList.toggle("hidden", !(query || "").trim());
+      if (area) {
+        area.innerHTML = cardsHtml || `<div class="card" style="color:var(--text-muted);">"${escapeHtml(query)}" से मेल खाने वाला कोई सूत्र नहीं मिला।</div>`;
+      }
+    }
 
     container.innerHTML = `
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <h1 class="title-with-icon" style="margin:0;font-size:1.4rem;">${IC.ruler} <span>Master Formula &amp; Constants Cheat Sheet (${getYearModeLabel()})</span></h1>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के सभी मुख्य Least Count, कोण, सूत्र व कोड एक ही पेज पर।</p>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h1 class="title-with-icon" style="margin:0;font-size:1.4rem;">${IC.ruler} <span>Master Formula &amp; Constants Cheat Sheet (${getYearModeLabel()})</span></h1>
+            <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">चुने गए सत्र (<strong>${getYearModeLabel()}</strong>) के सभी मुख्य Least Count, कोण, सूत्र व कोड एक ही पेज पर।</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="csCopyAllBtn">${IC.copy} सभी सूत्र कॉपी</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">${IC.print} Print Cheat Sheet</button>
+          </div>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="window.print()">${IC.print} Print Cheat Sheet</button>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+          <input type="search" id="csSearchInp" class="field-input" style="max-width:340px;" value="${escapeHtml(cheatsheetSearchQuery)}" placeholder="फ़ॉर्मूला खोजें (जैसे: 0.01, Ohm, Sine, G00)..." />
+          <span style="font-size:0.84rem;color:var(--text-muted);">मिलने वाले सूत्र: <strong id="csMatchCount">0</strong></span>
+          <button type="button" class="btn btn-sm ${cheatsheetSearchQuery ? "" : "hidden"}" id="csClearSearchBtn">${IC.close} साफ़ करें</button>
+        </div>
       </div>
-      ${cardsHtml}
+      <div id="csCardsArea"></div>
     `;
+
+    renderCheatCards(cheatsheetSearchQuery);
+
+    document.getElementById("csSearchInp")?.addEventListener("input", (e) => {
+      cheatsheetSearchQuery = e.target.value;
+      renderCheatCards(cheatsheetSearchQuery);
+    });
+    document.getElementById("csClearSearchBtn")?.addEventListener("click", () => {
+      cheatsheetSearchQuery = "";
+      const inp = document.getElementById("csSearchInp");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      renderCheatCards("");
+    });
+    document.getElementById("csCopyAllBtn")?.addEventListener("click", async () => {
+      const q = (cheatsheetSearchQuery || "").trim().toLowerCase();
+      const lines = [`=== ITI Fitter Formula Cheat Sheet (${getYearModeLabel()}) ===`];
+      visibleSheets.forEach((sec) => {
+        const items = !q || sec.title.toLowerCase().includes(q)
+          ? sec.items
+          : sec.items.filter(([k, v]) => `${k} ${v}`.toLowerCase().includes(q));
+        if (items.length) {
+          lines.push(`\n[${sec.title}]`);
+          items.forEach(([k, v]) => lines.push(`- ${k}: ${v}`));
+        }
+      });
+      const ok = await copyTextSafe(lines.join("\n"));
+      showToast(ok ? "फॉर्मूला शीट क्लिपबोर्ड पर कॉपी हो गई!" : "कॉपी नहीं हो सका।");
+    });
   }
 
   // ==================== SYLLABUS CHECKLIST VIEW ====================
+  let syllabusFilterMode = "all"; // all | pending | done
+
   function renderSyllabus(container) {
     const meta = window.ITI_SYLLABUS.meta;
     const chks = window.ITI_SYLLABUS.officialChecklists;
+    const activeBlocks = [];
+    if (state.yearFilter !== "y2") {
+      activeBlocks.push(
+        { keyPrefix: "tt1", title: "Year 1 — Trade Theory (15 मॉड्यूल)", items: chks.ttYear1 },
+        { keyPrefix: "es1", title: "Year 1 — Employability Skills (11 मॉड्यूल)", items: chks.esChecklist },
+        { keyPrefix: "wcs1", title: "Year 1 — Workshop Calculation & Science (17 विषय)", items: chks.wcsChecklist },
+        { keyPrefix: "ed1", title: "Year 1 — Engineering Drawing (13 विषय)", items: chks.edChecklist },
+        { keyPrefix: "pr1", title: "Year 1 — Trade Practical (वर्कशॉप अभ्यास सूची)", items: chks.practicalYear1 }
+      );
+    }
+    if (state.yearFilter !== "y1") {
+      activeBlocks.push({ keyPrefix: "tt2", title: "Year 2 — Trade Theory रोडमैप (15 मॉड्यूल)", items: chks.ttYear2 });
+      if (chks.practicalYear2) {
+        activeBlocks.push({ keyPrefix: "pr2", title: "Year 2 — Trade Practical (10 उन्नत वर्कशॉप अभ्यास)", items: chks.practicalYear2 });
+      }
+    }
 
-    function buildChecklistBlock(keyPrefix, title, items) {
+    let totalItems = 0;
+    let doneItems = 0;
+    activeBlocks.forEach((b) => {
+      b.items.forEach((_, i) => {
+        totalItems++;
+        if (state.progress.checklistChecks[`${b.keyPrefix}_${i}`]) doneItems++;
+      });
+    });
+    const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+    function buildChecklistBlock({ keyPrefix, title, items }) {
+      const blkDone = items.filter((_, i) => Boolean(state.progress.checklistChecks[`${keyPrefix}_${i}`])).length;
+      const filtered = items
+        .map((txt, i) => ({ txt, i, checked: Boolean(state.progress.checklistChecks[`${keyPrefix}_${i}`]) }))
+        .filter((item) => {
+          if (syllabusFilterMode === "pending") return !item.checked;
+          if (syllabusFilterMode === "done") return item.checked;
+          return true;
+        });
+
+      if (!filtered.length) return "";
       return `
         <div class="card">
-          <h3 style="margin-top:0;color:var(--primary);">${title}</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;color:var(--primary);">${title}</h3>
+            <span class="badge ${blkDone >= items.length ? "badge-green" : "badge-blue"}">${blkDone} / ${items.length} पूर्ण</span>
+          </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:6px;">
-            ${items
-              .map((txt, i) => {
+            ${filtered
+              .map(({ txt, i, checked }) => {
                 const k = `${keyPrefix}_${i}`;
-                const checked = state.progress.checklistChecks[k] ? "checked" : "";
                 return `
-                  <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.88rem;padding:6px 8px;border-radius:6px;background:var(--surface-alt);cursor:pointer;">
-                    <input type="checkbox" data-chk-key="${k}" ${checked} style="margin-top:4px;" />
-                    <span>${txt}</span>
+                  <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.88rem;padding:7px 9px;border-radius:8px;background:var(--surface-alt);cursor:pointer;border:1px solid ${checked ? "var(--success)" : "transparent"};">
+                    <input type="checkbox" data-chk-key="${k}" ${checked ? "checked" : ""} style="margin-top:4px;" />
+                    <span style="${checked ? "text-decoration:line-through;opacity:0.78;" : ""}">${txt}</span>
                   </label>
                 `;
               })
@@ -4580,34 +8654,57 @@
       `;
     }
 
+    const blocksHtml = activeBlocks.map(buildChecklistBlock).join("");
+
     container.innerHTML = `
       <div class="card">
         <h1 class="title-with-icon" style="margin-top:0;font-size:1.4rem;">${IC.listCheck} <span>आधिकारिक DGT / NCVT ITI Fitter सिलेबस रोडमैप</span></h1>
         <p style="font-size:0.9rem;color:var(--text-muted);">
           <strong>ट्रेड:</strong> ${meta.trade} | <strong>योजना:</strong> ${meta.scheme} | <strong>अवधि:</strong> ${meta.duration} | <strong>मानक:</strong> ${meta.revision}
         </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          ${meta.sources.map((s) => `<a class="btn btn-sm" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join("")}
+
+        <div class="syllabus-progress-card">
+          <div class="progress-row" style="margin-bottom:6px;">
+            <span><strong>सिलेबस तैयारी प्रगति (${getYearModeLabel()}):</strong> <span id="sylCountTxt">${doneItems} / ${totalItems}</span> मॉड्यूल</span>
+            <strong id="sylPctTxt">${pct}%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="sylProgBar" class="progress-fill" style="width:${pct}%;"></div>
+          </div>
         </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <div class="filter-pill-row" role="tablist" aria-label="Syllabus Filter">
+            <button type="button" class="settings-tab-btn ${syllabusFilterMode === "all" ? "active" : ""}" data-syl-filter="all">सभी (${totalItems})</button>
+            <button type="button" class="settings-tab-btn ${syllabusFilterMode === "pending" ? "active" : ""}" data-syl-filter="pending">बाकी (${totalItems - doneItems})</button>
+            <button type="button" class="settings-tab-btn ${syllabusFilterMode === "done" ? "active" : ""}" data-syl-filter="done">पूर्ण (${doneItems})</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${meta.sources.map((s) => `<a class="btn btn-sm" href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join("")}
+          </div>
+        </div>
+
         <div class="callout warn" style="margin-bottom:0;">
           <div class="callout-title">महत्वपूर्ण अंतर (Theory Study vs Official Practical/Exam)</div>
           ये वेब नोट्स केवल अध्ययन और CBT अभ्यास के लिए हैं। वास्तविक वर्कशॉप प्रैक्टिकल और आधिकारिक परीक्षा पात्रता संस्थान व DGT पोर्टल के नियमों से तय होती है।
         </div>
       </div>
 
-      ${state.yearFilter !== "y2" ? buildChecklistBlock("tt1", "Year 1 — Trade Theory (15 मॉड्यूल)", chks.ttYear1) : ""}
-      ${state.yearFilter !== "y2" ? buildChecklistBlock("es1", "Year 1 — Employability Skills (11 मॉड्यूल)", chks.esChecklist) : ""}
-      ${state.yearFilter !== "y2" ? buildChecklistBlock("wcs1", "Year 1 — Workshop Calculation & Science (17 विषय)", chks.wcsChecklist) : ""}
-      ${state.yearFilter !== "y2" ? buildChecklistBlock("ed1", "Year 1 — Engineering Drawing (13 विषय)", chks.edChecklist) : ""}
-      ${state.yearFilter !== "y2" ? buildChecklistBlock("pr1", "Year 1 — Trade Practical (वर्कशॉप अभ्यास सूची)", chks.practicalYear1) : ""}
-      ${state.yearFilter !== "y1" ? buildChecklistBlock("tt2", "Year 2 — Trade Theory रोडमैप (15 मॉड्यूल)", chks.ttYear2) : ""}
-      ${state.yearFilter !== "y1" && chks.practicalYear2 ? buildChecklistBlock("pr2", "Year 2 — Trade Practical (10 उन्नत वर्कशॉप अभ्यास)", chks.practicalYear2) : ""}
+      ${blocksHtml || `<div class="card" style="color:var(--text-muted);">इस फ़िल्टर श्रेणी में कोई मॉड्यूल नहीं है।</div>`}
     `;
+
+    container.querySelectorAll("[data-syl-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        syllabusFilterMode = btn.getAttribute("data-syl-filter") || "all";
+        renderSyllabus(container);
+      });
+    });
 
     container.querySelectorAll("[data-chk-key]").forEach((cb) => {
       cb.addEventListener("change", () => {
         state.progress.checklistChecks[cb.getAttribute("data-chk-key")] = cb.checked;
         saveProgress();
+        renderSyllabus(container);
       });
     });
   }
@@ -4619,13 +8716,14 @@
   }
 
   function showStudyWebNotification(rem, isTest) {
-    const title = isTest ? "ITI Fitter — Test Study Reminder" : "ITI Fitter — पढ़ाई का समय!";
-    const body = rem.message || "आज का एक टॉपिक पढ़ें और 10 CBT प्रश्न हल करें।";
+    const meta = getReminderDisplayMeta(rem, isTest);
+    const title = meta.displayTitle;
+    const body = (rem && rem.message) || "आज का एक टॉपिक पढ़ें और 10 CBT प्रश्न हल करें।";
     const opts = {
       body,
       icon: "icons/icon-192.png",
       badge: "icons/icon-192.png",
-      tag: "iti-fitter-study-reminder",
+      tag: `iti-fitter-rem-${(rem && rem.id) || "default"}`,
       renotify: true
     };
     if ("Notification" in window && Notification.permission === "granted") {
@@ -4647,17 +8745,24 @@
   }
 
   function checkStudyReminder() {
-    const rem = loadReminder();
-    if (!rem.enabled) return;
+    const list = loadReminders();
+    if (!list.length) return;
     const now = new Date();
     const day = now.getDay();
-    if (!Array.isArray(rem.days) || !rem.days.includes(day)) return;
     const nowHHMM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     const today = getLocalDateStr(now);
-    if (nowHHMM >= (rem.time || "20:00") && rem.lastNotifiedDate !== today) {
-      rem.lastNotifiedDate = today;
-      saveReminder(rem);
-      showStudyWebNotification(rem, false);
+    let anyTriggered = false;
+    list.forEach((rem) => {
+      if (!rem.enabled) return;
+      if (!Array.isArray(rem.days) || !rem.days.includes(day)) return;
+      if (nowHHMM >= (rem.time || "20:00") && rem.lastNotifiedDate !== today) {
+        rem.lastNotifiedDate = today;
+        anyTriggered = true;
+        showStudyWebNotification(rem, false);
+      }
+    });
+    if (anyTriggered) {
+      saveReminders(list);
       if (state.view === "dashboard") {
         renderDashboard(document.getElementById("mainContent"));
       }
@@ -4669,45 +8774,82 @@
     setInterval(checkStudyReminder, 30000);
   }
 
-  function downloadReminderIcs(rem) {
-    const [hh, mm] = (rem.time || "20:00").split(":");
+  function downloadReminderIcs(remInput) {
+    const rawList = Array.isArray(remInput) ? remInput : remInput ? [remInput] : loadReminders();
+    const enabledList = rawList.filter((r) => r.enabled);
+    const events = enabledList.length ? enabledList : rawList.slice(0, 1);
+    if (!events.length) return;
     const now = new Date();
     const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
     const dayCodes = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
-    const byDay = (rem.days && rem.days.length ? rem.days : [0, 1, 2, 3, 4, 5, 6]).map((d) => dayCodes[d]).join(",");
-    const safeDesc = (rem.message || "ITI Fitter Revision Time").replace(/[\r\n]/g, " ");
+    const vevents = events.flatMap((rem, idx) => {
+      const [hh, mm] = (rem.time || "20:00").split(":");
+      const byDay = (rem.days && rem.days.length ? rem.days : [0, 1, 2, 3, 4, 5, 6]).map((d) => dayCodes[d]).join(",");
+      const meta = getReminderDisplayMeta(rem, false);
+      const safeSum = `${meta.iconSymbol ? meta.iconSymbol + " " : ""}${meta.baseTitle}`.replace(/[\r\n]/g, " ");
+      const safeDesc = (rem.message || "ITI Fitter Revision Time").replace(/[\r\n]/g, " ");
+      return [
+        "BEGIN:VEVENT",
+        `UID:iti-fitter-rem-${rem.id || idx}-${Date.now()}@local`,
+        `DTSTAMP:${ymd}T000000Z`,
+        `DTSTART:${ymd}T${hh}${mm}00`,
+        "DURATION:PT15M",
+        `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
+        `SUMMARY:${safeSum}`,
+        `DESCRIPTION:${safeDesc}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${safeDesc}`,
+        "END:VALARM",
+        "END:VEVENT"
+      ];
+    });
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//ITI Fitter Study Portal//Reminder//EN",
-      "BEGIN:VEVENT",
-      `UID:iti-fitter-reminder-${Date.now()}@local`,
-      `DTSTAMP:${ymd}T000000Z`,
-      `DTSTART:${ymd}T${hh}${mm}00`,
-      `DURATION:PT15M`,
-      `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
-      "SUMMARY:ITI Fitter — Study & CBT Revision",
-      `DESCRIPTION:${safeDesc}`,
-      "BEGIN:VALARM",
-      "TRIGGER:-PT0M",
-      "ACTION:DISPLAY",
-      `DESCRIPTION:${safeDesc}`,
-      "END:VALARM",
-      "END:VEVENT",
+      ...vevents,
       "END:VCALENDAR"
     ].join("\r\n");
 
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    const blobUrl = URL.createObjectURL(blob);
+    a.href = blobUrl;
     a.download = "iti_fitter_study_reminder.ics";
     a.click();
-    URL.revokeObjectURL(a.href);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
   }
 
-  function importProgressJsonText(rawText) {
+  function getLocalStorageUsageKB() {
+    try {
+      let bytes = 0;
+      [STORAGE_KEY, THEME_KEY, SHORTCUTS_KEY, REMINDER_KEY, PREFS_KEY, YEAR_FILTER_KEY, LAST_BACKUP_KEY].forEach((k) => {
+        const v = localStorage.getItem(k);
+        if (v) bytes += (k.length + v.length) * 2;
+      });
+      return (bytes / 1024).toFixed(1);
+    } catch {
+      return "—";
+    }
+  }
+
+  function getLastBackupLabel() {
+    try {
+      const iso = localStorage.getItem(LAST_BACKUP_KEY);
+      if (!iso) return "अभी तक नहीं लिया गया";
+      const dt = new Date(iso);
+      if (Number.isNaN(dt.getTime())) return "अभी तक नहीं लिया गया";
+      return dt.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return "अभी तक नहीं लिया गया";
+    }
+  }
+
+  function importProgressJsonText(rawText, restoreSettingsToo) {
     const parsed = JSON.parse(rawText);
-    if (!parsed || typeof parsed !== "object" || typeof parsed.chapters !== "object") {
+    if (!parsed || typeof parsed !== "object" || !parsed.chapters || typeof parsed.chapters !== "object" || Array.isArray(parsed.chapters)) {
       throw new Error("अमान्य बैकअप फ़ाइल प्रारूप");
     }
     const def = getDefaultProgress();
@@ -4719,63 +8861,214 @@
       subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
       flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
       flashcardStars: parsed.flashcardStars && typeof parsed.flashcardStars === "object" ? parsed.flashcardStars : {},
+      customFlashcards: Array.isArray(parsed.customFlashcards) ? parsed.customFlashcards : [],
+      customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+      savedQuizSets: Array.isArray(parsed.savedQuizSets) ? parsed.savedQuizSets : [],
+      customQuizCategories: Array.isArray(parsed.customQuizCategories) ? parsed.customQuizCategories : [],
+      questionBookmarks: parsed.questionBookmarks && typeof parsed.questionBookmarks === "object" ? parsed.questionBookmarks : {},
+      wrongQuestionIds: parsed.wrongQuestionIds && typeof parsed.wrongQuestionIds === "object" ? parsed.wrongQuestionIds : {},
+      chapterNotes: parsed.chapterNotes && typeof parsed.chapterNotes === "object" ? parsed.chapterNotes : {},
+      questionReports: Array.isArray(parsed.questionReports) ? parsed.questionReports : [],
+      studyStats: { ...getDefaultStudyStats(), ...(parsed.studyStats && typeof parsed.studyStats === "object" ? parsed.studyStats : {}) },
       lastScore: parsed.lastScore || null,
       quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
       checklistChecks: parsed.checklistChecks && typeof parsed.checklistChecks === "object" ? parsed.checklistChecks : {}
     };
     saveProgress();
+
+    let restoredSettings = false;
+    if (restoreSettingsToo && parsed.settings && typeof parsed.settings === "object") {
+      const s = parsed.settings;
+      if (s.theme) setThemePref(s.theme);
+      if (s.yearFilter === "y1" || s.yearFilter === "y2" || s.yearFilter === "mix") {
+        state.yearFilter = s.yearFilter;
+        saveYearFilter(s.yearFilter);
+        syncYearFilterPills();
+        syncHeaderBrandSub();
+      }
+      if (s.prefs && typeof s.prefs === "object") {
+        const mergedPrefs = { ...getDefaultPrefs(), ...s.prefs };
+        savePrefs(mergedPrefs);
+        applyPrefsToDOM(mergedPrefs);
+        applyQuizDefaultsToBuilder(mergedPrefs);
+        state.fastTrackMode = mergedPrefs.defaultStudyMode === "exam" || (mergedPrefs.defaultStudyMode === "remember" && Boolean(mergedPrefs.lastExamMode));
+        document.body.classList.toggle("fast-track", state.fastTrackMode);
+        const fastBtn = document.getElementById("fastTrackToggleBtn");
+        if (fastBtn) {
+          fastBtn.classList.toggle("active", state.fastTrackMode);
+          fastBtn.setAttribute("aria-pressed", state.fastTrackMode ? "true" : "false");
+        }
+      }
+      if (Array.isArray(s.shortcuts)) {
+        saveShortcuts(s.shortcuts);
+        renderMobileBottomNav();
+      }
+      if (s.reminder !== undefined && s.reminder !== null) {
+        saveReminders(normalizeReminderList(s.reminder));
+      }
+      restoredSettings = true;
+    }
+
     renderSubjectTree();
+    syncTopbarStreakUI();
+    return { restoredSettings };
   }
+
+  let activeSettingsTab = "all";
+  let activeShortcutSlot = null;
+  let lastShortcutStatusMsg = "";
+  let expandedReminderId = null;
+  let streakInfoOpen = false;
 
   function renderSettings(container) {
     const themePref = getThemePref();
     const sysTheme = getSystemTheme();
     const prefs = loadPrefs();
     const shortcuts = loadShortcuts();
-    const rem = loadReminder();
+    const reminders = loadReminders();
     const notifSupported = "Notification" in window;
     const notifPerm = notifSupported ? Notification.permission : "unsupported";
-    const dayLabels = ["रवि (Sun)", "सोम (Mon)", "मंगल (Tue)", "बुध (Wed)", "गुरु (Thu)", "शुक्र (Fri)", "शनि (Sat)"];
+    const dayLabels = ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"];
     const isStandalone = window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone);
+    const visChs = getVisibleChaptersFlat();
+    const visDoneChs = visChs.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).length;
     const allChs = getAllChaptersFlat();
-    const doneChs = allChs.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).length;
+    const allDoneChs = allChs.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).length;
+    const readTopicsCount = Object.values(state.progress.subSections || {}).filter((v) => v === "done").length;
+    const knownFcCount = Object.values(state.progress.flashcards || {}).filter((v) => v === "known").length;
+    const starredFcCount = Object.values(state.progress.flashcardStars || {}).filter(Boolean).length;
+    const checkedSyllabusCount = Object.values(state.progress.checklistChecks || {}).filter(Boolean).length;
+    const storageKB = getLocalStorageUsageKB();
+    const lastBackupStr = getLastBackupLabel();
+    const stStats = getSyncedStudyStats();
+    const streakDoneUnits = (Number(stStats.dailyQuestions) || 0) + (Number(stStats.dailyTopics) || 0);
+    const streakGoalVal = Math.max(5, Number(stStats.dailyGoal) || 15);
+    const streakGoalOptions = Array.from(new Set([5, 10, 15, 20, 25, 30, 50, 75, 100, streakGoalVal])).sort((a, b) => a - b);
+    const streakMinGPVal = getStreakMinGP(prefs);
+    const streakMinGPOptions = Array.from(new Set([0, 1, 3, 5, 10, 15, 20, 25, 30, 50, streakMinGPVal])).sort((a, b) => a - b);
+    const streakSecuredToday = stStats.lastActiveDate === getLocalDateStr();
+    const streakRemainGP = Math.max(0, streakMinGPVal - streakDoneUnits);
 
-    const slotRowsHtml = shortcuts
-      .map(
-        (curView, slotIdx) => `
-      <div class="shortcut-slot-row">
-        <strong>स्लॉट ${slotIdx + 1}:</strong>
-        <select class="field-select" data-shortcut-slot="${slotIdx}">
-          ${SHORTCUT_CATALOG.map((opt) => {
-            const usedAt = shortcuts.indexOf(opt.view);
-            const suffix = usedAt !== -1 && usedAt !== slotIdx ? ` (स्लॉट ${usedAt + 1} से Swap)` : "";
-            return `<option value="${opt.view}" ${opt.view === curView ? "selected" : ""}>${opt.label}${suffix}</option>`;
-          }).join("")}
-        </select>
-      </div>
-    `
-      )
+    function renderToggleRow({ id, title, desc, checked, icon, disabled }) {
+      return `
+        <label class="setting-row" for="${id}" style="${disabled ? "opacity:0.55;" : ""}">
+          <div class="setting-row-text">
+            <div class="setting-row-title">${icon ? icon + " " : ""}<span>${title}</span></div>
+            ${desc ? `<div class="setting-row-desc">${desc}</div>` : ""}
+          </div>
+          <span class="toggle-switch">
+            <input type="checkbox" id="${id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
+            <span class="toggle-slider" aria-hidden="true"></span>
+          </span>
+        </label>
+      `;
+    }
+
+    function permBadgeMeta(perm) {
+      if (perm === "granted") return { cls: "badge-green", text: "Allowed (चालू)" };
+      if (perm === "denied") return { cls: "badge-red", text: "Blocked (बंद)" };
+      if (perm === "default") return { cls: "badge-amber", text: "Not Asked (लंबित)" };
+      return { cls: "badge-amber", text: "Unsupported" };
+    }
+    const pBadge = permBadgeMeta(notifPerm);
+
+    const previewNavHtml = shortcuts
+      .map((viewKey, idx) => {
+        const meta = SHORTCUT_CATALOG.find((s) => s.view === viewKey) || SHORTCUT_CATALOG[0];
+        const isSel = activeShortcutSlot === idx;
+        return `
+          <button type="button" class="mnav-preview-item ${isSel ? "active-slot" : ""}" data-mnav-slot="${idx}" draggable="true" aria-pressed="${isSel ? "true" : "false"}" title="क्रम बदलने के लिए खींचें (Drag) या बदलने के लिए क्लिक करें">
+            <span class="mnav-drag-dots" aria-hidden="true">⋮⋮</span>
+            ${meta.icon()}
+            <span class="mnav-preview-lbl">${meta.shortLabel}</span>
+          </button>
+        `;
+      })
       .join("");
 
-    container.innerHTML = `
-      <div class="card">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <button class="icon-btn" id="settingsBackBtn" aria-label="वापस जाएं" title="वापस जाएं">${ICON_PREV}</button>
-          <h1 class="title-with-icon" style="margin:0;font-size:1.35rem;">${IC.settings} <span>सेटिंग्स (Settings)</span></h1>
+    const activeSlotMeta = activeShortcutSlot !== null
+      ? SHORTCUT_CATALOG.find((s) => s.view === shortcuts[activeShortcutSlot]) || SHORTCUT_CATALOG[0]
+      : null;
+
+    const replaceTrayHtml = activeShortcutSlot !== null && activeSlotMeta
+      ? `
+        <div class="mnav-replace-tray" id="mnavReplaceTray">
+          <div class="mnav-replace-head">
+            <span><strong>"${activeSlotMeta.shortLabel}"</strong> (स्लॉट ${activeShortcutSlot + 1}) की जगह चुनें:</span>
+            <button type="button" class="btn btn-sm" id="closeMnavTrayBtn" style="min-height:30px;padding:3px 10px;font-size:0.76rem;">${IC.close} बंद करें</button>
+          </div>
+          <div class="mnav-replace-grid">
+            ${SHORTCUT_CATALOG.map((opt) => {
+              const usedAt = shortcuts.indexOf(opt.view);
+              const isCur = usedAt === activeShortcutSlot;
+              const subHint = isCur ? "वर्तमान" : usedAt !== -1 ? `स्लॉट ${usedAt + 1} से Swap` : "उपलब्ध";
+              return `
+                <button type="button" class="mnav-replace-opt ${isCur ? "current" : ""}" data-mnav-replace="${opt.view}">
+                  <span class="mnav-replace-ico">${opt.icon()}</span>
+                  <span class="mnav-replace-txt">
+                    <strong>${opt.shortLabel}</strong>
+                    <small>${subHint}</small>
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
         </div>
-        <p style="margin:8px 0 0;color:var(--text-muted);font-size:0.9rem;">थीम, पढ़ने का फ़ॉन्ट, Exam Mode, डिफ़ॉल्ट क्विज़, डेटा बैकअप, शॉर्टकट्स और रिमाइंडर सेट करें।</p>
+      `
+      : "";
+
+    const tabDefs = [
+      { id: "all", label: "सभी (All)" },
+      { id: "study", label: "थीम व अध्ययन" },
+      { id: "streak", label: "स्ट्रीक व लक्ष्य" },
+      { id: "quiz", label: "क्विज़ डिफ़ॉल्ट्स" },
+      { id: "data", label: "डेटा व बैकअप" },
+      { id: "shortcuts", label: `<span class="mobile-only-setting">शॉर्टकट्स व </span>रिमाइंडर` },
+      { id: "app", label: "ऑफ़लाइन व ऐप" }
+    ];
+
+    const secHidden = (sec) => (activeSettingsTab !== "all" && activeSettingsTab !== sec ? "hidden" : "");
+
+    container.innerHTML = `
+      <div class="card settings-header-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="icon-btn" id="settingsBackBtn" aria-label="वापस जाएं" title="वापस जाएं">${ICON_PREV}</button>
+            <div>
+              <h1 class="title-with-icon" style="margin:0;font-size:1.35rem;">${IC.settings} <span>सेटिंग्स (Settings)</span></h1>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">सक्रिय सत्र: <strong>${getYearModeLabel()}</strong> • थीम: <strong>${themePref === "system" ? "Auto (" + sysTheme + ")" : themePref}</strong></div>
+            </div>
+          </div>
+          <span class="badge badge-blue" style="padding:5px 10px;">${APP_VERSION} • ${isStandalone ? "PWA App" : "Web"}</span>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Settings Categories">
+          ${tabDefs
+            .map(
+              (t) => `<button type="button" class="settings-tab-btn ${activeSettingsTab === t.id ? "active" : ""}" role="tab" aria-selected="${activeSettingsTab === t.id ? "true" : "false"}" data-settings-tab="${t.id}">${t.label}</button>`
+            )
+            .join("")}
+        </div>
       </div>
 
-      <!-- Theme & Reading Preferences -->
-      <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.sun} <span>थीम व पढ़ने का अनुभव (Appearance &amp; Reading)</span></h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
+      <!-- Theme, Session & Reading Preferences -->
+      <div class="card settings-section ${secHidden("study")}" data-settings-sec="study">
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.sun} <span>सत्र, थीम व पढ़ने का अनुभव (Session, Theme &amp; Reading)</span></h2>
+
+        <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">पढ़ाई का सत्र चुनें (Trade Year Mode)</div>
+        <div class="segmented-group" role="group" aria-label="Trade Year Mode" style="margin-bottom:14px;">
+          <button type="button" class="seg-btn ${state.yearFilter === "y1" ? "active" : ""}" data-settings-year="y1">Year 1</button>
+          <button type="button" class="seg-btn ${state.yearFilter === "y2" ? "active" : ""}" data-settings-year="y2">Year 2</button>
+          <button type="button" class="seg-btn ${state.yearFilter === "mix" ? "active" : ""}" data-settings-year="mix">Mix (Year 1 + 2)</button>
+        </div>
+
+        <div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">रंग थीम (Theme Mode)</div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0;margin-bottom:8px;">
           <strong>System (Auto)</strong> चुनने पर डिवाइस के हिसाब से Light/Dark बदलता है (सिस्टम: <strong>${sysTheme === "dark" ? "Dark" : "Light"}</strong>)।
         </p>
         <div class="segmented-group" role="group" aria-label="Theme Mode" style="margin-bottom:14px;">
-          <button class="seg-btn ${themePref === "system" ? "active" : ""}" data-theme-pref="system">${IC.smartphone} System (Auto)</button>
-          <button class="seg-btn ${themePref === "light" ? "active" : ""}" data-theme-pref="light">${IC.sun} Light</button>
-          <button class="seg-btn ${themePref === "dark" ? "active" : ""}" data-theme-pref="dark">${IC.moon} Dark</button>
+          <button type="button" class="seg-btn ${themePref === "system" ? "active" : ""}" data-theme-pref="system">${IC.smartphone} System (Auto)</button>
+          <button type="button" class="seg-btn ${themePref === "light" ? "active" : ""}" data-theme-pref="light">${IC.sun} Light</button>
+          <button type="button" class="seg-btn ${themePref === "dark" ? "active" : ""}" data-theme-pref="dark">${IC.moon} Dark</button>
         </div>
 
         <div class="control-grid">
@@ -4795,30 +9088,126 @@
           </label>
         </div>
 
-        <div class="notes-font-preview">प्रीव्यू: <strong>Micrometer</strong> का Least Count <code>0.01 mm</code> होता है।</div>
+        <div class="notes-font-preview">
+          <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;margin-bottom:4px;">लाइव नोट्स प्रीव्यू (Live Preview)</div>
+          <div><strong>Exam Point:</strong> <strong>Micrometer</strong> का Least Count <code>0.01 mm</code> होता है (Spindle pitch 0.5 mm ÷ 50 divisions)।</div>
+          <div class="non-exam-detail" style="margin-top:4px;color:var(--text-muted);">सामान्य व्याख्या: Ratchet stop मापते समय समान दबाव सुनिश्चित करता है।</div>
+        </div>
 
-        <div class="chip-row" style="margin-top:10px;">
-          <label class="check-chip">
-            <input type="checkbox" id="prefExamHideDetailChk" ${prefs.examHideDetail ? "checked" : ""} />
-            <span>Exam Mode में सामान्य थ्योरी को पूरी तरह छिपाएँ (सिर्फ Exam/Formula बॉक्स दिखें)</span>
+        <div class="setting-rows-list">
+          ${renderToggleRow({
+            id: "prefExamHideDetailChk",
+            title: "Exam Mode में सामान्य थ्योरी छिपाएँ",
+            desc: "Exam Mode ON होने पर केवल Exam/Formula बॉक्स और हाई-यील्ड बिंदु दिखेंगे।",
+            checked: Boolean(prefs.examHideDetail)
+          })}
+          ${renderToggleRow({
+            id: "prefAutoMarkNextChk",
+            title: "Next Topic पर अपने-आप Read (✓) मार्क हो",
+            desc: "अगला टॉपिक बटन दबाने पर वर्तमान टॉपिक स्वतः पूर्ण मार्क हो जाएगा।",
+            checked: Boolean(prefs.autoMarkReadOnNext),
+            icon: IC.check
+          })}
+          ${renderToggleRow({
+            id: "prefReduceMotionChk",
+            title: "कम एनिमेशन (Reduce Motion)",
+            desc: "स्लो डिवाइस या बैटरी बचाने के लिए ट्रांज़िशन व स्क्रॉल एनिमेशन बंद करें।",
+            checked: Boolean(prefs.reduceMotion)
+          })}
+        </div>
+      </div>
+
+      <!-- Dedicated Streaks & Daily Goal Section -->
+      <div class="card settings-section ${secHidden("streak")}" data-settings-sec="streak">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.zap} <span>स्ट्रीक व दैनिक लक्ष्य (Streaks &amp; GoalPoints)</span></h2>
+            <button type="button" class="icon-btn" id="streakInfoBtn" style="width:28px;height:28px;font-size:0.86rem;font-weight:800;" aria-expanded="${streakInfoOpen ? "true" : "false"}" title="GP व Streak नियम जानें">ⓘ</button>
+          </div>
+          <span class="badge ${streakSecuredToday ? "badge-green" : "badge-amber"}" style="padding:4px 10px;">
+            ${streakSecuredToday ? "✓ आज की Streak पक्की" : `⏳ ${streakRemainGP} GP बाकी`}
+          </span>
+        </div>
+
+        <div id="streakInfoBox" class="callout tip ${streakInfoOpen ? "" : "hidden"}" style="margin-top:0;margin-bottom:10px;font-size:0.83rem;">
+          <strong>GoalPoints (GP) कैसे मिलते हैं? (+1 GP प्रत्येक)</strong>
+          <ul style="margin:4px 0 8px 18px;padding:0;">
+            <li>CBT Quiz: हर हल किया गया प्रश्न (Skipped छोड़कर)</li>
+            <li>Question Bank / PYQ Bank: हर नया प्रश्न हल करने पर</li>
+            <li>Flashcards: हर नया कार्ड Rate करने पर</li>
+            <li>Scale Reading Challenge: हर प्रयास पर</li>
+            <li>Notes: किसी टॉपिक को Read (✓) मार्क करने पर</li>
+          </ul>
+          <strong>Streak नियम:</strong> रोज़ तय <strong>न्यूनतम GP(Goal Point)</strong> (<code>0</code> = सिर्फ़ ऐप खोलने पर) पूरे होते ही आज की Streak पक्की हो जाती है। लगातार दिनों में Streak <code>+1</code> बढ़ता है; 1 दिन चूकने पर Current Streak <code>0</code> होता है, पर <strong>Best Streak</strong> सुरक्षित रहता है।
+        </div>
+
+        <div class="chip-row" style="margin-top:0;margin-bottom:12px;">
+          <span class="meta-pill-muted">🔥 वर्तमान Streak: <strong>${stStats.streak} दिन</strong></span>
+          <span class="meta-pill-muted">🏆 सर्वश्रेष्ठ Streak: <strong>${stStats.bestStreak} दिन</strong></span>
+          <span class="meta-pill-muted">📊 आज: <strong>${streakDoneUnits} / ${streakGoalVal} GP</strong> (${stStats.dailyQuestions} प्रश्न • ${stStats.dailyTopics} टॉपिक)</span>
+        </div>
+
+        <div class="control-grid" style="margin-top:0;">
+          <label class="field-label">दैनिक अभ्यास लक्ष्य (Daily Goal)
+            <select id="prefDailyGoalSel" class="field-select">
+              ${streakGoalOptions.map((g) => `<option value="${g}" ${streakGoalVal === g ? "selected" : ""}>${g} GP / दिन</option>`).join("")}
+            </select>
           </label>
-          <label class="check-chip">
-            <input type="checkbox" id="prefAutoMarkNextChk" ${prefs.autoMarkReadOnNext ? "checked" : ""} />
-            <span>${IC.check} अगला टॉपिक (Next Topic) दबाने पर वर्तमान टॉपिक अपने-आप Read मार्क हो</span>
+          <label class="field-label">Streak के लिए न्यूनतम GP (Min GP)
+            <select id="prefStreakMinGPSel" class="field-select">
+              ${streakMinGPOptions.map((mVal) => `<option value="${mVal}" ${streakMinGPVal === mVal ? "selected" : ""}>${mVal === 0 ? "0 GP (सिर्फ़ ऐप खोलने पर)" : `${mVal} GP`}</option>`).join("")}
+            </select>
           </label>
+        </div>
+
+        <div class="setting-rows-list">
+          ${renderToggleRow({
+            id: "prefShowDailyGoalCardChk",
+            title: "Dashboard पर लक्ष्य व स्ट्रीक कार्ड दिखाएँ",
+            desc: "बंद करने पर Dashboard साफ़ रहेगा (बैकग्राउंड में GP व Streak ट्रैकिंग फिर भी चालू रहेगी)।",
+            checked: prefs.showDailyGoalCard !== false
+          })}
+          ${renderToggleRow({
+            id: "prefShowStreakBadgeChk",
+            title: "🔥 Topbar व Dashboard Streak बैज दिखाएँ",
+            desc: "Topbar का Streak आइकन और Dashboard बैज दिखाएँ।",
+            checked: prefs.showStreakBadge !== false
+          })}
+        </div>
+
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetStreakBtn">${IC.refresh} सिर्फ Streak व आज के GP रीसेट करें</button>
         </div>
       </div>
 
       <!-- Default Quiz Preferences -->
-      <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.quiz} <span>डिफ़ॉल्ट क्विज़ सेटिंग्स (Quiz Builder Defaults)</span></h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">Manual Quiz Builder खोलते समय ये विकल्प पहले से चुने रहेंगे:</p>
+      <div class="card settings-section ${secHidden("quiz")}" data-settings-sec="quiz">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.quiz} <span>डिफ़ॉल्ट क्विज़ सेटिंग्स (Quiz Builder Defaults)</span></h2>
+          <button type="button" class="btn btn-sm" id="setOpenQuizBuilderBtn">${IC.sliders} Quiz Builder खोलें</button>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">Manual Quiz Builder खोलते समय ये सभी मान पहले से चुने रहेंगे:</p>
         <div class="control-grid">
           <label class="field-label">डिफ़ॉल्ट प्रश्न बैंक (Default Source)
             <select id="prefQuizSourceSel" class="field-select">
               <option value="official" ${prefs.quizDefaultSource === "official" ? "selected" : ""}>Official NIMI &amp; AITT</option>
               <option value="pyq" ${prefs.quizDefaultSource === "pyq" ? "selected" : ""}>CBT PYQ Bank</option>
               <option value="all" ${prefs.quizDefaultSource === "all" ? "selected" : ""}>Combined All</option>
+              <option value="custom" ${prefs.quizDefaultSource === "custom" ? "selected" : ""}>मेरे कस्टम प्रश्न (Custom)</option>
+            </select>
+          </label>
+          <label class="field-label">डिफ़ॉल्ट प्रश्न संख्या (Default Questions)
+            <select id="prefQuizTotalQSel" class="field-select">
+              ${[10, 15, 20, 25, 38, 50, 75]
+                .map((n) => `<option value="${n}" ${Number(prefs.quizDefaultTotalQ || 20) === n ? "selected" : ""}>${n} प्रश्न</option>`)
+                .join("")}
+            </select>
+          </label>
+          <label class="field-label">डिफ़ॉल्ट टाइमर समय (Minutes)
+            <select id="prefQuizTimerMinSel" class="field-select">
+              ${[10, 15, 20, 25, 30, 45, 60, 120]
+                .map((m) => `<option value="${m}" ${Number(prefs.quizDefaultTimerMin || 15) === m ? "selected" : ""}>${m} मिनट</option>`)
+                .join("")}
             </select>
           </label>
           <label class="field-label">डिफ़ॉल्ट अंक प्रति प्रश्न (Marks/Q)
@@ -4828,118 +9217,239 @@
               <option value="4" ${Number(prefs.quizDefaultMarks) === 4 ? "selected" : ""}>+4 Marks</option>
             </select>
           </label>
+          <label class="field-label">डिफ़ॉल्ट Negative Marking
+            <select id="prefQuizNegSel" class="field-select">
+              <option value="0" ${Number(prefs.quizDefaultNegMarks || 0) === 0 ? "selected" : ""}>No Negative (0) — NCVT CBT</option>
+              <option value="0.25" ${Number(prefs.quizDefaultNegMarks) === 0.25 ? "selected" : ""}>-0.25 Mark</option>
+              <option value="0.33" ${Number(prefs.quizDefaultNegMarks) === 0.33 ? "selected" : ""}>-0.33 (1/3) Mark</option>
+              <option value="0.5" ${Number(prefs.quizDefaultNegMarks) === 0.5 ? "selected" : ""}>-0.50 Mark</option>
+              <option value="1" ${Number(prefs.quizDefaultNegMarks) === 1 ? "selected" : ""}>-1.00 Mark</option>
+            </select>
+          </label>
         </div>
-        <div class="chip-row">
-          <label class="check-chip">
-            <input type="checkbox" id="prefQuizHintsChk" ${prefs.quizDefaultHints !== false ? "checked" : ""} />
-            <span>${IC.bulb} Hints डिफ़ॉल्ट रूप से ON रखें</span>
-          </label>
-          <label class="check-chip">
-            <input type="checkbox" id="prefQuizInstantChk" ${prefs.quizDefaultInstant ? "checked" : ""} />
-            <span>${IC.zap} Instant Practice Feedback डिफ़ॉल्ट ON रखें</span>
-          </label>
+        <div class="setting-rows-list">
+          ${renderToggleRow({
+            id: "prefQuizTimerOnChk",
+            title: "टाइमर डिफ़ॉल्ट रूप से ON रखें",
+            desc: "बिना टाइमर प्रैक्टिस के लिए इसे OFF कर सकते हैं।",
+            checked: prefs.quizDefaultTimerOn !== false,
+            icon: IC.clock
+          })}
+          ${renderToggleRow({
+            id: "prefQuizHintsChk",
+            title: "Hints डिफ़ॉल्ट रूप से ON रखें",
+            desc: "क्विज़ में प्रश्न हल करते समय Hint बटन उपलब्ध रहेगा।",
+            checked: prefs.quizDefaultHints !== false,
+            icon: IC.bulb
+          })}
+          ${renderToggleRow({
+            id: "prefQuizInstantChk",
+            title: "Instant Practice Feedback डिफ़ॉल्ट ON रखें",
+            desc: "विकल्प चुनते ही तुरंत सही उत्तर और व्याख्या दिखेगी।",
+            checked: Boolean(prefs.quizDefaultInstant),
+            icon: IC.zap
+          })}
         </div>
       </div>
 
       <!-- Data Backup, Restore & Safe Reset -->
-      <div class="card">
+      <div class="card settings-section ${secHidden("data")}" data-settings-sec="data">
         <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.download} <span>डेटा बैकअप, रीस्टोर व रीसेट (Data &amp; Backup)</span></h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
-          अध्याय प्रगति: <strong>${doneChs}/${allChs.length}</strong> | क्विज़ इतिहास: <strong>${state.progress.quizHistory.length}</strong>। दूसरे डिवाइस पर ट्रांसफ़र करने के लिए Backup JSON डाउनलोड करें और वहाँ Import करें।
+
+        <div class="settings-stats-grid">
+          <div class="settings-stat-pill">
+            <span class="stat-label">${getYearModeLabel()} अध्याय</span>
+            <strong>${visDoneChs} / ${visChs.length}</strong>
+            <small>कुल: ${allDoneChs}/${allChs.length}</small>
+          </div>
+          <div class="settings-stat-pill">
+            <span class="stat-label">टॉपिक व सिलेबस</span>
+            <strong>${readTopicsCount} टॉपिक</strong>
+            <small>${checkedSyllabusCount} सिलेबस चेक</small>
+          </div>
+          <div class="settings-stat-pill">
+            <span class="stat-label">फ्लैशकार्ड्स</span>
+            <strong>${knownFcCount} याद</strong>
+            <small>${starredFcCount} स्टार (★)</small>
+          </div>
+          <div class="settings-stat-pill">
+            <span class="stat-label">क्विज़ व स्टोरेज</span>
+            <strong>${state.progress.quizHistory.length} टेस्ट • ${(state.progress.savedQuizSets || []).length} सेट</strong>
+            <small>${(state.progress.customQuestions || []).length} Custom Qs • ${storageKB} KB</small>
+          </div>
+        </div>
+
+        <p style="font-size:0.82rem;color:var(--text-muted);margin:10px 0;">
+          अंतिम बैकअप: <strong>${escapeHtml(lastBackupStr)}</strong> • बैकअप फ़ाइल में प्रगति के साथ आपकी थीम, शॉर्टकट्स, क्विज़ डिफ़ॉल्ट्स और रिमाइंडर भी सेव होते हैं।
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <button type="button" class="btn btn-primary btn-sm" id="setExportJsonBtn">${IC.download} Backup JSON डाउनलोड</button>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button type="button" class="btn btn-primary btn-sm" id="setExportJsonBtn">${IC.download} Full Backup JSON डाउनलोड</button>
           <label class="btn btn-sm" style="cursor:pointer;">
             ${IC.upload || IC.copy} Backup JSON रीस्टोर (Import)
             <input type="file" id="setImportJsonInp" accept=".json,application/json" style="display:none;" />
           </label>
           <button type="button" class="btn btn-sm" id="setCopySummaryBtn">${IC.copy} Progress Summary कॉपी</button>
         </div>
-        <div style="padding-top:10px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetQuizHistBtn">${IC.refresh} सिर्फ क्विज़ इतिहास रीसेट</button>
-          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetNotesProgBtn">${IC.refresh} सिर्फ नोट्स प्रगति रीसेट</button>
-          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetAllBtn">${IC.refresh} सब कुछ रीसेट करें</button>
+
+        <label class="check-chip" style="margin-bottom:12px;">
+          <input type="checkbox" id="setImportSettingsChk" checked />
+          <span>बैकअप रीस्टोर करते समय सेटिंग्स (थीम, शॉर्टकट्स, रिमाइंडर) भी लागू करें</span>
+        </label>
+
+        <div id="backupStatusMsg" style="font-size:0.83rem;color:var(--success);margin-bottom:10px;"></div>
+
+        <div class="danger-zone">
+          <div class="danger-zone-title">रीसेट विकल्प (Reset Zone — सावधानी से उपयोग करें)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-sm" id="setResetPrefsBtn">${IC.sliders} सिर्फ सेटिंग्स डिफ़ॉल्ट करें</button>
+            <button type="button" class="btn btn-sm btn-danger-outline" id="setResetQuizHistBtn">${IC.refresh} सिर्फ क्विज़ इतिहास रीसेट</button>
+            <button type="button" class="btn btn-sm btn-danger-outline" id="setResetNotesProgBtn">${IC.refresh} सिर्फ नोट्स प्रगति रीसेट</button>
+            <button type="button" class="btn btn-sm btn-danger-outline" id="setResetAllBtn">${IC.refresh} पूरी प्रगति रीसेट करें</button>
+          </div>
         </div>
-        <div id="backupStatusMsg" style="font-size:0.83rem;color:var(--success);margin-top:8px;"></div>
       </div>
 
-      <!-- Customizable Shortcuts -->
-      <div class="card">
+      <!-- Customizable Shortcuts (Mobile / <=900px only) -->
+      <div class="card settings-section mobile-only-setting ${secHidden("shortcuts")}" data-settings-sec="shortcuts" id="mobileShortcutsSettingsCard">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.sliders} <span>मोबाइल बॉटम बार कस्टमाइज़ करें (Mobile Bottom Bar)</span></h2>
-          <button class="btn btn-sm" id="resetShortcutsBtn">${IC.refresh} डिफ़ॉल्ट करें</button>
+          <button type="button" class="btn btn-sm" id="resetShortcutsBtn">${IC.refresh} डिफ़ॉल्ट करें</button>
         </div>
-        <p style="font-size:0.84rem;color:var(--text-muted);">1st से 5th स्लॉट चुनें (duplicate होने पर स्लॉट अपने-आप swap हो जाता है):</p>
-        <div class="shortcuts-grid">
-          ${slotRowsHtml}
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+          आइटम को <strong>खींचकर (Drag &amp; Drop)</strong> क्रम बदलें, या किसी प्रीव्यू बटन पर <strong>क्लिक</strong> करके विकल्प बदलें:
+        </p>
+
+        <div class="mnav-preview" id="mnavPreviewBar" aria-label="Mobile Bottom Bar Live Preview">
+          ${previewNavHtml}
         </div>
-        <div id="shortcutStatusMsg" style="font-size:0.82rem;color:var(--success);margin-top:6px;"></div>
+
+        ${replaceTrayHtml}
+
+        <div class="chip-row" style="margin:12px 0 0;">
+          <button type="button" class="btn btn-sm" data-shortcut-preset="default">🎯 Default</button>
+          <button type="button" class="btn btn-sm" data-shortcut-preset="exam">📝 Exam Focus (PYQ + Mock)</button>
+          <button type="button" class="btn btn-sm" data-shortcut-preset="study">📖 Notes Focus (Notes + Formula)</button>
+        </div>
+
+        <div id="shortcutStatusMsg" style="font-size:0.82rem;color:var(--success);margin-top:8px;">${escapeHtml(lastShortcutStatusMsg)}</div>
       </div>
 
       <!-- Optional & Customisable Study Reminder Notifications -->
-      <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.bell} <span>पढ़ाई रिमाइंडर नोटिफिकेशन (Optional Study Reminders)</span></h2>
-        <p style="font-size:0.84rem;color:var(--text-muted);">रोज़ाना या चुने हुए दिनों पर पढ़ने व अभ्यास के लिए वैकल्पिक रिमाइंडर सेट करें।</p>
+      <div class="card settings-section ${secHidden("shortcuts")}" data-settings-sec="shortcuts">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.bell} <span>पढ़ाई रिमाइंडर (${reminders.length})</span></h2>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="remPermBadge" class="badge ${pBadge.cls}" style="padding:4px 9px;">${pBadge.text}</span>
+            <button type="button" class="btn btn-primary btn-sm" id="remAddBtn">${IC.plus} नया जोड़ें</button>
+          </div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0;margin-bottom:10px;">किसी रिमाइंडर पर क्लिक करके समय, कस्टम शीर्षक (optional), आइकन व संदेश बदलें।</p>
 
-        <div class="chip-row" style="align-items:center;">
-          <label class="check-chip">
-            <input type="checkbox" id="remEnabledChk" ${rem.enabled ? "checked" : ""} />
-            <span><strong>Study Reminder चालू रखें (Enable)</strong></span>
-          </label>
-          <span class="badge ${notifPerm === "granted" ? "badge-green" : notifPerm === "denied" ? "badge-red" : "badge-amber"}" style="padding:5px 10px;">
-            Browser Permission: ${notifPerm}
-          </span>
+        <div class="rem-list-wrap" id="remListWrap">
+          ${
+            reminders.length
+              ? reminders
+                  .map((r) => {
+                    const meta = getReminderDisplayMeta(r, false);
+                    const isExp = String(expandedReminderId) === String(r.id);
+                    const focusObj = REMINDER_FOCUS_OPTIONS.find((f) => f.id === r.focus) || REMINDER_FOCUS_OPTIONS[0];
+                    const daysTxt = r.days.length === 7 ? "रोज़ाना" : r.days.length === 5 && !r.days.includes(0) && !r.days.includes(6) ? "सोम–शुक्र" : r.days.map((d) => dayLabels[d]).join(", ");
+                    const titleText = (r.title || "").trim() || "पढ़ाई रिमाइंडर";
+                    return `
+                      <div class="rem-compact-item" data-rem-item="${escapeHtml(String(r.id))}">
+                        <div class="rem-compact-head">
+                          <button type="button" class="rem-compact-summary" data-rem-toggle-edit="${escapeHtml(String(r.id))}" aria-expanded="${isExp ? "true" : "false"}">
+                            <span class="rem-compact-title">
+                              <span>${meta.iconSymbol || "🔔"}</span>
+                              <span>${escapeHtml(titleText)}</span>
+                              <span class="meta-pill-muted">${escapeHtml(r.time || "20:00")} • ${daysTxt} • ${escapeHtml(focusObj.shortLabel)}</span>
+                            </span>
+                            <span class="rem-compact-meta">${escapeHtml(r.message)}</span>
+                          </button>
+                          <div class="rem-compact-actions">
+                            <label class="toggle-switch" title="चालू/बंद करें">
+                              <input type="checkbox" data-rem-enable-id="${escapeHtml(String(r.id))}" ${r.enabled ? "checked" : ""} aria-label="Enable reminder" />
+                              <span class="toggle-slider" aria-hidden="true"></span>
+                            </label>
+                            <button type="button" class="icon-btn" style="width:32px;height:32px;" data-rem-toggle-edit="${escapeHtml(String(r.id))}" title="${isExp ? "समेकित करें" : "संपादित करें"}">${isExp ? IC.close : IC.edit}</button>
+                            <button type="button" class="icon-btn" style="width:32px;height:32px;color:var(--danger);" data-rem-del-id="${escapeHtml(String(r.id))}" title="हटाएँ">${IC.trash}</button>
+                          </div>
+                        </div>
+                        ${
+                          isExp
+                            ? `
+                          <div class="rem-expand-body" id="remEditBody">
+                            <div class="control-grid" style="margin-top:0;">
+                              <label class="field-label">समय (Time)
+                                <input type="time" id="remTimeInp" class="field-input" value="${escapeHtml(r.time || "20:00")}" />
+                              </label>
+                              <label class="field-label">रिविज़न फोकस (Activity)
+                                <select id="remFocusSel" class="field-select">
+                                  ${REMINDER_FOCUS_OPTIONS.map((opt) => `<option value="${opt.id}" ${r.focus === opt.id ? "selected" : ""}>${escapeHtml(opt.label)}</option>`).join("")}
+                                </select>
+                              </label>
+                            </div>
+                            <label class="field-label" style="margin-top:8px;">कस्टम शीर्षक (Title — Optional, खाली छोड़ें = डिफ़ॉल्ट)
+                              <input type="text" id="remTitleInp" class="field-input" value="${escapeHtml(r.title || "")}" placeholder="डिफ़ॉल्ट: ${escapeHtml(DEFAULT_REMINDER_TITLE)}" />
+                            </label>
+                            <div style="margin-top:8px;">
+                              <span style="font-size:0.82rem;font-weight:700;">आइकन चुनें (Optional):</span>
+                              <div class="rem-icon-strip" id="remIconStrip">
+                                ${REMINDER_ICON_OPTIONS.map((opt) => `<button type="button" class="rem-icon-opt ${(r.icon || "default") === opt.id ? "active" : ""}" data-rem-icon="${opt.id}">${opt.symbol ? `${opt.symbol} ${opt.label}` : opt.label}</button>`).join("")}
+                              </div>
+                            </div>
+                            <label class="field-label" style="margin-top:8px;">संदेश (Message)
+                              <input type="text" id="remMsgInp" class="field-input" value="${escapeHtml(r.message)}" />
+                            </label>
+                            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                              <span style="font-weight:600;font-size:0.82rem;">दिन (Repeat):</span>
+                              <div style="display:flex;gap:6px;">
+                                <button type="button" class="btn btn-sm" id="remDaysAllBtn" style="min-height:28px;padding:2px 9px;font-size:0.74rem;">रोज़ाना</button>
+                                <button type="button" class="btn btn-sm" id="remDaysWeekBtn" style="min-height:28px;padding:2px 9px;font-size:0.74rem;">सोम–शुक्र</button>
+                              </div>
+                            </div>
+                            <div class="chip-row">
+                              ${dayLabels
+                                .map(
+                                  (lbl, dIdx) => `
+                                <label class="check-chip">
+                                  <input type="checkbox" data-rem-day="${dIdx}" ${r.days.includes(dIdx) ? "checked" : ""} />
+                                  <span>${lbl}</span>
+                                </label>
+                              `
+                                )
+                                .join("")}
+                            </div>
+                            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                              <button type="button" class="btn btn-primary btn-sm" id="remSaveBtn">${IC.checkCircle} सेव करें</button>
+                              <button type="button" class="btn btn-sm" id="remTestBtn">${IC.bell} Test भेजें</button>
+                              <button type="button" class="btn btn-sm" id="remCollapseBtn">बंद करें</button>
+                            </div>
+                          </div>
+                        `
+                            : ""
+                        }
+                      </div>
+                    `;
+                  })
+                  .join("")
+              : `<div style="font-size:0.85rem;color:var(--text-muted);padding:8px 0;">अभी कोई रिमाइंडर नहीं है — "+ नया जोड़ें" दबाकर बनाएँ।</div>`
+          }
         </div>
 
-        <div class="control-grid">
-          <label class="field-label">रिमाइंडर समय (Time)
-            <input type="time" id="remTimeInp" class="field-input" value="${rem.time}" />
-          </label>
-          <label class="field-label">रिविज़न फोकस (Target Activity)
-            <select id="remFocusSel" class="field-select">
-              <option value="mixed" ${rem.focus === "mixed" ? "selected" : ""}>Flashcards / Mixed Revision</option>
-              <option value="TT" ${rem.focus === "TT" ? "selected" : ""}>Trade Theory Quiz</option>
-              <option value="ES" ${rem.focus === "ES" ? "selected" : ""}>Employability Skills Quiz</option>
-              <option value="WCS" ${rem.focus === "WCS" ? "selected" : ""}>WCS + Engg. Drawing Quiz</option>
-              <option value="pyq" ${rem.focus === "pyq" ? "selected" : ""}>CBT PYQ Practice Bank</option>
-            </select>
-          </label>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-sm" id="remIcsBtn" ${reminders.length ? "" : "disabled"}>${IC.download} Phone Calendar (.ics) डाउनलोड</button>
+          <span style="font-size:0.76rem;color:var(--text-muted);">बंद फ़ोन अलार्म के लिए .ics उपयोग करें</span>
         </div>
-
-        <label class="field-label" style="margin-top:8px;">कस्टम संदेश (Custom Notification Message)
-          <input type="text" id="remMsgInp" class="field-input" value="${rem.message.replace(/"/g, "&quot;")}" />
-        </label>
-
-        <div style="margin-top:10px;font-weight:600;font-size:0.86rem;">दिन चुनें (Repeat Days):</div>
-        <div class="chip-row">
-          ${dayLabels
-            .map(
-              (lbl, dIdx) => `
-            <label class="check-chip">
-              <input type="checkbox" data-rem-day="${dIdx}" ${rem.days.includes(dIdx) ? "checked" : ""} />
-              <span>${lbl}</span>
-            </label>
-          `
-            )
-            .join("")}
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-          <button class="btn btn-primary btn-sm" id="remSaveBtn">${IC.checkCircle} रिमाइंडर सेव करें</button>
-          <button class="btn btn-sm" id="remTestBtn">${IC.bell} Test Notification भेजें</button>
-          <button class="btn btn-sm" id="remIcsBtn">${IC.download} Phone Calendar (.ics) अलार्म डाउनलोड</button>
-        </div>
-        <div id="remStatusMsg" style="font-size:0.83rem;color:var(--success);margin-top:8px;"></div>
-        <div class="callout tip" style="margin-top:12px;margin-bottom:0;">
-          <strong>सुझाव:</strong> Browser Notification तब दिखता है जब ऐप/ब्राउज़र खुला या सक्रिय हो। पक्के मोबाइल अलार्म के लिए <strong>Phone Calendar (.ics)</strong> जोड़ सकते हैं।
-        </div>
+        <div id="remStatusMsg" style="font-size:0.83rem;color:var(--success);margin-top:6px;"></div>
       </div>
 
-      <!-- Offline Diagram Cache & App Info -->
-      <div class="card">
-        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.smartphone} <span>ऑफ़लाइन कैश व ऐप अपडेट (Offline &amp; App Info)</span></h2>
+      <!-- Offline Diagram Cache, Keyboard Shortcuts & App Info -->
+      <div class="card settings-section ${secHidden("app")}" data-settings-sec="app">
+        <h2 class="title-with-icon" style="margin-top:0;font-size:1.12rem;">${IC.smartphone} <span>ऑफ़लाइन कैश, शॉर्टकट व ऐप जानकारी (Offline &amp; App Info)</span></h2>
         <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0;">
-          ऐप वर्ज़न: <strong>${APP_VERSION}</strong> | मोड: <strong>${isStandalone ? "Installed PWA App" : "Web Browser"}</strong>
+          ऐप वर्ज़न: <strong>${APP_VERSION}</strong> | मोड: <strong>${isStandalone ? "Installed PWA App" : "Web Browser"}</strong> | लोकल डेटा: <strong>${storageKB} KB</strong>
         </p>
         <div class="progress-row" style="margin-bottom:6px;">
           <span id="offlineMediaStatusText">जाँच हो रही है...</span>
@@ -4955,12 +9465,49 @@
           ${deferredInstallPrompt ? `<button type="button" class="btn btn-accent btn-sm" id="settingsInstallPwaBtn">${IC.download} App इंस्टॉल करें</button>` : ""}
         </div>
         <div id="appCacheStatusMsg" style="font-size:0.82rem;color:var(--text-muted);margin-top:8px;"></div>
+
+        <div class="kbd-hints-box">
+          <div style="font-weight:700;font-size:0.84rem;margin-bottom:6px;">⌨️ कीबोर्ड शॉर्टकट्स (Desktop / Tablet)</div>
+          <div class="kbd-hints-grid">
+            <span><kbd>←</kbd> / <kbd>→</kbd> क्विज़ व फ्लैशकार्ड नेविगेशन</span>
+            <span><kbd>Space</kbd> / <kbd>↑</kbd> फ्लैशकार्ड पलटें (Flip)</span>
+            <span><kbd>1</kbd> / <kbd>2</kbd> फ्लैशकार्ड Review / Known</span>
+            <span><kbd>S</kbd> स्टार (★) | <kbd>Esc</kbd> मोडल/सर्च बंद</span>
+          </div>
+        </div>
       </div>
     `;
 
     // Back button
     const backBtn = document.getElementById("settingsBackBtn");
     if (backBtn) backBtn.addEventListener("click", leaveSettings);
+
+    // Category filter tabs (instant toggle without re-rendering full DOM)
+    container.querySelectorAll("[data-settings-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        activeSettingsTab = tabBtn.getAttribute("data-settings-tab") || "all";
+        container.querySelectorAll("[data-settings-tab]").forEach((b) => {
+          const isAct = b.getAttribute("data-settings-tab") === activeSettingsTab;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+        container.querySelectorAll("[data-settings-sec]").forEach((sec) => {
+          const key = sec.getAttribute("data-settings-sec");
+          sec.classList.toggle("hidden", activeSettingsTab !== "all" && activeSettingsTab !== key);
+        });
+      });
+    });
+
+    // Trade Year Mode inside Settings
+    container.querySelectorAll("[data-settings-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextY = btn.getAttribute("data-settings-year");
+        if (nextY && nextY !== state.yearFilter) {
+          setYearFilterAndRefresh(nextY);
+          showToast(`सत्र बदला गया: ${getYearModeLabel()}`);
+        }
+      });
+    });
 
     // Theme & Reading Preference listeners
     container.querySelectorAll("[data-theme-pref]").forEach((btn) => {
@@ -5003,18 +9550,118 @@
       showToast(e.target.checked ? "Next Topic दबाने पर टॉपिक अपने-आप Read (✓) मार्क होगा।" : "Auto Mark Read बंद कर दिया गया।");
     });
 
+    document.getElementById("prefReduceMotionChk").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), reduceMotion: e.target.checked };
+      savePrefs(next);
+      applyPrefsToDOM(next);
+      showToast(e.target.checked ? "कम एनिमेशन मोड चालू किया गया।" : "सामान्य एनिमेशन चालू किया गया।");
+    });
+
+    document.getElementById("streakInfoBtn")?.addEventListener("click", () => {
+      streakInfoOpen = !streakInfoOpen;
+      const box = document.getElementById("streakInfoBox");
+      const btn = document.getElementById("streakInfoBtn");
+      if (box) box.classList.toggle("hidden", !streakInfoOpen);
+      if (btn) btn.setAttribute("aria-expanded", streakInfoOpen ? "true" : "false");
+    });
+
+    document.getElementById("prefDailyGoalSel")?.addEventListener("change", (e) => {
+      const st = getSyncedStudyStats();
+      st.dailyGoal = Math.max(5, Number(e.target.value) || 15);
+      saveProgress();
+      syncTopbarStreakUI();
+      renderSettings(container);
+      showToast(`दैनिक लक्ष्य ${st.dailyGoal} GP / दिन सेट किया गया।`);
+    });
+
+    document.getElementById("prefStreakMinGPSel")?.addEventListener("change", (e) => {
+      const val = Math.max(0, Math.floor(Number(e.target.value) || 0));
+      const next = { ...loadPrefs(), streakMinGP: val };
+      delete next.streakRequireGoal;
+      savePrefs(next);
+      suppressAutoVisitStreak = false;
+      if (val === 0) maybeAwardZeroThresholdStreak();
+      else {
+        const st = getSyncedStudyStats();
+        const today = getLocalDateStr();
+        const done = (Number(st.dailyQuestions) || 0) + (Number(st.dailyTopics) || 0);
+        if (st.lastActiveDate !== today && done >= val) {
+          const yest = new Date();
+          yest.setDate(yest.getDate() - 1);
+          st.streak = st.lastActiveDate === getLocalDateStr(yest) ? (Number(st.streak) || 0) + 1 : 1;
+          st.lastActiveDate = today;
+          st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
+          saveProgress();
+        }
+      }
+      syncTopbarStreakUI();
+      renderSettings(container);
+      showToast(val === 0 ? "अब सिर्फ़ ऐप खोलने पर भी Streak बढ़ेगी।" : `Streak के लिए न्यूनतम ${val} GP सेट किया गया।`);
+    });
+
+    document.getElementById("prefShowDailyGoalCardChk")?.addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), showDailyGoalCard: e.target.checked };
+      savePrefs(next);
+      syncTopbarStreakUI();
+      renderSettings(container);
+      showToast(e.target.checked ? "Dashboard पर लक्ष्य व स्ट्रीक कार्ड दिखेगा।" : "Dashboard से लक्ष्य कार्ड छिपाया गया।");
+    });
+
+    document.getElementById("prefShowStreakBadgeChk")?.addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), showStreakBadge: e.target.checked };
+      savePrefs(next);
+      syncTopbarStreakUI();
+      showToast(e.target.checked ? "🔥 Streak बैज चालू किया गया।" : "Streak बैज छिपाया गया।");
+    });
+
+    document.getElementById("setResetStreakBtn")?.addEventListener("click", () => {
+      if (!window.confirm("क्या आप अपना Streak, Best Streak और आज के GP रीसेट करना चाहते हैं?")) return;
+      suppressAutoVisitStreak = true;
+      const keepGoal = getSyncedStudyStats().dailyGoal;
+      state.progress.studyStats = { ...getDefaultStudyStats(), dailyGoal: keepGoal };
+      saveProgress();
+      syncTopbarStreakUI();
+      renderSettings(container);
+      showToast("Streak व आज के GP रीसेट हो गए।");
+    });
+
     // Quiz Defaults listeners
+    document.getElementById("setOpenQuizBuilderBtn")?.addEventListener("click", () => switchView("quiz"));
     document.getElementById("prefQuizSourceSel").addEventListener("change", (e) => {
       const next = { ...loadPrefs(), quizDefaultSource: e.target.value };
       savePrefs(next);
       applyQuizDefaultsToBuilder(next);
       showToast("डिफ़ॉल्ट प्रश्न बैंक सेव हो गया!");
     });
+    document.getElementById("prefQuizTotalQSel").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultTotalQ: Number(e.target.value) };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+      showToast("डिफ़ॉल्ट प्रश्न संख्या सेव हो गई!");
+    });
+    document.getElementById("prefQuizTimerMinSel").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultTimerMin: Number(e.target.value) };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+      showToast("डिफ़ॉल्ट टाइमर समय सेव हो गया!");
+    });
     document.getElementById("prefQuizMarksSel").addEventListener("change", (e) => {
       const next = { ...loadPrefs(), quizDefaultMarks: Number(e.target.value) };
       savePrefs(next);
       applyQuizDefaultsToBuilder(next);
       showToast("डिफ़ॉल्ट अंक सेव हो गए!");
+    });
+    document.getElementById("prefQuizNegSel").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultNegMarks: Number(e.target.value) };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+      showToast("डिफ़ॉल्ट Negative Marking सेव हो गई!");
+    });
+    document.getElementById("prefQuizTimerOnChk").addEventListener("change", (e) => {
+      const next = { ...loadPrefs(), quizDefaultTimerOn: e.target.checked };
+      savePrefs(next);
+      applyQuizDefaultsToBuilder(next);
+      showToast(e.target.checked ? "डिफ़ॉल्ट टाइमर ON रखा गया।" : "डिफ़ॉल्ट टाइमर OFF रखा गया।");
     });
     document.getElementById("prefQuizHintsChk").addEventListener("change", (e) => {
       const next = { ...loadPrefs(), quizDefaultHints: e.target.checked };
@@ -5031,33 +9678,66 @@
     const bkpMsg = document.getElementById("backupStatusMsg");
     document.getElementById("setExportJsonBtn").addEventListener("click", () => {
       exportProgressJson();
-      if (bkpMsg) bkpMsg.textContent = "✅ Backup JSON फ़ाइल डाउनलोड शुरू हो गई।";
+      renderSettings(container);
+      const msg = document.getElementById("backupStatusMsg");
+      if (msg) {
+        msg.style.color = "var(--success)";
+        msg.textContent = "✅ Full Backup JSON फ़ाइल डाउनलोड शुरू हो गई।";
+      }
     });
     document.getElementById("setImportJsonInp").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      const restoreSettingsToo = Boolean(document.getElementById("setImportSettingsChk")?.checked);
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          importProgressJsonText(String(reader.result || ""));
+          const res = importProgressJsonText(String(reader.result || ""), restoreSettingsToo);
           renderSettings(container);
+          const msg = document.getElementById("backupStatusMsg");
+          if (msg) {
+            msg.style.color = "var(--success)";
+            msg.textContent = res.restoredSettings
+              ? "✅ प्रगति और सेटिंग्स दोनों सफलतापूर्वक रीस्टोर हो गए!"
+              : "✅ अध्ययन प्रगति सफलतापूर्वक रीस्टोर हो गई!";
+          }
           showToast("✅ बैकअप सफलतापूर्वक रीस्टोर हो गया!");
         } catch {
           if (bkpMsg) {
             bkpMsg.style.color = "var(--danger)";
             bkpMsg.textContent = "⚠️ अमान्य JSON बैकअप फ़ाइल — कृपया सही बैकअप चुनें।";
           }
+        } finally {
+          e.target.value = "";
         }
       };
       reader.readAsText(file);
     });
-    document.getElementById("setCopySummaryBtn").addEventListener("click", async () => {
-      const all = getAllChaptersFlat();
-      const done = all.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).map((c) => c.title);
-      const nextRec = getNextTopicRecommendation();
-      const txt = `=== ITI Fitter Progress ===\nCompleted (${done.length}/${all.length}): ${done.join(", ") || "None"}\nNext: ${nextRec ? (nextRec.subTitle || nextRec.title) : "All Done"}`;
-      const ok = await copyTextSafe(txt);
-      if (bkpMsg) bkpMsg.textContent = ok ? "✅ Progress Summary क्लिपबोर्ड पर कॉपी हो गया!" : "⚠️ कॉपी नहीं हो सका।";
+    document.getElementById("setCopySummaryBtn").addEventListener("click", () => {
+      copyProgressSummary("backupStatusMsg");
+    });
+    document.getElementById("setResetPrefsBtn").addEventListener("click", () => {
+      if (!window.confirm("क्या आप केवल सेटिंग्स (थीम, फ़ॉन्ट, क्विज़ डिफ़ॉल्ट, शॉर्टकट्स, रिमाइंडर) को डिफ़ॉल्ट करना चाहते हैं? (आपकी पढ़ाई की प्रगति सुरक्षित रहेगी)")) return;
+      const defPrefs = getDefaultPrefs();
+      savePrefs(defPrefs);
+      applyPrefsToDOM(defPrefs);
+      applyQuizDefaultsToBuilder(defPrefs);
+      setThemePref("system");
+      saveShortcuts([...DEFAULT_SHORTCUTS]);
+      renderMobileBottomNav();
+      saveReminders([getDefaultReminder()]);
+      syncTopbarStreakUI();
+      if (state.fastTrackMode) {
+        state.fastTrackMode = false;
+        document.body.classList.remove("fast-track");
+        const fb = document.getElementById("fastTrackToggleBtn");
+        if (fb) {
+          fb.classList.remove("active");
+          fb.setAttribute("aria-pressed", "false");
+        }
+      }
+      renderSettings(container);
+      showToast("सभी सेटिंग्स डिफ़ॉल्ट पर रीसेट हो गईं।");
     });
     document.getElementById("setResetQuizHistBtn").addEventListener("click", () => {
       if (!window.confirm("क्या आप केवल क्विज़ इतिहास और अंतिम स्कोर हटाना चाहते हैं? (नोट्स की प्रगति सुरक्षित रहेगी)")) return;
@@ -5081,97 +9761,321 @@
       showToast("नोट्स प्रगति रीसेट कर दी गई।");
     });
     document.getElementById("setResetAllBtn").addEventListener("click", () => {
-      if (!window.confirm("क्या आप वाकई अपनी पूरी प्रगति (अध्याय स्टेटस, टॉपिक्स, क्विज़ इतिहास और सिलेबस चेकलिस्ट) रीसेट करना चाहते हैं?")) return;
+      if (!window.confirm("क्या आप वाकई अपनी पूरी प्रगति (अध्याय स्टेटस, टॉपिक्स, कस्टम प्रश्न, कस्टम फ्लैशकार्ड्स, सेव्ड सेट्स, श्रेणियाँ, नोट्स, बुकमार्क्स, Mistake Book, स्टडी स्टैट्स, क्विज़ इतिहास और सिलेबस चेकलिस्ट) रीसेट करना चाहते हैं?")) return;
       state.progress = getDefaultProgress();
       saveProgress();
       renderSubjectTree();
+      syncTopbarStreakUI();
       renderSettings(container);
       showToast("सभी प्रगति रीसेट हो गई।");
     });
 
-    // Shortcuts listeners (prevent duplicates by auto-swapping slots)
-    container.querySelectorAll("[data-shortcut-slot]").forEach((sel) => {
-      sel.addEventListener("change", () => {
-        const idx = Number(sel.getAttribute("data-shortcut-slot"));
+    // Shortcuts listeners (Preview tap-to-replace + Drag & Drop + Quick Presets)
+    function reorderShortcuts(fromIdx, toIdx) {
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= 5 || toIdx >= 5) return;
+      const next = loadShortcuts();
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      activeShortcutSlot = null;
+      lastShortcutStatusMsg = `✅ क्रम अपडेट हो गया!`;
+      saveShortcuts(next);
+      renderMobileBottomNav();
+      renderSettings(container);
+    }
+
+    let dragFromIdx = null;
+    let touchDragIdx = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isTouchDragging = false;
+    let suppressSlotClick = false;
+
+    container.querySelectorAll("[data-mnav-slot]").forEach((btn) => {
+      const slotIdx = Number(btn.getAttribute("data-mnav-slot"));
+
+      btn.addEventListener("click", () => {
+        if (suppressSlotClick) {
+          suppressSlotClick = false;
+          return;
+        }
+        activeShortcutSlot = activeShortcutSlot === slotIdx ? null : slotIdx;
+        lastShortcutStatusMsg = "";
+        renderSettings(container);
+      });
+
+      // Mouse / HTML5 Drag & Drop
+      btn.addEventListener("dragstart", (e) => {
+        dragFromIdx = slotIdx;
+        btn.classList.add("dragging");
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(slotIdx));
+        }
+      });
+      btn.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        if (dragFromIdx !== null && dragFromIdx !== slotIdx) {
+          btn.classList.add("drag-over");
+        }
+      });
+      btn.addEventListener("dragleave", () => {
+        btn.classList.remove("drag-over");
+      });
+      btn.addEventListener("drop", (e) => {
+        e.preventDefault();
+        btn.classList.remove("drag-over");
+        const rawFrom = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
+        const fromIdx = dragFromIdx !== null ? dragFromIdx : (rawFrom !== "" ? Number(rawFrom) : -1);
+        dragFromIdx = null;
+        reorderShortcuts(fromIdx, slotIdx);
+      });
+      btn.addEventListener("dragend", () => {
+        dragFromIdx = null;
+        container.querySelectorAll("[data-mnav-slot]").forEach((el) => el.classList.remove("dragging", "drag-over"));
+      });
+
+      // Touch Drag & Drop for mobile
+      btn.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchDragIdx = slotIdx;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isTouchDragging = false;
+      }, { passive: true });
+
+      btn.addEventListener("touchmove", (e) => {
+        if (touchDragIdx === null || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = Math.abs(t.clientX - touchStartX);
+        const dy = Math.abs(t.clientY - touchStartY);
+        if (!isTouchDragging && dx > 12 && dx > dy) {
+          isTouchDragging = true;
+          btn.classList.add("dragging");
+        }
+        if (isTouchDragging) {
+          e.preventDefault();
+          const targetEl = document.elementFromPoint(t.clientX, t.clientY)?.closest("[data-mnav-slot]");
+          container.querySelectorAll("[data-mnav-slot]").forEach((el) => {
+            el.classList.toggle("drag-over", el === targetEl && Number(el.getAttribute("data-mnav-slot")) !== touchDragIdx);
+          });
+        }
+      }, { passive: false });
+
+      btn.addEventListener("touchend", (e) => {
+        if (touchDragIdx === null) return;
+        const fromIdx = touchDragIdx;
+        touchDragIdx = null;
+        if (!isTouchDragging) return;
+        isTouchDragging = false;
+        suppressSlotClick = true;
+        setTimeout(() => { suppressSlotClick = false; }, 120);
+        const t = (e.changedTouches && e.changedTouches[0]) || { clientX: touchStartX, clientY: touchStartY };
+        const targetEl = document.elementFromPoint(t.clientX, t.clientY)?.closest("[data-mnav-slot]");
+        container.querySelectorAll("[data-mnav-slot]").forEach((el) => el.classList.remove("dragging", "drag-over"));
+        if (targetEl) {
+          const toIdx = Number(targetEl.getAttribute("data-mnav-slot"));
+          reorderShortcuts(fromIdx, toIdx);
+        }
+      });
+    });
+
+    document.getElementById("closeMnavTrayBtn")?.addEventListener("click", () => {
+      activeShortcutSlot = null;
+      renderSettings(container);
+    });
+
+    container.querySelectorAll("[data-mnav-replace]").forEach((optBtn) => {
+      optBtn.addEventListener("click", () => {
+        if (activeShortcutSlot === null) return;
+        const idx = activeShortcutSlot;
         const next = loadShortcuts();
         const prevVal = next[idx];
-        const newVal = sel.value;
+        const newVal = optBtn.getAttribute("data-mnav-replace");
         const dupIdx = next.indexOf(newVal);
-        let note = "✅ शॉर्टकट अपडेट हो गया!";
         if (dupIdx !== -1 && dupIdx !== idx) {
           next[dupIdx] = prevVal;
-          note = `🔄 Duplicate रोकने के लिए स्लॉट ${idx + 1} और स्लॉट ${dupIdx + 1} आपस में बदल दिए गए।`;
+          lastShortcutStatusMsg = `🔄 स्लॉट ${idx + 1} और स्लॉट ${dupIdx + 1} आपस में बदल दिए गए।`;
+        } else {
+          lastShortcutStatusMsg = "✅ बॉटम बार आइटम अपडेट हो गया!";
         }
         next[idx] = newVal;
+        activeShortcutSlot = null;
         saveShortcuts(next);
         renderMobileBottomNav();
         renderSettings(container);
-        const sMsg = document.getElementById("shortcutStatusMsg");
-        if (sMsg) sMsg.textContent = note;
+      });
+    });
+
+    const SHORTCUT_PRESETS = {
+      default: [...DEFAULT_SHORTCUTS],
+      exam: ["dashboard", "pyqbank", "quiz", "flashcards", "qbank"],
+      study: ["dashboard", "notes-current", "cheatsheet", "syllabus", "quiz"]
+    };
+    container.querySelectorAll("[data-shortcut-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-shortcut-preset");
+        const arr = SHORTCUT_PRESETS[key] || DEFAULT_SHORTCUTS;
+        activeShortcutSlot = null;
+        lastShortcutStatusMsg = "✅ बॉटम बार प्रीसेट लागू हो गया!";
+        saveShortcuts([...arr]);
+        renderMobileBottomNav();
+        renderSettings(container);
       });
     });
     document.getElementById("resetShortcutsBtn").addEventListener("click", () => {
+      activeShortcutSlot = null;
+      lastShortcutStatusMsg = "✅ डिफ़ॉल्ट बॉटम बार लागू हो गया।";
       saveShortcuts([...DEFAULT_SHORTCUTS]);
       renderMobileBottomNav();
       renderSettings(container);
     });
 
-    // Reminder listeners
-    function collectRemFromForm() {
+    // Multi-reminder listeners (compact expandable UI)
+    function syncRemPermissionBadge() {
+      const badge = document.getElementById("remPermBadge");
+      if (!badge) return;
+      const perm = "Notification" in window ? Notification.permission : "unsupported";
+      const meta = permBadgeMeta(perm);
+      badge.className = `badge ${meta.cls}`;
+      badge.textContent = meta.text;
+    }
+
+    function collectExpandedRem(baseItem) {
       const days = [];
       container.querySelectorAll("[data-rem-day]").forEach((cb) => {
         if (cb.checked) days.push(Number(cb.getAttribute("data-rem-day")));
       });
+      const activeIconBtn = document.getElementById("remIconStrip")?.querySelector(".rem-icon-opt.active");
+      const iconId = activeIconBtn ? activeIconBtn.getAttribute("data-rem-icon") : baseItem.icon || "default";
       return {
-        ...loadReminder(),
-        enabled: document.getElementById("remEnabledChk").checked,
-        time: document.getElementById("remTimeInp").value || "20:00",
-        focus: document.getElementById("remFocusSel").value,
-        message: document.getElementById("remMsgInp").value.trim() || getDefaultReminder().message,
+        ...baseItem,
+        time: document.getElementById("remTimeInp")?.value || baseItem.time || "20:00",
+        focus: document.getElementById("remFocusSel")?.value || baseItem.focus || "mixed",
+        title: (document.getElementById("remTitleInp")?.value || "").trim(),
+        icon: iconId || "default",
+        message: (document.getElementById("remMsgInp")?.value || "").trim() || createDefaultReminderItem().message,
         days: days.length ? days : [0, 1, 2, 3, 4, 5, 6]
       };
     }
 
-    document.getElementById("remEnabledChk").addEventListener("change", async (e) => {
-      if (e.target.checked && "Notification" in window && Notification.permission === "default") {
-        try { await Notification.requestPermission(); } catch {}
-      }
-      const next = collectRemFromForm();
-      saveReminder(next);
-      showToast(next.enabled ? "Study Reminder चालू हो गया।" : "Study Reminder बंद कर दिया गया।");
-    });
-
-    document.getElementById("remSaveBtn").addEventListener("click", async () => {
-      const next = collectRemFromForm();
-      if (next.enabled && "Notification" in window && Notification.permission === "default") {
-        try { await Notification.requestPermission(); } catch {}
-      }
-      next.lastNotifiedDate = "";
-      next.dismissedDate = "";
-      saveReminder(next);
-      const msg = document.getElementById("remStatusMsg");
-      if (msg) msg.textContent = "✅ रिमाइंडर सेटिंग सेव हो गई!";
-      checkStudyReminder();
-    });
-
-    document.getElementById("remTestBtn").addEventListener("click", async () => {
-      const next = collectRemFromForm();
+    document.getElementById("remAddBtn")?.addEventListener("click", async () => {
       if ("Notification" in window && Notification.permission === "default") {
         try { await Notification.requestPermission(); } catch {}
       }
+      const list = loadReminders();
+      const newRem = createDefaultReminderItem({ enabled: true });
+      list.push(newRem);
+      saveReminders(list);
+      expandedReminderId = newRem.id;
+      renderSettings(container);
+      setTimeout(() => document.getElementById("remTitleInp")?.focus(), 20);
+    });
+
+    container.querySelectorAll("[data-rem-toggle-edit]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const rid = el.getAttribute("data-rem-toggle-edit");
+        expandedReminderId = String(expandedReminderId) === String(rid) ? null : rid;
+        renderSettings(container);
+      });
+    });
+
+    container.querySelectorAll("[data-rem-enable-id]").forEach((cb) => {
+      cb.addEventListener("change", async (e) => {
+        const rid = cb.getAttribute("data-rem-enable-id");
+        if (e.target.checked && "Notification" in window && Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch {}
+        }
+        syncRemPermissionBadge();
+        const list = loadReminders();
+        const item = list.find((r) => String(r.id) === String(rid));
+        if (item) {
+          item.enabled = Boolean(e.target.checked);
+          saveReminders(list);
+          showToast(item.enabled ? "रिमाइंडर चालू हो गया।" : "रिमाइंडर बंद कर दिया गया।");
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-rem-del-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rid = btn.getAttribute("data-rem-del-id");
+        const list = loadReminders().filter((r) => String(r.id) !== String(rid));
+        saveReminders(list);
+        if (String(expandedReminderId) === String(rid)) expandedReminderId = null;
+        renderSettings(container);
+        showToast("रिमाइंडर हटा दिया गया।");
+      });
+    });
+
+    document.getElementById("remIconStrip")?.querySelectorAll("[data-rem-icon]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("remIconStrip")?.querySelectorAll("[data-rem-icon]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("remDaysAllBtn")?.addEventListener("click", () => {
+      container.querySelectorAll("[data-rem-day]").forEach((cb) => { cb.checked = true; });
+    });
+    document.getElementById("remDaysWeekBtn")?.addEventListener("click", () => {
+      container.querySelectorAll("[data-rem-day]").forEach((cb) => {
+        const d = Number(cb.getAttribute("data-rem-day"));
+        cb.checked = d >= 1 && d <= 5;
+      });
+    });
+
+    document.getElementById("remCollapseBtn")?.addEventListener("click", () => {
+      expandedReminderId = null;
+      renderSettings(container);
+    });
+
+    document.getElementById("remSaveBtn")?.addEventListener("click", async () => {
+      const list = loadReminders();
+      const idx = list.findIndex((r) => String(r.id) === String(expandedReminderId));
+      if (idx < 0) return;
+      const updated = collectExpandedRem(list[idx]);
+      updated.lastNotifiedDate = "";
+      updated.dismissedDate = "";
+      list[idx] = updated;
+      if (updated.enabled && "Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      saveReminders(list);
+      expandedReminderId = null;
+      renderSettings(container);
+      const msg = document.getElementById("remStatusMsg");
+      if (msg) msg.textContent = "✅ रिमाइंडर सेव हो गया!";
+      checkStudyReminder();
+    });
+
+    document.getElementById("remTestBtn")?.addEventListener("click", async () => {
+      const list = loadReminders();
+      const item = list.find((r) => String(r.id) === String(expandedReminderId));
+      if (!item) return;
+      const next = collectExpandedRem(item);
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch {}
+      }
+      syncRemPermissionBadge();
       const sent = showStudyWebNotification(next, true);
       const msg = document.getElementById("remStatusMsg");
       if (msg) {
         msg.textContent = sent
           ? "🔔 Test notification भेजा गया!"
-          : "⚠️ Browser notification अनुमति नहीं मिली — ऐप के अंदर डैशबोर्ड पर इन-ऐप रिमाइंडर बैनर काम करेगा (या .ics कैलेंडर अलार्म उपयोग करें)।";
+          : "⚠️ Browser notification अनुमति नहीं मिली — ऐप के अंदर डैशबोर्ड बैनर या .ics कैलेंडर अलार्म उपयोग करें।";
       }
     });
 
-    document.getElementById("remIcsBtn").addEventListener("click", () => {
-      const next = collectRemFromForm();
-      saveReminder(next);
-      downloadReminderIcs(next);
+    document.getElementById("remIcsBtn")?.addEventListener("click", () => {
+      const list = loadReminders();
+      if (expandedReminderId) {
+        const idx = list.findIndex((r) => String(r.id) === String(expandedReminderId));
+        if (idx >= 0) {
+          list[idx] = collectExpandedRem(list[idx]);
+          saveReminders(list);
+        }
+      }
+      downloadReminderIcs(list);
     });
 
     // Offline media status, cache clear & app update check
@@ -5196,7 +10100,7 @@
       barEl.style.width = `${pct}%`;
       if (btnEl) {
         btnEl.disabled = st.cached >= st.total;
-        btnEl.textContent = st.cached >= st.total ? "100% Offline Ready" : "सभी Diagrams Offline सेव करें";
+        btnEl.innerHTML = st.cached >= st.total ? `${IC.check} 100% Offline Ready` : `${IC.download} सभी Diagrams Offline सेव करें`;
       }
     }
 
@@ -5206,7 +10110,7 @@
       cacheBtn.addEventListener("click", async () => {
         cacheBtn.disabled = true;
         cacheBtn.textContent = "सेव हो रहा है...";
-        await precacheAllDiagrams((done, total) => {
+        const res = await precacheAllDiagrams((done, total) => {
           const txtEl = document.getElementById("offlineMediaStatusText");
           const pctEl = document.getElementById("offlineMediaPct");
           const barEl = document.getElementById("offlineMediaBar");
@@ -5216,6 +10120,10 @@
           if (barEl) barEl.style.width = `${pct}%`;
         });
         await refreshOfflineMediaUI();
+        const msgEl = document.getElementById("appCacheStatusMsg");
+        if (msgEl && res && res.failed > 0) {
+          msgEl.textContent = `⚠️ ${res.failed} डायग्राम अभी डाउनलोड नहीं हो सके (इंटरनेट कनेक्शन जाँचें)।`;
+        }
       });
     }
 
@@ -5232,19 +10140,29 @@
 
     document.getElementById("checkAppUpdateBtn")?.addEventListener("click", async () => {
       const msgEl = document.getElementById("appCacheStatusMsg");
-      if (!("caches" in window) || (location.protocol !== "http:" && location.protocol !== "https:")) {
+      if (location.protocol !== "http:" && location.protocol !== "https:") {
         if (msgEl) msgEl.textContent = "Live site (HTTPS) पर App Update चेक उपलब्ध होता है।";
         return;
       }
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        if (msgEl) msgEl.textContent = "अपडेट जाँचने के लिए इंटरनेट कनेक्शन आवश्यक है (अभी Offline हैं)।";
+        return;
+      }
       try {
+        let hasUpdate = false;
         if ("serviceWorker" in navigator) {
           const reg = await navigator.serviceWorker.getRegistration();
-          if (reg) await reg.update();
+          if (reg) {
+            await reg.update();
+            hasUpdate = Boolean(reg.waiting || reg.installing);
+          }
         }
-        const keys = await caches.keys();
-        await Promise.all(keys.filter((k) => k.startsWith("iti-fitter-pwa-")).map((k) => caches.delete(k)));
-        if (msgEl) msgEl.textContent = "🔄 नया वर्ज़न लोड करने के लिए पेज रीलोड हो रहा है...";
-        setTimeout(() => location.reload(), 600);
+        if (hasUpdate) {
+          if (msgEl) msgEl.textContent = "🔄 नया वर्ज़न उपलब्ध है — पेज रीलोड हो रहा है...";
+          setTimeout(() => location.reload(), 600);
+        } else {
+          if (msgEl) msgEl.textContent = `✅ आपका ऐप पहले से नवीनतम वर्ज़न (${APP_VERSION}) पर है।`;
+        }
       } catch {
         if (msgEl) msgEl.textContent = "अपडेट जाँचने में त्रुटि आई।";
       }
@@ -5268,9 +10186,7 @@
       if (box) box.classList.remove("mobile-open");
       drop.classList.add("hidden");
       if (popHistory && history.state && history.state.overlay === "search") {
-        isRestoringHistory = true;
-        try { history.back(); } catch {}
-        setTimeout(() => { isRestoringHistory = false; }, 0);
+        popOverlayHistoryEntry();
       }
     }
 
@@ -5300,13 +10216,70 @@
       });
     }
 
+    let activeIdx = -1;
+    let currentResults = [];
+
+    function runSearchAction(m) {
+      if (!m) return;
+      const rawQ = input.value.trim();
+      input.value = "";
+      if (box) box.classList.remove("mobile-open");
+      drop.classList.add("hidden");
+      activeIdx = -1;
+      if (m.kind === "note") {
+        openChapter(m.id, m.subId || null);
+      } else if (m.kind === "formula") {
+        cheatsheetSearchQuery = m.query || rawQ;
+        switchView("cheatsheet");
+      } else if (m.kind === "flashcard") {
+        const fcObj = getAllFlashcardsMerged().find((f) => String(f.id) === String(m.fcId));
+        if (fcObj) {
+          const fcYr = getFlashcardYear(fcObj);
+          if ((fcYr === 2 && state.yearFilter === "y1") || (fcYr === 1 && state.yearFilter === "y2")) {
+            setYearFilterAndRefresh("mix");
+          }
+          state.flashcardTag = "ALL";
+          state.flashcardFilterMode = "all";
+          state.flashcardBrowseMode = false;
+          const { list } = getActiveFlashcardsDeck();
+          const idx = list.findIndex((f) => String(f.id) === String(m.fcId));
+          state.flashcardIdx = idx >= 0 ? idx : 0;
+          state.flashcardFlipped = false;
+        }
+        switchView("flashcards");
+      } else if (m.kind === "qbank" || m.kind === "pyqbank") {
+        const fs = m.kind === "pyqbank" ? state.pyqFilter : state.qbankFilter;
+        fs.subject = "ALL";
+        fs.topic = "ALL";
+        fs.year = "ALL";
+        fs.diagramOnly = false;
+        fs.search = rawQ;
+        fs.page = 1;
+        switchView(m.kind);
+      }
+    }
+
+    function syncActiveSearchItem() {
+      drop.querySelectorAll(".search-item[data-search-idx]").forEach((el) => {
+        const idx = Number(el.getAttribute("data-search-idx"));
+        const isActive = idx === activeIdx;
+        el.classList.toggle("active-kbd", isActive);
+        if (isActive && typeof el.scrollIntoView === "function") {
+          try { el.scrollIntoView({ block: "nearest" }); } catch {}
+        }
+      });
+    }
+
     input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
+      const raw = input.value.trim();
+      const q = raw.toLowerCase();
+      activeIdx = -1;
       if (!q) {
+        currentResults = [];
         drop.classList.add("hidden");
         return;
       }
-      const matches = [];
+      const noteMatches = [];
       const chYearMap = {};
       (window.ITI_SYLLABUS.subjects || []).forEach((s) => {
         s.chapters.forEach((c) => { chYearMap[c.id] = s.year || 1; });
@@ -5317,45 +10290,87 @@
         const isPreferred = (state.yearFilter === "y1" && yr === 1) || (state.yearFilter === "y2" && yr === 2) || state.yearFilter === "mix";
         const hay = `${note.title} ${note.summary} ${note.sections.map((s) => s.heading + " " + s.html.replace(/<[^>]+>/g, " ")).join(" ")}`.toLowerCase();
         if (hay.includes(q)) {
-          matches.push({ id: note.id, subId: "", title: note.title, sub: `[${yrBadge}] ${note.subject} • Summary`, pref: isPreferred ? 0 : 1 });
+          noteMatches.push({ kind: "note", badge: "नोट्स", id: note.id, subId: "", title: note.title, sub: `[${yrBadge}] ${note.subject} • Summary`, pref: isPreferred ? 0 : 1 });
         }
         if (!state.fastTrackMode && Array.isArray(note.subSections)) {
           note.subSections.forEach((sec) => {
             const subHay = `${sec.title} ${sec.summary || ""} ${(sec.sections || []).map((x) => x.heading + " " + x.html.replace(/<[^>]+>/g, " ")).join(" ")}`.toLowerCase();
             if (subHay.includes(q)) {
-              matches.push({ id: note.id, subId: sec.id, title: sec.title, sub: `[${yrBadge}] ${note.subject} • ${note.title}`, pref: isPreferred ? 0 : 1 });
+              noteMatches.push({ kind: "note", badge: "टॉपिक", id: note.id, subId: sec.id, title: sec.title, sub: `[${yrBadge}] ${note.subject} • ${note.title}`, pref: isPreferred ? 0 : 1 });
             }
           });
         }
       });
-      matches.sort((a, b) => a.pref - b.pref);
+      noteMatches.sort((a, b) => a.pref - b.pref);
 
-      if (!matches.length) {
+      const formulaMatches = [];
+      (window.ITI_CHEATSHEET || []).forEach((sec) => {
+        sec.items.forEach(([k, v]) => {
+          if (`${k} ${v}`.toLowerCase().includes(q) && formulaMatches.length < 3) {
+            formulaMatches.push({ kind: "formula", badge: "फ़ॉर्मूला", title: `${k}: ${v}`, sub: sec.title, query: k });
+          }
+        });
+      });
+
+      const fcMatches = [];
+      getAllFlashcardsMerged().forEach((fc) => {
+        if (`${fc.q} ${fc.a} ${fc.tag}`.toLowerCase().includes(q) && fcMatches.length < 3) {
+          fcMatches.push({ kind: "flashcard", badge: fc.custom ? "My Card" : "फ्लैशकार्ड", fcId: fc.id, title: fc.q, sub: `${fc.tag} • ${fc.a.slice(0, 60)}${fc.a.length > 60 ? "…" : ""}` });
+        }
+      });
+
+      const qbHits = filterByYearMode([...getQuestionBank(), ...getCustomQuestions()], getQuestionYear).filter((item) => `${item.q} ${item.topic} ${item.options.join(" ")}`.toLowerCase().includes(q));
+      const pyqHits = filterByYearMode(getPyqBank(), getQuestionYear).filter((item) => `${item.q} ${item.topic} ${item.options.join(" ")}`.toLowerCase().includes(q));
+      const bankMatches = [];
+      if (qbHits.length) {
+        bankMatches.push({ kind: "qbank", badge: "प्रश्न बैंक", title: `Official Question Bank में "${raw}" खोजें`, sub: `${qbHits.length} मिलते-जुलते प्रश्न उपलब्ध` });
+      }
+      if (pyqHits.length) {
+        bankMatches.push({ kind: "pyqbank", badge: "PYQ", title: `CBT PYQ Bank में "${raw}" खोजें`, sub: `${pyqHits.length} मिलते-जुलते PYQ प्रश्न` });
+      }
+
+      currentResults = [...noteMatches.slice(0, 6), ...formulaMatches, ...fcMatches, ...bankMatches].slice(0, 12);
+
+      if (!currentResults.length) {
         drop.innerHTML = `<div class="search-item"><div class="search-item-title">कोई परिणाम नहीं मिला</div></div>`;
       } else {
-        drop.innerHTML = matches
-          .slice(0, 10)
+        drop.innerHTML = currentResults
           .map(
-            (m) => `
-          <div class="search-item" data-search-ch="${escapeHtml(m.id)}" data-search-sub="${escapeHtml(m.subId)}">
-            <div class="search-item-title">${escapeHtml(m.title)}</div>
+            (m, idx) => `
+          <div class="search-item" data-search-idx="${idx}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div class="search-item-title">${escapeHtml(m.title)}</div>
+              <span class="badge badge-blue" style="flex-shrink:0;">${escapeHtml(m.badge)}</span>
+            </div>
             <div class="search-item-meta">${escapeHtml(m.sub)}</div>
           </div>
         `
           )
           .join("");
-        drop.querySelectorAll("[data-search-ch]").forEach((el) => {
+        drop.querySelectorAll("[data-search-idx]").forEach((el) => {
           el.addEventListener("click", () => {
-            const chId = el.getAttribute("data-search-ch");
-            const subId = el.getAttribute("data-search-sub") || null;
-            input.value = "";
-            if (box) box.classList.remove("mobile-open");
-            drop.classList.add("hidden");
-            openChapter(chId, subId);
+            const idx = Number(el.getAttribute("data-search-idx"));
+            runSearchAction(currentResults[idx]);
           });
         });
       }
       drop.classList.remove("hidden");
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (drop.classList.contains("hidden") || !currentResults.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % currentResults.length;
+        syncActiveSearchItem();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + currentResults.length) % currentResults.length;
+        syncActiveSearchItem();
+      } else if (e.key === "Enter" && activeIdx >= 0 && currentResults[activeIdx]) {
+        e.preventDefault();
+        runSearchAction(currentResults[activeIdx]);
+      }
     });
 
     document.addEventListener("click", (e) => {
@@ -5367,6 +10382,28 @@
         }
       }
     });
+  }
+
+  function setupBackToTop() {
+    let btn = document.getElementById("backToTopBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "backToTopBtn";
+      btn.type = "button";
+      btn.className = "back-to-top-btn hidden";
+      btn.setAttribute("aria-label", "ऊपर जाएं");
+      btn.title = "पेज के ऊपर जाएँ";
+      btn.innerHTML = "↑";
+      document.body.appendChild(btn);
+    }
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    const onScroll = () => {
+      btn.classList.toggle("hidden", window.scrollY < 380);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
@@ -5404,12 +10441,13 @@
   async function precacheAllDiagrams(onProgress) {
     const urls = getAllDiagramUrls();
     if (!("caches" in window) || (location.protocol !== "http:" && location.protocol !== "https:")) {
-      return;
+      return { cached: 0, total: urls.length, failed: 0 };
     }
     try {
       const cache = await caches.open(MEDIA_CACHE_NAME);
       const missing = [];
       let done = 0;
+      let failed = 0;
       for (const u of urls) {
         if (await cache.match(u, { ignoreSearch: true })) done++;
         else missing.push(u);
@@ -5419,27 +10457,69 @@
       const BATCH = 8;
       for (let i = 0; i < missing.length; i += BATCH) {
         const slice = missing.slice(i, i + BATCH);
-        await Promise.allSettled(
+        const results = await Promise.allSettled(
           slice.map(async (u) => {
             const res = await fetch(u, { cache: "no-cache" });
             if (res && res.status === 200) {
               await cache.put(u, res);
+              return true;
             }
+            return false;
           })
         );
-        done = Math.min(urls.length, done + slice.length);
+        results.forEach((r) => {
+          if (r.status === "fulfilled" && r.value) done++;
+          else failed++;
+        });
         if (onProgress) onProgress(done, urls.length);
       }
+      return { cached: done, total: urls.length, failed };
     } catch (err) {
       console.warn("Diagram precache skipped:", err);
+      return { cached: 0, total: urls.length, failed: urls.length };
     }
+  }
+
+  function showSwUpdateBanner() {
+    if (document.getElementById("appUpdateBanner")) return;
+    const el = document.createElement("div");
+    el.id = "appUpdateBanner";
+    el.className = "sw-update-banner";
+    el.setAttribute("role", "status");
+    el.innerHTML = `
+      <span>✨ नया ऐप अपडेट उपलब्ध है!</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" id="swReloadNowBtn">Refresh करें</button>
+        <button type="button" class="btn btn-sm" id="swDismissBtn" aria-label="बंद करें">✕</button>
+      </div>
+    `;
+    document.body.appendChild(el);
+    document.getElementById("swReloadNowBtn")?.addEventListener("click", () => location.reload());
+    document.getElementById("swDismissBtn")?.addEventListener("click", () => el.remove());
   }
 
   function setupPWA() {
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js").catch((err) => {
-        console.warn("ServiceWorker registration skipped:", err);
-      });
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then((reg) => {
+          if (!reg) return;
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            showSwUpdateBanner();
+          }
+          reg.addEventListener("updatefound", () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener("statechange", () => {
+              if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                showSwUpdateBanner();
+              }
+            });
+          });
+        })
+        .catch((err) => {
+          console.warn("ServiceWorker registration skipped:", err);
+        });
     }
 
     const installBtn = document.getElementById("installPwaBtn");
@@ -5450,6 +10530,8 @@
     });
 
     window.addEventListener("appinstalled", () => {
+      if (installBtn) installBtn.classList.add("hidden");
+      document.getElementById("settingsInstallPwaBtn")?.classList.add("hidden");
       precacheAllDiagrams();
       if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
         navigator.serviceWorker.controller.postMessage({ type: "PRECACHE_MEDIA" });
@@ -5492,7 +10574,7 @@
     }
   }
 
-  function copyProgressSummary() {
+  function copyProgressSummary(targetMsgId) {
     const all = getVisibleChaptersFlat();
     const done = all.filter((c) => ["practised", "mastered"].includes(state.progress.chapters[c.id])).map((c) => c.title);
     const learning = all.filter((c) => state.progress.chapters[c.id] === "learning").map((c) => c.title);
@@ -5502,26 +10584,51 @@
     const txt = [
       `=== ITI Fitter Study Progress Summary (${getYearModeLabel()}) ===`,
       `Date: ${new Date().toLocaleDateString("en-IN")}`,
-      `Completed/Practised (${done.length}): ${done.join(", ") || "None"}`,
+      `Completed/Practised (${done.length}/${all.length}): ${done.join(", ") || "None"}`,
       `Currently Learning (${learning.length}): ${learning.join(", ") || "None"}`,
       `Pending (${pending.length}): ${pending.slice(0, 6).join(", ")}${pending.length > 6 ? "..." : ""}`,
       `Last CBT Score: ${state.progress.lastScore ? state.progress.lastScore.label + " (" + state.progress.lastScore.pct + "%)" : "Not attempted"}`,
-      `Next Topic Ready: ${nextRec ? nextRec.title : "All Completed"}`
+      `Next Topic Ready: ${nextRec ? (nextRec.subTitle || nextRec.title) : "All Completed"}`
     ].join("\n");
 
-    const msgEl = document.getElementById("summaryStatusMsg");
+    const resolvedId = typeof targetMsgId === "string" && targetMsgId ? targetMsgId : "summaryStatusMsg";
+    const msgEl = document.getElementById(resolvedId);
     copyTextSafe(txt).then((ok) => {
-      if (msgEl) msgEl.textContent = ok ? "✅ Progress Summary क्लिपबोर्ड पर कॉपी हो गया!" : txt;
+      if (msgEl) {
+        msgEl.style.color = ok ? "var(--success)" : "var(--text-muted)";
+        msgEl.textContent = ok ? "✅ Progress Summary क्लिपबोर्ड पर कॉपी हो गया!" : txt;
+      }
+      if (ok) showToast("Progress Summary कॉपी हो गया!");
     });
   }
 
   function exportProgressJson() {
-    const blob = new Blob([JSON.stringify(state.progress, null, 2)], { type: "application/json" });
+    getSyncedStudyStats();
+    saveProgress();
+    const payload = {
+      ...state.progress,
+      _backupVersion: 2,
+      _appVersion: APP_VERSION,
+      _exportedAt: new Date().toISOString(),
+      settings: {
+        theme: getThemePref(),
+        yearFilter: state.yearFilter,
+        prefs: loadPrefs(),
+        shortcuts: loadShortcuts(),
+        reminder: loadReminders()
+      }
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "iti_fitter_progress_backup.json";
+    const blobUrl = URL.createObjectURL(blob);
+    a.href = blobUrl;
+    const dtStr = getLocalDateStr();
+    a.download = `iti_fitter_backup_${dtStr}.json`;
     a.click();
-    URL.revokeObjectURL(a.href);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    try {
+      localStorage.setItem(LAST_BACKUP_KEY, payload._exportedAt);
+    } catch {}
   }
 
   function setMenuToggleUI(isOpen) {
@@ -5559,9 +10666,7 @@
     setMenuToggleUI(false);
     syncOverlayLock();
     if (popHistory && history.state && history.state.overlay === "sidebar") {
-      isRestoringHistory = true;
-      try { history.back(); } catch {}
-      setTimeout(() => { isRestoringHistory = false; }, 0);
+      popOverlayHistoryEntry();
     }
   }
 
@@ -5582,14 +10687,17 @@
     }
     lastModalTrigger = null;
     if (popHistory && history.state && history.state.overlay === "modal") {
-      isRestoringHistory = true;
-      try { history.back(); } catch {}
-      setTimeout(() => { isRestoringHistory = false; }, 0);
+      popOverlayHistoryEntry();
     }
   }
 
   function setupBackHandler() {
     window.addEventListener("popstate", (e) => {
+      if (suppressNextPopstate) {
+        suppressNextPopstate = false;
+        isRestoringHistory = false;
+        return;
+      }
       if (isRestoringHistory) return;
 
       const modal = document.getElementById("photoModal");
@@ -5666,9 +10774,27 @@
     updateSidebarProgress();
     renderSubjectTree();
     setupSearch();
+    setupBackToTop();
     setupBackHandler();
+    maybeAwardZeroThresholdStreak();
+    syncTopbarStreakUI();
 
-    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("themeToggleBtn")?.addEventListener("click", toggleTheme);
+    document.getElementById("topbarStreakBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const pop = document.getElementById("topbarStreakPopover");
+      const btn = document.getElementById("topbarStreakBtn");
+      if (!pop || !btn) return;
+      const willOpen = pop.classList.contains("hidden");
+      closeKebabMenu();
+      if (willOpen) {
+        renderTopbarStreakPopover();
+        pop.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        closeTopbarStreakPopover();
+      }
+    });
     const settingsBtn = document.getElementById("settingsTopBtn");
     if (settingsBtn) {
       settingsBtn.addEventListener("click", () => {
@@ -5710,8 +10836,18 @@
     });
 
     document.addEventListener("click", (e) => {
+      if (!e.target.closest("#topbarStreakWrap")) {
+        closeTopbarStreakPopover();
+      }
       if (!e.target.closest("#sidebarKebabMenu") && !e.target.closest(".kebab-btn")) {
         closeKebabMenu();
+      }
+      if (state.builder.chapterPickerOpen && !e.target.closest("#bldChapterPicker")) {
+        state.builder.chapterPickerOpen = false;
+        const dd = document.getElementById("bldChapterDropdown");
+        const trig = document.getElementById("bldChapterPickerBtn");
+        if (dd) dd.classList.add("hidden");
+        if (trig) trig.setAttribute("aria-expanded", "false");
       }
     });
     document.getElementById("sidebar")?.addEventListener("scroll", closeKebabMenu, { passive: true });
@@ -5719,14 +10855,25 @@
     document.addEventListener("keydown", (e) => {
       const modal = document.getElementById("photoModal");
       if (e.key === "Tab" && modal && !modal.classList.contains("hidden")) {
-        const focusables = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'));
+        const focusables = Array.from(
+          modal.querySelectorAll('a[href], button:not([disabled]), textarea, input:not([type="hidden"]), select, summary, [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => {
+          if (el.disabled || el.closest(".hidden, [hidden]") || el.getAttribute("aria-hidden") === "true") return false;
+          const det = el.closest("details");
+          if (det && !det.open && el.tagName !== "SUMMARY") return false;
+          return true;
+        });
         if (focusables.length) {
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
+          const curIdx = focusables.indexOf(document.activeElement);
+          if (curIdx === -1) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          } else if (e.shiftKey && curIdx === 0) {
             e.preventDefault();
             last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
+          } else if (!e.shiftKey && curIdx === focusables.length - 1) {
             e.preventDefault();
             first.focus();
           }
@@ -5734,8 +10881,21 @@
         return;
       }
       if (e.key === "Escape") {
+        const stPop = document.getElementById("topbarStreakPopover");
+        if (stPop && !stPop.classList.contains("hidden")) {
+          closeTopbarStreakPopover();
+          return;
+        }
         if (document.getElementById("sidebarKebabMenu")) {
           closeKebabMenu();
+          return;
+        }
+        if (state.builder.chapterPickerOpen) {
+          state.builder.chapterPickerOpen = false;
+          const dd = document.getElementById("bldChapterDropdown");
+          const trig = document.getElementById("bldChapterPickerBtn");
+          if (dd) dd.classList.add("hidden");
+          if (trig) trig.setAttribute("aria-expanded", "false");
           return;
         }
         const modal = document.getElementById("photoModal");
@@ -5769,6 +10929,13 @@
           e.preventDefault();
           state.quiz.idx++;
           renderActiveQuiz(document.getElementById("mainContent"));
+        } else if (["1", "2", "3", "4"].includes(e.key)) {
+          const optIdx = Number(e.key) - 1;
+          const optEl = document.querySelector(`[data-opt="${optIdx}"]`);
+          if (optEl) {
+            e.preventDefault();
+            optEl.click();
+          }
         }
         return;
       }
@@ -5791,7 +10958,7 @@
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
           navigateFlashcard("next", mainEl);
-        } else if ((e.key === " " || e.key === "ArrowUp" || e.key === "ArrowDown") && !(e.target instanceof Element && e.target.closest("button"))) {
+        } else if ((e.key === " " || e.key === "ArrowUp" || e.key === "ArrowDown") && !(e.target instanceof Element && e.target.closest('button, [role="button"]'))) {
           e.preventDefault();
           flipFlashcardDOM();
         } else if (e.key === "1" && activeCard) {
@@ -5816,44 +10983,11 @@
 
     const yearSwitch = document.getElementById("yearFilterSwitch");
     if (yearSwitch) {
-      const syncYearPills = () => {
-        yearSwitch.querySelectorAll(".year-pill").forEach((b) => {
-          const active = b.getAttribute("data-year") === state.yearFilter;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-      };
-      syncYearPills();
+      syncYearFilterPills();
       syncHeaderBrandSub();
       yearSwitch.querySelectorAll(".year-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const nextY = btn.getAttribute("data-year");
-          if (!nextY || nextY === state.yearFilter) return;
-          state.yearFilter = nextY;
-          saveYearFilter(nextY);
-          state.flashcardTag = "ALL";
-          state.flashcardFilterMode = "all";
-          state.flashcardBrowseMode = false;
-          state.flashcardOrderIds = null;
-          state.flashcardIdx = 0;
-          state.flashcardFlipped = false;
-          state.flashcardList = filterByYearMode(window.ITI_FLASHCARDS || [], getFlashcardYear);
-          state.qbankFilter.page = 1;
-          syncYearPills();
-          syncHeaderBrandSub();
-          renderSubjectTree();
-          updateSidebarProgress();
-          const mainEl = document.getElementById("mainContent");
-          if (state.view === "dashboard") renderDashboard(mainEl);
-          else if (state.view === "qbank") renderQuestionBank(mainEl);
-          else if (state.view === "pyqbank") renderPyqBank(mainEl);
-          else if (state.view === "quiz" && !state.quiz) renderQuizHome(mainEl);
-          else if (state.view === "flashcards") renderFlashcards(mainEl);
-          else if (state.view === "cheatsheet") renderCheatsheet(mainEl);
-          else if (state.view === "syllabus") renderSyllabus(mainEl);
-          else if (state.view === "notes" && state.currentChapterId) {
-            renderChapter(mainEl, state.currentChapterId, state.currentSubSectionId);
-          }
+          setYearFilterAndRefresh(btn.getAttribute("data-year"));
         });
       });
     }
@@ -5882,8 +11016,7 @@
     } else if (initialCh && window.ITI_NOTES[initialCh]) {
       openChapter(initialCh, initialSub || null);
     } else if (initialFc) {
-      const targetId = Number(initialFc);
-      const fcObj = (window.ITI_FLASHCARDS || []).find((f) => f.id === targetId);
+      const fcObj = getAllFlashcardsMerged().find((f) => String(f.id) === String(initialFc));
       if (fcObj) {
         const fcYr = getFlashcardYear(fcObj);
         if ((fcYr === 2 && state.yearFilter === "y1") || (fcYr === 1 && state.yearFilter === "y2")) {
@@ -5902,7 +11035,7 @@
         state.flashcardFilterMode = "all";
         state.flashcardBrowseMode = false;
         const { list } = getActiveFlashcardsDeck();
-        const foundIdx = list.findIndex((f) => f.id === targetId);
+        const foundIdx = list.findIndex((f) => String(f.id) === String(initialFc));
         state.flashcardIdx = foundIdx >= 0 ? foundIdx : 0;
       }
       switchView("flashcards");
