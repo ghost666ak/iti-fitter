@@ -23,7 +23,7 @@
       localStorage.setItem(YEAR_FILTER_KEY, val);
     } catch {}
   }
-  const APP_VERSION = "v67";
+  const APP_VERSION = window.ITI_APP_VERSION || "v69";
   const REPORT_GITHUB_ISSUES_URL = "https://github.com/ghost666ak/iti-fitter/issues/new";
 
   const SHORTCUT_CATALOG = [
@@ -181,7 +181,6 @@
       reduceMotion: false,
       showDailyGoalCard: true,
       showStreakBadge: true,
-      streakMinGP: 15,
       quizDefaultSource: "all", // official | pyq | all
       quizDefaultTotalQ: 20,
       quizDefaultTimerOn: true,
@@ -193,14 +192,15 @@
     };
   }
 
-  function getStreakMinGP(prefs) {
-    const p = prefs || loadPrefs();
-    if (p.streakMinGP !== undefined && p.streakMinGP !== null) {
-      const n = Number(p.streakMinGP);
-      return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 15;
-    }
-    if (p.streakRequireGoal === false) return 1;
-    return 15;
+  function getDailyGoalGP(stats) {
+    const st = stats || (state && state.progress && state.progress.studyStats);
+    if (!st || st.dailyGoal === undefined || st.dailyGoal === null || st.dailyGoal === "") return 15;
+    const n = Number(st.dailyGoal);
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 15;
+  }
+
+  function getStreakMinGP() {
+    return getDailyGoalGP();
   }
 
   function loadPrefs() {
@@ -654,7 +654,30 @@
     st.bestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0), st.streak);
     st.dailyQuestions = Math.max(0, Math.floor(Number(st.dailyQuestions) || 0));
     st.dailyTopics = Math.max(0, Math.floor(Number(st.dailyTopics) || 0));
-    st.dailyGoal = Math.max(5, Math.floor(Number(st.dailyGoal) || 15));
+
+    // One-time migration: unify old separate prefs.streakMinGP into single st.dailyGoal
+    const rawPrefs = loadPrefs();
+    if (rawPrefs.streakMinGP !== undefined || rawPrefs.streakRequireGoal !== undefined) {
+      if (rawPrefs.streakMinGP !== undefined) {
+        const oldMin = Math.max(0, Math.floor(Number(rawPrefs.streakMinGP) || 0));
+        if (oldMin !== 15 && getDailyGoalGP(st) === 15) {
+          st.dailyGoal = oldMin;
+        }
+      }
+      delete rawPrefs.streakMinGP;
+      delete rawPrefs.streakRequireGoal;
+      savePrefs(rawPrefs);
+      changed = true;
+    }
+
+    const cleanGoal = getDailyGoalGP(st);
+    if (st.dailyGoal !== cleanGoal) {
+      st.dailyGoal = cleanGoal;
+      changed = true;
+    }
+    if (cleanGoal > 0 && awardStreakIfGoalMet(st)) {
+      changed = true;
+    }
     if (changed) saveProgress();
     return st;
   }
@@ -663,18 +686,28 @@
   const awardedFcIdsToday = new Set();
   let suppressAutoVisitStreak = false;
 
-  function maybeAwardZeroThresholdStreak() {
-    if (suppressAutoVisitStreak || getStreakMinGP() !== 0) return;
-    const st = getSyncedStudyStats();
+  function awardStreakIfGoalMet(st) {
+    if (!st) return false;
     const today = getLocalDateStr();
-    if (st.lastActiveDate === today) return;
+    if (st.lastActiveDate === today) return false;
+    const goalVal = getDailyGoalGP(st);
+    if (goalVal === 0 && suppressAutoVisitStreak) return false;
+    const totalToday = (Number(st.dailyQuestions) || 0) + (Number(st.dailyTopics) || 0);
+    if (totalToday < goalVal) return false;
     const yest = new Date();
     yest.setDate(yest.getDate() - 1);
     const yestStr = getLocalDateStr(yest);
     st.streak = st.lastActiveDate === yestStr ? (Number(st.streak) || 0) + 1 : 1;
     st.lastActiveDate = today;
     st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
-    saveProgress();
+    return true;
+  }
+
+  function maybeAwardZeroThresholdStreak() {
+    if (suppressAutoVisitStreak) return;
+    const st = getSyncedStudyStats();
+    if (getDailyGoalGP(st) !== 0) return;
+    if (awardStreakIfGoalMet(st)) saveProgress();
   }
 
   function hasDailyAwardKey(prefix, rawKey) {
@@ -699,42 +732,33 @@
     const rawAmt = Number(amount);
     if (!Number.isFinite(rawAmt) || rawAmt <= 0) return;
     const st = getSyncedStudyStats();
-    const today = getLocalDateStr();
-    const yest = new Date();
-    yest.setDate(yest.getDate() - 1);
-    const yestStr = getLocalDateStr(yest);
+    suppressAutoVisitStreak = false;
 
     const delta = Math.max(1, Math.floor(rawAmt));
     if (kind === "topic") st.dailyTopics = (Number(st.dailyTopics) || 0) + delta;
     else st.dailyQuestions = (Number(st.dailyQuestions) || 0) + delta;
 
-    const minGP = getStreakMinGP();
-    const totalToday = (Number(st.dailyQuestions) || 0) + (Number(st.dailyTopics) || 0);
-    if (st.lastActiveDate !== today && totalToday >= minGP) {
-      st.streak = st.lastActiveDate === yestStr ? (Number(st.streak) || 0) + 1 : 1;
-      st.lastActiveDate = today;
-      st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
-    }
+    awardStreakIfGoalMet(st);
     saveProgress();
     syncTopbarStreakUI();
   }
 
   function getStreakMeta() {
     const stStats = getSyncedStudyStats();
-    const goalVal = Math.max(5, Number(stStats.dailyGoal) || 15);
-    const minGP = getStreakMinGP();
+    const goalVal = getDailyGoalGP(stStats);
     const doneUnits = (Number(stStats.dailyQuestions) || 0) + (Number(stStats.dailyTopics) || 0);
-    const goalPct = Math.min(100, Math.round((doneUnits / goalVal) * 100));
     const securedToday = stStats.lastActiveDate === getLocalDateStr();
-    const goalDone = doneUnits >= goalVal;
-    const remainForStreak = Math.max(0, minGP - doneUnits);
+    const goalDone = goalVal === 0 ? securedToday : doneUnits >= goalVal;
+    const goalPct = goalVal === 0 ? 100 : Math.min(100, Math.round((doneUnits / goalVal) * 100));
+    const remainForStreak = Math.max(0, goalVal - doneUnits);
+    const goalText = goalVal === 0 ? `${doneUnits} GP` : `${doneUnits} / ${goalVal} GP`;
     const icon = goalDone ? "🎯" : "🔥";
     const statusText = securedToday
       ? "✓ आज पक्का"
       : (stStats.streak > 0 || doneUnits > 0) && remainForStreak > 0
       ? `⏳ ${remainForStreak} GP बाकी`
       : "";
-    return { stStats, goalVal, minGP, doneUnits, goalPct, securedToday, goalDone, remainForStreak, icon, statusText };
+    return { stStats, goalVal, minGP: goalVal, doneUnits, goalPct, goalText, securedToday, goalDone, remainForStreak, icon, statusText };
   }
 
   function closeTopbarStreakPopover() {
@@ -763,7 +787,7 @@
         ${headRight}
       </div>
       <div class="streak-pop-meta">
-        <span>लक्ष्य: <strong>${m.doneUnits} / ${m.goalVal} GP</strong></span>
+        <span>${m.goalVal === 0 ? "आज:" : "लक्ष्य:"} <strong>${m.goalText}</strong></span>
         ${metaRight}
       </div>
       <div class="progress-track">
@@ -800,7 +824,7 @@
     btn.classList.toggle("is-goal-done", m.goalDone);
     btn.setAttribute(
       "title",
-      `${m.icon} ${m.stStats.streak} दिन Streak • आज: ${m.doneUnits}/${m.goalVal}${m.goalDone ? " (लक्ष्य पूरा!)" : ""}`
+      `${m.icon} ${m.stStats.streak} दिन Streak • आज: ${m.goalText}${m.goalDone ? " (लक्ष्य पूरा!)" : ""}`
     );
     if (pop && !pop.classList.contains("hidden")) {
       renderTopbarStreakPopover();
@@ -827,7 +851,7 @@
       ssEl.classList.toggle("is-pending", !m.securedToday && Boolean(m.statusText));
     }
     const qTxtEl = document.getElementById("dashDailyQText");
-    if (qTxtEl) qTxtEl.textContent = `${m.doneUnits} / ${m.goalVal} GP`;
+    if (qTxtEl) qTxtEl.textContent = m.goalText;
     const detEl = document.getElementById("dashDailyDetailText");
     if (detEl) detEl.textContent = `${m.stStats.dailyQuestions} प्रश्न • ${m.stStats.dailyTopics} टॉपिक (+1 GP प्रत्येक)`;
     const pillEl = document.getElementById("dashGoalDonePill");
@@ -2145,7 +2169,7 @@
                 ? `<span class="streak-pill-badge ${m.goalDone ? "is-goal-done" : ""}" id="dashStreakBadgeWrap"><span id="dashStreakIcon" aria-hidden="true">${m.icon}</span> <span id="dashStreakCountText">${stStats.streak}</span> दिन</span>`
                 : ""
             }
-            <span class="streak-goal-label">लक्ष्य: <strong id="dashDailyQText">${doneUnits} / ${goalVal} GP</strong></span>
+            <span class="streak-goal-label">${m.goalVal === 0 ? "आज:" : "लक्ष्य:"} <strong id="dashDailyQText">${m.goalText}</strong></span>
           </div>
           <div class="streak-goal-right">
             ${
@@ -9951,12 +9975,11 @@
     const lastBackupStr = getLastBackupLabel();
     const stStats = getSyncedStudyStats();
     const streakDoneUnits = (Number(stStats.dailyQuestions) || 0) + (Number(stStats.dailyTopics) || 0);
-    const streakGoalVal = Math.max(5, Number(stStats.dailyGoal) || 15);
-    const streakGoalOptions = Array.from(new Set([5, 10, 15, 20, 25, 30, 50, 75, 100, streakGoalVal])).sort((a, b) => a - b);
-    const streakMinGPVal = getStreakMinGP(prefs);
-    const streakMinGPOptions = Array.from(new Set([0, 1, 3, 5, 10, 15, 20, 25, 30, 50, streakMinGPVal])).sort((a, b) => a - b);
+    const streakGoalVal = getDailyGoalGP(stStats);
+    const streakGoalOptions = Array.from(new Set([0, 1, 3, 5, 10, 15, 20, 25, 30, 50, 75, 100, streakGoalVal])).sort((a, b) => a - b);
     const streakSecuredToday = stStats.lastActiveDate === getLocalDateStr();
-    const streakRemainGP = Math.max(0, streakMinGPVal - streakDoneUnits);
+    const streakRemainGP = Math.max(0, streakGoalVal - streakDoneUnits);
+    const streakTodayText = streakGoalVal === 0 ? `${streakDoneUnits} GP` : `${streakDoneUnits} / ${streakGoalVal} GP`;
 
     function renderToggleRow({ id, title, desc, checked, icon, disabled }) {
       return `
@@ -10134,7 +10157,7 @@
             <button type="button" class="icon-btn" id="streakInfoBtn" style="width:28px;height:28px;font-size:0.86rem;font-weight:800;" aria-expanded="${streakInfoOpen ? "true" : "false"}" title="GP व Streak नियम जानें">ⓘ</button>
           </div>
           <span class="badge ${streakSecuredToday ? "badge-green" : "badge-amber"}" style="padding:4px 10px;">
-            ${streakSecuredToday ? "✓ आज की Streak पक्की" : streakMinGPVal === 0 ? "⏳ आज ऐप सक्रिय करें" : `⏳ ${streakRemainGP} GP बाकी`}
+            ${streakSecuredToday ? "✓ आज की Streak पक्की" : streakGoalVal === 0 ? "⏳ आज ऐप सक्रिय करें" : `⏳ ${streakRemainGP} GP बाकी`}
           </span>
         </div>
 
@@ -10147,28 +10170,20 @@
             <li>Scale Reading Challenge: हर प्रयास पर</li>
             <li>Notes: किसी टॉपिक को Read (✓) मार्क करने पर</li>
           </ul>
-          <strong>Streak नियम:</strong> रोज़ तय <strong>न्यूनतम GP(Goal Point)</strong> (<code>0</code> = सिर्फ़ ऐप खोलने पर) पूरे होते ही आज की Streak पक्की हो जाती है। लगातार दिनों में Streak <code>+1</code> बढ़ता है; 1 दिन चूकने पर Current Streak <code>0</code> होता है, पर <strong>Best Streak</strong> सुरक्षित रहता है।
+          <strong>Streak नियम:</strong> रोज़ तय <strong>दैनिक लक्ष्य (Daily Goal GP)</strong> (<code>0</code> = सिर्फ़ ऐप खोलने पर) पूरे होते ही आज की Streak अपने-आप <code>+1</code> बढ़कर पक्की हो जाती है। 1 दिन चूकने पर Current Streak <code>0</code> होता है, पर <strong>Best Streak</strong> सुरक्षित रहता है।
         </div>
 
         <div class="chip-row" style="margin-top:0;margin-bottom:12px;">
           <span class="meta-pill-muted">🔥 वर्तमान Streak: <strong>${stStats.streak} दिन</strong></span>
           <span class="meta-pill-muted">🏆 सर्वश्रेष्ठ Streak: <strong>${stStats.bestStreak} दिन</strong></span>
-          <span class="meta-pill-muted">📊 आज: <strong>${streakDoneUnits} / ${streakGoalVal} GP</strong> (${stStats.dailyQuestions} प्रश्न • ${stStats.dailyTopics} टॉपिक)</span>
+          <span class="meta-pill-muted">📊 आज: <strong>${streakTodayText}</strong> (${stStats.dailyQuestions} प्रश्न • ${stStats.dailyTopics} टॉपिक)</span>
         </div>
 
-        <div class="control-grid" style="margin-top:0;">
-          <label class="field-label">दैनिक अभ्यास लक्ष्य (Daily Goal)
-            <select id="prefDailyGoalSel" class="field-select">
-              ${streakGoalOptions.map((g) => `<option value="${g}" ${streakGoalVal === g ? "selected" : ""}>${g} GP / दिन</option>`).join("")}
-            </select>
-          </label>
-          <label class="field-label">Streak के लिए न्यूनतम GP (Min GP)
-            <select id="prefStreakMinGPSel" class="field-select">
-              ${streakMinGPOptions.map((mVal) => `<option value="${mVal}" ${streakMinGPVal === mVal ? "selected" : ""}>${mVal === 0 ? "0 GP (सिर्फ़ ऐप खोलने पर)" : `${mVal} GP`}</option>`).join("")}
-            </select>
-          </label>
-        </div>
-        ${streakMinGPVal > streakGoalVal ? `<div class="callout warn" style="margin:6px 0 8px;font-size:0.82rem;">⚠️ ध्यान दें: न्यूनतम Streak GP (${streakMinGPVal}) आपके Daily Goal (${streakGoalVal}) से अधिक है।</div>` : ""}
+        <label class="field-label" style="margin-bottom:10px;">दैनिक लक्ष्य व Streak सीमा (Daily Goal)
+          <select id="prefDailyGoalSel" class="field-select">
+            ${streakGoalOptions.map((g) => `<option value="${g}" ${streakGoalVal === g ? "selected" : ""}>${g === 0 ? "0 GP (सिर्फ़ ऐप खोलने पर Streak)" : `${g} GP / दिन`}</option>`).join("")}
+          </select>
+        </label>
 
         <div class="setting-rows-list">
           ${renderToggleRow({
@@ -10574,37 +10589,15 @@
     });
 
     document.getElementById("prefDailyGoalSel")?.addEventListener("change", (e) => {
+      const val = Math.max(0, Math.floor(Number(e.target.value) || 0));
       const st = getSyncedStudyStats();
-      st.dailyGoal = Math.max(5, Number(e.target.value) || 15);
+      st.dailyGoal = val;
+      suppressAutoVisitStreak = false;
+      awardStreakIfGoalMet(st);
       saveProgress();
       syncTopbarStreakUI();
       renderSettings(container);
-      showToast(`दैनिक लक्ष्य ${st.dailyGoal} GP / दिन सेट किया गया।`);
-    });
-
-    document.getElementById("prefStreakMinGPSel")?.addEventListener("change", (e) => {
-      const val = Math.max(0, Math.floor(Number(e.target.value) || 0));
-      const next = { ...loadPrefs(), streakMinGP: val };
-      delete next.streakRequireGoal;
-      savePrefs(next);
-      suppressAutoVisitStreak = false;
-      if (val === 0) maybeAwardZeroThresholdStreak();
-      else {
-        const st = getSyncedStudyStats();
-        const today = getLocalDateStr();
-        const done = (Number(st.dailyQuestions) || 0) + (Number(st.dailyTopics) || 0);
-        if (st.lastActiveDate !== today && done >= val) {
-          const yest = new Date();
-          yest.setDate(yest.getDate() - 1);
-          st.streak = st.lastActiveDate === getLocalDateStr(yest) ? (Number(st.streak) || 0) + 1 : 1;
-          st.lastActiveDate = today;
-          st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
-          saveProgress();
-        }
-      }
-      syncTopbarStreakUI();
-      renderSettings(container);
-      showToast(val === 0 ? "अब सिर्फ़ ऐप खोलने पर भी Streak बढ़ेगी।" : `Streak के लिए न्यूनतम ${val} GP सेट किया गया।`);
+      showToast(val === 0 ? "अब सिर्फ़ ऐप खोलने पर भी Streak बढ़ेगी।" : `दैनिक लक्ष्य व Streak सीमा ${val} GP सेट की गई।`);
     });
 
     document.getElementById("prefShowDailyGoalCardChk")?.addEventListener("change", (e) => {
@@ -10627,6 +10620,8 @@
       suppressAutoVisitStreak = true;
       awardedTopicKeysToday.clear();
       awardedFcIdsToday.clear();
+      if (state.qbankFilter) state.qbankFilter.countedIds = [];
+      if (state.pyqFilter) state.pyqFilter.countedIds = [];
       const keepGoal = getSyncedStudyStats().dailyGoal;
       state.progress.studyStats = { ...getDefaultStudyStats(), dailyGoal: keepGoal };
       saveProgress();
@@ -10774,6 +10769,8 @@
       if (!window.confirm("क्या आप वाकई अपनी पूरी प्रगति (अध्याय स्टेटस, टॉपिक्स, कस्टम प्रश्न, कस्टम फ्लैशकार्ड्स, सेव्ड सेट्स, श्रेणियाँ, नोट्स, बुकमार्क्स, Mistake Book, स्टडी स्टैट्स, क्विज़ इतिहास और सिलेबस चेकलिस्ट) रीसेट करना चाहते हैं?")) return;
       awardedTopicKeysToday.clear();
       awardedFcIdsToday.clear();
+      if (state.qbankFilter) state.qbankFilter.countedIds = [];
+      if (state.pyqFilter) state.pyqFilter.countedIds = [];
       state.progress = getDefaultProgress();
       saveProgress();
       renderSubjectTree();
@@ -11460,7 +11457,7 @@
     onScroll();
   }
 
-  const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
+  const MEDIA_CACHE_NAME = `iti-fitter-media-${window.ITI_MEDIA_VERSION || "v1"}`;
 
   function getAllDiagramUrls() {
     const set = new Set();
@@ -11624,7 +11621,7 @@
       });
 
       navigator.serviceWorker
-        .register("./sw.js")
+        .register("./sw.js", { updateViaCache: "none" })
         .then((reg) => {
           if (!reg) return;
           if (reg.waiting && navigator.serviceWorker.controller) {
