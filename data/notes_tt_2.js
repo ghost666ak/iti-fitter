@@ -66,6 +66,8 @@ window.ITI_NOTES["tt_6_marking"] = {
           </ul>
         </div>
         <div id="bevelSimMount"></div>
+        <div data-tool-widget="sine-bar"></div>
+        <div data-tool-widget="dti"></div>
       
       `
     },
@@ -384,7 +386,7 @@ window.ITI_NOTES["tt_6_marking"] = {
             <p><strong>चित्र में क्या देखें (Acute Angle सेटअप):</strong> यहाँ Stock जॉब की क्षैतिज सतह पर और Adjustable Blade तिरछी सतह पर इस तरह सटे हैं कि दोनों के बीच <code>90°</code> से छोटा (न्यून कोण) बन रहा है — ऐसे केस में स्केल पर मिलने वाली रीडिंग ही सीधे वास्तविक कोण होती है।</p>
             <div class="diagram-card"><img class="diagram-img" src="./images/pyq/pyq_tt_q164.png" alt="असली NIMI CBT PYQ #164 चित्र: Vernier Bevel Protractor Reading (41° + 10 × 5' = 41° 50')" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('./images/pyq/pyq_tt_q164.png', 'असली NIMI CBT PYQ #164 चित्र: Vernier Bevel Protractor Reading (41° + 10 × 5')"><div class="diagram-caption">असली NIMI CBT PYQ #164 चित्र: Vernier Bevel Protractor Reading (41° + 10 × 5' = 41° 50')</div></div>
             <p><strong>चित्र में क्या देखें (NIMI PYQ #164 हल):</strong> ऊपर बने बड़े खोखले तीर को देखें — Main Scale की गिनती <code>0, 10, 20, 30, 40...</code> बाएँ से दाएँ (Clockwise) बढ़ रही है। Vernier का <code>0</code> निशान <code>40°</code> के एक रेखा आगे यानी <strong>41°</strong> को पार कर चुका है (ऊपर छोटा काला तीर)। अब नियम के अनुसार Vernier Scale भी <code>0</code> से दाएँ तरफ पढ़ें — नीचे छोटा काला तीर <code>45</code> से एक रेखा आगे यानी <strong>50'</strong> (<code>10वाँ</code> भाग × <code>5'</code>) पर मिल रहा है ⇒ सही उत्तर = <code><strong>41° 50'</strong></code>!</p>
-            <div class="diagram-card"><img class="diagram-img" src="./images/diagrams/nimi_bevel_obtuse_reading.png" alt="NIMI चित्र: Obtuse Angle ( onclick="window.openImageZoom && window.openImageZoom('./images/diagrams/nimi_bevel_obtuse_reading.png', 'Diagram')"> 90°) मापने का सेटअप — स्केल रीडिंग को 180° में से घटाना" loading="lazy"><div class="diagram-caption">NIMI चित्र: Obtuse Angle (> 90°) मापने का सेटअप — स्केल रीडिंग को 180° में से घटाना</div></div>
+            <div class="diagram-card"><img class="diagram-img" src="./images/diagrams/nimi_bevel_obtuse_reading.png" alt="NIMI चित्र: Obtuse Angle (&gt; 90°) मापने का सेटअप — स्केल रीडिंग को 180° में से घटाना" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('./images/diagrams/nimi_bevel_obtuse_reading.png', 'NIMI चित्र: Obtuse Angle (&gt; 90°) मापने का सेटअप — स्केल रीडिंग को 180° में से घटाना')"><div class="diagram-caption">NIMI चित्र: Obtuse Angle (> 90°) मापने का सेटअप — स्केल रीडिंग को 180° में से घटाना</div></div>
             <p><strong>चित्र में क्या देखें (Obtuse Angle सेटअप):</strong> जब जॉब की तिरछी भुजा <code>90°</code> से अधिक कोण (अधिक कोण) बना रही हो, तब Blade और Stock के बीच बना बड़ा कोण <code>180°</code> का पूरक होता है — इसलिए स्केल पर पढ़े गए न्यून कोण (जैसे <code>22° 30'</code>) को <code>180°</code> में से घटाकर वास्तविक Obtuse Angle (<code>157° 30'</code>) निकाला जाता है।</p>
             <div class="callout tip">
               <div class="callout-title">📌 Acute vs Obtuse Reading के 2 Solved Examples</div>
@@ -396,6 +398,8 @@ window.ITI_NOTES["tt_6_marking"] = {
               </ul>
             </div>
             <div id="bevelSimMount"></div>
+        <div data-tool-widget="sine-bar"></div>
+        <div data-tool-widget="dti"></div>
             <div class="callout warn">
               <div class="callout-title">⚠️ रखरखाव व भारी दबाव से बचाव</div>
               <p>Bevel Protractor से कोण मापते समय हल्का दबाव (Light Pressure) ही लगाएँ — भारी दबाव डालने से दोनों स्केल समानांतर नहीं रहेंगे और गलत रीडिंग आएगी। उपयोग के बाद साफ कर पतला तेल लगाएँ।</p>
@@ -432,6 +436,7 @@ window.ITI_NOTES["tt_6_marking"] = {
                 ⇒ <code>sin θ = 25.88 / 100 = 0.2588 ⇒ <strong>θ = 15°</strong></code>।</li>
               </ol>
             </div>
+            <div data-tool-widget="sine-bar"></div>
           
           `
         },
@@ -456,6 +461,7 @@ window.ITI_NOTES["tt_6_marking"] = {
             <p><strong>चित्र में क्या देखें (NIMI PYQ #195):</strong> इस प्लंजर डायल इंडिकेटर के सामने वाले डायल पर <strong>'X'</strong> का तीर मुख्य घूमने वाली सुई की ओर इशारा कर रहा है — इसे <strong>Pointer</strong> कहते हैं (डायल के अंदर एक छोटा <em>Revolution Counter</em> भी दिख रहा है जो पूरे चक्कर गिनता है)।</p>
             <div class="diagram-card"><img class="diagram-img" src="./images/pyq/pyq_tt_q122.png" alt="असली NIMI CBT PYQ #122 चित्र: Lever Type DTI के कट-अवे में 'X' से चिह्नित भाग = Stylus" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('./images/pyq/pyq_tt_q122.png', 'असली NIMI CBT PYQ #122 चित्र: Lever Type DTI के कट-अवे में ')"><div class="diagram-caption">असली NIMI CBT PYQ #122 चित्र: Lever Type DTI के कट-अवे में 'X' से चिह्नित भाग = Stylus</div></div>
             <p><strong>चित्र में क्या देखें (NIMI PYQ #122):</strong> यह Lever-Type DTI का अंदरूनी कट-अवे आरेख है — इसमें अंदर का लीवर, रिटर्न स्प्रिंग और स्क्रॉल गियर दिख रहा है, तथा बाईं ओर बाहर निकले हुए बॉल-टिप संपर्क लीवर पर <strong>'X'</strong> चिह्नित है, जिसे <strong>Stylus</strong> कहते हैं।</p>
+            <div data-tool-widget="dti"></div>
             <div class="callout exam">
               <div class="callout-title">🎯 अध्याय 6 Complete Viva &amp; CBT Revision Checklist</div>
               <p><strong>1. Scriber:</strong> 12°–15° HCS | <strong>2. Punches:</strong> Prick 30° / Dot 60° / Centre 90° | <strong>3. Try Square:</strong> 0.002 mm/10 mm | <strong>4. V-Block:</strong> 90° (Grade A Steel ≤100, Grade B CI ≤300) | <strong>5. Surface Plate:</strong> 3-Point Suspension, Granite (No Burr/Rust) | <strong>6. Bevel Protractor:</strong> 5' LC (23°=12 भाग) | <strong>7. Sine Bar:</strong> sin θ = H/L (≤45°) | <strong>8. DTI:</strong> Invar Steel, Plunger (Rack-Pinion) &amp; Lever (Lever-Scroll)।</p>
@@ -765,7 +771,7 @@ window.ITI_NOTES["tt_7_basic_fitting"] = {
             <p><strong>चित्र में क्या देखें:</strong> ध्यान दें कि ब्लेड की <strong>LENGTH</strong> उसके सिरों से नहीं, बल्कि दोनों <strong>PIN HOLE</strong> के ठीक केंद्रों के बीच मापी जाती है। ऊपर का बिना-दाँते वाला किनारा <strong>BACK EDGE</strong> है, और ज़ूम किए गए वृत्त में दाँते आगे की दिशा (Wing Nut की तरफ) झुके हुए दिखते हैं ताकि केवल Forward Stroke में कटिंग हो।</p>
 
             <h3>Teeth Setting (दाँतों की सेटिंग) — Staggered बनाम Wave Set</h3>
-            <div class="diagram-card"><img class="diagram-img" src="./images/diagrams/nimi_hacksaw_staggered_set.png" alt="NIMI चित्र: Staggered Teeth Set ( onclick="window.openImageZoom && window.openImageZoom('./images/diagrams/nimi_hacksaw_staggered_set.png', 'Diagram')"> 1.0 mm Pitch में वैकल्पिक दाँते दाएँ-बाएँ मोड़कर Free Cutting Action)" loading="lazy"><div class="diagram-caption">NIMI चित्र: Staggered Teeth Set (> 1.0 mm Pitch में वैकल्पिक दाँते दाएँ-बाएँ मोड़कर Free Cutting Action)</div></div>
+            <div class="diagram-card"><img class="diagram-img" src="./images/diagrams/nimi_hacksaw_staggered_set.png" alt="NIMI चित्र: Staggered Teeth Set (&gt; 1.0 mm Pitch में वैकल्पिक दाँते दाएँ-बाएँ मोड़कर Free Cutting Action)" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('./images/diagrams/nimi_hacksaw_staggered_set.png', 'NIMI चित्र: Staggered Teeth Set (&gt; 1.0 mm Pitch में वैकल्पिक दाँते दाएँ-बाएँ मोड़कर Free Cutting Action)')"><div class="diagram-caption">NIMI चित्र: Staggered Teeth Set (> 1.0 mm Pitch में वैकल्पिक दाँते दाएँ-बाएँ मोड़कर Free Cutting Action)</div></div>
             <p><strong>1. Staggered Set:</strong> चित्र में <em>VIEW FROM BELOW</em> देखें — इसमें एक दाँता बाएँ, अगला दाँता दाएँ (और बीच-बीच में सीधा) मुड़ा होता है। इससे बनने वाला कट (Kerf) ब्लेड की बॉडी से चौड़ा होता है (<em>FREE CUTTING ACTION</em>) और चिप्स आसानी से बाहर निकलते हैं (<code>1.0 mm</code> से अधिक Pitch में प्रयुक्त)।</p>
 
             <div class="diagram-card"><img class="diagram-img" src="./images/diagrams/nimi_hacksaw_wave_set.png" alt="NIMI चित्र: Wave Teeth Set (0.8 mm Fine Pitch ब्लेड में लहर की तरह मुड़े दाँते)" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('./images/diagrams/nimi_hacksaw_wave_set.png', 'NIMI चित्र: Wave Teeth Set (0.8 mm Fine Pitch ब्लेड में लहर की तरह मुड़े दाँते)')"><div class="diagram-caption">NIMI चित्र: Wave Teeth Set (0.8 mm Fine Pitch ब्लेड में लहर की तरह मुड़े दाँते)</div></div>
@@ -2199,6 +2205,7 @@ window.ITI_NOTES["tt_11_drilling_threads"] = {
             </tbody>
           </table>
         </div>
+        <div data-tool-widget="tap-drill"></div>
       
       `
     },
@@ -2461,6 +2468,7 @@ window.ITI_NOTES["tt_11_drilling_threads"] = {
               <li><strong>टैपिंग के नियम:</strong> हर <code>1/2</code> चक्कर आगे (Clockwise) के बाद <code>1/4</code> चक्कर पीछे घुमाकर चिप्स तोड़ें; Cast Iron की टैपिंग <strong>सूखी (Dry)</strong> करें।</li>
               <li><strong>टूटा टैप / स्टड निकालने के 5 तरीके (NIMI Ex. 1.5.70):</strong> (1) <em>Tap Extractor</em> (फ्लूट्स में फिंगर्स डालकर), (2) <em>Prick Punch</em> से फ्लूट पर झुकाकर एंटी-क्लॉकवाइज ठोकना, (3) <em>Annealing + Drilling + Ezy-Out Extractor</em> (स्टड के आधे व्यास का छेद करके Left-hand spiral <strong>Ezy-Out</strong> एंटी-क्लॉकवाइज घुमाना), (4) <em>Square Taper Punch</em> ठोककर स्पैनर से घुमाना, (5) कॉपर/Al में छोटा टैप फँसने पर <em>Dilute Nitric Acid (1 भाग एसिड : 5 भाग पानी — हमेशा पानी में एसिड मिलाएँ!)</em> या <em>Arc Welding / Spark Erosion</em>।</li>
             </ul>
+            <div data-tool-widget="tap-drill"></div>
           
           `
         }
@@ -2557,6 +2565,7 @@ window.ITI_NOTES["tt_12_fits_grinding"] = {
             <li><strong>Pedestal Grinder सुरक्षा:</strong> Tool rest व व्हील के बीच गैप <strong>2–3 mm</strong> | लगाने से पहले <strong>Ring Test</strong> (लकड़ी के हैंडल से थपथपाकर खनकती आवाज़ सुनना)।</li>
           </ul>
         </div>
+        <div data-tool-widget="grinding-wheel"></div>
       
       `
     },
@@ -2591,6 +2600,7 @@ window.ITI_NOTES["tt_12_fits_grinding"] = {
             <li><strong>Hole Basis (H):</strong> Basic Hole में <code>EI = 0</code> स्थिर; शाफ्ट (<code>a–zc</code>) बदलकर <strong>Clearance (g6)</strong>, <strong>Transition (js6/k6)</strong> व <strong>Interference (p6)</strong> Fit बनाते हैं।</li>
           </ul>
         </div>
+        <div data-tool-widget="limits-fits"></div>
       
       `
     },
@@ -2665,6 +2675,7 @@ window.ITI_NOTES["tt_12_fits_grinding"] = {
                 <li><em>पूर्ण विनिर्देश (Specification):</em> <code>250 × 20 × 32 — Straight Wheel — 51 A 46 L 5 V 23</code> (बाहरी व्यास × मोटाई × बोर व्यास)।</li>
               </ul>
             </div>
+            <div data-tool-widget="grinding-wheel"></div>
 
             <div class="diagram-card"><img class="diagram-img" src="./images/diagrams/nimi_fit_ring_test.png" alt="NIMI चित्र: Grinding Wheel दरार परीक्षण (Ring Test) — धागे या उँगली पर लटकाकर लकड़ी के हैंडल से थपथपाना" loading="lazy" onclick="window.openImageZoom && window.openImageZoom('./images/diagrams/nimi_fit_ring_test.png', 'NIMI चित्र: Grinding Wheel दरार परीक्षण (Ring Test) — धागे या उँगली पर लटकाकर लकड़ी के हैंडल से थपथपाना')"><div class="diagram-caption">NIMI चित्र: Grinding Wheel दरार परीक्षण (Ring Test) — धागे या उँगली पर लटकाकर लकड़ी के हैंडल से थपथपाना</div></div>
             <p><strong>चित्र में क्या देखें:</strong> नए व्हील को फिट करने से पहले ऊपर <strong>धागे (SUSPEND ON STRING)</strong> से या नीचे <strong>उँगली पर (बोर में)</strong> लटकाया गया है। परिधि के पास <code>×</code> चिह्नित 4 बिंदुओं पर 45° के अंतराल से <strong>लकड़ी के मैलेट/स्क्रूड्राइवर हैंडल</strong> से हल्के से थपथपाकर कान लगाकर आवाज़ सुनते हैं (<em>LISTEN FOR CLEAR RING</em>)। यदि <strong>साफ खनकती आवाज़</strong> आए तो व्हील सही है; यदि <strong>भद्दी/दबी आवाज़ (Dull thud)</strong> आए तो व्हील के भीतर अदृश्य दरार (Crack) है — उसे तुरंत रिजेक्ट कर दें!</p>
@@ -2873,6 +2884,7 @@ window.ITI_NOTES["tt_12_fits_grinding"] = {
               • <strong>Minimum Interference</strong> = Min Shaft − Max Hole = <code>25.022 − 25.021 = <strong>0.001 mm</strong></code><br/>
               • <strong>Maximum Interference</strong> = Max Shaft − Min Hole = <code>25.035 − 25.000 = <strong>0.035 mm</strong></code>।</p>
             </div>
+            <div data-tool-widget="limits-fits"></div>
           
           `
         }
@@ -2991,6 +3003,7 @@ window.ITI_NOTES["tt_13_lathe_maint"] = {
             <li><strong>Knurling:</strong> काटने की नहीं बल्कि <strong>Forming/Pressing</strong> क्रिया — सामान्य टर्निंग की <strong>1/3rd गति</strong> व भरपूर कूलैंट!</li>
           </ul>
         </div>
+        <div data-tool-widget="turning-taper"></div>
       
       `
     },
@@ -3239,6 +3252,7 @@ window.ITI_NOTES["tt_13_lathe_maint"] = {
               <em>उदाहरण (NIMI Ex. 1.7.107):</em> यदि लेथ की Lead Screw की पिच <code>5 mm</code> है और जॉब पर <code>1.5 mm</code> पिच की थ्रेड काटनी है:<br/>
               ⇒ <code>DR / DN = 1.5 / 5 = 3 / 10 = (3 × 10) / (10 × 10) = <strong>30 (Driver) / 100 (Driven)</strong></code> दाँतों वाले गियर लगाएँ!</p>
             </div>
+            <div data-tool-widget="turning-taper"></div>
           
           `
         }

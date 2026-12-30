@@ -1276,14 +1276,15 @@ window.ITI_NOTES["tt_5_micrometer"] = {
             </tbody>
           </table>
         </div>
-        <div class="callout warn">
-          <div class="callout-title">⚠️ Exam Traps व Workshop Rules</div>
-          <ul>
-            <li><strong>50–75 mm रेंज प्रश्न:</strong> रीडिंग में हमेशा Base <code>50.00 mm</code> जोड़ना न भूलें!</li>
-            <li><strong>Interchangeable Anvils किसमें?</strong> → <em>Screw Thread Micrometer</em> (Pitch अनुसार) | <strong>Extension Rods किसमें?</strong> → <em>Depth</em> व <em>Inside Micrometer</em>।</li>
-            <li>भंडारण: <strong>Acid-free Oil / Petroleum Jelly</strong> लगाएँ और Anvil-Spindle में थोड़ा गैप छोड़ें।</li>
-          </ul>
-        </div>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ Exam Traps व Workshop Rules</div>
+              <ul>
+                <li><strong>50–75 mm रेंज प्रश्न:</strong> रीडिंग में हमेशा Base <code>50.00 mm</code> जोड़ना न भूलें!</li>
+                <li><strong>Interchangeable Anvils किसमें?</strong> → <em>Screw Thread Micrometer</em> (Pitch अनुसार) | <strong>Extension Rods किसमें?</strong> → <em>Depth</em> व <em>Inside Micrometer</em>।</li>
+                <li>भंडारण: <strong>Acid-free Oil / Petroleum Jelly</strong> लगाएँ और Anvil-Spindle में थोड़ा गैप छोड़ें।</li>
+              </ul>
+            </div>
+            <div data-tool-widget="depth-micrometer"></div>
       
       `
     }
@@ -1579,6 +1580,7 @@ window.ITI_NOTES["tt_5_micrometer"] = {
               <div class="callout-title">⚠️ उपयोग में 3 सावधानियाँ</div>
               <p><strong>1.</strong> बेस और जॉब के किनारे पर कोई Burr (तीखा कण) नहीं होना चाहिए, वरना बेस टेढ़ा रहेगा। &nbsp;|&nbsp; <strong>2.</strong> बेस को दोनों उँगलियों से मजबूती से सतह पर दबाकर रखें ताकि Ratchet घुमाते समय बेस ऊपर न उठ जाए। &nbsp;|&nbsp; <strong>3.</strong> रॉड बदलते समय रॉड के Shoulder और Thimble कैप के अंदर की सीट बिल्कुल साफ रखें वरना Zero बदल जाएगा।</p>
             </div>
+            <div data-tool-widget="depth-micrometer"></div>
           
           `
         }

@@ -1,4 +1,5 @@
-const CACHE_NAME = "iti-fitter-pwa-v65";
+const SW_VERSION = "v67";
+const CACHE_NAME = "iti-fitter-pwa-v67";
 const MEDIA_CACHE_NAME = "iti-fitter-media-v1";
 
 const CORE_ASSETS = [
@@ -479,7 +480,6 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -497,8 +497,13 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "PRECACHE_MEDIA") {
+  if (!event.data) return;
+  if (event.data.type === "PRECACHE_MEDIA") {
     event.waitUntil(precacheMediaAssets());
+  } else if (event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  } else if (event.data.type === "GET_VERSION" && event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ version: SW_VERSION, cacheName: CACHE_NAME });
   }
 });
 
@@ -537,25 +542,25 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-First for HTML, JS, CSS and data files so updates always apply immediately
+  // Cache-First for app shell, JS, CSS & data files so the active version stays consistent until user refreshes into a newly installed SW
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200 && response.type === "basic") {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-          if (cached) return cached;
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => {
           if (event.request.mode === "navigate") {
             return caches.match("./index.html");
           }
           return Response.error();
-        })
-      )
+        });
+    })
   );
 });
 

@@ -537,6 +537,8 @@ window.ITI_NOTES["tt2_2_precision_surface"] = {
             <li><strong>Bearings:</strong> Deep Groove Ball, Angular Contact, Thrust, Cylindrical/Tapered Roller व Needle Roller Bearing; Bearing Mounting (Induction Heater / Arbor Press) व Puller द्वारा निकालना।</li>
           </ul>
         </div>
+        <div data-tool-widget="sine-bar"></div>
+        <div data-tool-widget="dti"></div>
       `
     }
   ],
@@ -555,6 +557,8 @@ window.ITI_NOTES["tt2_2_precision_surface"] = {
               <li><strong>Sine Bar:</strong> क्रोमियम/स्टेबलाइज़्ड स्टील बार जिसके नीचे दो समान रोलर (सामान्य दूरी <code>L = 100 mm</code> या <code>200 mm</code>) होते हैं। Slip Gauges की मदद से <strong>1 मिनट (1')</strong> तक कोण मापता है: <code>sin θ = h / L</code> (45° से ऊपर कोण पर सटीकता घटती है!)।</li>
               <li><strong>Comparators:</strong> किसी मानक Master (Slip Gauge) से जॉब के साइज अंतर की तुलना करने वाले यंत्र — <em>Mechanical (Johansson Mikrokator), Pneumatic (Air Gauge — बिना छुए बोर मापना), Optical</em>।</li>
             </ul>
+            <div data-tool-widget="sine-bar"></div>
+            <div data-tool-widget="dti"></div>
           `
         }
       ]
@@ -770,6 +774,7 @@ window.ITI_NOTES["tt2_4_power_hydraulics"] = {
               <strong>Module (m):</strong> <code>m = Pitch Circle Diameter (D) / Number of Teeth (T)</code> (दो मिलने वाले गियर्स का Module समान होना चाहिए!)<br/>
               <strong>Clutches:</strong> चलते हुए या रुके हुए गियर/शाफ्ट को जोड़ने-अलग करने हेतु — <em>Dog Clutch</em> (Positive), <em>Single/Multi-Plate Friction Clutch</em>, <em>Centrifugal Clutch</em>।
             </div>
+            <div data-tool-widget="gear-belt"></div>
           `
         }
       ]

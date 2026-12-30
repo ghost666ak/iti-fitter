@@ -23,7 +23,7 @@
       localStorage.setItem(YEAR_FILTER_KEY, val);
     } catch {}
   }
-  const APP_VERSION = "v65";
+  const APP_VERSION = "v67";
   const REPORT_GITHUB_ISSUES_URL = "https://github.com/ghost666ak/iti-fitter/issues/new";
 
   const SHORTCUT_CATALOG = [
@@ -34,6 +34,7 @@
     { view: "quiz", shortLabel: "क्विज़", label: "CBT क्विज़ / Mock Test", icon: () => IC.quiz },
     { view: "flashcards", shortLabel: "रिवाइज़", label: "फ्लैशकार्ड (Flashcards)", icon: () => IC.cards },
     { view: "cheatsheet", shortLabel: "फॉर्मूला", label: "फॉर्मूला शीट (Cheat Sheet)", icon: () => IC.ruler },
+    { view: "tools", shortLabel: "लैब", label: "इंटरैक्टिव टूल्स लैब (Tools Lab)", icon: () => IC.tool },
     { view: "syllabus", shortLabel: "सिलेबस", label: "सिलेबस रोडमैप", icon: () => IC.listCheck },
     { view: "settings", shortLabel: "सेटिंग्स", label: "सेटिंग्स (Settings)", icon: () => IC.settings }
   ];
@@ -407,21 +408,35 @@
   };
 
   function renderQuestionFigure(q) {
-    if (!q.img) return "";
-    return `<div class="q-figure-wrap"><img class="q-figure-img" src="${q.img}" alt="Question diagram" decoding="async" onerror="window.handleDiagramError && window.handleDiagramError(this, '${q.img}')" onclick="window.openImageZoom && window.openImageZoom('${q.img}', 'Question Diagram')" /></div>`;
+    if (!q || !q.img) return "";
+    const safeSrc = escapeHtml(String(q.img));
+    return `<div class="q-figure-wrap"><img class="q-figure-img" src="${safeSrc}" data-diag-src="${safeSrc}" data-zoom-cap="Question Diagram" alt="Question diagram" decoding="async" /></div>`;
   }
 
   function renderOptionFigure(q, oi, allowZoom) {
-    if (!q.optionImgs || !q.optionImgs[oi]) return "";
-    const src = q.optionImgs[oi];
-    const safeSrc = escapeHtml(src);
-    const jsSrc = src.replace(/'/g, "\\'");
+    if (!q || !q.optionImgs || !q.optionImgs[oi]) return "";
+    const safeSrc = escapeHtml(String(q.optionImgs[oi]));
     const lbl = `Option ${String.fromCharCode(65 + oi)}`;
-    const zoomAttr = allowZoom
-      ? ` data-zoomable="1" onclick="event.stopPropagation(); window.openImageZoom && window.openImageZoom('${jsSrc}', '${lbl} Diagram')"`
-      : "";
-    return `<img class="opt-figure-img" src="${safeSrc}" alt="${lbl}" decoding="async" onerror="window.handleDiagramError && window.handleDiagramError(this, '${jsSrc}')"${zoomAttr} />`;
+    const zoomAttr = allowZoom ? ` data-zoomable="1" data-zoom-cap="${escapeHtml(lbl + " Diagram")}"` : "";
+    return `<img class="opt-figure-img" src="${safeSrc}" data-diag-src="${safeSrc}" alt="${escapeHtml(lbl)}" decoding="async"${zoomAttr} />`;
   }
+
+  document.addEventListener("error", (ev) => {
+    const img = ev.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const src = img.getAttribute("data-diag-src");
+    if (src && window.handleDiagramError) window.handleDiagramError(img, src);
+  }, true);
+
+  document.addEventListener("click", (ev) => {
+    const img = ev.target instanceof Element ? ev.target.closest("img[data-diag-src]") : null;
+    if (!img) return;
+    if (img.classList.contains("opt-figure-img") && img.getAttribute("data-zoomable") !== "1") return;
+    if (img.classList.contains("opt-figure-img")) ev.stopPropagation();
+    const src = img.getAttribute("data-diag-src");
+    const cap = img.getAttribute("data-zoom-cap") || "Diagram";
+    if (src && window.openImageZoom) window.openImageZoom(src, cap);
+  });
 
   let deferredInstallPrompt = null;
   let isRestoringHistory = false;
@@ -537,7 +552,8 @@
       dailyDate: "",
       dailyQuestions: 0,
       dailyTopics: 0,
-      dailyGoal: 15
+      dailyGoal: 15,
+      awardedKeys: []
     };
   }
 
@@ -618,8 +634,18 @@
       st.dailyDate = today;
       st.dailyQuestions = 0;
       st.dailyTopics = 0;
+      st.awardedKeys = [];
+      awardedTopicKeysToday.clear();
+      awardedFcIdsToday.clear();
       changed = true;
     }
+    if (!Array.isArray(st.awardedKeys)) st.awardedKeys = [];
+    st.awardedKeys.forEach((k) => {
+      if (typeof k === "string") {
+        if (k.startsWith(`${today}::topic::`)) awardedTopicKeysToday.add(k.slice(`${today}::topic::`.length));
+        else if (k.startsWith(`${today}::fc::`)) awardedFcIdsToday.add(k.slice(`${today}::fc::`.length));
+      }
+    });
     if (st.lastActiveDate && st.lastActiveDate !== today && st.lastActiveDate !== yestStr && st.streak !== 0) {
       st.streak = 0;
       changed = true;
@@ -649,6 +675,24 @@
     st.lastActiveDate = today;
     st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
     saveProgress();
+  }
+
+  function hasDailyAwardKey(prefix, rawKey) {
+    const st = getSyncedStudyStats();
+    const today = getLocalDateStr();
+    const full = `${today}::${prefix}::${String(rawKey)}`;
+    return Array.isArray(st.awardedKeys) && st.awardedKeys.includes(full);
+  }
+
+  function markDailyAwardKey(prefix, rawKey) {
+    const st = getSyncedStudyStats();
+    const today = getLocalDateStr();
+    const full = `${today}::${prefix}::${String(rawKey)}`;
+    if (!Array.isArray(st.awardedKeys)) st.awardedKeys = [];
+    if (!st.awardedKeys.includes(full)) {
+      st.awardedKeys.push(full);
+      if (st.awardedKeys.length > 400) st.awardedKeys = st.awardedKeys.slice(-400);
+    }
   }
 
   function recordStudyActivity(kind, amount) {
@@ -705,14 +749,22 @@
     if (!pop) return;
     const m = getStreakMeta();
     const popStatus = m.statusText || "";
+    const headRight = popStatus
+      ? `<span class="streak-state-chip ${m.securedToday ? "is-done" : "is-pending"}">${popStatus}</span>`
+      : `<span class="meta-pill-muted">🏆 Best: ${m.stStats.bestStreak} दिन</span>`;
+    const metaRight = m.goalDone
+      ? `<span class="badge badge-green">🎯 पूरा!</span>`
+      : popStatus
+      ? `<span class="meta-pill-muted">🏆 Best: ${m.stStats.bestStreak}</span>`
+      : "";
     pop.innerHTML = `
       <div class="streak-pop-head">
         <span class="streak-pill-badge ${m.goalDone ? "is-goal-done" : ""}">${m.icon} ${m.stStats.streak} दिन Streak</span>
-        ${popStatus ? `<span class="streak-state-chip ${m.securedToday ? "is-done" : "is-pending"}">${popStatus}</span>` : `<span class="meta-pill-muted">🏆 Best: ${m.stStats.bestStreak} दिन</span>`}
+        ${headRight}
       </div>
       <div class="streak-pop-meta">
         <span>लक्ष्य: <strong>${m.doneUnits} / ${m.goalVal} GP</strong></span>
-        ${m.goalDone ? `<span class="badge badge-green">🎯 पूरा!</span>` : `<span class="meta-pill-muted">🏆 Best: ${m.stStats.bestStreak}</span>`}
+        ${metaRight}
       </div>
       <div class="progress-track">
         <div class="progress-fill" style="width:${m.goalPct}%;"></div>
@@ -1021,11 +1073,16 @@
     return [...custom, ...builtIn];
   }
 
+  let quotaWarnShown = false;
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
     } catch (e) {
       console.warn("Could not save progress:", e);
+      if (!quotaWarnShown) {
+        quotaWarnShown = true;
+        showToast("⚠️ ब्राउज़र स्टोरेज भर गया है — बैकअप JSON डाउनलोड करके पुराना इतिहास साफ़ करें।");
+      }
     }
     updateSidebarProgress();
   }
@@ -1102,8 +1159,10 @@
   }
 
   function getThemePref() {
-    const val = localStorage.getItem(THEME_KEY);
-    if (val === "light" || val === "dark") return val;
+    try {
+      const val = localStorage.getItem(THEME_KEY);
+      if (val === "light" || val === "dark") return val;
+    } catch {}
     return "system";
   }
 
@@ -1113,15 +1172,16 @@
     document.documentElement.setAttribute("data-theme", resolved);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute("content", resolved === "dark" ? "#0f172a" : "#1d4ed8");
-    updateThemeBtn(resolved, pref);
   }
 
   function setThemePref(pref) {
-    if (pref === "light" || pref === "dark") {
-      localStorage.setItem(THEME_KEY, pref);
-    } else {
-      localStorage.removeItem(THEME_KEY);
-    }
+    try {
+      if (pref === "light" || pref === "dark") {
+        localStorage.setItem(THEME_KEY, pref);
+      } else {
+        localStorage.removeItem(THEME_KEY);
+      }
+    } catch {}
     applyTheme();
   }
 
@@ -1134,22 +1194,6 @@
       };
       if (mq.addEventListener) mq.addEventListener("change", onSysChange);
       else if (mq.addListener) mq.addListener(onSysChange);
-    }
-  }
-
-  function toggleTheme() {
-    const cur = document.documentElement.getAttribute("data-theme") || "light";
-    const next = cur === "dark" ? "light" : "dark";
-    setThemePref(next);
-    if (state.view === "settings") renderSettings(document.getElementById("mainContent"));
-  }
-
-  function updateThemeBtn(theme, pref) {
-    const btn = document.getElementById("themeToggleBtn");
-    if (btn) {
-      btn.innerHTML = theme === "dark" ? IC.sun : IC.moon;
-      const modeLabel = pref === "system" ? `System (${theme === "dark" ? "Dark" : "Light"})` : theme === "dark" ? "Dark" : "Light";
-      btn.setAttribute("title", `थीम: ${modeLabel} (बदलने के लिए क्लिक करें)`);
     }
   }
 
@@ -1213,8 +1257,9 @@
     saveProgress();
     if (val === "done" && prev !== "done") {
       const awardKey = `${getLocalDateStr()}::${key}`;
-      if (!awardedTopicKeysToday.has(awardKey)) {
+      if (!awardedTopicKeysToday.has(awardKey) && !hasDailyAwardKey("topic", awardKey)) {
         awardedTopicKeysToday.add(awardKey);
+        markDailyAwardKey("topic", awardKey);
         recordStudyActivity("topic", 1);
       }
     }
@@ -1911,9 +1956,15 @@
     if (viewName === "dashboard") renderDashboard(main);
     else if (viewName === "qbank") renderQuestionBank(main);
     else if (viewName === "pyqbank") renderPyqBank(main);
-    else if (viewName === "quiz") renderQuizHome(main);
+    else if (viewName === "quiz") {
+      if (state.quiz && state.quiz.timerOn && !state.quiz.submitted && !state.quiz.timerId) {
+        startQuizTimerInterval();
+      }
+      renderQuizHome(main);
+    }
     else if (viewName === "flashcards") renderFlashcards(main);
     else if (viewName === "cheatsheet") renderCheatsheet(main);
+    else if (viewName === "tools") renderToolsHub(main);
     else if (viewName === "syllabus") renderSyllabus(main);
     else if (viewName === "settings") renderSettings(main);
 
@@ -2172,8 +2223,9 @@
           <h2 class="title-with-icon" style="margin-top:0;font-size:1.1rem;">${IC.tool} <span>अध्ययन टूल्स व बैकअप</span></h2>
           <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">मोबाइल पर ऑफ़लाइन पढ़ें, प्रगति का बैकअप लें या अगले टॉपिक से शुरू करें:</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-primary" id="dashToolsLabBtn">${IC.tool} इंटरैक्टिव टूल्स लैब (11 सिम्युलेटर व कैलकुलेटर)</button>
+            <button class="btn" id="dashReadingChallengeBtn">${IC.zap} Scale Reading Challenge (Vernier / Micrometer / Bevel)</button>
             <button class="btn" data-open-ch="${toolShortcutId}">${IC.ruler} ${toolShortcutLbl}</button>
-            <button class="btn" id="dashReadingChallengeBtn">${IC.zap} Scale Reading Challenge (Vernier / Micrometer)</button>
             <button class="btn" id="dashStartMockBtn">${IC.award} ${mockBtnTitle}</button>
             <button class="btn" id="dashCheatBtn">${IC.noteDoc} Master Formula Cheat Sheet</button>
             ${mistakeCount ? `<button class="btn btn-danger-outline" id="dashMistakeQuizBtn">❌ Mistake Book Quiz (${mistakeCount})</button>` : ""}
@@ -2209,7 +2261,7 @@
           target.dismissedDate = getLocalDateStr();
           saveReminders(list);
           const f = target.focus;
-          if (f === "notes") switchView("notes");
+          if (f === "notes") switchView("notes-current");
           else if (f === "pyq") switchView("pyqbank");
           else if (f === "qbank") switchView("qbank");
           else if (f === "cheatsheet") switchView("cheatsheet");
@@ -2240,6 +2292,7 @@
         }
       });
     });
+    document.getElementById("dashToolsLabBtn")?.addEventListener("click", () => switchView("tools"));
     document.getElementById("dashReadingChallengeBtn")?.addEventListener("click", () => openReadingChallengeModal("vernier"));
     document.getElementById("dashMistakeQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("mistakes"));
     document.getElementById("dashBookmarkQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("bookmarks"));
@@ -2621,8 +2674,9 @@
               f.sessionKeptIds.push(String(qid));
             }
             recordQuestionOutcome(qObj.id, oi === qObj.ans);
-            if (!f.countedIds.includes(String(qid))) {
+            if (!f.countedIds.includes(String(qid)) && !hasDailyAwardKey("qb", qid)) {
               f.countedIds.push(String(qid));
+              markDailyAwardKey("qb", qid);
               recordStudyActivity("question", 1);
             } else {
               saveProgress();
@@ -3471,9 +3525,21 @@
       });
     }
 
-    if (chapterId === "tt_4_calipers") mountVernierSimulator();
-    if (chapterId === "tt_5_micrometer") mountMicrometerSimulator();
-    if (chapterId === "tt_6_marking") mountBevelProtractorSimulator();
+    mountChapterInteractiveTools(container);
+  }
+
+  function mountChapterInteractiveTools(container) {
+    if (!container) return;
+    const vMount = container.querySelector("#vernierSimMount");
+    if (vMount) mountToolWidget(vMount, "vernier");
+    const mMount = container.querySelector("#micrometerSimMount");
+    if (mMount) mountToolWidget(mMount, "micrometer");
+    const bMount = container.querySelector("#bevelSimMount");
+    if (bMount) mountToolWidget(bMount, "bevel");
+    container.querySelectorAll("[data-tool-widget]").forEach((el) => {
+      const tid = el.getAttribute("data-tool-widget");
+      if (tid) mountToolWidget(el, tid);
+    });
   }
 
   function renderVernierSvgHtml(m, v, hideLegend) {
@@ -3488,13 +3554,13 @@
       const x = leftX + i * pxPerMm;
       const isTen = i % 10 === 0;
       const isFive = i % 5 === 0;
-      const h = isTen ? 22 : (isFive ? 15 : 10);
+      const h = isTen ? 20 : (isFive ? 14 : 9);
       const isMsr = !hideLegend && i === m;
       const isMatch = !hideLegend && i === matchMm;
       const col = isMatch ? "#dc2626" : (isMsr ? "#15803d" : "#0f172a");
-      mainTicks += `<line x1="${x.toFixed(1)}" y1="54" x2="${x.toFixed(1)}" y2="${54 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2 : (isTen ? 1.5 : 0.9)}"/>`;
+      mainTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2 : (isTen ? 1.5 : 0.9)}"/>`;
       if (isTen) {
-        mainTicks += `<text x="${x.toFixed(1)}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${i}</text>`;
+        mainTicks += `<text x="${x.toFixed(1)}" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${i}</text>`;
       }
     }
 
@@ -3503,80 +3569,199 @@
       const x = vZeroX + k * 0.98 * pxPerMm;
       const isMajor = k % 5 === 0;
       const isMatch = !hideLegend && k === v;
-      const h = isMajor ? 18 : 11;
+      const h = isMajor ? 17 : 11;
       const col = isMatch ? "#dc2626" : (k === 0 ? "#15803d" : "#1e293b");
-      vTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2 : (isMajor ? 1.3 : 0.8)}"/>`;
+      vTicks += `<line x1="${x.toFixed(1)}" y1="66" x2="${x.toFixed(1)}" y2="${66 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2 : (isMajor ? 1.3 : 0.8)}"/>`;
       if (k % 10 === 0) {
-        vTicks += `<text x="${x.toFixed(1)}" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${k}</text>`;
+        vTicks += `<text x="${x.toFixed(1)}" y="97" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${k}</text>`;
       }
+    }
+
+    // 10x Zoom Coincidence Loupe centered on matching VSD so 0.02 mm alignment is clearly readable by eye
+    const loupeCenterMm = totalPosMm + v * 0.98;
+    const loupePxPerMm = 36;
+    const loupeCenterX = 290;
+    const minVisibleMm = Math.max(0, Math.floor(loupeCenterMm - 3));
+    const maxVisibleMm = Math.min(114, Math.ceil(loupeCenterMm + 3));
+    let loupeMain = "";
+    for (let i = minVisibleMm; i <= maxVisibleMm; i++) {
+      const lx = loupeCenterX + (i - loupeCenterMm) * loupePxPerMm;
+      if (lx < 168 || lx > 412) continue;
+      const isTen = i % 10 === 0;
+      const isFive = i % 5 === 0;
+      const col = !hideLegend && i === matchMm ? "#dc2626" : "#0f172a";
+      loupeMain += `<line x1="${lx.toFixed(1)}" y1="154" x2="${lx.toFixed(1)}" y2="${isTen ? 136 : isFive ? 140 : 144}" stroke="${col}" stroke-width="${!hideLegend && i === matchMm ? 2.2 : 1.4}"/>`;
+      if (isFive || i === matchMm) {
+        loupeMain += `<text x="${lx.toFixed(1)}" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="${col}">${i}</text>`;
+      }
+    }
+    let loupeVernier = "";
+    const kStart = Math.max(0, v - 3);
+    const kEnd = Math.min(50, v + 3);
+    for (let k = kStart; k <= kEnd; k++) {
+      const vPosMm = totalPosMm + k * 0.98;
+      const lx = loupeCenterX + (vPosMm - loupeCenterMm) * loupePxPerMm;
+      if (lx < 168 || lx > 412) continue;
+      const isMatch = !hideLegend && k === v;
+      const col = isMatch ? "#dc2626" : "#1d4ed8";
+      loupeVernier += `<line x1="${lx.toFixed(1)}" y1="158" x2="${lx.toFixed(1)}" y2="${k % 5 === 0 ? 176 : 171}" stroke="${col}" stroke-width="${isMatch ? 2.3 : 1.4}"/>`;
+      loupeVernier += `<text x="${lx.toFixed(1)}" y="186" text-anchor="middle" font-size="8.5" font-weight="${isMatch ? "800" : "700"}" fill="${col}">${k}</text>`;
     }
 
     const matchX = vZeroX + v * 0.98 * pxPerMm;
     const footerLine = hideLegend
-      ? `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">LC = 0.02 mm • Green '0' से पहले का Main mm + मिलने वाली Vernier लाइन पढ़िए</text>`
+      ? `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">LC = 0.02 mm • Green '0' से पहले का Main mm + नीचे Zoom Loupe में सीध मिलने वाली Vernier लाइन पढ़ें</text>`
       : `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Green = 0 mark (MSR: ${m} mm) | Red = Coinciding VSD (${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm)</text>`;
 
     return `
-      <svg viewBox="0 0 580 124" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
-        <rect x="14" y="10" width="552" height="44" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
-        <text x="22" y="21" font-size="8" font-weight="700" fill="#475699">Main Scale (mm)</text>
+      <svg viewBox="0 0 580 198" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <rect x="14" y="8" width="552" height="52" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+        <text x="558" y="20" text-anchor="end" font-size="8.5" font-weight="700" fill="#475569">Main Scale (mm)</text>
         ${mainTicks}
-        <rect x="${(vZeroX - 10).toFixed(1)}" y="60" width="${(50 * 0.98 * pxPerMm + 22).toFixed(1)}" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+        <rect x="${(vZeroX - 10).toFixed(1)}" y="66" width="${(50 * 0.98 * pxPerMm + 22).toFixed(1)}" height="39" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
         ${vTicks}
-        <line x1="${vZeroX.toFixed(1)}" y1="53" x2="${vZeroX.toFixed(1)}" y2="62" stroke="#15803d" stroke-width="2" stroke-dasharray="2,2"/>
-        ${hideLegend ? "" : `<line x1="${matchX.toFixed(1)}" y1="30" x2="${matchX.toFixed(1)}" y2="82" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>`}
+        <line x1="${vZeroX.toFixed(1)}" y1="59" x2="${vZeroX.toFixed(1)}" y2="68" stroke="#15803d" stroke-width="2" stroke-dasharray="2,2"/>
+        ${hideLegend ? "" : `<line x1="${matchX.toFixed(1)}" y1="36" x2="${matchX.toFixed(1)}" y2="88" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>`}
         ${footerLine}
+        <rect x="155" y="122" width="270" height="70" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+        <text x="164" y="135" font-size="8" font-weight="800" fill="#1d4ed8">🔍 10× Zoom</text>
+        <line x1="162" y1="156" x2="418" y2="156" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        ${loupeMain}
+        ${loupeVernier}
       </svg>
     `;
   }
 
-  function renderMicrometerSvgHtml(s, t) {
-    const sleeveLeft = 36;
-    const pxPerMm = 14;
-    const thimbleX = sleeveLeft + 18 + s * pxPerMm;
+  function renderMicrometerSvgHtml(s, t, hideLegend) {
+    const cleanS = Math.max(0, Math.min(24.5, Math.round(Number(s) * 2) / 2));
+    const cleanT = ((Math.round(Number(t)) % 50) + 50) % 50;
+    const totalMm = Math.min(25, cleanS + cleanT * 0.01);
+
+    // Left side: C-Frame, Anvil & Moving Spindle (opens proportionally with totalMm)
+    const anvilRightX = 38;
+    const gapPx = totalMm * 2.1; // 0..52.5 px opening
+    const spindleTipX = anvilRightX + gapPx;
+
+    // Right side: Sleeve + Moving Thimble (linear pitch movement = totalMm * pxPerMm!)
+    const sleeveStartX = 148;
+    const pxPerMm = 12.2;
+    const zeroMarkX = sleeveStartX + 12;
+    const thimbleX = zeroMarkX + totalMm * pxPerMm;
+    const maxMm = Math.floor(cleanS + 0.0001);
+    const hasHalf = Math.abs((cleanS % 1) - 0.5) < 0.01;
+
     let ticks = "";
-    const maxMm = Math.floor(s);
     for (let i = 0; i <= 25; i++) {
-      const x = sleeveLeft + 18 + i * pxPerMm;
-      if (x > thimbleX + 1) break;
+      const x = zeroMarkX + i * pxPerMm;
+      if (x > thimbleX + 0.05) break;
       const isFive = i % 5 === 0;
-      const h = isFive ? 22 : 14;
-      const col = i === maxMm ? "#15803d" : "#0f172a";
-      ticks += `<line x1="${x}" y1="62" x2="${x}" y2="${62 - h}" stroke="${col}" stroke-width="${isFive || i === maxMm ? 1.8 : 1.2}"/>`;
-      if (isFive || i === maxMm) {
-        ticks += `<text x="${x}" y="${36}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${i}</text>`;
+      const h = isFive ? 21 : 13;
+      const isActiveMain = !hideLegend && i === maxMm;
+      const col = isActiveMain ? "#15803d" : "#0f172a";
+      ticks += `<line x1="${x.toFixed(2)}" y1="68" x2="${x.toFixed(2)}" y2="${68 - h}" stroke="${col}" stroke-width="${isFive || isActiveMain ? 1.8 : 1.15}"/>`;
+      if (isFive) {
+        ticks += `<text x="${x.toFixed(2)}" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isActiveMain ? "#15803d" : "#1e293b"}">${i}</text>`;
+      } else if (isActiveMain) {
+        ticks += `<text x="${x.toFixed(2)}" y="29" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">${i}</text>`;
       }
       const halfX = x + pxPerMm * 0.5;
-      if (i < 25 && halfX <= thimbleX + 1) {
-        const isLastHalf = Math.abs(i + 0.5 - s) < 0.01;
-        ticks += `<line x1="${halfX}" y1="62" x2="${halfX}" y2="78" stroke="${isLastHalf ? "#dc2626" : "#334155"}" stroke-width="${isLastHalf ? 2.2 : 1.2}"/>`;
+      if (i < 25 && halfX <= thimbleX + 0.05) {
+        const isLastHalf = !hideLegend && hasHalf && i === maxMm;
+        ticks += `<line x1="${halfX.toFixed(2)}" y1="68" x2="${halfX.toFixed(2)}" y2="83" stroke="${isLastHalf ? "#dc2626" : "#334155"}" stroke-width="${isLastHalf ? 2.2 : 1.15}"/>`;
       }
     }
+
     let thLines = "";
     for (let off = -4; off <= 4; off++) {
-      const div = (t + off + 50) % 50;
-      const y = 62 - off * 8.5;
+      const div = (cleanT + off + 50) % 50;
+      const y = 68 - off * 8.5;
       const isCenter = off === 0;
-      thLines += `<line x1="${thimbleX + 2}" y1="${y}" x2="${thimbleX + (isCenter ? 28 : 18)}" y2="${y}" stroke="${isCenter ? "#dc2626" : "#0f172a"}" stroke-width="${isCenter ? 2.2 : 1.1}"/>`;
-      if (isCenter || div % 5 === 0) {
-        thLines += `<text x="${thimbleX + 33}" y="${y + 3.5}" font-size="${isCenter ? 10.5 : 9}" font-weight="${isCenter ? "800" : "600"}" fill="${isCenter ? "#dc2626" : "#1e293b"}">${div}</text>`;
+      const col = !hideLegend && isCenter ? "#dc2626" : "#0f172a";
+      const txtCol = !hideLegend && isCenter ? "#dc2626" : "#1e293b";
+      thLines += `<line x1="${(thimbleX + 2).toFixed(2)}" y1="${y}" x2="${(thimbleX + (isCenter ? 26 : 16)).toFixed(2)}" y2="${y}" stroke="${col}" stroke-width="${isCenter ? 2.1 : 1.1}"/>`;
+      if ((!hideLegend && isCenter) || div % 5 === 0) {
+        thLines += `<text x="${(thimbleX + 31).toFixed(2)}" y="${y + 3.5}" font-size="${!hideLegend && isCenter ? 10.5 : 9}" font-weight="${!hideLegend && isCenter ? "800" : "600"}" fill="${txtCol}">${div}</text>`;
+      }
+    }
+
+    const sleeveRectW = Math.max(12, thimbleX - sleeveStartX);
+    const footerHint = hideLegend
+      ? `LC = 0.01 mm • Sleeve के ऊपर mm, नीचे 0.5 mm और Datum Line पर Thimble का निशान पढ़ें`
+      : `Gap = ${totalMm.toFixed(2)} mm | Sleeve = ${cleanS.toFixed(2)} mm | Thimble = ${cleanT} × 0.01 mm`;
+
+    return `
+      <svg viewBox="0 0 600 144" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <!-- C-Frame -->
+        <path d="M22,60 C8,60 6,126 68,128 C126,130 142,92 142,76 L124,76 C124,90 112,114 68,112 C28,110 24,76 34,76 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+        <!-- Fixed Anvil -->
+        <rect x="24" y="59" width="14" height="18" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>
+        <!-- Moving Spindle -->
+        <rect x="${spindleTipX.toFixed(2)}" y="61" width="${(sleeveStartX - spindleTipX).toFixed(2)}" height="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+        ${totalMm >= 0.4 ? `<line x1="${anvilRightX}" y1="53" x2="${spindleTipX.toFixed(2)}" y2="53" stroke="#1d4ed8" stroke-width="1.5"/>` : ""}
+        <text x="64" y="47" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">${totalMm.toFixed(2)} mm</text>
+        <!-- Lock Nut Ring -->
+        <rect x="136" y="54" width="12" height="28" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+        <!-- Sleeve / Barrel -->
+        <rect x="${sleeveStartX}" y="31" width="${sleeveRectW.toFixed(2)}" height="74" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+        <line x1="${sleeveStartX}" y1="68" x2="${thimbleX.toFixed(2)}" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+        ${ticks}
+        <!-- Thimble -->
+        <polygon points="${thimbleX.toFixed(2)},28 ${(thimbleX + 26).toFixed(2)},22 ${(thimbleX + 94).toFixed(2)},22 ${(thimbleX + 94).toFixed(2)},114 ${(thimbleX + 26).toFixed(2)},114 ${thimbleX.toFixed(2)},108" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+        ${thLines}
+        <rect x="${(thimbleX + 54).toFixed(2)}" y="22" width="40" height="92" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="${(thimbleX + 74).toFixed(2)}" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Thimble</text>
+        <!-- Ratchet Stop -->
+        <rect x="${(thimbleX + 94).toFixed(2)}" y="56" width="22" height="24" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="300" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${footerHint}</text>
+      </svg>
+    `;
+  }
+
+  function renderBevelSvgHtml(d, mIdx, hideLegend) {
+    const pxPerDeg = 9.5;
+    let mainTicks = "";
+    const minDeg = Math.max(0, d - 16);
+    const maxDeg = Math.min(115, d + 26);
+    for (let deg = minDeg; deg <= maxDeg; deg++) {
+      const x = 280 - (d + (mIdx * 5) / 60 - deg) * pxPerDeg;
+      if (x < 24 || x > 536) continue;
+      const dispDeg = deg <= 90 ? deg : 180 - deg;
+      const isMajor = dispDeg % 10 === 0;
+      const isMid = dispDeg % 5 === 0;
+      const isCoincide = !hideLegend && deg === d + 2 * mIdx;
+      const col = isCoincide ? "#dc2626" : "#0f172a";
+      mainTicks += `<line x1="${x.toFixed(1)}" y1="48" x2="${x.toFixed(1)}" y2="${isMajor ? 24 : isMid ? 31 : 37}" stroke="${col}" stroke-width="${isCoincide || isMajor ? 1.8 : 1.1}"/>`;
+      if (isMajor) {
+        mainTicks += `<text x="${x.toFixed(1)}" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isCoincide ? "#dc2626" : "#1e293b"}">${dispDeg}°</text>`;
+      }
+    }
+    const vStartX = 280;
+    let verTicks = "";
+    for (let v = -12; v <= 12; v++) {
+      const vx = vStartX + v * (23 / 12) * pxPerDeg;
+      if (vx < 24 || vx > 536) continue;
+      const isMatch = !hideLegend && v === mIdx;
+      const isLabeled = Math.abs(v) % 3 === 0;
+      const col = isMatch ? "#dc2626" : (v === 0 && !hideLegend ? "#15803d" : "#1d4ed8");
+      verTicks += `<line x1="${vx.toFixed(1)}" y1="52" x2="${vx.toFixed(1)}" y2="${isMatch ? 82 : isLabeled ? 74 : 67}" stroke="${col}" stroke-width="${isMatch || v === 0 ? 2.2 : 1.2}"/>`;
+      if (isLabeled) {
+        verTicks += `<text x="${vx.toFixed(1)}" y="95" text-anchor="middle" font-size="9.5" font-weight="${isMatch ? "800" : "700"}" fill="${col}">${Math.abs(v) * 5}</text>`;
       }
     }
     return `
-      <svg viewBox="0 0 560 118" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
-        <rect x="20" y="20" width="${Math.max(40, thimbleX - 20)}" height="80" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
-        <line x1="20" y1="62" x2="${thimbleX}" y2="62" stroke="#0f172a" stroke-width="1.8"/>
-        ${ticks}
-        <polygon points="${thimbleX},18 ${thimbleX + 28},12 ${thimbleX + 105},12 ${thimbleX + 105},108 ${thimbleX + 28},108 ${thimbleX},102" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
-        ${thLines}
-        <rect x="${thimbleX + 62}" y="12" width="43" height="96" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
-        <text x="${thimbleX + 83}" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Thimble</text>
+      <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <rect x="16" y="6" width="528" height="42" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+        <rect x="16" y="52" width="528" height="48" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="16" y1="50" x2="544" y2="50" stroke="#0f172a" stroke-width="1.5"/>
+        ${mainTicks}
+        ${verTicks}
+        <text x="280" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Vernier (23° = 12 भाग • LC = 5') — Main Scale की दिशा में Vernier मिनट पढ़ें</text>
       </svg>
     `;
   }
 
   function openReadingChallengeModal(initialTool) {
-    let tool = initialTool === "micrometer" ? "micrometer" : "vernier";
+    let tool = initialTool === "micrometer" ? "micrometer" : initialTool === "bevel" ? "bevel" : "vernier";
     let score = 0;
     let attempts = 0;
 
@@ -3599,13 +3784,28 @@
           `${(m + 1 + v * 0.02).toFixed(2)} mm`,
           `${(m + v * 0.01).toFixed(2)} mm`
         ];
+      } else if (tool === "bevel") {
+        const d = 10 + Math.floor(Math.random() * 70);
+        const mIdx = Math.floor(Math.random() * 11) + 1;
+        const mins = mIdx * 5;
+        answerStr = `${d}° ${mins}'`;
+        explain = `Main Scale = ${d}° | Vernier Coinciding Line = ${mIdx} × 5' = ${mins}' ⇒ ${answerStr}`;
+        svgHtml = renderBevelSvgHtml(d, mIdx, true);
+        const altM1 = ((mIdx + 1) % 12) * 5;
+        const altM2 = ((mIdx + 11) % 12) * 5;
+        distractors = [
+          `${d}° ${altM1}'`,
+          `${d}° ${altM2}'`,
+          `${d + 1}° ${mins}'`,
+          `${Math.max(0, d - 1)}° ${mins}'`
+        ];
       } else {
         const s = (2 + Math.floor(Math.random() * 38)) * 0.5;
         const t = Math.floor(Math.random() * 49) + 1;
         const val = s + t * 0.01;
         answerStr = `${val.toFixed(2)} mm`;
         explain = `Sleeve = ${s.toFixed(2)} mm | Thimble = ${t} × 0.01 = ${(t * 0.01).toFixed(2)} mm ⇒ ${s.toFixed(2)} + ${(t * 0.01).toFixed(2)} = ${answerStr}`;
-        svgHtml = renderMicrometerSvgHtml(s, t);
+        svgHtml = renderMicrometerSvgHtml(s, t, true);
         const altHalf = s % 1 === 0 ? s + 0.5 : s - 0.5;
         distractors = [
           `${(altHalf + t * 0.01).toFixed(2)} mm`,
@@ -3632,6 +3832,7 @@
             <div class="segmented-group" role="group" aria-label="Tool Select">
               <button type="button" class="seg-btn ${tool === "vernier" ? "active" : ""}" data-rc-tool="vernier">Vernier (0.02 mm)</button>
               <button type="button" class="seg-btn ${tool === "micrometer" ? "active" : ""}" data-rc-tool="micrometer">Micrometer (0.01 mm)</button>
+              <button type="button" class="seg-btn ${tool === "bevel" ? "active" : ""}" data-rc-tool="bevel">Bevel (5')</button>
             </div>
             <span class="badge badge-blue" id="rcScoreBadge">स्कोर: ${score} / ${attempts}</span>
           </div>
@@ -3701,228 +3902,983 @@
     showPhotoModalDialog();
   }
 
-  function mountVernierSimulator() {
-    const mount = document.getElementById("vernierSimMount");
-    if (!mount) return;
-    mount.innerHTML = `
-      <div class="sim-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong>🧮 Interactive Vernier Caliper Practice (LC = 0.02 mm)</strong>
-          <button type="button" class="btn btn-sm" id="vRandomBtn">🎲 Random Practice</button>
-        </div>
-        <div id="vLiveSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px;overflow-x:auto;"></div>
-        <div class="sim-controls">
-          <label>Main Scale Reading (MSR mm):
-            <input type="range" id="vMsrInput" min="0" max="60" value="24" />
-            <span id="vMsrVal">24 mm</span>
-          </label>
-          <label>Vernier Scale Division (VSD 0–49):
-            <input type="range" id="vVsrInput" min="0" max="49" value="15" />
-            <span id="vVsrVal">15</span>
-          </label>
-          <label>Zero Error (mm):
-            <select id="vZeroSelect" class="status-select">
-              <option value="0">No Zero Error (0.00)</option>
-              <option value="0.04">+0.04 mm (Positive)</option>
-              <option value="-0.04">-0.04 mm (Negative)</option>
-            </select>
-          </label>
-        </div>
-        <div class="sim-output" id="vCalcOut">Observed = 24 + (15 × 0.02) = 24.30 mm</div>
-      </div>
-    `;
-    const msrEl = document.getElementById("vMsrInput");
-    const vsrEl = document.getElementById("vVsrInput");
-    const zeEl = document.getElementById("vZeroSelect");
-    const svgWrap = document.getElementById("vLiveSvgWrap");
+  function computeSlipGaugeStack(targetH) {
+    const target = Math.round(Number(targetH) * 1000) / 1000;
+    if (!Number.isFinite(target) || target <= 0) return { pieces: [], residual: target };
+    const pieces = [];
+    let rem = Math.round(target * 1000); // thousandths of mm (microns)
 
-    function updateV() {
-      const m = Number(msrEl.value);
-      const v = Number(vsrEl.value);
-      const z = Number(zeEl.value);
-      document.getElementById("vMsrVal").textContent = `${m} mm`;
-      document.getElementById("vVsrVal").textContent = `${v}`;
-      const observed = m + v * 0.02;
-      const corrected = observed - z;
-      const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
-      document.getElementById("vCalcOut").innerHTML = `Observed = ${m} + (${v} × 0.02) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
-      svgWrap.innerHTML = renderVernierSvgHtml(m, v, false);
+    // Standard M112 Metric Set: 1.005, 1.01..1.49, 0.5..24.5 (step 0.5), 25, 50, 75, 100
+    const thousandths = rem % 10;
+    if (thousandths === 5 && rem >= 1005) {
+      pieces.push(1.005);
+      rem -= 1005;
     }
-    msrEl.addEventListener("input", updateV);
-    vsrEl.addEventListener("input", updateV);
-    zeEl.addEventListener("change", updateV);
-    document.getElementById("vRandomBtn")?.addEventListener("click", () => {
-      msrEl.value = Math.floor(Math.random() * 55);
-      vsrEl.value = Math.floor(Math.random() * 50);
-      zeEl.value = ["0", "0", "0.04", "-0.04"][Math.floor(Math.random() * 4)];
-      updateV();
-    });
-    updateV();
-  }
-
-  function mountMicrometerSimulator() {
-    const mount = document.getElementById("micrometerSimMount");
-    if (!mount) return;
-    mount.innerHTML = `
-      <div class="sim-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong>🧮 Interactive Micrometer Reading Practice (0–25 mm, LC = 0.01 mm)</strong>
-          <button type="button" class="btn btn-sm" id="mRandomBtn">🎲 Random Practice</button>
-        </div>
-        <div id="mLiveSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px;overflow-x:auto;"></div>
-        <div class="sim-controls">
-          <label>Sleeve Reading (mm):
-            <input type="range" id="mSleeveInput" min="0" max="24.5" step="0.5" value="12.5" />
-            <span id="mSleeveVal">12.5 mm</span>
-          </label>
-          <label>Thimble Division (0–49):
-            <input type="range" id="mThimbleInput" min="0" max="49" step="1" value="16" />
-            <span id="mThimbleVal">16</span>
-          </label>
-          <label>Zero Error (mm):
-            <select id="mZeroSelect" class="status-select">
-              <option value="0">No Zero Error (0.00)</option>
-              <option value="0.02">+0.02 mm (Positive)</option>
-              <option value="-0.02">-0.02 mm (Negative)</option>
-            </select>
-          </label>
-        </div>
-        <div class="sim-output" id="mCalcOut">Reading = 12.50 + (16 × 0.01) = 12.66 mm</div>
-      </div>
-    `;
-    const slEl = document.getElementById("mSleeveInput");
-    const thEl = document.getElementById("mThimbleInput");
-    const zeEl = document.getElementById("mZeroSelect");
-    const svgWrap = document.getElementById("mLiveSvgWrap");
-
-    function updateM() {
-      const s = Number(slEl.value);
-      const t = Number(thEl.value);
-      const z = Number(zeEl.value);
-      document.getElementById("mSleeveVal").textContent = `${s.toFixed(1)} mm`;
-      document.getElementById("mThimbleVal").textContent = `${t}`;
-      const observed = s + t * 0.01;
-      const corrected = observed - z;
-      const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
-      document.getElementById("mCalcOut").innerHTML = `Observed = ${s.toFixed(2)} + (${t} × 0.01) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
-      svgWrap.innerHTML = renderMicrometerSvgHtml(s, t);
+    const hundredths = rem % 100;
+    if (hundredths > 0 && rem >= 1000 + hundredths) {
+      const p = (1000 + hundredths) / 1000;
+      pieces.push(p);
+      rem -= 1000 + hundredths;
     }
-    slEl.addEventListener("input", updateM);
-    thEl.addEventListener("input", updateM);
-    zeEl.addEventListener("change", updateM);
-    document.getElementById("mRandomBtn")?.addEventListener("click", () => {
-      slEl.value = (Math.floor(Math.random() * 48) * 0.5).toFixed(1);
-      thEl.value = String(Math.floor(Math.random() * 50));
-      updateM();
-    });
-    updateM();
-  }
-
-  function mountBevelProtractorSimulator() {
-    const mount = document.getElementById("bevelSimMount");
-    if (!mount) return;
-    mount.innerHTML = `
-      <div class="sim-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong>📐 Interactive Vernier Bevel Protractor Practice (LC = 5')</strong>
-          <button type="button" class="btn btn-sm" id="bRandomBtn">🎲 Random Angle</button>
-        </div>
-        <div id="bLiveSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:10px;overflow-x:auto;"></div>
-        <div class="sim-controls">
-          <label>Main Scale Degree (0°–89°):
-            <input type="range" id="bDegInput" min="0" max="89" step="1" value="41" />
-            <span id="bDegVal">41°</span>
-          </label>
-          <label>Vernier Coinciding Line (0–11 × 5'):
-            <input type="range" id="bMinInput" min="0" max="11" step="1" value="10" />
-            <span id="bMinVal">10 (50')</span>
-          </label>
-          <label>Angle Mode:
-            <select id="bModeSelect" class="status-select">
-              <option value="acute">Acute Angle (&lt; 90°)</option>
-              <option value="obtuse">Obtuse Angle (180° − Reading)</option>
-            </select>
-          </label>
-        </div>
-        <div class="sim-output" id="bCalcOut">Acute Reading = 41° + (10 × 5') = 41° 50'</div>
-      </div>
-    `;
-    const degEl = document.getElementById("bDegInput");
-    const minEl = document.getElementById("bMinInput");
-    const modeEl = document.getElementById("bModeSelect");
-    const svgWrap = document.getElementById("bLiveSvgWrap");
-
-    function drawLiveProtractor(d, mIdx) {
-      const pxPerDeg = 9.5;
-      let mainTicks = "";
-      for (let deg = Math.max(0, d - 16); deg <= Math.min(90, d + 26); deg++) {
-        const x = 280 - (d + (mIdx * 5) / 60 - deg) * pxPerDeg;
-        if (x < 24 || x > 536) continue;
-        const isMajor = deg % 10 === 0;
-        const isMid = deg % 5 === 0;
-        mainTicks += `<line x1="${x.toFixed(1)}" y1="48" x2="${x.toFixed(1)}" y2="${isMajor ? 24 : isMid ? 31 : 37}" stroke="#0f172a" stroke-width="${isMajor ? 1.8 : 1.1}"/>`;
-        if (isMajor) {
-          mainTicks += `<text x="${x.toFixed(1)}" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${deg}°</text>`;
-        }
-      }
-      // 1 VSD = 23/12 deg; Vernier 0 sits at x = 280 (exact angle d + mIdx*5/60)
-      const vStartX = 280;
-      let verTicks = "";
-      for (let v = -12; v <= 12; v++) {
-        const vx = vStartX + v * (23 / 12) * pxPerDeg;
-        if (vx < 24 || vx > 536) continue;
-        const isMatch = v === mIdx;
-        const isLabeled = Math.abs(v) % 3 === 0;
-        verTicks += `<line x1="${vx.toFixed(1)}" y1="52" x2="${vx.toFixed(1)}" y2="${isMatch ? 84 : isLabeled ? 75 : 67}" stroke="${isMatch ? "#dc2626" : "#1d4ed8"}" stroke-width="${isMatch ? 2.4 : 1.2}"/>`;
-        if (isLabeled) {
-          verTicks += `<text x="${vx.toFixed(1)}" y="96" text-anchor="middle" font-size="9.5" font-weight="${isMatch ? "800" : "700"}" fill="${isMatch ? "#dc2626" : "#1e3a8a"}">${Math.abs(v) * 5}</text>`;
-        }
-      }
-      svgWrap.innerHTML = `
-        <svg viewBox="0 0 560 112" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
-          <rect x="16" y="6" width="528" height="42" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
-          <rect x="16" y="52" width="528" height="52" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-          <line x1="16" y1="50" x2="544" y2="50" stroke="#0f172a" stroke-width="1.5"/>
-          ${mainTicks}
-          ${verTicks}
-          <text x="24" y="100" font-size="9.5" font-weight="700" fill="#475569">Vernier (23° = 12 भाग)</text>
-        </svg>
-      `;
-    }
-
-    function updateB() {
-      const d = Number(degEl.value);
-      const mIdx = Number(minEl.value);
-      const mins = mIdx * 5;
-      const mode = modeEl.value;
-      document.getElementById("bDegVal").textContent = `${d}°`;
-      document.getElementById("bMinVal").textContent = `${mIdx} (${mins}')`;
-      if (mode === "acute") {
-        document.getElementById("bCalcOut").innerHTML = `Acute Reading = ${d}° + (${mIdx} × 5') = <strong>${d}° ${mins}'</strong>`;
+    // Check 1.00..1.49 tenths/hundredths if rem ends in non-500 tenths
+    const tenthsPart = rem % 500;
+    if (tenthsPart > 0) {
+      if (rem >= 1000 + tenthsPart) {
+        pieces.push((1000 + tenthsPart) / 1000);
+        rem -= 1000 + tenthsPart;
       } else {
-        const totalMin = 180 * 60 - (d * 60 + mins);
-        const oDeg = Math.floor(totalMin / 60);
-        const oMin = totalMin % 60;
-        document.getElementById("bCalcOut").innerHTML = `Scale = ${d}° ${mins}' &nbsp;|&nbsp; Obtuse Angle = 180° − ${d}° ${mins}' = <strong>${oDeg}° ${oMin}'</strong>`;
+        const tens = [1.4, 1.3, 1.2, 1.1, 1.0];
+        for (const tVal of tens) {
+          const tMic = Math.round(tVal * 1000);
+          if (rem >= tMic && (rem - tMic) % 500 === 0) {
+            pieces.push(tVal);
+            rem -= tMic;
+            break;
+          }
+        }
       }
-      drawLiveProtractor(d, mIdx);
     }
-    degEl.addEventListener("input", updateB);
-    minEl.addEventListener("input", updateB);
-    modeEl.addEventListener("change", updateB);
-    document.getElementById("bRandomBtn")?.addEventListener("click", () => {
-      degEl.value = String(Math.floor(Math.random() * 88) + 1);
-      minEl.value = String(Math.floor(Math.random() * 12));
+    // Large blocks: 100, 75, 50, 25
+    for (const blk of [100, 75, 50, 25]) {
+      const bMic = blk * 1000;
+      if (rem >= bMic && (rem - bMic >= 500 || rem === bMic)) {
+        pieces.push(blk);
+        rem -= bMic;
+      }
+    }
+    // 0.5..24.5 mm blocks (prefer single piece if <= 24.5 mm)
+    for (let v = 24500; v >= 500; v -= 500) {
+      if (rem >= v) {
+        pieces.push(v / 1000);
+        rem -= v;
+      }
+    }
+    return { pieces, residual: rem / 1000 };
+  }
+
+  function renderDepthMicrometerSvgHtml(depthMm, rodBase) {
+    const clean = Math.max(0, Math.min(25, Number(depthMm) || 0));
+    const s = Math.floor(clean * 2) / 2;
+    const t = Math.round((clean - s) * 100) % 50;
+    const baseLineY = 128;
+    const pxPerMm = 3.2;
+    const thimbleTopY = 26 + clean * pxPerMm * 0.55;
+    const thimbleBottomY = thimbleTopY + 48;
+    const sleeveBottomY = 128;
+    const rodExtendPx = clean * 1.4;
+
+    let ticks = "";
+    // Reverse scale: 0 at top -> 25 at bottom; thimble covers from top down!
+    for (let i = 0; i <= 25; i++) {
+      const ty = 40 + i * 3.2;
+      if (ty < thimbleBottomY - 0.5) continue; // hidden by thimble!
+      if (ty > sleeveBottomY - 4) break;
+      const isFive = i % 5 === 0;
+      ticks += `<line x1="176" y1="${ty.toFixed(1)}" x2="${isFive ? 192 : 185}" y2="${ty.toFixed(1)}" stroke="#0f172a" stroke-width="${isFive ? 1.5 : 1}"/>`;
+      if (isFive) {
+        ticks += `<text x="196" y="${(ty + 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#1e293b">${i}</text>`;
+      }
+    }
+
+    let thTicks = "";
+    for (let off = -3; off <= 3; off++) {
+      const div = (t + off + 50) % 50;
+      const x = 176 - off * 8.5;
+      const isC = off === 0;
+      thTicks += `<line x1="${x.toFixed(1)}" y1="${(thimbleBottomY - 2).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(thimbleBottomY - (isC ? 16 : 10)).toFixed(1)}" stroke="${isC ? "#dc2626" : "#0f172a"}" stroke-width="${isC ? 2 : 1}"/>`;
+      if (isC || div % 5 === 0) {
+        thTicks += `<text x="${x.toFixed(1)}" y="${(thimbleBottomY - 20).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="${isC ? "800" : "600"}" fill="${isC ? "#dc2626" : "#1e293b"}">${div}</text>`;
+      }
+    }
+
+    return `
+      <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <!-- Workpiece surface & blind slot -->
+        <path d="M25,134 L145,134 L145,172 L215,172 L215,134 L335,134 L335,178 L25,178 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+        <!-- Hardened Base (Stock) -->
+        <rect x="88" y="122" width="180" height="12" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+        <text x="108" y="131" font-size="8" font-weight="700" fill="#ffffff">Stock Base</text>
+        <!-- Sleeve -->
+        <rect x="154" y="34" width="48" height="88" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+        <line x1="176" y1="34" x2="176" y2="122" stroke="#0f172a" stroke-width="1.5"/>
+        ${ticks}
+        <!-- Protruding Measuring Rod -->
+        <rect x="174" y="134" width="5" height="${Math.max(2, rodExtendPx).toFixed(1)}" fill="#1d4ed8"/>
+        <!-- Thimble (slides downward as depth increases, covering 0->25!) -->
+        <rect x="148" y="${thimbleTopY.toFixed(1)}" width="60" height="48" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.7"/>
+        ${thTicks}
+        <rect x="163" y="${(thimbleTopY - 12).toFixed(1)}" width="30" height="12" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+        <!-- Explanation labels -->
+        <text x="278" y="54" font-size="9.5" font-weight="700" fill="#dc2626">Reverse Scale (0→25)</text>
+        <text x="278" y="69" font-size="8.5" fill="#334155">0 से ${s.toFixed(1)} mm ढँका है</text>
+        <text x="278" y="84" font-size="8.5" fill="#334155">Rod: ${rodBase}–${rodBase + 25} mm</text>
+        <text x="278" y="102" font-size="10" font-weight="800" fill="#15803d">कुल गहराई: ${(rodBase + clean).toFixed(2)} mm</text>
+      </svg>
+    `;
+  }
+
+  function renderSineBarSvgHtml(angleDeg, lengthMm, heightMm) {
+    const thetaRad = (Math.min(50, Math.max(0.5, angleDeg)) * Math.PI) / 180;
+    const drawLen = 220;
+    const rLeftX = 85;
+    const rBaseY = 148;
+    const rRightX = rLeftX + drawLen * Math.cos(thetaRad);
+    const rRightY = rBaseY - drawLen * Math.sin(thetaRad);
+    const slipH = Math.max(4, rBaseY + 14 - (rRightY + 14));
+    const warnCol = angleDeg > 45 ? "#dc2626" : "#15803d";
+
+    return `
+      <svg viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <rect x="24" y="162" width="380" height="16" rx="3" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="150" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Surface Plate</text>
+        <!-- Slip Gauge Stack -->
+        <rect x="${(rRightX - 20).toFixed(1)}" y="${(rRightY + 14).toFixed(1)}" width="40" height="${slipH.toFixed(1)}" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+        <text x="${(rRightX + 28).toFixed(1)}" y="${(rRightY + 14 + slipH / 2 + 3).toFixed(1)}" font-size="9.5" font-weight="700" fill="#92400e">H = ${heightMm.toFixed(2)} mm</text>
+        <!-- Rollers -->
+        <circle cx="${rLeftX}" cy="${rBaseY}" r="14" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+        <circle cx="${rRightX.toFixed(1)}" cy="${rRightY.toFixed(1)}" r="14" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>
+        <!-- Sine Bar Body -->
+        <g transform="translate(${rLeftX},${rBaseY}) rotate(${(-angleDeg).toFixed(2)})">
+          <rect x="-12" y="-30" width="244" height="18" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="55" cy="-21" r="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+          <circle cx="110" cy="-21" r="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+          <circle cx="165" cy="-21" r="4" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+          <text x="110" y="-35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">L = ${lengthMm} mm</text>
+        </g>
+        <text x="390" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="${warnCol}">θ = ${angleDeg.toFixed(2)}°</text>
+        ${angleDeg > 45 ? `<text x="390" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">⚠️ &gt;45° अशुद्ध!</text>` : ""}
+      </svg>
+    `;
+  }
+
+  function renderDtiSvgHtml(valMm, modeType) {
+    // 1 full revolution = 1.00 mm (100 divisions of 0.01 mm)
+    const revDeg = (valMm * 360) % 360;
+    const rad = ((revDeg - 90) * Math.PI) / 180;
+    const px = 110 + 52 * Math.cos(rad);
+    const py = 90 + 52 * Math.sin(rad);
+    const revCount = Math.trunc(valMm);
+    const smallDeg = (valMm * 36) - 90;
+    const sRad = (smallDeg * Math.PI) / 180;
+    const sx = 110 + 13 * Math.cos(sRad);
+    const sy = 116 + 13 * Math.sin(sRad);
+
+    let dialTicks = "";
+    for (let i = 0; i < 100; i += 2) {
+      const a = ((i * 3.6 - 90) * Math.PI) / 180;
+      const isTen = i % 10 === 0;
+      const r1 = 62;
+      const r2 = isTen ? 51 : 57;
+      dialTicks += `<line x1="${(110 + r1 * Math.cos(a)).toFixed(1)}" y1="${(90 + r1 * Math.sin(a)).toFixed(1)}" x2="${(110 + r2 * Math.cos(a)).toFixed(1)}" y2="${(90 + r2 * Math.sin(a)).toFixed(1)}" stroke="#0f172a" stroke-width="${isTen ? 1.6 : 0.9}"/>`;
+      if (isTen) {
+        dialTicks += `<text x="${(110 + 42 * Math.cos(a)).toFixed(1)}" y="${(93 + 42 * Math.sin(a)).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${i}</text>`;
+      }
+    }
+
+    return `
+      <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <circle cx="110" cy="90" r="68" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+        <circle cx="110" cy="90" r="64" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        ${dialTicks}
+        <!-- Small Revolution Counter -->
+        <circle cx="110" cy="116" r="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+        <line x1="110" y1="116" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#1d4ed8" stroke-width="2"/>
+        <!-- Main Pointer -->
+        <line x1="110" y1="90" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#dc2626" stroke-width="2.4"/>
+        <circle cx="110" cy="90" r="4" fill="#0f172a"/>
+        <!-- Plunger / Stylus indicator -->
+        <rect x="105" y="158" width="10" height="18" fill="#64748b" stroke="#0f172a" stroke-width="1.3"/>
+        <text x="260" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">${modeType === "lever" ? "Lever Type DTI" : "Plunger Type DTI"}</text>
+        <text x="260" y="72" text-anchor="middle" font-size="9.5" fill="#475569">${modeType === "lever" ? "(Lever & Scroll)" : "(Rack & Pinion)"}</text>
+        <text x="260" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">${valMm >= 0 ? "+" : ""}${valMm.toFixed(2)} mm</text>
+        <text x="260" y="122" text-anchor="middle" font-size="9.5" fill="#334155">पूर्ण चक्कर: ${Math.abs(revCount)} • भाग: ${Math.abs(Math.round((valMm * 100) % 100))}</text>
+        <text x="260" y="140" text-anchor="middle" font-size="8.5" fill="#475569">बॉडी धातु: Invar Steel</text>
+      </svg>
+    `;
+  }
+
+  function renderLimitsFitsSvgHtml(basic, hMin, hMax, sMin, sMax, fitType) {
+    const allVals = [basic, hMin, hMax, sMin, sMax];
+    const lo = Math.min(...allVals) - 0.01;
+    const hi = Math.max(...allVals) + 0.01;
+    const span = Math.max(0.02, hi - lo);
+    const mapY = (v) => 145 - ((v - lo) / span) * 105;
+    const zeroY = mapY(basic);
+    const hTopY = mapY(hMax);
+    const hBotY = mapY(hMin);
+    const sTopY = mapY(sMax);
+    const sBotY = mapY(sMin);
+    const fitColor = fitType === "Clearance" ? "#15803d" : fitType === "Interference" ? "#dc2626" : "#b45309";
+
+    return `
+      <svg viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+        <line x1="36" y1="${zeroY.toFixed(1)}" x2="345" y2="${zeroY.toFixed(1)}" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="348" y="${(zeroY + 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#0f172a">Basic ${basic}</text>
+        <!-- Hole Zone -->
+        <rect x="80" y="${hTopY.toFixed(1)}" width="85" height="${Math.max(4, hBotY - hTopY).toFixed(1)}" fill="rgba(29,78,216,0.22)" stroke="#1d4ed8" stroke-width="1.8"/>
+        <text x="122" y="${(hTopY - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">HOLE (${hMin.toFixed(3)}–${hMax.toFixed(3)})</text>
+        <!-- Shaft Zone -->
+        <rect x="200" y="${sTopY.toFixed(1)}" width="85" height="${Math.max(4, sBotY - sTopY).toFixed(1)}" fill="rgba(220,38,38,0.2)" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="242" y="${(sBotY + 13).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">SHAFT (${sMin.toFixed(3)}–${sMax.toFixed(3)})</text>
+        <text x="190" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="${fitColor}">${fitType} Fit</text>
+      </svg>
+    `;
+  }
+
+  const TOOL_CATALOG = [
+    { id: "micrometer", cat: "measuring", title: "Outside Micrometer (0.01 mm)", desc: "Spindle, Sleeve, Thimble घुमाव व 47–49 Trap प्रैक्टिस", badge: "Year 1 • TT Ch.5" },
+    { id: "vernier", cat: "measuring", title: "Vernier Caliper (0.02 mm)", desc: "10× Zoom Loupe व Zero Error सुधार सहित", badge: "Year 1 • TT Ch.4" },
+    { id: "bevel", cat: "measuring", title: "Vernier Bevel Protractor (5')", desc: "Acute व Obtuse (180°−R) कोण सिम्युलेटर", badge: "Year 1 • TT Ch.6" },
+    { id: "depth-micrometer", cat: "measuring", title: "Depth Micrometer (Reverse Scale)", desc: "उल्टा स्केल (0→25) व Extension Rods (0–150 mm)", badge: "Year 1 • TT Ch.5" },
+    { id: "sine-bar", cat: "measuring", title: "Sine Bar + Slip Gauge Builder", desc: "sin θ = H/L व M112 Slip Gauge ब्लॉक जोड़ें", badge: "Y1/Y2 • TT Ch.6/2.2" },
+    { id: "dti", cat: "measuring", title: "Dial Test Indicator (DTI 0.01 mm)", desc: "Plunger/Lever डायल सुई व Runout (TIR) जाँच", badge: "Y1/Y2 • TT Ch.6/2.2" },
+    { id: "tap-drill", cat: "calc", title: "Tap Drill, Die & Reamer Calculator", desc: "Metric (D−P), BSW (D−1/TPI), Die Blank (D−0.1P)", badge: "Year 1 • TT Ch.11" },
+    { id: "turning-taper", cat: "calc", title: "Lathe RPM, Taper & Change Gear", desc: "V=πDN/1000, Tailstock Setover व DR/DN गियर", badge: "Year 1 • TT Ch.13" },
+    { id: "limits-fits", cat: "calc", title: "Limits, Fits & Tolerance Visualizer", desc: "H7/g6, H7/p6, Clearance/Interference ज़ोन चार्ट", badge: "Year 1 • TT Ch.12" },
+    { id: "grinding-wheel", cat: "decoder", title: "Grinding Wheel BIS Code Decoder", desc: "IS: 551 7-अंकीय कोड (51 A 46 L 5 V 23) डिकोडर", badge: "Year 1 • TT Ch.12" },
+    { id: "gear-belt", cat: "decoder", title: "Gear Module & Pulley RPM (Year 2)", desc: "m = PCD/T, OD, Centre Distance व N₁D₁ = N₂D₂", badge: "Year 2 • TT2 Ch.4" }
+  ];
+
+  function mountToolWidget(mount, toolId) {
+    if (!mount) return;
+    const q = (sel) => mount.querySelector(sel);
+
+    if (toolId === "vernier") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>🧮 Interactive Vernier Caliper Practice (LC = 0.02 mm)</strong>
+            <button type="button" class="btn btn-sm" data-v-rand>🎲 Random Practice</button>
+          </div>
+          <div class="sim-svg-stage" data-v-svg></div>
+          <div class="sim-controls">
+            <label>Main Scale Reading (MSR mm):
+              <input type="range" data-v-msr min="0" max="60" value="24" />
+              <span data-v-msr-val>24 mm</span>
+            </label>
+            <label>Vernier Scale Division (VSD 0–49):
+              <input type="range" data-v-vsr min="0" max="49" value="15" />
+              <span data-v-vsr-val>15</span>
+            </label>
+            <label>Zero Error (mm):
+              <select data-v-zero class="status-select">
+                <option value="0">No Zero Error (0.00)</option>
+                <option value="0.04">+0.04 mm (Positive)</option>
+                <option value="-0.04">-0.04 mm (Negative)</option>
+              </select>
+            </label>
+          </div>
+          <div class="sim-output" data-v-out></div>
+        </div>
+      `;
+      const msrEl = q("[data-v-msr]"), vsrEl = q("[data-v-vsr]"), zeEl = q("[data-v-zero]"), svgWrap = q("[data-v-svg]");
+      const updateV = () => {
+        const m = Number(msrEl.value), v = Number(vsrEl.value), z = Number(zeEl.value);
+        q("[data-v-msr-val]").textContent = `${m} mm`;
+        q("[data-v-vsr-val]").textContent = `${v}`;
+        const observed = m + v * 0.02;
+        const corrected = observed - z;
+        const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार के बाद: <strong>${corrected.toFixed(2)} mm</strong>`;
+        q("[data-v-out]").innerHTML = `Observed = ${m} + (${v} × 0.02) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
+        svgWrap.innerHTML = renderVernierSvgHtml(m, v, false);
+      };
+      msrEl.addEventListener("input", updateV);
+      vsrEl.addEventListener("input", updateV);
+      zeEl.addEventListener("change", updateV);
+      q("[data-v-rand]").addEventListener("click", () => {
+        msrEl.value = String(Math.floor(Math.random() * 55));
+        vsrEl.value = String(Math.floor(Math.random() * 50));
+        zeEl.value = ["0", "0", "0.04", "-0.04"][Math.floor(Math.random() * 4)];
+        updateV();
+      });
+      updateV();
+      return;
+    }
+
+    if (toolId === "micrometer") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>🧮 Interactive Outside Micrometer (0–25 mm, LC = 0.01 mm)</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-m-preset="10.00">10.00 mm</button>
+              <button type="button" class="btn btn-sm" data-m-preset="10.49">10.49 mm (Trap)</button>
+              <button type="button" class="btn btn-sm" data-m-rand>🎲 Random</button>
+            </div>
+          </div>
+          <div class="sim-svg-stage" data-m-svg></div>
+          <div class="sim-controls">
+            <label>सीधी रीडिंग (Fine 0.00–24.99 mm):
+              <input type="range" data-m-total min="0" max="24.99" step="0.01" value="12.66" />
+              <span data-m-total-val>12.66 mm</span>
+            </label>
+            <label>Sleeve Reading (mm):
+              <input type="range" data-m-sleeve min="0" max="24.5" step="0.5" value="12.5" />
+              <span data-m-sleeve-val>12.5 mm</span>
+            </label>
+            <label>Thimble घुमाएँ (0–49):
+              <input type="range" data-m-thimble min="0" max="49" step="1" value="16" />
+              <span data-m-thimble-val>16</span>
+            </label>
+            <label>Zero Error (mm):
+              <select data-m-zero class="status-select">
+                <option value="0">No Zero Error (0.00)</option>
+                <option value="0.02">+0.02 mm (Positive)</option>
+                <option value="-0.02">-0.02 mm (Negative)</option>
+              </select>
+            </label>
+          </div>
+          <div class="sim-stepper-row" style="margin-bottom:8px;">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">Thimble Turn:</span>
+            <button type="button" class="btn btn-sm" data-m-step="-50">−0.50</button>
+            <button type="button" class="btn btn-sm" data-m-step="-5">−0.05</button>
+            <button type="button" class="btn btn-sm" data-m-step="-1">−0.01</button>
+            <button type="button" class="btn btn-sm btn-primary" data-m-step="1">+0.01</button>
+            <button type="button" class="btn btn-sm" data-m-step="5">+0.05</button>
+            <button type="button" class="btn btn-sm" data-m-step="50">+0.50</button>
+          </div>
+          <div class="sim-output" data-m-out></div>
+        </div>
+      `;
+      const totEl = q("[data-m-total]"), slEl = q("[data-m-sleeve]"), thEl = q("[data-m-thimble]"), zeEl = q("[data-m-zero]"), svgWrap = q("[data-m-svg]");
+      let curHundredths = 1266;
+      const renderFromHundredths = (hVal) => {
+        curHundredths = Math.max(0, Math.min(2499, Math.round(hVal)));
+        const s = Math.floor(curHundredths / 50) * 0.5;
+        const t = curHundredths % 50;
+        const z = Number(zeEl.value);
+        const observed = curHundredths / 100;
+        const corrected = observed - z;
+        totEl.value = observed.toFixed(2);
+        slEl.value = s.toFixed(1);
+        thEl.value = String(t);
+        q("[data-m-total-val]").textContent = `${observed.toFixed(2)} mm`;
+        q("[data-m-sleeve-val]").textContent = `${s.toFixed(1)} mm`;
+        q("[data-m-thimble-val]").textContent = `${t}`;
+        const zeroTxt = z === 0 ? "" : ` | Zero Error (${z > 0 ? "+" : ""}${z.toFixed(2)}) सुधार: <strong>${corrected.toFixed(2)} mm</strong>`;
+        q("[data-m-out]").innerHTML = `Observed = ${s.toFixed(2)} + (${t} × 0.01) = <strong>${observed.toFixed(2)} mm</strong>${zeroTxt}`;
+        svgWrap.innerHTML = renderMicrometerSvgHtml(s, t, false);
+      };
+      totEl.addEventListener("input", () => renderFromHundredths(Math.round(Number(totEl.value) * 100)));
+      slEl.addEventListener("input", () => renderFromHundredths(Math.round(Number(slEl.value) * 100) + Number(thEl.value)));
+      thEl.addEventListener("input", () => renderFromHundredths(Math.round(Number(slEl.value) * 100) + Number(thEl.value)));
+      zeEl.addEventListener("change", () => renderFromHundredths(curHundredths));
+      mount.querySelectorAll("[data-m-step]").forEach((btn) => {
+        btn.addEventListener("click", () => renderFromHundredths(curHundredths + Number(btn.getAttribute("data-m-step"))));
+      });
+      mount.querySelectorAll("[data-m-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => renderFromHundredths(Math.round(Number(btn.getAttribute("data-m-preset")) * 100)));
+      });
+      q("[data-m-rand]").addEventListener("click", () => {
+        zeEl.value = ["0", "0", "0.02", "-0.02"][Math.floor(Math.random() * 4)];
+        renderFromHundredths(Math.floor(Math.random() * 2500));
+      });
+      renderFromHundredths(1266);
+      return;
+    }
+
+    if (toolId === "bevel") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>📐 Interactive Vernier Bevel Protractor Practice (LC = 5')</strong>
+            <button type="button" class="btn btn-sm" data-b-rand>🎲 Random Angle</button>
+          </div>
+          <div class="sim-svg-stage" data-b-svg></div>
+          <div class="sim-controls">
+            <label>Main Scale Degree (0°–89°):
+              <input type="range" data-b-deg min="0" max="89" step="1" value="41" />
+              <span data-b-deg-val>41°</span>
+            </label>
+            <label>Vernier Coinciding Line (0–11 × 5'):
+              <input type="range" data-b-min min="0" max="11" step="1" value="10" />
+              <span data-b-min-val>10 (50')</span>
+            </label>
+            <label>Angle Mode:
+              <select data-b-mode class="status-select">
+                <option value="acute">Acute Angle (&lt; 90°)</option>
+                <option value="obtuse">Obtuse Angle (180° − Reading)</option>
+              </select>
+            </label>
+          </div>
+          <div class="sim-output" data-b-out></div>
+        </div>
+      `;
+      const degEl = q("[data-b-deg]"), minEl = q("[data-b-min]"), modeEl = q("[data-b-mode]"), svgWrap = q("[data-b-svg]");
+      const updateB = () => {
+        const d = Number(degEl.value), mIdx = Number(minEl.value), mins = mIdx * 5, mode = modeEl.value;
+        q("[data-b-deg-val]").textContent = `${d}°`;
+        q("[data-b-min-val]").textContent = `${mIdx} (${mins}')`;
+        if (mode === "acute") {
+          q("[data-b-out]").innerHTML = `Acute Reading = ${d}° + (${mIdx} × 5') = <strong>${d}° ${mins}'</strong>`;
+        } else {
+          const totalMin = 180 * 60 - (d * 60 + mins);
+          q("[data-b-out]").innerHTML = `Scale = ${d}° ${mins}' &nbsp;|&nbsp; Obtuse Angle = 180° − ${d}° ${mins}' = <strong>${Math.floor(totalMin / 60)}° ${totalMin % 60}'</strong>`;
+        }
+        svgWrap.innerHTML = renderBevelSvgHtml(d, mIdx, false);
+      };
+      degEl.addEventListener("input", updateB);
+      minEl.addEventListener("input", updateB);
+      modeEl.addEventListener("change", updateB);
+      q("[data-b-rand]").addEventListener("click", () => {
+        degEl.value = String(Math.floor(Math.random() * 90));
+        minEl.value = String(Math.floor(Math.random() * 12));
+        modeEl.value = Math.random() < 0.35 ? "obtuse" : "acute";
+        updateB();
+      });
       updateB();
+      return;
+    }
+
+    if (toolId === "depth-micrometer") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>📏 Interactive Depth Micrometer (Reverse Scale 0→25 mm + Extension Rods)</strong>
+            <button type="button" class="btn btn-sm" data-dm-rand>🎲 Random</button>
+          </div>
+          <div class="sim-svg-stage" data-dm-svg></div>
+          <div class="sim-controls">
+            <label>Extension Rod चुनें:
+              <select data-dm-rod class="status-select">
+                <option value="0">0 – 25 mm (Base 0)</option>
+                <option value="25">25 – 50 mm (Base +25)</option>
+                <option value="50">50 – 75 mm (Base +50)</option>
+                <option value="75">75 – 100 mm (Base +75)</option>
+              </select>
+            </label>
+            <label>Thimble द्वारा ढँकी गहराई (0–24.99 mm):
+              <input type="range" data-dm-val min="0" max="24.99" step="0.01" value="8.53" />
+              <span data-dm-val-txt>8.53 mm</span>
+            </label>
+          </div>
+          <div class="sim-output" data-dm-out></div>
+        </div>
+      `;
+      const rodEl = q("[data-dm-rod]"), valEl = q("[data-dm-val]"), svgWrap = q("[data-dm-svg]");
+      const updateDM = () => {
+        const rodBase = Number(rodEl.value) || 0;
+        const d = Number(valEl.value) || 0;
+        const s = Math.floor(d * 2) / 2;
+        const t = Math.round((d - s) * 100);
+        q("[data-dm-val-txt]").textContent = `${d.toFixed(2)} mm`;
+        q("[data-dm-out]").innerHTML = `गहराई = Rod Base (${rodBase}.00) + Sleeve ढँका (${s.toFixed(2)}) + Thimble (${t} × 0.01) = <strong>${(rodBase + d).toFixed(2)} mm</strong>`;
+        svgWrap.innerHTML = renderDepthMicrometerSvgHtml(d, rodBase);
+      };
+      rodEl.addEventListener("change", updateDM);
+      valEl.addEventListener("input", updateDM);
+      q("[data-dm-rand]").addEventListener("click", () => {
+        rodEl.value = ["0", "25", "50", "75"][Math.floor(Math.random() * 4)];
+        valEl.value = (Math.floor(Math.random() * 2499) / 100).toFixed(2);
+        updateDM();
+      });
+      updateDM();
+      return;
+    }
+
+    if (toolId === "sine-bar") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>📐 Sine Bar &amp; M112 Slip Gauge Stack Builder (sin θ = H / L)</strong>
+            <button type="button" class="btn btn-sm" data-sb-rand>🎲 Random Angle</button>
+          </div>
+          <div class="sim-svg-stage" data-sb-svg></div>
+          <div class="sim-controls">
+            <label>Sine Bar लंबाई (L):
+              <select data-sb-len class="status-select">
+                <option value="100">100 mm</option>
+                <option value="200" selected>200 mm</option>
+                <option value="250">250 mm</option>
+              </select>
+            </label>
+            <label>कोण θ (0.5° – 50°):
+              <input type="range" data-sb-deg min="0.5" max="50" step="0.5" value="15" />
+              <span data-sb-deg-val>15.0°</span>
+            </label>
+          </div>
+          <div class="sim-output" data-sb-out></div>
+        </div>
+      `;
+      const lenEl = q("[data-sb-len]"), degEl = q("[data-sb-deg]"), svgWrap = q("[data-sb-svg]");
+      const updateSB = () => {
+        const L = Number(lenEl.value) || 200;
+        const deg = Number(degEl.value) || 15;
+        const H = L * Math.sin((deg * Math.PI) / 180);
+        const hRound = Math.round(H * 200) / 200; // nearest 0.005 mm for M112 slip gauges
+        const stack = computeSlipGaugeStack(hRound);
+        q("[data-sb-deg-val]").textContent = `${deg.toFixed(1)}°`;
+        const warnTxt = deg > 45 ? ` <span style="color:var(--danger);">⚠️ 45° से ऊपर सटीकता घटती है!</span>` : "";
+        const stackHtml = stack.pieces.length ? stack.pieces.map((p) => `<code>${p}</code>`).join(" + ") : "—";
+        q("[data-sb-out]").innerHTML = `H = ${L} × sin(${deg.toFixed(1)}°) = <strong>${H.toFixed(3)} mm</strong>${warnTxt}<br/><span style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">M112 Slip Gauge Wringing (${hRound.toFixed(3)} mm): ${stackHtml}${stack.residual > 0.001 ? ` (शेष: ${stack.residual.toFixed(3)} mm)` : ""}</span>`;
+        svgWrap.innerHTML = renderSineBarSvgHtml(deg, L, H);
+      };
+      lenEl.addEventListener("change", updateSB);
+      degEl.addEventListener("input", updateSB);
+      q("[data-sb-rand]").addEventListener("click", () => {
+        degEl.value = String((Math.floor(Math.random() * 84) + 2) * 0.5);
+        updateSB();
+      });
+      updateSB();
+      return;
+    }
+
+    if (toolId === "dti") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>⏱️ Dial Test Indicator (DTI — LC = 0.01 mm) &amp; Runout Simulator</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" data-dti-zero>Zero Bezel (0.00)</button>
+              <button type="button" class="btn btn-sm" data-dti-runout>🎲 Runout Check</button>
+            </div>
+          </div>
+          <div class="sim-svg-stage" data-dti-svg></div>
+          <div class="sim-controls">
+            <label>DTI प्रकार (Mechanism):
+              <select data-dti-type class="status-select">
+                <option value="plunger">Plunger Type (Rack &amp; Pinion)</option>
+                <option value="lever">Lever Type (Lever &amp; Scroll)</option>
+              </select>
+            </label>
+            <label>विचलन / Deflection (−2.00 से +2.00 mm):
+              <input type="range" data-dti-val min="-2" max="2" step="0.01" value="0.34" />
+              <span data-dti-val-txt>+0.34 mm</span>
+            </label>
+          </div>
+          <div class="sim-output" data-dti-out></div>
+        </div>
+      `;
+      const typeEl = q("[data-dti-type]"), valEl = q("[data-dti-val]"), svgWrap = q("[data-dti-svg]");
+      let zeroRef = 0;
+      const updateDTI = () => {
+        const raw = Number(valEl.value) || 0;
+        const rel = raw - zeroRef;
+        q("[data-dti-val-txt]").textContent = `${rel >= 0 ? "+" : ""}${rel.toFixed(2)} mm`;
+        q("[data-dti-out]").innerHTML = `पठन = <strong>${rel >= 0 ? "+" : ""}${rel.toFixed(2)} mm</strong> | TIR (Total Indicator Reading यदि ± बराबर हो) ≈ <strong>${(Math.abs(rel) * 2).toFixed(2)} mm</strong>`;
+        svgWrap.innerHTML = renderDtiSvgHtml(rel, typeEl.value);
+      };
+      typeEl.addEventListener("change", updateDTI);
+      valEl.addEventListener("input", updateDTI);
+      q("[data-dti-zero]").addEventListener("click", () => {
+        zeroRef = Number(valEl.value) || 0;
+        updateDTI();
+      });
+      q("[data-dti-runout]").addEventListener("click", () => {
+        zeroRef = 0;
+        const minR = -(Math.floor(Math.random() * 25) / 100);
+        const maxR = (Math.floor(Math.random() * 35) + 5) / 100;
+        valEl.value = maxR.toFixed(2);
+        updateDTI();
+        q("[data-dti-out]").innerHTML = `शाफ्ट घुमाने पर Min: <strong>${minR.toFixed(2)} mm</strong>, Max: <strong>+${maxR.toFixed(2)} mm</strong> ⇒ <strong>TIR (Runout) = ${(maxR - minR).toFixed(2)} mm</strong> | Eccentricity = ${((maxR - minR) / 2).toFixed(3)} mm`;
+      });
+      updateDTI();
+      return;
+    }
+
+    if (toolId === "tap-drill") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>🔩 Tap Drill Size (TDS), Die Blank &amp; Reamer Drill Calculator</strong>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-tds-pre="10,1.5">M10×1.5</button>
+              <button type="button" class="btn btn-sm" data-tds-pre="12,1.75">M12×1.75</button>
+              <button type="button" class="btn btn-sm" data-tds-pre="16,2">M16×2.0</button>
+            </div>
+          </div>
+          <div class="sim-controls">
+            <label>Major Diameter D (mm):
+              <input type="number" data-tds-d class="field-input" min="1" max="100" step="0.5" value="10" />
+            </label>
+            <label>Thread Pitch P (mm):
+              <input type="number" data-tds-p class="field-input" min="0.2" max="6" step="0.05" value="1.5" />
+            </label>
+            <label>Inch BSW/BSF TPI (Optional, 0 = Metric):
+              <input type="number" data-tds-tpi class="field-input" min="0" max="60" step="1" value="0" />
+            </label>
+          </div>
+          <div class="sim-output" data-tds-out></div>
+        </div>
+      `;
+      const dEl = q("[data-tds-d]"), pEl = q("[data-tds-p]"), tpiEl = q("[data-tds-tpi]");
+      const updateTDS = () => {
+        const D = Math.max(0.5, Number(dEl.value) || 10);
+        const P = Math.max(0.1, Number(pEl.value) || 1.5);
+        const tpi = Math.max(0, Number(tpiEl.value) || 0);
+        if (tpi > 0) {
+          const inchPitchMm = 25.4 / tpi;
+          const bswTds = D - inchPitchMm;
+          q("[data-tds-out]").innerHTML = `BSW/BSF (${tpi} TPI, Pitch ≈ ${inchPitchMm.toFixed(2)} mm): <strong>TDS = D − 1/TPI = ${bswTds.toFixed(2)} mm</strong>`;
+          return;
+        }
+        const workshopTds = D - P;
+        const minor100 = D - 1.2268 * P;
+        const dieBlank = D - 0.1 * P;
+        const reamerDrill = D <= 5 ? D - 0.1 : D <= 20 ? D - 0.2 : D - 0.3;
+        q("[data-tds-out]").innerHTML = `
+          <div>• <strong>मानक वर्कशॉप Tap Drill (D − P):</strong> <code>${workshopTds.toFixed(2)} mm</code> &nbsp;|&nbsp; 100% Minor Dia (D − 1.2268P): <code>${minor100.toFixed(2)} mm</code></div>
+          <div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">• <strong>Die Blank Size (D − 0.1P):</strong> <code>${dieBlank.toFixed(3)} mm</code> &nbsp;|&nbsp; <strong>Hand Reamer हेतु Drill:</strong> <code>${reamerDrill.toFixed(2)} mm</code></div>
+        `;
+      };
+      [dEl, pEl, tpiEl].forEach((el) => el.addEventListener("input", updateTDS));
+      mount.querySelectorAll("[data-tds-pre]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [dv, pv] = btn.getAttribute("data-tds-pre").split(",");
+          dEl.value = dv;
+          pEl.value = pv;
+          tpiEl.value = "0";
+          updateTDS();
+        });
+      });
+      updateTDS();
+      return;
+    }
+
+    if (toolId === "turning-taper") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>⚙️ Lathe Speed/RPM, Taper Setover &amp; Change Gear Calculator</strong>
+            <div class="segmented-group" role="group">
+              <button type="button" class="seg-btn active" data-lt-tab="rpm">RPM / Speed</button>
+              <button type="button" class="seg-btn" data-lt-tab="taper">Taper &amp; Offset</button>
+              <button type="button" class="seg-btn" data-lt-tab="gear">Thread Gear</button>
+            </div>
+          </div>
+          <div data-lt-body></div>
+          <div class="sim-output" data-lt-out></div>
+        </div>
+      `;
+      let tab = "rpm";
+      const bodyEl = q("[data-lt-body]"), outEl = q("[data-lt-out]");
+      const renderLt = () => {
+        mount.querySelectorAll("[data-lt-tab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-lt-tab") === tab));
+        if (tab === "rpm") {
+          bodyEl.innerHTML = `
+            <div class="sim-controls">
+              <label>जॉब / ड्रिल व्यास D (mm): <input type="number" data-lt-d class="field-input" min="1" max="500" value="40" /></label>
+              <label>Cutting Speed V (m/min): <input type="number" data-lt-v class="field-input" min="1" max="300" value="30" /></label>
+              <label>Feed f (mm/rev) व लंबाई L (mm): <input type="number" data-lt-l class="field-input" min="1" max="1000" value="120" /></label>
+            </div>
+          `;
+          const calc = () => {
+            const D = Math.max(0.5, Number(q("[data-lt-d]").value) || 40);
+            const V = Math.max(1, Number(q("[data-lt-v]").value) || 30);
+            const L = Math.max(1, Number(q("[data-lt-l]").value) || 120);
+            const N = (1000 * V) / (Math.PI * D);
+            const T = L / (0.2 * N);
+            outEl.innerHTML = `Spindle Speed <strong>N = (1000×V)/(π×D) = ${Math.round(N)} RPM</strong> &nbsp;|&nbsp; Turning Time (f = 0.2 mm/rev): <strong>${T.toFixed(2)} min</strong>`;
+          };
+          bodyEl.querySelectorAll("input").forEach((i) => i.addEventListener("input", calc));
+          calc();
+        } else if (tab === "taper") {
+          bodyEl.innerHTML = `
+            <div class="sim-controls">
+              <label>बड़ा व्यास D (mm): <input type="number" data-tp-big class="field-input" value="42" /></label>
+              <label>छोटा व्यास d (mm): <input type="number" data-tp-sm class="field-input" value="36" /></label>
+              <label>Taper लंबाई l (mm): <input type="number" data-tp-len class="field-input" value="150" /></label>
+              <label>कुल जॉब लंबाई L (mm): <input type="number" data-tp-tot class="field-input" value="300" /></label>
+            </div>
+          `;
+          const calc = () => {
+            const D = Number(q("[data-tp-big]").value) || 42;
+            const d = Number(q("[data-tp-sm]").value) || 36;
+            const l = Math.max(1, Number(q("[data-tp-len]").value) || 150);
+            const L = Math.max(l, Number(q("[data-tp-tot]").value) || 300);
+            const halfRad = Math.atan((D - d) / (2 * l));
+            const halfDeg = (halfRad * 180) / Math.PI;
+            const offset = ((D - d) / 2) * (L / l);
+            outEl.innerHTML = `Compound Slide Half-Angle (α/2) = <strong>${halfDeg.toFixed(2)}°</strong> (Total ${ (halfDeg * 2).toFixed(2)}°) &nbsp;|&nbsp; Tailstock Offset = <strong>${offset.toFixed(2)} mm</strong>`;
+          };
+          bodyEl.querySelectorAll("input").forEach((i) => i.addEventListener("input", calc));
+          calc();
+        } else {
+          bodyEl.innerHTML = `
+            <div class="sim-controls">
+              <label>जॉब पर काटनी है Pitch (mm): <input type="number" data-cg-w class="field-input" step="0.25" value="1.5" /></label>
+              <label>Lead Screw Pitch (mm): <input type="number" data-cg-l class="field-input" step="0.5" value="5" /></label>
+            </div>
+          `;
+          const calc = () => {
+            const w = Math.max(0.1, Number(q("[data-cg-w]").value) || 1.5);
+            const l = Math.max(0.5, Number(q("[data-cg-l]").value) || 5);
+            const ratio = w / l;
+            // Find best standard 5-tooth-step gear pair (20..120)
+            let bestDr = 30, bestDn = 100, bestErr = 999;
+            for (let dr = 20; dr <= 120; dr += 5) {
+              for (let dn = 20; dn <= 120; dn += 5) {
+                const err = Math.abs(dr / dn - ratio);
+                if (err < bestErr) {
+                  bestErr = err;
+                  bestDr = dr;
+                  bestDn = dn;
+                }
+              }
+            }
+            outEl.innerHTML = `DR / DN = ${w} / ${l} = <strong>${ratio.toFixed(4)}</strong> &nbsp;|&nbsp; मानक Simple Gear Pair (5T steps): <strong>Driver = ${bestDr}T / Driven = ${bestDn}T</strong>`;
+          };
+          bodyEl.querySelectorAll("input").forEach((i) => i.addEventListener("input", calc));
+          calc();
+        }
+      };
+      mount.querySelectorAll("[data-lt-tab]").forEach((b) => {
+        b.addEventListener("click", () => {
+          tab = b.getAttribute("data-lt-tab");
+          renderLt();
+        });
+      });
+      renderLt();
+      return;
+    }
+
+    if (toolId === "limits-fits") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>📊 Limits, Fits &amp; Tolerance Zone Visualizer</strong>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-lf-pre="20,0.021,0,-0.007,-0.020">20 H7/g6 (Clearance)</button>
+              <button type="button" class="btn btn-sm" data-lf-pre="25,0.021,0,0.035,0.022">25 H7/p6 (Interference)</button>
+              <button type="button" class="btn btn-sm" data-lf-pre="30,0.021,0,0.015,0.002">30 H7/k6 (Transition)</button>
+            </div>
+          </div>
+          <div class="sim-svg-stage" data-lf-svg></div>
+          <div class="sim-controls">
+            <label>Basic Size (mm): <input type="number" data-lf-b class="field-input" value="20" /></label>
+            <label>Hole Upper Dev (+mm): <input type="number" data-lf-hu class="field-input" step="0.001" value="0.021" /></label>
+            <label>Hole Lower Dev (mm): <input type="number" data-lf-hl class="field-input" step="0.001" value="0" /></label>
+            <label>Shaft Upper Dev (mm): <input type="number" data-lf-su class="field-input" step="0.001" value="-0.007" /></label>
+            <label>Shaft Lower Dev (mm): <input type="number" data-lf-sl class="field-input" step="0.001" value="-0.020" /></label>
+          </div>
+          <div class="sim-output" data-lf-out></div>
+        </div>
+      `;
+      const bEl = q("[data-lf-b]"), huEl = q("[data-lf-hu]"), hlEl = q("[data-lf-hl]"), suEl = q("[data-lf-su]"), slEl = q("[data-lf-sl]"), svgWrap = q("[data-lf-svg]");
+      const updateLF = () => {
+        const b = Number(bEl.value) || 20;
+        const hU = Number(huEl.value) || 0, hL = Number(hlEl.value) || 0;
+        const sU = Number(suEl.value) || 0, sL = Number(slEl.value) || 0;
+        const hMax = b + Math.max(hU, hL), hMin = b + Math.min(hU, hL);
+        const sMax = b + Math.max(sU, sL), sMin = b + Math.min(sU, sL);
+        const hTol = hMax - hMin, sTol = sMax - sMin;
+        const minCl = hMin - sMax, maxCl = hMax - sMin;
+        let fitType = "Transition";
+        if (minCl >= 0) fitType = "Clearance";
+        else if (maxCl <= 0) fitType = "Interference";
+        svgWrap.innerHTML = renderLimitsFitsSvgHtml(b, hMin, hMax, sMin, sMax, fitType);
+        const detail = fitType === "Clearance"
+          ? `Min Clearance (Allowance) = <strong>${minCl.toFixed(3)} mm</strong> | Max Clearance = <strong>${maxCl.toFixed(3)} mm</strong>`
+          : fitType === "Interference"
+          ? `Min Interference = <strong>${(-maxCl).toFixed(3)} mm</strong> | Max Interference = <strong>${(-minCl).toFixed(3)} mm</strong>`
+          : `Max Clearance = <strong>+${maxCl.toFixed(3)} mm</strong> | Max Interference = <strong>${(-minCl).toFixed(3)} mm</strong>`;
+        q("[data-lf-out]").innerHTML = `<div><strong>Fit: ${fitType} Fit</strong> | Hole Tol: <code>${hTol.toFixed(3)} mm</code> | Shaft Tol: <code>${sTol.toFixed(3)} mm</code></div><div style="font-size:0.86rem;margin-top:4px;">${detail}</div>`;
+      };
+      [bEl, huEl, hlEl, suEl, slEl].forEach((el) => el.addEventListener("input", updateLF));
+      mount.querySelectorAll("[data-lf-pre]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [b, hu, hl, su, sl] = btn.getAttribute("data-lf-pre").split(",");
+          bEl.value = b; huEl.value = hu; hlEl.value = hl; suEl.value = su; slEl.value = sl;
+          updateLF();
+        });
+      });
+      updateLF();
+      return;
+    }
+
+    if (toolId === "grinding-wheel") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>💠 BIS IS: 551 Grinding Wheel Marking Decoder</strong>
+            <span class="wheel-code-pill" data-gw-code>51 A 46 L 5 V 23</span>
+          </div>
+          <div class="wheel-slots-grid">
+            <label class="field-label">1. Abrasive
+              <select data-gw-abr class="field-select">
+                <option value="A">A (Al₂O₃ — Steel/HSS)</option>
+                <option value="AA">AA (White Al₂O₃ — Tool Steel)</option>
+                <option value="C">C (SiC — Cast Iron/Brass)</option>
+                <option value="GC">GC (Green SiC — Carbide)</option>
+              </select>
+            </label>
+            <label class="field-label">2. Grain Size
+              <select data-gw-gr class="field-select">
+                <option value="16">16 (Coarse — रफ)</option>
+                <option value="46" selected>46 (Medium — सामान्य)</option>
+                <option value="100">100 (Fine — फ़िनिश)</option>
+                <option value="320">320 (Very Fine — हॉन/लैप)</option>
+              </select>
+            </label>
+            <label class="field-label">3. Grade (Hardness)
+              <select data-gw-hd class="field-select">
+                <option value="F">F (Soft — कठोर धातु हेतु!)</option>
+                <option value="L" selected>L (Medium — सामान्य कार्य)</option>
+                <option value="S">S (Hard — नरम धातु हेतु!)</option>
+              </select>
+            </label>
+            <label class="field-label">4. Structure
+              <select data-gw-st class="field-select">
+                <option value="5" selected>5 (Dense 0–7: कठोर धातु)</option>
+                <option value="10">10 (Open 8–16: नरम धातु)</option>
+              </select>
+            </label>
+            <label class="field-label">5. Bond
+              <select data-gw-bd class="field-select">
+                <option value="V" selected>V (Vitrified — मानक)</option>
+                <option value="B">B (Resinoid — हाई स्पीड)</option>
+                <option value="R">R (Rubber — पतले कट-ऑफ)</option>
+                <option value="S">S (Silicate — कम गर्मी)</option>
+                <option value="E">E (Shellac — उच्च फिनिश)</option>
+              </select>
+            </label>
+          </div>
+          <div class="sim-output" data-gw-out></div>
+        </div>
+      `;
+      const abrEl = q("[data-gw-abr]"), grEl = q("[data-gw-gr]"), hdEl = q("[data-gw-hd]"), stEl = q("[data-gw-st]"), bdEl = q("[data-gw-bd]");
+      const updateGW = () => {
+        const code = `51 ${abrEl.value} ${grEl.value} ${hdEl.value} ${stEl.value} ${bdEl.value} 23`;
+        q("[data-gw-code]").textContent = code;
+        const abrDesc = abrEl.value.startsWith("A") ? "उच्च तनन धातु (Mild Steel / HSS)" : "कम तनन/भंगुर धातु (Cast Iron / Brass / Carbide)";
+        const hdDesc = hdEl.value === "F" ? "Soft Wheel → Hard Material के लिए" : hdEl.value === "S" ? "Hard Wheel → Soft Material के लिए" : "Medium Grade → सामान्य ग्राइंडिंग";
+        q("[data-gw-out]").innerHTML = `<strong>डिकोड (${code}):</strong> ${abrDesc} • ${hdDesc} • Bond: ${bdEl.options[bdEl.selectedIndex].text}`;
+      };
+      [abrEl, grEl, hdEl, stEl, bdEl].forEach((el) => el.addEventListener("change", updateGW));
+      updateGW();
+      return;
+    }
+
+    if (toolId === "gear-belt") {
+      mount.innerHTML = `
+        <div class="sim-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>⚙️ Year 2: Spur Gear Module &amp; Belt Pulley RPM Calculator</strong>
+          </div>
+          <div class="sim-controls">
+            <label>Gear Module m (mm): <input type="number" data-gb-m class="field-input" min="0.5" step="0.5" value="2" /></label>
+            <label>Gear 1 दाँते T₁: <input type="number" data-gb-t1 class="field-input" min="10" value="24" /></label>
+            <label>Gear 2 दाँते T₂: <input type="number" data-gb-t2 class="field-input" min="10" value="48" /></label>
+            <label>Pulley D₁ (mm) @ N₁ RPM: <input type="number" data-gb-d1 class="field-input" value="100" /></label>
+            <label>Motor N₁ (RPM): <input type="number" data-gb-n1 class="field-input" value="1400" /></label>
+            <label>Driven Pulley D₂ (mm): <input type="number" data-gb-d2 class="field-input" value="200" /></label>
+          </div>
+          <div class="sim-output" data-gb-out></div>
+        </div>
+      `;
+      const updateGB = () => {
+        const m = Math.max(0.5, Number(q("[data-gb-m]").value) || 2);
+        const t1 = Math.max(6, Number(q("[data-gb-t1]").value) || 24);
+        const t2 = Math.max(6, Number(q("[data-gb-t2]").value) || 48);
+        const d1 = Math.max(10, Number(q("[data-gb-d1]").value) || 100);
+        const n1 = Math.max(1, Number(q("[data-gb-n1]").value) || 1400);
+        const d2 = Math.max(10, Number(q("[data-gb-d2]").value) || 200);
+        const pcd1 = m * t1, od1 = m * (t1 + 2), cd = (m * (t1 + t2)) / 2;
+        const n2 = (n1 * d1) / d2;
+        q("[data-gb-out]").innerHTML = `
+          <div><strong>Gear:</strong> PCD₁ = <code>${pcd1.toFixed(1)} mm</code> | OD₁ = m(T+2) = <code>${od1.toFixed(1)} mm</code> | Centre Distance = <code>${cd.toFixed(1)} mm</code></div>
+          <div style="font-size:0.86rem;margin-top:4px;"><strong>Belt Pulley (N₁D₁ = N₂D₂):</strong> Driven Speed N₂ = <strong>${Math.round(n2)} RPM</strong> (Ratio = ${(n1 / n2).toFixed(2)}:1)</div>
+        `;
+      };
+      mount.querySelectorAll("input").forEach((el) => el.addEventListener("input", updateGB));
+      updateGB();
+    }
+  }
+
+  let activeToolsLabCategory = "all";
+  let activeToolsLabSelected = "micrometer";
+
+  function renderToolsHub(container) {
+    if (!container) return;
+    const cats = [
+      { id: "all", label: `सभी टूल्स (${TOOL_CATALOG.length})` },
+      { id: "measuring", label: "📏 मापन सिम्युलेटर (6)" },
+      { id: "calc", label: "🧮 वर्कशॉप कैलकुलेटर (3)" },
+      { id: "decoder", label: "💠 डिकोडर व Year 2 (2)" }
+    ];
+    const visibleTools = activeToolsLabCategory === "all"
+      ? TOOL_CATALOG
+      : TOOL_CATALOG.filter((t) => t.cat === activeToolsLabCategory);
+    if (!visibleTools.some((t) => t.id === activeToolsLabSelected) && visibleTools.length) {
+      activeToolsLabSelected = visibleTools[0].id;
+    }
+
+    container.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h1 class="title-with-icon" style="margin:0;font-size:1.38rem;">${IC.tool} <span>इंटरैक्टिव टूल्स लैब (ITI Fitter Workshop Lab)</span></h1>
+            <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">बिना कोई अध्याय खोले सीधे सभी मापन सिम्युलेटर, रीडिंग चैलेंज और वर्कशॉप कैलकुलेटर यहाँ चलाएँ।</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="toolsOpenChallengeBtn">${IC.zap} Scale Reading Challenge</button>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Tools Category">
+          ${cats.map((c) => `<button type="button" class="settings-tab-btn ${activeToolsLabCategory === c.id ? "active" : ""}" role="tab" aria-selected="${activeToolsLabCategory === c.id ? "true" : "false"}" data-tools-cat="${c.id}">${c.label}</button>`).join("")}
+        </div>
+      </div>
+
+      <div id="toolsActiveMount"></div>
+
+      <div class="tools-hub-grid">
+        ${visibleTools.map((t) => `
+          <button type="button" class="tool-hub-card ${activeToolsLabSelected === t.id ? "active" : ""}" data-select-tool="${t.id}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                <span class="badge badge-blue">${escapeHtml(t.badge)}</span>
+                ${activeToolsLabSelected === t.id ? `<span class="badge badge-green">सक्रिय</span>` : ""}
+              </div>
+              <strong style="font-size:0.96rem;display:block;">${escapeHtml(t.title)}</strong>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(t.desc)}</div>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+    `;
+
+    const activeMount = document.getElementById("toolsActiveMount");
+    mountToolWidget(activeMount, activeToolsLabSelected);
+
+    document.getElementById("toolsOpenChallengeBtn")?.addEventListener("click", () => {
+      const rcTool = activeToolsLabSelected === "vernier" ? "vernier" : activeToolsLabSelected === "bevel" ? "bevel" : "micrometer";
+      openReadingChallengeModal(rcTool);
     });
-    updateB();
+
+    const catBtns = Array.from(container.querySelectorAll("[data-tools-cat]"));
+    bindTablistArrowKeys(catBtns, (b) => {
+      activeToolsLabCategory = b.getAttribute("data-tools-cat") || "all";
+      renderToolsHub(container);
+    });
+
+    container.querySelectorAll("[data-select-tool]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeToolsLabSelected = btn.getAttribute("data-select-tool");
+        renderToolsHub(container);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function bindTablistArrowKeys(tabBtns, onSelect) {
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => onSelect(btn));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabBtns.length) % tabBtns.length;
+          onSelect(tabBtns[nextIdx]);
+          tabBtns[nextIdx]?.focus();
+        }
+      });
+    });
   }
 
   // ==================== PHOTO & DIAGRAM ZOOM MODAL ====================
   let lastModalTrigger = null;
+  let pendingModalCloseReturn = null;
   function showPhotoModalDialog(opts) {
     const modal = document.getElementById("photoModal");
     if (!modal) return;
+    pendingModalCloseReturn = opts && typeof opts.onCloseReturn === "function" ? opts.onCloseReturn : null;
     if (!lastModalTrigger && document.activeElement instanceof HTMLElement) {
       lastModalTrigger = document.activeElement;
     }
@@ -4446,11 +5402,6 @@
             chosen.push(q);
             pickedIds.add(String(q.id));
           });
-      }
-      if (chosen.length < totalTarget) {
-        shuffle(pool.filter((q) => !pickedIds.has(String(q.id))))
-          .slice(0, totalTarget - chosen.length)
-          .forEach((q) => chosen.push(q));
       }
     }
     return chosen;
@@ -5635,7 +6586,7 @@
     }
 
     renderForm();
-    showPhotoModalDialog();
+    showPhotoModalDialog({ onCloseReturn: typeof o.onCloseReturn === "function" ? o.onCloseReturn : null });
   }
 
   // ==================== MANUAL QUIZ BUILDER & CBT ENGINE ====================
@@ -5669,7 +6620,7 @@
       ED: selectedPool.filter((q) => q.subject === "ED").length
     };
     const pickerChapters = allChapters.filter((c) => b.subjects.includes(normalizeQuizSubjectId(c.subjectId)));
-    const allTopics = ["ALL", ...Array.from(new Set(bank.filter((q) => b.subjects.includes(q.subject)).map((q) => q.topic)))];
+    const allTopics = ["ALL", ...Array.from(new Set(bank.filter((q) => b.subjects.includes(q.subject) && q.topic).map((q) => String(q.topic).trim()).filter(Boolean)))];
     if (!allTopics.includes(b.topic)) b.topic = "ALL";
     const chQuery = (b.chapterSearch || "").trim().toLowerCase();
 
@@ -6305,6 +7256,35 @@
         if (pickerTrigSpan) {
           pickerTrigSpan.textContent = b.chapters.length ? `+ अध्याय (${b.chapters.length})` : "+ अध्याय चुनें...";
         }
+        const chipsRow = document.getElementById("bldChChipsRow");
+        const pickerEl = document.getElementById("bldChapterPicker");
+        if (chipsRow) {
+          chipsRow.querySelectorAll("[data-remove-bld-ch], .bld-all-ch-hint").forEach((n) => n.remove());
+          if (b.chapters.length) {
+            b.chapters.forEach((cid) => {
+              const chObj = allChapters.find((c) => c.id === cid);
+              const lbl = chObj ? chObj.title : cid;
+              const chipBtn = document.createElement("button");
+              chipBtn.type = "button";
+              chipBtn.className = "check-chip";
+              chipBtn.setAttribute("data-remove-bld-ch", cid);
+              chipBtn.title = "फ़िल्टर हटाएँ";
+              chipBtn.style.cssText = "background:var(--primary-soft);border-color:var(--primary);color:var(--primary);";
+              chipBtn.textContent = `${lbl} ✕`;
+              chipBtn.addEventListener("click", () => {
+                b.chapters = b.chapters.filter((x) => x !== cid);
+                renderQuizHome(container);
+              });
+              chipsRow.insertBefore(chipBtn, pickerEl || null);
+            });
+          } else {
+            const hintSpan = document.createElement("span");
+            hintSpan.className = "bld-all-ch-hint";
+            hintSpan.style.cssText = "font-size:0.8rem;color:var(--text-muted);";
+            hintSpan.textContent = "सभी चुने गए विषयों के अध्याय शामिल हैं।";
+            chipsRow.insertBefore(hintSpan, pickerEl || null);
+          }
+        }
         const livePool = getLivePool();
         const totInp = document.getElementById("bldTotalQ");
         if (totInp) {
@@ -6818,13 +7798,14 @@
       timerMin = Math.max(15, Math.min(90, questions.length));
     }
 
+    const isOfficialMock = mode === "FULL_MOCK" || mode === "PYQ_FULL_MOCK" || mode === "AITT_SET_1" || mode === "AITT_SET_2" || mode === "AITT_SET_3";
     launchQuizWithConfig({
       questions,
       label,
       timerOn: true,
       timerMin,
-      marksCorrect: Number(loadPrefs().quizDefaultMarks) || 1,
-      negMarks: Number(loadPrefs().quizDefaultNegMarks) || 0,
+      marksCorrect: isOfficialMock ? 2 : (Number(loadPrefs().quizDefaultMarks) || 1),
+      negMarks: isOfficialMock ? 0 : (Number(loadPrefs().quizDefaultNegMarks) || 0),
       hintsEnabled: true,
       instantFeedback: false
     });
@@ -6989,7 +7970,7 @@
               <span class="meta-pill-muted">${escapeHtml(item.examYear)} • ${markingInfo}</span>
               <span class="meta-pill-muted">Quiz: ${escapeHtml(qz.quizId || "—")} • QID: ${escapeHtml(String(item.id))}</span>
             </div>
-            <h2 style="margin:6px 0 0;font-size:1.08rem;">${qz.label} — प्रश्न ${qz.idx + 1} / ${qz.questions.length}</h2>
+            <h2 style="margin:6px 0 0;font-size:1.08rem;">${escapeHtml(qz.label)} — प्रश्न ${qz.idx + 1} / ${qz.questions.length}</h2>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             ${timerBadge}
@@ -7383,7 +8364,7 @@
         <p>सही: <strong>${correct}</strong> | गलत: <strong>${wrong}</strong> | छोड़े गए: <strong>${skipped}</strong> &nbsp;|&nbsp; ${pct >= 33 ? "पासिंग सीमा (33%) से ऊपर!" : "अभी 33% से कम है — कमजोर टॉपिक दोहराएँ!"}</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${subHtml}</div>
         ${statusBannerHtml}
-        ${weakTopics.size ? `<div class="callout warn"><strong>दोहराने योग्य टॉपिक:</strong> ${Array.from(weakTopics).join(" • ")}</div>` : ""}
+        ${weakTopics.size ? `<div class="callout warn"><strong>दोहराने योग्य टॉपिक:</strong> ${escapeHtml(Array.from(weakTopics).join(" • "))}</div>` : ""}
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
           <button class="btn btn-primary" id="retakeQuizBtn">${IC.refresh} फिर से टेस्ट दें</button>
           ${wrongOrSkippedQs.length ? `<button class="btn btn-accent" id="retryWrongQuizBtn">${IC.zap} केवल गलत/छोड़े (${wrongOrSkippedQs.length}) दोहराएँ</button>` : ""}
@@ -7403,11 +8384,9 @@
       ${reviewHtml}
     `;
 
-    container.querySelectorAll("[data-res-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        qz.resultFilter = btn.getAttribute("data-res-filter") || "all";
-        renderQuizResult(container);
-      });
+    bindTablistArrowKeys(Array.from(container.querySelectorAll("[data-res-filter]")), (btn) => {
+      qz.resultFilter = btn.getAttribute("data-res-filter") || "all";
+      renderQuizResult(container);
     });
 
     document.getElementById("copyQuizFeedbackBtn")?.addEventListener("click", async () => {
@@ -7746,8 +8725,9 @@
     state.progress.hasStarted = true;
     saveProgress();
     const fcAwardKey = `${getLocalDateStr()}::${cardId}`;
-    if (!awardedFcIdsToday.has(fcAwardKey)) {
+    if (!awardedFcIdsToday.has(fcAwardKey) && !hasDailyAwardKey("fc", fcAwardKey)) {
       awardedFcIdsToday.add(fcAwardKey);
+      markDailyAwardKey("fc", fcAwardKey);
       recordStudyActivity("question", 1);
     }
 
@@ -8134,6 +9114,7 @@
         saveYearFilter("mix");
         syncYearFilterPills();
         syncHeaderBrandSub();
+        renderSubjectTree();
         updateSidebarProgress();
       }
       state.flashcardTag = "ALL";
@@ -8693,11 +9674,9 @@
       ${blocksHtml || `<div class="card" style="color:var(--text-muted);">इस फ़िल्टर श्रेणी में कोई मॉड्यूल नहीं है।</div>`}
     `;
 
-    container.querySelectorAll("[data-syl-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        syllabusFilterMode = btn.getAttribute("data-syl-filter") || "all";
-        renderSyllabus(container);
-      });
+    bindTablistArrowKeys(Array.from(container.querySelectorAll("[data-syl-filter]")), (btn) => {
+      syllabusFilterMode = btn.getAttribute("data-syl-filter") || "all";
+      renderSyllabus(container);
     });
 
     container.querySelectorAll("[data-chk-key]").forEach((cb) => {
@@ -8774,25 +9753,43 @@
     setInterval(checkStudyReminder, 30000);
   }
 
+  function escapeIcsText(str) {
+    return String(str || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, " ");
+  }
+
   function downloadReminderIcs(remInput) {
     const rawList = Array.isArray(remInput) ? remInput : remInput ? [remInput] : loadReminders();
     const enabledList = rawList.filter((r) => r.enabled);
     const events = enabledList.length ? enabledList : rawList.slice(0, 1);
     if (!events.length) return;
     const now = new Date();
-    const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+    const stampYmd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
     const dayCodes = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
     const vevents = events.flatMap((rem, idx) => {
       const [hh, mm] = (rem.time || "20:00").split(":");
-      const byDay = (rem.days && rem.days.length ? rem.days : [0, 1, 2, 3, 4, 5, 6]).map((d) => dayCodes[d]).join(",");
+      const remDays = rem.days && rem.days.length ? rem.days : [0, 1, 2, 3, 4, 5, 6];
+      const byDay = remDays.map((d) => dayCodes[d]).join(",");
+      let startOffset = 0;
+      for (let off = 0; off < 7; off++) {
+        if (remDays.includes((now.getDay() + off) % 7)) {
+          startOffset = off;
+          break;
+        }
+      }
+      const startDt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + startOffset);
+      const startYmd = `${startDt.getFullYear()}${String(startDt.getMonth() + 1).padStart(2, "0")}${String(startDt.getDate()).padStart(2, "0")}`;
       const meta = getReminderDisplayMeta(rem, false);
-      const safeSum = `${meta.iconSymbol ? meta.iconSymbol + " " : ""}${meta.baseTitle}`.replace(/[\r\n]/g, " ");
-      const safeDesc = (rem.message || "ITI Fitter Revision Time").replace(/[\r\n]/g, " ");
+      const safeSum = escapeIcsText(`${meta.iconSymbol ? meta.iconSymbol + " " : ""}${meta.baseTitle}`);
+      const safeDesc = escapeIcsText(rem.message || "ITI Fitter Revision Time");
       return [
         "BEGIN:VEVENT",
         `UID:iti-fitter-rem-${rem.id || idx}-${Date.now()}@local`,
-        `DTSTAMP:${ymd}T000000Z`,
-        `DTSTART:${ymd}T${hh}${mm}00`,
+        `DTSTAMP:${stampYmd}T000000Z`,
+        `DTSTART:${startYmd}T${hh}${mm}00`,
         "DURATION:PT15M",
         `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
         `SUMMARY:${safeSum}`,
@@ -8861,17 +9858,29 @@
       subSections: parsed.subSections && typeof parsed.subSections === "object" ? parsed.subSections : {},
       flashcards: parsed.flashcards && typeof parsed.flashcards === "object" ? parsed.flashcards : {},
       flashcardStars: parsed.flashcardStars && typeof parsed.flashcardStars === "object" ? parsed.flashcardStars : {},
-      customFlashcards: Array.isArray(parsed.customFlashcards) ? parsed.customFlashcards : [],
-      customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
-      savedQuizSets: Array.isArray(parsed.savedQuizSets) ? parsed.savedQuizSets : [],
-      customQuizCategories: Array.isArray(parsed.customQuizCategories) ? parsed.customQuizCategories : [],
+      customFlashcards: Array.isArray(parsed.customFlashcards)
+        ? parsed.customFlashcards.filter((c) => c && typeof c === "object" && typeof c.q === "string" && typeof c.a === "string")
+        : [],
+      customQuestions: Array.isArray(parsed.customQuestions)
+        ? parsed.customQuestions.filter((q) => q && typeof q === "object" && typeof q.q === "string" && Array.isArray(q.options) && q.options.length >= 2)
+        : [],
+      savedQuizSets: Array.isArray(parsed.savedQuizSets)
+        ? parsed.savedQuizSets.filter((s) => s && typeof s === "object" && typeof s.name === "string" && Array.isArray(s.questionIds))
+        : [],
+      customQuizCategories: Array.isArray(parsed.customQuizCategories)
+        ? parsed.customQuizCategories.filter((c) => typeof c === "string" && c.trim())
+        : [],
       questionBookmarks: parsed.questionBookmarks && typeof parsed.questionBookmarks === "object" ? parsed.questionBookmarks : {},
       wrongQuestionIds: parsed.wrongQuestionIds && typeof parsed.wrongQuestionIds === "object" ? parsed.wrongQuestionIds : {},
       chapterNotes: parsed.chapterNotes && typeof parsed.chapterNotes === "object" ? parsed.chapterNotes : {},
-      questionReports: Array.isArray(parsed.questionReports) ? parsed.questionReports : [],
+      questionReports: Array.isArray(parsed.questionReports)
+        ? parsed.questionReports.filter((r) => r && typeof r === "object")
+        : [],
       studyStats: { ...getDefaultStudyStats(), ...(parsed.studyStats && typeof parsed.studyStats === "object" ? parsed.studyStats : {}) },
       lastScore: parsed.lastScore || null,
-      quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+      quizHistory: Array.isArray(parsed.quizHistory)
+        ? parsed.quizHistory.filter((h) => h && typeof h === "object" && typeof h.label === "string")
+        : [],
       checklistChecks: parsed.checklistChecks && typeof parsed.checklistChecks === "object" ? parsed.checklistChecks : {}
     };
     saveProgress();
@@ -9125,7 +10134,7 @@
             <button type="button" class="icon-btn" id="streakInfoBtn" style="width:28px;height:28px;font-size:0.86rem;font-weight:800;" aria-expanded="${streakInfoOpen ? "true" : "false"}" title="GP व Streak नियम जानें">ⓘ</button>
           </div>
           <span class="badge ${streakSecuredToday ? "badge-green" : "badge-amber"}" style="padding:4px 10px;">
-            ${streakSecuredToday ? "✓ आज की Streak पक्की" : `⏳ ${streakRemainGP} GP बाकी`}
+            ${streakSecuredToday ? "✓ आज की Streak पक्की" : streakMinGPVal === 0 ? "⏳ आज ऐप सक्रिय करें" : `⏳ ${streakRemainGP} GP बाकी`}
           </span>
         </div>
 
@@ -9159,6 +10168,7 @@
             </select>
           </label>
         </div>
+        ${streakMinGPVal > streakGoalVal ? `<div class="callout warn" style="margin:6px 0 8px;font-size:0.82rem;">⚠️ ध्यान दें: न्यूनतम Streak GP (${streakMinGPVal}) आपके Daily Goal (${streakGoalVal}) से अधिक है।</div>` : ""}
 
         <div class="setting-rows-list">
           ${renderToggleRow({
@@ -9482,19 +10492,17 @@
     const backBtn = document.getElementById("settingsBackBtn");
     if (backBtn) backBtn.addEventListener("click", leaveSettings);
 
-    // Category filter tabs (instant toggle without re-rendering full DOM)
-    container.querySelectorAll("[data-settings-tab]").forEach((tabBtn) => {
-      tabBtn.addEventListener("click", () => {
-        activeSettingsTab = tabBtn.getAttribute("data-settings-tab") || "all";
-        container.querySelectorAll("[data-settings-tab]").forEach((b) => {
-          const isAct = b.getAttribute("data-settings-tab") === activeSettingsTab;
-          b.classList.toggle("active", isAct);
-          b.setAttribute("aria-selected", isAct ? "true" : "false");
-        });
-        container.querySelectorAll("[data-settings-sec]").forEach((sec) => {
-          const key = sec.getAttribute("data-settings-sec");
-          sec.classList.toggle("hidden", activeSettingsTab !== "all" && activeSettingsTab !== key);
-        });
+    // Category filter tabs (instant toggle without re-rendering full DOM + arrow keys)
+    bindTablistArrowKeys(Array.from(container.querySelectorAll("[data-settings-tab]")), (tabBtn) => {
+      activeSettingsTab = tabBtn.getAttribute("data-settings-tab") || "all";
+      container.querySelectorAll("[data-settings-tab]").forEach((b) => {
+        const isAct = b.getAttribute("data-settings-tab") === activeSettingsTab;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+      container.querySelectorAll("[data-settings-sec]").forEach((sec) => {
+        const key = sec.getAttribute("data-settings-sec");
+        sec.classList.toggle("hidden", activeSettingsTab !== "all" && activeSettingsTab !== key);
       });
     });
 
@@ -9617,6 +10625,8 @@
     document.getElementById("setResetStreakBtn")?.addEventListener("click", () => {
       if (!window.confirm("क्या आप अपना Streak, Best Streak और आज के GP रीसेट करना चाहते हैं?")) return;
       suppressAutoVisitStreak = true;
+      awardedTopicKeysToday.clear();
+      awardedFcIdsToday.clear();
       const keepGoal = getSyncedStudyStats().dailyGoal;
       state.progress.studyStats = { ...getDefaultStudyStats(), dailyGoal: keepGoal };
       saveProgress();
@@ -9762,6 +10772,8 @@
     });
     document.getElementById("setResetAllBtn").addEventListener("click", () => {
       if (!window.confirm("क्या आप वाकई अपनी पूरी प्रगति (अध्याय स्टेटस, टॉपिक्स, कस्टम प्रश्न, कस्टम फ्लैशकार्ड्स, सेव्ड सेट्स, श्रेणियाँ, नोट्स, बुकमार्क्स, Mistake Book, स्टडी स्टैट्स, क्विज़ इतिहास और सिलेबस चेकलिस्ट) रीसेट करना चाहते हैं?")) return;
+      awardedTopicKeysToday.clear();
+      awardedFcIdsToday.clear();
       state.progress = getDefaultProgress();
       saveProgress();
       renderSubjectTree();
@@ -9958,11 +10970,20 @@
       };
     }
 
+    function flushExpandedReminderDraft(list) {
+      if (!expandedReminderId || !document.getElementById("remEditBody")) return false;
+      const idx = list.findIndex((r) => String(r.id) === String(expandedReminderId));
+      if (idx < 0) return false;
+      list[idx] = collectExpandedRem(list[idx]);
+      return true;
+    }
+
     document.getElementById("remAddBtn")?.addEventListener("click", async () => {
       if ("Notification" in window && Notification.permission === "default") {
         try { await Notification.requestPermission(); } catch {}
       }
       const list = loadReminders();
+      flushExpandedReminderDraft(list);
       const newRem = createDefaultReminderItem({ enabled: true });
       list.push(newRem);
       saveReminders(list);
@@ -9974,6 +10995,8 @@
     container.querySelectorAll("[data-rem-toggle-edit]").forEach((el) => {
       el.addEventListener("click", () => {
         const rid = el.getAttribute("data-rem-toggle-edit");
+        const list = loadReminders();
+        if (flushExpandedReminderDraft(list)) saveReminders(list);
         expandedReminderId = String(expandedReminderId) === String(rid) ? null : rid;
         renderSettings(container);
       });
@@ -9987,10 +11010,12 @@
         }
         syncRemPermissionBadge();
         const list = loadReminders();
+        flushExpandedReminderDraft(list);
         const item = list.find((r) => String(r.id) === String(rid));
         if (item) {
           item.enabled = Boolean(e.target.checked);
           saveReminders(list);
+          if (item.enabled) checkStudyReminder();
           showToast(item.enabled ? "रिमाइंडर चालू हो गया।" : "रिमाइंडर बंद कर दिया गया।");
         }
       });
@@ -10149,17 +11174,38 @@
         return;
       }
       try {
-        let hasUpdate = false;
+        let waitingSw = null;
         if ("serviceWorker" in navigator) {
           const reg = await navigator.serviceWorker.getRegistration();
           if (reg) {
             await reg.update();
-            hasUpdate = Boolean(reg.waiting || reg.installing);
+            waitingSw = reg.waiting;
+            if (!waitingSw && reg.installing) {
+              waitingSw = await new Promise((resolve) => {
+                const inst = reg.installing;
+                const timer = setTimeout(() => resolve(reg.waiting || null), 5000);
+                inst.addEventListener("statechange", () => {
+                  if (inst.state === "installed") {
+                    clearTimeout(timer);
+                    resolve(reg.waiting || inst);
+                  } else if (inst.state === "redundant") {
+                    clearTimeout(timer);
+                    resolve(null);
+                  }
+                });
+              });
+            }
           }
         }
-        if (hasUpdate) {
-          if (msgEl) msgEl.textContent = "🔄 नया वर्ज़न उपलब्ध है — पेज रीलोड हो रहा है...";
-          setTimeout(() => location.reload(), 600);
+        if (waitingSw) {
+          const swVer = await querySwWorkerVersion(waitingSw);
+          if (swVer && swVer === APP_VERSION) {
+            waitingSw.postMessage({ type: "SKIP_WAITING" });
+            if (msgEl) msgEl.textContent = `✅ आपका ऐप पहले से नवीनतम वर्ज़न (${APP_VERSION}) पर है।`;
+            return;
+          }
+          if (msgEl) msgEl.textContent = "🔄 नया वर्ज़न तैयार है — पेज रीलोड हो रहा है...";
+          activateWaitingSwAndReload(waitingSw);
         } else {
           if (msgEl) msgEl.textContent = `✅ आपका ऐप पहले से नवीनतम वर्ज़न (${APP_VERSION}) पर है।`;
         }
@@ -10226,7 +11272,11 @@
       if (box) box.classList.remove("mobile-open");
       drop.classList.add("hidden");
       activeIdx = -1;
-      if (m.kind === "note") {
+      if (m.kind === "tool") {
+        activeToolsLabCategory = "all";
+        activeToolsLabSelected = m.toolId;
+        switchView("tools");
+      } else if (m.kind === "note") {
         openChapter(m.id, m.subId || null);
       } else if (m.kind === "formula") {
         cheatsheetSearchQuery = m.query || rawQ;
@@ -10329,7 +11379,11 @@
         bankMatches.push({ kind: "pyqbank", badge: "PYQ", title: `CBT PYQ Bank में "${raw}" खोजें`, sub: `${pyqHits.length} मिलते-जुलते PYQ प्रश्न` });
       }
 
-      currentResults = [...noteMatches.slice(0, 6), ...formulaMatches, ...fcMatches, ...bankMatches].slice(0, 12);
+      const toolMatches = TOOL_CATALOG.filter((t) => `${t.title} ${t.desc} ${t.badge}`.toLowerCase().includes(q))
+        .slice(0, 3)
+        .map((t) => ({ kind: "tool", badge: "टूल लैब", toolId: t.id, title: t.title, sub: `${t.badge} • Interactive Simulator / Calculator` }));
+
+      currentResults = [...toolMatches, ...noteMatches.slice(0, 6), ...formulaMatches, ...fcMatches, ...bankMatches].slice(0, 12);
 
       if (!currentResults.length) {
         drop.innerHTML = `<div class="search-item"><div class="search-item-title">कोई परिणाम नहीं मिला</div></div>`;
@@ -10480,7 +11534,55 @@
     }
   }
 
-  function showSwUpdateBanner() {
+  let swReloadPending = false;
+
+  function querySwWorkerVersion(worker) {
+    return new Promise((resolve) => {
+      if (!worker || typeof MessageChannel === "undefined") {
+        resolve(null);
+        return;
+      }
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          resolve(null);
+        }
+      }, 350);
+      try {
+        const ch = new MessageChannel();
+        ch.port1.onmessage = (ev) => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            resolve((ev.data && ev.data.version) || null);
+          }
+        };
+        worker.postMessage({ type: "GET_VERSION" }, [ch.port2]);
+      } catch {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(null);
+        }
+      }
+    });
+  }
+
+  function activateWaitingSwAndReload(waitingWorker) {
+    swReloadPending = true;
+    if (waitingWorker) {
+      try { waitingWorker.postMessage({ type: "SKIP_WAITING" }); } catch {}
+    } else {
+      location.reload();
+      return;
+    }
+    setTimeout(() => {
+      if (swReloadPending) location.reload();
+    }, 1500);
+  }
+
+  function showSwUpdateBanner(waitingWorker) {
     if (document.getElementById("appUpdateBanner")) return;
     const el = document.createElement("div");
     el.id = "appUpdateBanner";
@@ -10494,25 +11596,46 @@
       </div>
     `;
     document.body.appendChild(el);
-    document.getElementById("swReloadNowBtn")?.addEventListener("click", () => location.reload());
+    document.getElementById("swReloadNowBtn")?.addEventListener("click", () => {
+      activateWaitingSwAndReload(waitingWorker);
+    });
     document.getElementById("swDismissBtn")?.addEventListener("click", () => el.remove());
+  }
+
+  async function handleWaitingServiceWorker(worker) {
+    if (!worker || !navigator.serviceWorker.controller) return;
+    const swVer = await querySwWorkerVersion(worker);
+    if (swVer && swVer === APP_VERSION) {
+      // Page already loaded the matching version (e.g. first load or transition from network-first SW):
+      // activate quietly without showing a false "update available" banner after update!
+      try { worker.postMessage({ type: "SKIP_WAITING" }); } catch {}
+      return;
+    }
+    showSwUpdateBanner(worker);
   }
 
   function setupPWA() {
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (swReloadPending) {
+          swReloadPending = false;
+          location.reload();
+        }
+      });
+
       navigator.serviceWorker
         .register("./sw.js")
         .then((reg) => {
           if (!reg) return;
           if (reg.waiting && navigator.serviceWorker.controller) {
-            showSwUpdateBanner();
+            handleWaitingServiceWorker(reg.waiting);
           }
           reg.addEventListener("updatefound", () => {
             const nw = reg.installing;
             if (!nw) return;
             nw.addEventListener("statechange", () => {
               if (nw.state === "installed" && navigator.serviceWorker.controller) {
-                showSwUpdateBanner();
+                handleWaitingServiceWorker(reg.waiting || nw);
               }
             });
           });
@@ -10680,6 +11803,12 @@
   }
 
   function closePhotoModal(popHistory) {
+    const nextReturn = pendingModalCloseReturn;
+    pendingModalCloseReturn = null;
+    if (typeof nextReturn === "function") {
+      nextReturn();
+      return;
+    }
     document.getElementById("photoModal").classList.add("hidden");
     syncOverlayLock();
     if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
@@ -10779,7 +11908,6 @@
     maybeAwardZeroThresholdStreak();
     syncTopbarStreakUI();
 
-    document.getElementById("themeToggleBtn")?.addEventListener("click", toggleTheme);
     document.getElementById("topbarStreakBtn")?.addEventListener("click", (e) => {
       e.stopPropagation();
       const pop = document.getElementById("topbarStreakPopover");
@@ -10791,6 +11919,7 @@
         renderTopbarStreakPopover();
         pop.classList.remove("hidden");
         btn.setAttribute("aria-expanded", "true");
+        setTimeout(() => document.getElementById("streakPopSettingsBtn")?.focus(), 0);
       } else {
         closeTopbarStreakPopover();
       }
@@ -10848,6 +11977,7 @@
         const trig = document.getElementById("bldChapterPickerBtn");
         if (dd) dd.classList.add("hidden");
         if (trig) trig.setAttribute("aria-expanded", "false");
+        if (state.view === "quiz" && !state.quiz) renderQuizHome(document.getElementById("mainContent"));
       }
     });
     document.getElementById("sidebar")?.addEventListener("scroll", closeKebabMenu, { passive: true });
@@ -10884,6 +12014,7 @@
         const stPop = document.getElementById("topbarStreakPopover");
         if (stPop && !stPop.classList.contains("hidden")) {
           closeTopbarStreakPopover();
+          document.getElementById("topbarStreakBtn")?.focus();
           return;
         }
         if (document.getElementById("sidebarKebabMenu")) {
@@ -10896,6 +12027,7 @@
           const trig = document.getElementById("bldChapterPickerBtn");
           if (dd) dd.classList.add("hidden");
           if (trig) trig.setAttribute("aria-expanded", "false");
+          if (state.view === "quiz" && !state.quiz) renderQuizHome(document.getElementById("mainContent"));
           return;
         }
         const modal = document.getElementById("photoModal");
@@ -11009,12 +12141,27 @@
     const initialCh = params.get("ch");
     const initialSub = params.get("sub");
     const initialFc = params.get("fc");
-    const validViews = new Set(["dashboard", "qbank", "pyqbank", "quiz", "flashcards", "cheatsheet", "syllabus", "settings", "notes-current"]);
+    const initialTool = params.get("tool");
+    const validViews = new Set(["dashboard", "qbank", "pyqbank", "quiz", "flashcards", "cheatsheet", "tools", "syllabus", "settings", "notes-current"]);
 
     if (initialPreset === "FULL_MOCK") {
       startPresetQuiz("FULL_MOCK");
     } else if (initialCh && window.ITI_NOTES[initialCh]) {
+      const isY2Ch = /^(tt2|es2|wcs2|ed2|pr2)_/.test(initialCh);
+      if ((isY2Ch && state.yearFilter === "y1") || (!isY2Ch && state.yearFilter === "y2")) {
+        state.yearFilter = "mix";
+        saveYearFilter("mix");
+        syncYearFilterPills();
+        syncHeaderBrandSub();
+        renderSubjectTree();
+        updateSidebarProgress();
+      }
       openChapter(initialCh, initialSub || null);
+    } else if (initialView === "tools") {
+      if (initialTool && TOOL_CATALOG.some((t) => t.id === initialTool)) {
+        activeToolsLabSelected = initialTool;
+      }
+      switchView("tools");
     } else if (initialFc) {
       const fcObj = getAllFlashcardsMerged().find((f) => String(f.id) === String(initialFc));
       if (fcObj) {

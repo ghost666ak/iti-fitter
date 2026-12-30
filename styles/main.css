@@ -9,7 +9,7 @@
   --primary: #1d4ed8;
   --primary-soft: #dbeafe;
   --btn-primary-bg: #1d4ed8;
-  --accent: #b45309;
+  --accent: #92400e;
   --accent-soft: #fef3c7;
   --btn-accent-bg: #b45309;
   --success: #15803d;
@@ -1013,6 +1013,67 @@ th { background: var(--surface-alt); font-weight: 700; }
   border-radius: 8px;
   font-weight: 700;
   font-size: 0.96rem;
+}
+.sim-stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sim-svg-stage {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+}
+.tools-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.tool-hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tool-hub-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.tool-hub-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+.wheel-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.wheel-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 /* Premium Flashcards */
@@ -2813,6 +2874,15 @@ body.reduce-motion *::after {
   .topbar-streak-btn {
     padding: 0 8px;
     font-size: 0.82rem;
+  }
+}
+@media (max-width: 480px) {
+  .topbar-streak-popover {
+    position: fixed;
+    top: calc(var(--topbar-h) + 6px);
+    right: 10px;
+    left: auto;
+    width: min(300px, calc(100vw - 20px));
   }
 }
 @media (max-width: 900px) {
