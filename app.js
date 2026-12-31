@@ -179,7 +179,6 @@
       autoMarkReadOnNext: true,
       notesFontSize: "normal", // small | normal | large
       reduceMotion: false,
-      showDailyGoalCard: true,
       showStreakBadge: true,
       quizDefaultSource: "all", // official | pyq | all
       quizDefaultTotalQ: 20,
@@ -751,12 +750,12 @@
     const goalDone = goalVal === 0 ? securedToday : doneUnits >= goalVal;
     const goalPct = goalVal === 0 ? 100 : Math.min(100, Math.round((doneUnits / goalVal) * 100));
     const remainForStreak = Math.max(0, goalVal - doneUnits);
-    const goalText = goalVal === 0 ? `${doneUnits} GP` : `${doneUnits} / ${goalVal} GP`;
+    const goalText = goalVal === 0 ? `${doneUnits} पाठ` : `${doneUnits} / ${goalVal} पाठ`;
     const icon = goalDone ? "🎯" : "🔥";
     const statusText = securedToday
       ? "✓ आज पक्का"
       : (stStats.streak > 0 || doneUnits > 0) && remainForStreak > 0
-      ? `⏳ ${remainForStreak} GP बाकी`
+      ? `📖 ${remainForStreak} पाठ बाकी`
       : "";
     return { stStats, goalVal, minGP: goalVal, doneUnits, goalPct, goalText, securedToday, goalDone, remainForStreak, icon, statusText };
   }
@@ -829,35 +828,6 @@
     if (pop && !pop.classList.contains("hidden")) {
       renderTopbarStreakPopover();
     }
-  }
-
-  function syncDashboardStreakCardDOM() {
-    if (state.view !== "dashboard") return;
-    const m = getStreakMeta();
-
-    const badgeWrap = document.getElementById("dashStreakBadgeWrap");
-    if (badgeWrap) {
-      badgeWrap.classList.toggle("is-goal-done", m.goalDone);
-      const icoEl = document.getElementById("dashStreakIcon");
-      if (icoEl) icoEl.textContent = m.icon;
-      const scEl = document.getElementById("dashStreakCountText");
-      if (scEl) scEl.textContent = String(m.stStats.streak);
-    }
-    const ssEl = document.getElementById("dashStreakStateText");
-    if (ssEl) {
-      ssEl.textContent = m.statusText;
-      ssEl.classList.toggle("hidden", !m.statusText);
-      ssEl.classList.toggle("is-done", m.securedToday);
-      ssEl.classList.toggle("is-pending", !m.securedToday && Boolean(m.statusText));
-    }
-    const qTxtEl = document.getElementById("dashDailyQText");
-    if (qTxtEl) qTxtEl.textContent = m.goalText;
-    const detEl = document.getElementById("dashDailyDetailText");
-    if (detEl) detEl.textContent = `${m.stStats.dailyQuestions} प्रश्न • ${m.stStats.dailyTopics} टॉपिक (+1 GP प्रत्येक)`;
-    const pillEl = document.getElementById("dashGoalDonePill");
-    if (pillEl) pillEl.classList.toggle("hidden", !m.goalDone);
-    const barEl = document.getElementById("dashGoalBarFill");
-    if (barEl) barEl.style.width = `${m.goalPct}%`;
   }
 
   function recordQuestionOutcome(qid, isCorrect) {
@@ -1138,10 +1108,7 @@
     const all = getVisibleChaptersFlat();
     if (!all.length) return getAllChaptersFlat()[0];
     if (!state.progress.hasStarted) {
-      const firstSubs = getChapterSubSections(all[0].id);
-      return !state.fastTrackMode && firstSubs.length
-        ? { ...all[0], subSectionId: firstSubs[0].id, subTitle: firstSubs[0].title }
-        : { ...all[0], subSectionId: null, subTitle: null };
+      return { ...all[0], subSectionId: null, subTitle: null };
     }
     if (!state.fastTrackMode) {
       const curChId = state.view === "notes" ? state.currentChapterId : null;
@@ -1151,6 +1118,10 @@
         if (chSt === "practised" || chSt === "mastered") continue;
         const subs = getChapterSubSections(ch.id);
         if (subs.length) {
+          const hasAnyDone = subs.some((s) => getSubSectionState(ch.id, s.id) === "done");
+          if (chSt === "not_started" && !hasAnyDone && !(curChId === ch.id && !curSubId)) {
+            return { ...ch, subSectionId: null, subTitle: null };
+          }
           const nextSub = subs.find((s) => {
             if (getSubSectionState(ch.id, s.id) === "done") return false;
             if (curChId === ch.id && curSubId === s.id) return false;
@@ -1995,7 +1966,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function openChapter(chapterId, subSectionId) {
+  function openChapter(chapterId, subSectionId, opts) {
     closeKebabMenu();
     if (fcAnimTimerId) {
       clearTimeout(fcAnimTimerId);
@@ -2030,7 +2001,19 @@
     saveProgress();
     setActiveNavTabs();
     renderSubjectTree();
-    renderChapter(document.getElementById("mainContent"), chapterId, resolvedSubId);
+    const mainEl = document.getElementById("mainContent");
+    renderChapter(mainEl, chapterId, resolvedSubId);
+    const scrollToolId = opts && opts.scrollToTool ? String(opts.scrollToTool) : "";
+    if (scrollToolId) {
+      const legacyMap = { vernier: "#vernierSimMount", micrometer: "#micrometerSimMount", bevel: "#bevelSimMount" };
+      const targetEl = mainEl.querySelector(`[data-tool-widget="${scrollToolId}"]`) || (legacyMap[scrollToolId] ? mainEl.querySelector(legacyMap[scrollToolId]) : null);
+      if (targetEl && typeof targetEl.scrollIntoView === "function") {
+        setTimeout(() => {
+          try { targetEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch {}
+        }, 40);
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -2051,9 +2034,10 @@
       : null;
 
     const firstCh = all[0] || { id: state.currentChapterId || "tt_1_safety", title: "अध्याय" };
+    const nextIsSummary = !nextTopic.subTitle && !state.fastTrackMode && getChapterSubSections(nextTopic.id).length > 0;
     const primaryCtaHtml = !state.progress.hasStarted
-      ? `<button class="btn btn-primary" data-open-ch="${firstCh.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.play} शुरू करें (${nextTopic.subTitle || firstCh.title})</button>`
-      : `<button class="btn btn-primary" data-open-ch="${nextTopic.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.zap} अगला टॉपिक: ${nextTopic.subTitle || nextTopic.title}</button>`;
+      ? `<button class="btn btn-primary" data-open-ch="${firstCh.id}" data-open-sub="">${IC.play} शुरू करें (${firstCh.title} Summary)</button>`
+      : `<button class="btn btn-primary" data-open-ch="${nextTopic.id}" data-open-sub="${nextTopic.subSectionId || ""}">${IC.zap} ${nextTopic.subTitle ? `अगला टॉपिक: ${nextTopic.subTitle}` : `अगला अध्याय: ${nextTopic.title}${nextIsSummary ? " (Summary)" : ""}`}</button>`;
 
     const resumeCtaHtml =
       state.progress.hasStarted && lastCh && (lastCh.id !== nextTopic.id || (state.progress.lastSubSectionId || null) !== (nextTopic.subSectionId || null))
@@ -2117,8 +2101,8 @@
         : state.yearFilter === "mix"
           ? "ITI Fitter (Year 1 + Year 2) — संपूर्ण अध्ययन पोर्टल"
           : "ITI Fitter Year 1 CBT — संपूर्ण अध्ययन व परीक्षा तैयारी";
-    const toolShortcutId = state.yearFilter === "y2" ? "tt2_2_precision_surface" : "tt_5_micrometer";
-    const toolShortcutLbl = state.yearFilter === "y2" ? "Sine Bar, Lapping &amp; Honing (Year 2)" : "Micrometer (0.01 mm LC &amp; Simulator)";
+    const toolShortcutTarget = state.yearFilter === "y2" ? "sine-bar" : "micrometer";
+    const toolShortcutLbl = state.yearFilter === "y2" ? "Sine Bar &amp; Slip Gauge Simulator (Year 2)" : "Micrometer (0.01 mm Simulator)";
     const mockBtnTitle = state.yearFilter === "y2" ? "Year 2 Practice Mock Test" : "75-प्रश्न Full CBT Mock Test";
     const sprintTitle =
       state.yearFilter === "y2"
@@ -2148,45 +2132,8 @@
       })
       .join("");
 
-    const m = getStreakMeta();
-    const stStats = m.stStats;
-    const goalVal = m.goalVal;
-    const doneUnits = m.doneUnits;
-    const goalPct = m.goalPct;
     const mistakeCount = getMistakeQuestions().length;
     const bookmarkCount = getBookmarkedQuestions().length;
-
-    const dashPrefs = loadPrefs();
-    const showGoalCard = dashPrefs.showDailyGoalCard !== false;
-    const showStreak = dashPrefs.showStreakBadge !== false;
-    const goalCardHtml = showGoalCard
-      ? `
-      <div class="card streak-goal-card">
-        <div class="streak-goal-row">
-          <div class="streak-goal-left">
-            ${
-              showStreak
-                ? `<span class="streak-pill-badge ${m.goalDone ? "is-goal-done" : ""}" id="dashStreakBadgeWrap"><span id="dashStreakIcon" aria-hidden="true">${m.icon}</span> <span id="dashStreakCountText">${stStats.streak}</span> दिन</span>`
-                : ""
-            }
-            <span class="streak-goal-label">${m.goalVal === 0 ? "आज:" : "लक्ष्य:"} <strong id="dashDailyQText">${m.goalText}</strong></span>
-          </div>
-          <div class="streak-goal-right">
-            ${
-              showStreak && m.statusText
-                ? `<span class="streak-state-chip ${m.securedToday ? "is-done" : "is-pending"}" id="dashStreakStateText">${m.statusText}</span>`
-                : `<span class="streak-state-chip hidden" id="dashStreakStateText"></span>`
-            }
-            <span class="badge badge-green ${m.goalDone ? "" : "hidden"}" id="dashGoalDonePill">🎯 पूरा!</span>
-          </div>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="dashGoalBarFill" style="width:${goalPct}%;"></div>
-        </div>
-        <div class="streak-goal-sub" id="dashDailyDetailText">${stStats.dailyQuestions} प्रश्न • ${stStats.dailyTopics} टॉपिक (+1 GP प्रत्येक)</div>
-      </div>
-    `
-      : "";
 
     container.innerHTML = `
       ${reminderBannerHtml}
@@ -2203,8 +2150,6 @@
           <button class="btn" id="dashFlashBtn">${IC.cards} Flashcards</button>
         </div>
       </section>
-
-      ${goalCardHtml}
 
       <div class="grid-4" style="margin-bottom:18px;">
         <div class="stat-box">
@@ -2248,8 +2193,8 @@
           <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">मोबाइल पर ऑफ़लाइन पढ़ें, प्रगति का बैकअप लें या अगले टॉपिक से शुरू करें:</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button class="btn btn-primary" id="dashToolsLabBtn">${IC.tool} इंटरैक्टिव टूल्स लैब (11 सिम्युलेटर व कैलकुलेटर)</button>
+            <button class="btn" id="dashQuickToolBtn">${IC.ruler} ${toolShortcutLbl}</button>
             <button class="btn" id="dashReadingChallengeBtn">${IC.zap} Scale Reading Challenge (Vernier / Micrometer / Bevel)</button>
-            <button class="btn" data-open-ch="${toolShortcutId}">${IC.ruler} ${toolShortcutLbl}</button>
             <button class="btn" id="dashStartMockBtn">${IC.award} ${mockBtnTitle}</button>
             <button class="btn" id="dashCheatBtn">${IC.noteDoc} Master Formula Cheat Sheet</button>
             ${mistakeCount ? `<button class="btn btn-danger-outline" id="dashMistakeQuizBtn">❌ Mistake Book Quiz (${mistakeCount})</button>` : ""}
@@ -2317,6 +2262,11 @@
       });
     });
     document.getElementById("dashToolsLabBtn")?.addEventListener("click", () => switchView("tools"));
+    document.getElementById("dashQuickToolBtn")?.addEventListener("click", () => {
+      activeToolsLabCategory = "all";
+      activeToolsLabSelected = toolShortcutTarget;
+      switchView("tools");
+    });
     document.getElementById("dashReadingChallengeBtn")?.addEventListener("click", () => openReadingChallengeModal("vernier"));
     document.getElementById("dashMistakeQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("mistakes"));
     document.getElementById("dashBookmarkQuizBtn")?.addEventListener("click", () => launchSpecialQuestionPoolQuiz("bookmarks"));
@@ -3324,10 +3274,17 @@
         </div>
       `;
     } else {
+      const firstSub = !state.fastTrackMode && subs.length ? subs[0] : null;
       footerNavHtml = `
         <div class="chapter-footer-nav">
           ${prevCh ? `<button class="btn" id="prevChBtn">${ICON_PREV} पिछला: ${prevCh.title}</button>` : ""}
-          ${nextCh ? `<button class="btn btn-primary" id="nextChBtn" style="${!prevCh ? "margin-left:auto;" : ""}">अगला: ${nextCh.title} ${ICON_NEXT}</button>` : ""}
+          ${
+            firstSub
+              ? `<button class="btn btn-primary" id="nextSubFromSummaryBtn" style="${!prevCh ? "margin-left:auto;" : ""}">अगला टॉपिक: ${firstSub.title} ${ICON_NEXT}</button>`
+              : nextCh
+              ? `<button class="btn btn-primary" id="nextChBtn" style="${!prevCh ? "margin-left:auto;" : ""}">अगला: ${nextCh.title} ${ICON_NEXT}</button>`
+              : ""
+          }
         </div>
       `;
     }
@@ -3540,6 +3497,9 @@
     }
 
     if (prevCh) document.getElementById("prevChBtn")?.addEventListener("click", () => openChapter(prevCh.id, null));
+    document.getElementById("nextSubFromSummaryBtn")?.addEventListener("click", () => {
+      if (subs.length) openChapter(chapterId, subs[0].id);
+    });
     if (nextCh) {
       document.getElementById("nextChBtn")?.addEventListener("click", () => {
         if (isSubView && activeSub && loadPrefs().autoMarkReadOnNext) {
@@ -3578,67 +3538,100 @@
       const x = leftX + i * pxPerMm;
       const isTen = i % 10 === 0;
       const isFive = i % 5 === 0;
-      const h = isTen ? 20 : (isFive ? 14 : 9);
+      const h = isTen ? 24 : (isFive ? 16 : 9);
       const isMsr = !hideLegend && i === m;
       const isMatch = !hideLegend && i === matchMm;
       const col = isMatch ? "#dc2626" : (isMsr ? "#15803d" : "#0f172a");
-      mainTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2 : (isTen ? 1.5 : 0.9)}"/>`;
+      mainTicks += `<line x1="${x.toFixed(1)}" y1="60" x2="${x.toFixed(1)}" y2="${60 - h}" stroke="${col}" stroke-width="${isMatch || isMsr ? 2.2 : (isTen ? 2.1 : isFive ? 1.45 : 0.95)}"/>`;
       if (isTen) {
-        mainTicks += `<text x="${x.toFixed(1)}" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${i}</text>`;
+        mainTicks += `<text x="${x.toFixed(1)}" y="31" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">${i}</text>`;
       }
     }
 
     let vTicks = "";
     for (let k = 0; k <= 50; k++) {
       const x = vZeroX + k * 0.98 * pxPerMm;
-      const isMajor = k % 5 === 0;
+      const isTen = k % 10 === 0;
+      const isFive = k % 5 === 0;
       const isMatch = !hideLegend && k === v;
-      const h = isMajor ? 17 : 11;
-      const col = isMatch ? "#dc2626" : (k === 0 ? "#15803d" : "#1e293b");
-      vTicks += `<line x1="${x.toFixed(1)}" y1="66" x2="${x.toFixed(1)}" y2="${66 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2 : (isMajor ? 1.3 : 0.8)}"/>`;
-      if (k % 10 === 0) {
-        vTicks += `<text x="${x.toFixed(1)}" y="97" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${k}</text>`;
+      const h = isTen ? 19 : (isFive ? 14 : 9);
+      const col = isMatch ? "#dc2626" : (k === 0 ? "#15803d" : "#0f172a");
+      vTicks += `<line x1="${x.toFixed(1)}" y1="66" x2="${x.toFixed(1)}" y2="${66 + h}" stroke="${col}" stroke-width="${isMatch || k === 0 ? 2.2 : (isTen ? 1.9 : isFive ? 1.35 : 0.85)}"/>`;
+      if (isTen) {
+        vTicks += `<text x="${x.toFixed(1)}" y="97" text-anchor="middle" font-size="8.5" font-weight="800" fill="${k === 0 ? "#15803d" : "#0f172a"}">${k}</text>`;
       }
     }
 
-    // 10x Zoom Coincidence Loupe centered on matching VSD so 0.02 mm alignment is clearly readable by eye
-    const loupeCenterMm = totalPosMm + v * 0.98;
-    const loupePxPerMm = 36;
-    const loupeCenterX = 290;
-    const minVisibleMm = Math.max(0, Math.floor(loupeCenterMm - 3));
-    const maxVisibleMm = Math.min(114, Math.ceil(loupeCenterMm + 3));
+    // Zoom A: 0-mark MSR Loupe (left box: x=16..268, center=142)
+    const zeroLoupePx = 24;
+    const zeroCenterX = 142;
+    const zeroCenterMm = m + 0.5;
+    let zeroMain = "";
+    for (let i = Math.max(0, m - 4); i <= Math.min(114, m + 4); i++) {
+      const lx = zeroCenterX + (i - zeroCenterMm) * zeroLoupePx;
+      if (lx < 24 || lx > 260) continue;
+      const isTen = i % 10 === 0;
+      const isFive = i % 5 === 0;
+      const isMsr = !hideLegend && i === m;
+      const col = isMsr ? "#15803d" : "#0f172a";
+      zeroMain += `<line x1="${lx.toFixed(1)}" y1="158" x2="${lx.toFixed(1)}" y2="${isTen ? 136 : isFive ? 142 : 148}" stroke="${col}" stroke-width="${isMsr ? 2.3 : (isTen ? 2.2 : isFive ? 1.6 : 1.15)}"/>`;
+      if (isFive || isMsr) {
+        zeroMain += `<text x="${lx.toFixed(1)}" y="133" text-anchor="middle" font-size="8.5" font-weight="800" fill="${col}">${i}</text>`;
+      }
+    }
+    let zeroVern = "";
+    for (let k = 0; k <= 4; k++) {
+      const lx = zeroCenterX + (totalPosMm + k * 0.98 - zeroCenterMm) * zeroLoupePx;
+      if (lx < 24 || lx > 260) continue;
+      const col = k === 0 ? "#15803d" : "#1d4ed8";
+      zeroVern += `<line x1="${lx.toFixed(1)}" y1="162" x2="${lx.toFixed(1)}" y2="${k === 0 ? 182 : 175}" stroke="${col}" stroke-width="${k === 0 ? 2.3 : 1.3}"/>`;
+      if (k === 0) {
+        zeroVern += `<text x="${lx.toFixed(1)}" y="191" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">0</text>`;
+      }
+    }
+
+    // Zoom B: High-magnification Coincidence Loupe (right box: x=284..564, center=424)
+    const centerShift = hideLegend ? (((m + v) % 3) - 1) : 0;
+    const loupeCenterK = Math.min(48, Math.max(2, v + centerShift));
+    const loupeCenterMm = totalPosMm + loupeCenterK * 0.98;
+    const loupePxPerMm = 54;
+    const loupeCenterX = 424;
+    const minVisibleMm = Math.max(0, Math.floor(loupeCenterMm - 2.6));
+    const maxVisibleMm = Math.min(114, Math.ceil(loupeCenterMm + 2.6));
     let loupeMain = "";
     for (let i = minVisibleMm; i <= maxVisibleMm; i++) {
       const lx = loupeCenterX + (i - loupeCenterMm) * loupePxPerMm;
-      if (lx < 168 || lx > 412) continue;
+      if (lx < 292 || lx > 556) continue;
       const isTen = i % 10 === 0;
       const isFive = i % 5 === 0;
       const col = !hideLegend && i === matchMm ? "#dc2626" : "#0f172a";
-      loupeMain += `<line x1="${lx.toFixed(1)}" y1="154" x2="${lx.toFixed(1)}" y2="${isTen ? 136 : isFive ? 140 : 144}" stroke="${col}" stroke-width="${!hideLegend && i === matchMm ? 2.2 : 1.4}"/>`;
-      if (isFive || i === matchMm) {
-        loupeMain += `<text x="${lx.toFixed(1)}" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="${col}">${i}</text>`;
+      loupeMain += `<line x1="${lx.toFixed(1)}" y1="158" x2="${lx.toFixed(1)}" y2="${isTen ? 136 : isFive ? 142 : 148}" stroke="${col}" stroke-width="${!hideLegend && i === matchMm ? 2.3 : (isTen ? 2.2 : isFive ? 1.6 : 1.25)}"/>`;
+      if (isFive || (!hideLegend && i === matchMm)) {
+        loupeMain += `<text x="${lx.toFixed(1)}" y="133" text-anchor="middle" font-size="8.5" font-weight="800" fill="${col}">${i}</text>`;
       }
     }
     let loupeVernier = "";
-    const kStart = Math.max(0, v - 3);
-    const kEnd = Math.min(50, v + 3);
+    const kStart = Math.max(0, loupeCenterK - 2);
+    const kEnd = Math.min(50, loupeCenterK + 2);
     for (let k = kStart; k <= kEnd; k++) {
       const vPosMm = totalPosMm + k * 0.98;
       const lx = loupeCenterX + (vPosMm - loupeCenterMm) * loupePxPerMm;
-      if (lx < 168 || lx > 412) continue;
+      if (lx < 292 || lx > 556) continue;
       const isMatch = !hideLegend && k === v;
+      const isFive = k % 5 === 0;
       const col = isMatch ? "#dc2626" : "#1d4ed8";
-      loupeVernier += `<line x1="${lx.toFixed(1)}" y1="158" x2="${lx.toFixed(1)}" y2="${k % 5 === 0 ? 176 : 171}" stroke="${col}" stroke-width="${isMatch ? 2.3 : 1.4}"/>`;
-      loupeVernier += `<text x="${lx.toFixed(1)}" y="186" text-anchor="middle" font-size="8.5" font-weight="${isMatch ? "800" : "700"}" fill="${col}">${k}</text>`;
+      loupeVernier += `<line x1="${lx.toFixed(1)}" y1="162" x2="${lx.toFixed(1)}" y2="${isFive ? 180 : 174}" stroke="${col}" stroke-width="${isMatch ? 2.4 : (isFive ? 1.9 : 1.35)}"/>`;
+      loupeVernier += `<text x="${lx.toFixed(1)}" y="191" text-anchor="middle" font-size="8.5" font-weight="${isMatch || isFive ? "800" : "700"}" fill="${col}">${k}</text>`;
     }
 
     const matchX = vZeroX + v * 0.98 * pxPerMm;
     const footerLine = hideLegend
-      ? `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">LC = 0.02 mm • Green '0' से पहले का Main mm + नीचे Zoom Loupe में सीध मिलने वाली Vernier लाइन पढ़ें</text>`
+      ? `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">LC = 0.02 mm • Zoom A में '0' से पहले का Main mm + Zoom B में सीध मिलने वाली Vernier लाइन पढ़ें</text>`
       : `<text x="290" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Green = 0 mark (MSR: ${m} mm) | Red = Coinciding VSD (${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm)</text>`;
 
     return `
-      <svg viewBox="0 0 580 198" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+      <svg viewBox="0 0 580 202" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;color-scheme:only light;">
+        <rect x="0" y="0" width="580" height="202" rx="6" fill="#ffffff"/>
         <rect x="14" y="8" width="552" height="52" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
         <text x="558" y="20" text-anchor="end" font-size="8.5" font-weight="700" fill="#475569">Main Scale (mm)</text>
         ${mainTicks}
@@ -3647,9 +3640,14 @@
         <line x1="${vZeroX.toFixed(1)}" y1="59" x2="${vZeroX.toFixed(1)}" y2="68" stroke="#15803d" stroke-width="2" stroke-dasharray="2,2"/>
         ${hideLegend ? "" : `<line x1="${matchX.toFixed(1)}" y1="36" x2="${matchX.toFixed(1)}" y2="88" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>`}
         ${footerLine}
-        <rect x="155" y="122" width="270" height="70" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
-        <text x="164" y="135" font-size="8" font-weight="800" fill="#1d4ed8">🔍 10× Zoom</text>
-        <line x1="162" y1="156" x2="418" y2="156" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="16" y="122" width="252" height="75" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+        <text x="24" y="135" font-size="8" font-weight="800" fill="#15803d">🔍 A: '0' Mark</text>
+        <line x1="22" y1="160" x2="262" y2="160" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        ${zeroMain}
+        ${zeroVern}
+        <rect x="284" y="122" width="280" height="75" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+        <text x="292" y="135" font-size="8" font-weight="800" fill="#1d4ed8">🔍 B: Coinciding (10×)</text>
+        <line x1="290" y1="160" x2="558" y2="160" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
         ${loupeMain}
         ${loupeVernier}
       </svg>
@@ -3662,14 +3660,14 @@
     const totalMm = Math.min(25, cleanS + cleanT * 0.01);
 
     // Left side: C-Frame, Anvil & Moving Spindle (opens proportionally with totalMm)
-    const anvilRightX = 38;
-    const gapPx = totalMm * 2.1; // 0..52.5 px opening
+    const anvilRightX = 32;
+    const gapPx = totalMm * 1.65; // 0..41.25 px opening
     const spindleTipX = anvilRightX + gapPx;
 
-    // Right side: Sleeve + Moving Thimble (linear pitch movement = totalMm * pxPerMm!)
-    const sleeveStartX = 148;
-    const pxPerMm = 12.2;
-    const zeroMarkX = sleeveStartX + 12;
+    // Right side: Sleeve + Moving Thimble (larger pxPerMm for NIMI-clear reading)
+    const sleeveStartX = 126;
+    const pxPerMm = 13.4;
+    const zeroMarkX = sleeveStartX + 10;
     const thimbleX = zeroMarkX + totalMm * pxPerMm;
     const maxMm = Math.floor(cleanS + 0.0001);
     const hasHalf = Math.abs((cleanS % 1) - 0.5) < 0.01;
@@ -3679,64 +3677,70 @@
       const x = zeroMarkX + i * pxPerMm;
       if (x > thimbleX + 0.05) break;
       const isFive = i % 5 === 0;
-      const h = isFive ? 21 : 13;
+      // NIMI standard: labeled 5/10 marks are tallest & boldest (25 px), 1 mm marks are 13 px
+      const h = isFive ? 25 : 13;
       const isActiveMain = !hideLegend && i === maxMm;
       const col = isActiveMain ? "#15803d" : "#0f172a";
-      ticks += `<line x1="${x.toFixed(2)}" y1="68" x2="${x.toFixed(2)}" y2="${68 - h}" stroke="${col}" stroke-width="${isFive || isActiveMain ? 1.8 : 1.15}"/>`;
+      ticks += `<line x1="${x.toFixed(2)}" y1="68" x2="${x.toFixed(2)}" y2="${68 - h}" stroke="${col}" stroke-width="${isActiveMain ? 2.4 : (isFive ? 2.3 : 1.45)}"/>`;
       if (isFive) {
-        ticks += `<text x="${x.toFixed(2)}" y="41" text-anchor="middle" font-size="9.5" font-weight="700" fill="${isActiveMain ? "#15803d" : "#1e293b"}">${i}</text>`;
+        ticks += `<text x="${x.toFixed(2)}" y="37" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isActiveMain ? "#15803d" : "#0f172a"}">${i}</text>`;
       } else if (isActiveMain) {
-        ticks += `<text x="${x.toFixed(2)}" y="29" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">${i}</text>`;
+        ticks += `<text x="${x.toFixed(2)}" y="26" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">${i}</text>`;
       }
+      // 0.5 mm half-divisions below datum line (shorter than 1 mm marks: 10 px)
       const halfX = x + pxPerMm * 0.5;
       if (i < 25 && halfX <= thimbleX + 0.05) {
         const isLastHalf = !hideLegend && hasHalf && i === maxMm;
-        ticks += `<line x1="${halfX.toFixed(2)}" y1="68" x2="${halfX.toFixed(2)}" y2="83" stroke="${isLastHalf ? "#dc2626" : "#334155"}" stroke-width="${isLastHalf ? 2.2 : 1.15}"/>`;
+        ticks += `<line x1="${halfX.toFixed(2)}" y1="68" x2="${halfX.toFixed(2)}" y2="78" stroke="${isLastHalf ? "#dc2626" : "#0f172a"}" stroke-width="${isLastHalf ? 2.3 : 1.5}"/>`;
       }
     }
 
+    // NIMI Thimble: 5-step marks (0, 5, 10...) are long & bold; other divisions are uniform short (no spoiler lengthening!)
     let thLines = "";
-    for (let off = -4; off <= 4; off++) {
+    for (let off = -5; off <= 5; off++) {
       const div = (cleanT + off + 50) % 50;
-      const y = 68 - off * 8.5;
+      const y = 68 - off * 7.6;
       const isCenter = off === 0;
+      const isFive = div % 5 === 0;
       const col = !hideLegend && isCenter ? "#dc2626" : "#0f172a";
-      const txtCol = !hideLegend && isCenter ? "#dc2626" : "#1e293b";
-      thLines += `<line x1="${(thimbleX + 2).toFixed(2)}" y1="${y}" x2="${(thimbleX + (isCenter ? 26 : 16)).toFixed(2)}" y2="${y}" stroke="${col}" stroke-width="${isCenter ? 2.1 : 1.1}"/>`;
-      if ((!hideLegend && isCenter) || div % 5 === 0) {
-        thLines += `<text x="${(thimbleX + 31).toFixed(2)}" y="${y + 3.5}" font-size="${!hideLegend && isCenter ? 10.5 : 9}" font-weight="${!hideLegend && isCenter ? "800" : "600"}" fill="${txtCol}">${div}</text>`;
+      const txtCol = !hideLegend && isCenter ? "#dc2626" : "#0f172a";
+      const lineLen = isFive ? 25 : 15;
+      thLines += `<line x1="${(thimbleX + 1.5).toFixed(2)}" y1="${y}" x2="${(thimbleX + lineLen).toFixed(2)}" y2="${y}" stroke="${col}" stroke-width="${(!hideLegend && isCenter) || isFive ? 2.1 : 1.25}"/>`;
+      if ((!hideLegend && isCenter) || isFive) {
+        thLines += `<text x="${(thimbleX + 30).toFixed(2)}" y="${y + 3.5}" font-size="${!hideLegend && isCenter ? 10.5 : 9.5}" font-weight="800" fill="${txtCol}">${div}</text>`;
       }
     }
 
     const sleeveRectW = Math.max(12, thimbleX - sleeveStartX);
     const footerHint = hideLegend
-      ? `LC = 0.01 mm • Sleeve के ऊपर mm, नीचे 0.5 mm और Datum Line पर Thimble का निशान पढ़ें`
+      ? `LC = 0.01 mm • Sleeve के ऊपर mm, नीचे 0.5 mm और Datum Line से मिलने वाला Thimble निशान पढ़ें`
       : `Gap = ${totalMm.toFixed(2)} mm | Sleeve = ${cleanS.toFixed(2)} mm | Thimble = ${cleanT} × 0.01 mm`;
 
     return `
-      <svg viewBox="0 0 600 144" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+      <svg viewBox="0 0 600 148" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;color-scheme:only light;">
+        <rect x="0" y="0" width="600" height="148" rx="6" fill="#ffffff"/>
         <!-- C-Frame -->
-        <path d="M22,60 C8,60 6,126 68,128 C126,130 142,92 142,76 L124,76 C124,90 112,114 68,112 C28,110 24,76 34,76 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+        <path d="M20,60 C6,60 6,124 62,126 C112,128 120,92 120,76 L104,76 C104,90 94,112 62,110 C26,108 22,76 30,76 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
         <!-- Fixed Anvil -->
-        <rect x="24" y="59" width="14" height="18" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>
+        <rect x="20" y="59" width="12" height="18" fill="#475569" stroke="#1e293b" stroke-width="1.6"/>
         <!-- Moving Spindle -->
-        <rect x="${spindleTipX.toFixed(2)}" y="61" width="${(sleeveStartX - spindleTipX).toFixed(2)}" height="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
+        <rect x="${spindleTipX.toFixed(2)}" y="61" width="${(sleeveStartX - 12 - spindleTipX).toFixed(2)}" height="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.6"/>
         ${totalMm >= 0.4 ? `<line x1="${anvilRightX}" y1="53" x2="${spindleTipX.toFixed(2)}" y2="53" stroke="#1d4ed8" stroke-width="1.5"/>` : ""}
-        <text x="64" y="47" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">${totalMm.toFixed(2)} mm</text>
+        <text x="56" y="47" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">${hideLegend ? "?" : `${totalMm.toFixed(2)} mm`}</text>
         <!-- Lock Nut Ring -->
-        <rect x="136" y="54" width="12" height="28" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+        <rect x="114" y="54" width="12" height="28" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
         <!-- Sleeve / Barrel -->
-        <rect x="${sleeveStartX}" y="31" width="${sleeveRectW.toFixed(2)}" height="74" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
-        <line x1="${sleeveStartX}" y1="68" x2="${thimbleX.toFixed(2)}" y2="68" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="${sleeveStartX}" y="26" width="${sleeveRectW.toFixed(2)}" height="84" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+        <line x1="${sleeveStartX}" y1="68" x2="${thimbleX.toFixed(2)}" y2="68" stroke="#0f172a" stroke-width="2"/>
         ${ticks}
         <!-- Thimble -->
-        <polygon points="${thimbleX.toFixed(2)},28 ${(thimbleX + 26).toFixed(2)},22 ${(thimbleX + 94).toFixed(2)},22 ${(thimbleX + 94).toFixed(2)},114 ${(thimbleX + 26).toFixed(2)},114 ${thimbleX.toFixed(2)},108" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+        <polygon points="${thimbleX.toFixed(2)},24 ${(thimbleX + 26).toFixed(2)},18 ${(thimbleX + 94).toFixed(2)},18 ${(thimbleX + 94).toFixed(2)},118 ${(thimbleX + 26).toFixed(2)},118 ${thimbleX.toFixed(2)},112" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/>
         ${thLines}
-        <rect x="${(thimbleX + 54).toFixed(2)}" y="22" width="40" height="92" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+        <rect x="${(thimbleX + 54).toFixed(2)}" y="18" width="40" height="100" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
         <text x="${(thimbleX + 74).toFixed(2)}" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Thimble</text>
         <!-- Ratchet Stop -->
-        <rect x="${(thimbleX + 94).toFixed(2)}" y="56" width="22" height="24" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
-        <text x="300" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${footerHint}</text>
+        <rect x="${(thimbleX + 94).toFixed(2)}" y="56" width="20" height="24" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+        <text x="300" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${footerHint}</text>
       </svg>
     `;
   }
@@ -3754,9 +3758,9 @@
       const isMid = dispDeg % 5 === 0;
       const isCoincide = !hideLegend && deg === d + 2 * mIdx;
       const col = isCoincide ? "#dc2626" : "#0f172a";
-      mainTicks += `<line x1="${x.toFixed(1)}" y1="48" x2="${x.toFixed(1)}" y2="${isMajor ? 24 : isMid ? 31 : 37}" stroke="${col}" stroke-width="${isCoincide || isMajor ? 1.8 : 1.1}"/>`;
+      mainTicks += `<line x1="${x.toFixed(1)}" y1="48" x2="${x.toFixed(1)}" y2="${isMajor ? 22 : isMid ? 30 : 38}" stroke="${col}" stroke-width="${isCoincide || isMajor ? 2.1 : isMid ? 1.45 : 1.05}"/>`;
       if (isMajor) {
-        mainTicks += `<text x="${x.toFixed(1)}" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isCoincide ? "#dc2626" : "#1e293b"}">${dispDeg}°</text>`;
+        mainTicks += `<text x="${x.toFixed(1)}" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isCoincide ? "#dc2626" : "#0f172a"}">${dispDeg}°</text>`;
       }
     }
     const vStartX = 280;
@@ -3766,42 +3770,84 @@
       if (vx < 24 || vx > 536) continue;
       const isMatch = !hideLegend && v === mIdx;
       const isLabeled = Math.abs(v) % 3 === 0;
-      const col = isMatch ? "#dc2626" : (v === 0 && !hideLegend ? "#15803d" : "#1d4ed8");
-      verTicks += `<line x1="${vx.toFixed(1)}" y1="52" x2="${vx.toFixed(1)}" y2="${isMatch ? 82 : isLabeled ? 74 : 67}" stroke="${col}" stroke-width="${isMatch || v === 0 ? 2.2 : 1.2}"/>`;
+      const col = isMatch ? "#dc2626" : (v === 0 ? "#15803d" : "#1d4ed8");
+      verTicks += `<line x1="${vx.toFixed(1)}" y1="52" x2="${vx.toFixed(1)}" y2="${isMatch ? 82 : v === 0 ? 80 : isLabeled ? 75 : 67}" stroke="${col}" stroke-width="${isMatch || v === 0 ? 2.2 : isLabeled ? 1.85 : 1.15}"/>`;
       if (isLabeled) {
-        verTicks += `<text x="${vx.toFixed(1)}" y="95" text-anchor="middle" font-size="9.5" font-weight="${isMatch ? "800" : "700"}" fill="${col}">${Math.abs(v) * 5}</text>`;
+        verTicks += `<text x="${vx.toFixed(1)}" y="95" text-anchor="middle" font-size="9.5" font-weight="${isMatch || v === 0 || isLabeled ? "800" : "700"}" fill="${col}">${Math.abs(v) * 5}</text>`;
       }
     }
+
+    // 3.5x Zoom Coincidence Loupe centered near matching Vernier line (with jitter in Challenge mode)
+    const bevelCenterV = hideLegend ? Math.min(10, Math.max(2, mIdx + (((d + mIdx) % 3) - 1))) : mIdx;
+    const bevelCenterDeg = d + (mIdx * 5) / 60 + bevelCenterV * (23 / 12);
+    const bevelLoupePx = 34;
+    const bevelCenterX = 280;
+    let bLoupeMain = "";
+    for (let deg = Math.max(0, Math.floor(bevelCenterDeg - 4)); deg <= Math.min(115, Math.ceil(bevelCenterDeg + 4)); deg++) {
+      const lx = bevelCenterX + (deg - bevelCenterDeg) * bevelLoupePx;
+      if (lx < 155 || lx > 405) continue;
+      const dispDeg = deg <= 90 ? deg : 180 - deg;
+      const isMajor = dispDeg % 10 === 0;
+      const isMid = dispDeg % 5 === 0;
+      const isMatchM = !hideLegend && deg === d + 2 * mIdx;
+      const col = isMatchM ? "#dc2626" : "#0f172a";
+      bLoupeMain += `<line x1="${lx.toFixed(1)}" y1="154" x2="${lx.toFixed(1)}" y2="${isMajor ? 133 : isMid ? 138 : 144}" stroke="${col}" stroke-width="${isMatchM || isMajor ? 2.2 : isMid ? 1.65 : 1.25}"/>`;
+      if (isMid || isMatchM) {
+        bLoupeMain += `<text x="${lx.toFixed(1)}" y="131" text-anchor="middle" font-size="8.5" font-weight="800" fill="${col}">${dispDeg}°</text>`;
+      }
+    }
+    let bLoupeVer = "";
+    const bvStart = Math.max(0, bevelCenterV - 2);
+    const bvEnd = Math.min(12, bevelCenterV + 2);
+    for (let v = bvStart; v <= bvEnd; v++) {
+      const vDeg = d + (mIdx * 5) / 60 + v * (23 / 12);
+      const lx = bevelCenterX + (vDeg - bevelCenterDeg) * bevelLoupePx;
+      if (lx < 155 || lx > 405) continue;
+      const isMatchV = !hideLegend && v === mIdx;
+      const isLabeled = v % 3 === 0;
+      const col = isMatchV ? "#dc2626" : (v === 0 ? "#15803d" : "#1d4ed8");
+      bLoupeVer += `<line x1="${lx.toFixed(1)}" y1="158" x2="${lx.toFixed(1)}" y2="${isLabeled ? 176 : 172}" stroke="${col}" stroke-width="${isMatchV ? 2.4 : isLabeled ? 1.9 : 1.3}"/>`;
+      bLoupeVer += `<text x="${lx.toFixed(1)}" y="187" text-anchor="middle" font-size="8.5" font-weight="${isMatchV || isLabeled ? "800" : "700"}" fill="${col}">${v * 5}'</text>`;
+    }
+
     return `
-      <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+      <svg viewBox="0 0 560 198" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;color-scheme:only light;">
+        <rect x="0" y="0" width="560" height="198" rx="6" fill="#ffffff"/>
         <rect x="16" y="6" width="528" height="42" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
         <rect x="16" y="52" width="528" height="48" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
         <line x1="16" y1="50" x2="544" y2="50" stroke="#0f172a" stroke-width="1.5"/>
         ${mainTicks}
         ${verTicks}
-        <text x="280" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Vernier (23° = 12 भाग • LC = 5') — Main Scale की दिशा में Vernier मिनट पढ़ें</text>
+        <text x="280" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Vernier (23° = 12 भाग • LC = 5') — Green '0' के Main ° + Zoom में सीध मिलने वाले मिनट पढ़िए</text>
+        <rect x="145" y="121" width="270" height="71" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+        <text x="154" y="134" font-size="8" font-weight="800" fill="#1d4ed8">🔍 Zoom</text>
+        <line x1="152" y1="156" x2="408" y2="156" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        ${bLoupeMain}
+        ${bLoupeVer}
       </svg>
     `;
   }
 
   function openReadingChallengeModal(initialTool) {
-    let tool = initialTool === "micrometer" ? "micrometer" : initialTool === "bevel" ? "bevel" : "vernier";
+    let tool = initialTool === "micrometer" ? "micrometer" : initialTool === "bevel" ? "bevel" : initialTool === "depth" ? "depth" : "vernier";
     let score = 0;
     let attempts = 0;
 
     function buildRound() {
       let svgHtml = "";
+      let revealSvgHtml = "";
       let answerStr = "";
       let explain = "";
       let distractors = [];
 
       if (tool === "vernier") {
         const m = 5 + Math.floor(Math.random() * 45);
-        const v = Math.floor(Math.random() * 49) + 1;
+        const v = 5 + Math.floor(Math.random() * 40);
         const val = m + v * 0.02;
         answerStr = `${val.toFixed(2)} mm`;
         explain = `MSR = ${m} mm | VSD = ${v} × 0.02 = ${(v * 0.02).toFixed(2)} mm ⇒ ${m} + ${(v * 0.02).toFixed(2)} = ${answerStr}`;
         svgHtml = renderVernierSvgHtml(m, v, true);
+        revealSvgHtml = renderVernierSvgHtml(m, v, false);
         distractors = [
           `${(val + 0.04).toFixed(2)} mm`,
           `${Math.max(0.02, val - 0.04).toFixed(2)} mm`,
@@ -3810,11 +3856,12 @@
         ];
       } else if (tool === "bevel") {
         const d = 10 + Math.floor(Math.random() * 70);
-        const mIdx = Math.floor(Math.random() * 11) + 1;
+        const mIdx = 2 + Math.floor(Math.random() * 9);
         const mins = mIdx * 5;
         answerStr = `${d}° ${mins}'`;
         explain = `Main Scale = ${d}° | Vernier Coinciding Line = ${mIdx} × 5' = ${mins}' ⇒ ${answerStr}`;
         svgHtml = renderBevelSvgHtml(d, mIdx, true);
+        revealSvgHtml = renderBevelSvgHtml(d, mIdx, false);
         const altM1 = ((mIdx + 1) % 12) * 5;
         const altM2 = ((mIdx + 11) % 12) * 5;
         distractors = [
@@ -3823,13 +3870,31 @@
           `${d + 1}° ${mins}'`,
           `${Math.max(0, d - 1)}° ${mins}'`
         ];
+      } else if (tool === "depth") {
+        const rodBase = [0, 25, 50][Math.floor(Math.random() * 3)];
+        const s = (2 + Math.floor(Math.random() * 38)) * 0.5;
+        const t = 10 + Math.floor(Math.random() * 39);
+        const dVal = s + t * 0.01;
+        const total = rodBase + dVal;
+        answerStr = `${total.toFixed(2)} mm`;
+        explain = `Rod Base = ${rodBase}.00 mm | Thimble द्वारा ढँका स्केल = ${s.toFixed(2)} mm | Thimble = ${t} × 0.01 = ${(t * 0.01).toFixed(2)} mm ⇒ ${answerStr}`;
+        svgHtml = renderDepthMicrometerSvgHtml(dVal, rodBase, true);
+        revealSvgHtml = renderDepthMicrometerSvgHtml(dVal, rodBase, false);
+        const altHalf = s % 1 === 0 ? s + 0.5 : s - 0.5;
+        distractors = [
+          `${(rodBase + altHalf + t * 0.01).toFixed(2)} mm`,
+          `${(total + 1.00).toFixed(2)} mm`,
+          `${Math.max(0.01, total - 0.50).toFixed(2)} mm`,
+          `${(rodBase + s + (50 - t) * 0.01).toFixed(2)} mm`
+        ];
       } else {
         const s = (2 + Math.floor(Math.random() * 38)) * 0.5;
-        const t = Math.floor(Math.random() * 49) + 1;
+        const t = 10 + Math.floor(Math.random() * 39);
         const val = s + t * 0.01;
         answerStr = `${val.toFixed(2)} mm`;
         explain = `Sleeve = ${s.toFixed(2)} mm | Thimble = ${t} × 0.01 = ${(t * 0.01).toFixed(2)} mm ⇒ ${s.toFixed(2)} + ${(t * 0.01).toFixed(2)} = ${answerStr}`;
         svgHtml = renderMicrometerSvgHtml(s, t, true);
+        revealSvgHtml = renderMicrometerSvgHtml(s, t, false);
         const altHalf = s % 1 === 0 ? s + 0.5 : s - 0.5;
         distractors = [
           `${(altHalf + t * 0.01).toFixed(2)} mm`,
@@ -3842,7 +3907,7 @@
       const optsSet = new Set([answerStr]);
       distractors.forEach((d) => { if (optsSet.size < 4) optsSet.add(d); });
       const opts = shuffle(Array.from(optsSet));
-      return { svgHtml, answerStr, explain, opts };
+      return { svgHtml, revealSvgHtml, answerStr, explain, opts };
     }
 
     let round = buildRound();
@@ -3854,13 +3919,14 @@
         <div class="reading-challenge-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div class="segmented-group" role="group" aria-label="Tool Select">
-              <button type="button" class="seg-btn ${tool === "vernier" ? "active" : ""}" data-rc-tool="vernier">Vernier (0.02 mm)</button>
-              <button type="button" class="seg-btn ${tool === "micrometer" ? "active" : ""}" data-rc-tool="micrometer">Micrometer (0.01 mm)</button>
+              <button type="button" class="seg-btn ${tool === "vernier" ? "active" : ""}" data-rc-tool="vernier">Vernier (0.02)</button>
+              <button type="button" class="seg-btn ${tool === "micrometer" ? "active" : ""}" data-rc-tool="micrometer">Micrometer (0.01)</button>
+              <button type="button" class="seg-btn ${tool === "depth" ? "active" : ""}" data-rc-tool="depth">Depth (Reverse)</button>
               <button type="button" class="seg-btn ${tool === "bevel" ? "active" : ""}" data-rc-tool="bevel">Bevel (5')</button>
             </div>
             <span class="badge badge-blue" id="rcScoreBadge">स्कोर: ${score} / ${attempts}</span>
           </div>
-          <div id="rcSvgWrap" style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;overflow-x:auto;">
+          <div id="rcSvgWrap" style="background:#ffffff;color-scheme:only light;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;overflow-x:auto;">
             ${round.svgHtml}
           </div>
           <div style="font-weight:700;font-size:0.94rem;margin-bottom:8px;">ऊपर दिए गए स्केल की सही रीडिंग चुनें:</div>
@@ -3895,7 +3961,11 @@
           const isRight = picked === round.answerStr;
           if (isRight) score++;
           recordStudyActivity("question", 1);
-          syncDashboardStreakCardDOM();
+
+          const svgWrap = document.getElementById("rcSvgWrap");
+          if (svgWrap && round.revealSvgHtml) {
+            svgWrap.innerHTML = round.revealSvgHtml;
+          }
 
           body.querySelectorAll("[data-rc-opt]").forEach((ob) => {
             const v = ob.getAttribute("data-rc-opt");
@@ -3980,63 +4050,109 @@
     return { pieces, residual: rem / 1000 };
   }
 
-  function renderDepthMicrometerSvgHtml(depthMm, rodBase) {
+  function renderDepthMicrometerSvgHtml(depthMm, rodBase, hideLegend) {
     const clean = Math.max(0, Math.min(25, Number(depthMm) || 0));
     const s = Math.floor(clean * 2) / 2;
     const t = Math.round((clean - s) * 100) % 50;
-    const baseLineY = 128;
+    const scaleTopY = 46;
     const pxPerMm = 3.2;
-    const thimbleTopY = 26 + clean * pxPerMm * 0.55;
-    const thimbleBottomY = thimbleTopY + 48;
-    const sleeveBottomY = 128;
+    const thimbleBottomY = scaleTopY + clean * pxPerMm;
+    const thimbleTopY = thimbleBottomY - 38;
+    const sleeveBottomY = 136;
     const rodExtendPx = clean * 1.4;
 
     let ticks = "";
     // Reverse scale: 0 at top -> 25 at bottom; thimble covers from top down!
     for (let i = 0; i <= 25; i++) {
-      const ty = 40 + i * 3.2;
-      if (ty < thimbleBottomY - 0.5) continue; // hidden by thimble!
+      const ty = scaleTopY + i * pxPerMm;
+      if (ty < thimbleBottomY - 0.01) continue; // hidden by thimble!
       if (ty > sleeveBottomY - 4) break;
       const isFive = i % 5 === 0;
-      ticks += `<line x1="176" y1="${ty.toFixed(1)}" x2="${isFive ? 192 : 185}" y2="${ty.toFixed(1)}" stroke="#0f172a" stroke-width="${isFive ? 1.5 : 1}"/>`;
+      ticks += `<line x1="156" y1="${ty.toFixed(1)}" x2="${isFive ? 180 : 169}" y2="${ty.toFixed(1)}" stroke="#0f172a" stroke-width="${isFive ? 2.1 : 1.25}"/>`;
       if (isFive) {
-        ticks += `<text x="196" y="${(ty + 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#1e293b">${i}</text>`;
+        ticks += `<text x="184" y="${(ty + 3).toFixed(1)}" font-size="9" font-weight="800" fill="#0f172a">${i}</text>`;
+      }
+      const halfTy = ty + pxPerMm * 0.5;
+      if (i < 25 && halfTy >= thimbleBottomY - 0.01 && halfTy <= sleeveBottomY - 4) {
+        ticks += `<line x1="147" y1="${halfTy.toFixed(1)}" x2="156" y2="${halfTy.toFixed(1)}" stroke="#0f172a" stroke-width="1.3"/>`;
       }
     }
 
+    // Thimble: 5-step marks long & bold; others uniform short (no spoiler lengthening!)
     let thTicks = "";
+    for (let off = -4; off <= 4; off++) {
+      const div = (t + off + 50) % 50;
+      const x = 156 - off * 7.4;
+      const isC = !hideLegend && off === 0;
+      const isFive = div % 5 === 0;
+      const col = isC ? "#dc2626" : "#0f172a";
+      thTicks += `<line x1="${x.toFixed(1)}" y1="${(thimbleBottomY - 1.5).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(thimbleBottomY - (isFive ? 18 : 11)).toFixed(1)}" stroke="${col}" stroke-width="${isC || isFive ? 2.0 : 1.15}"/>`;
+      if (isC || isFive) {
+        thTicks += `<text x="${x.toFixed(1)}" y="${(thimbleBottomY - 22).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${col}">${div}</text>`;
+      }
+    }
+
+    // 4x Zoom Loupe of Thimble Edge & Covered Scale (right side box: x=302..488, y=88..194)
+    const zPxPerMm = 13;
+    const zDatumY = 136;
+    let zTicks = "";
+    for (let i = 0; i <= 25; i++) {
+      const zy = zDatumY + (i - clean) * zPxPerMm;
+      if (zy >= zDatumY - 0.01 && zy <= 188) {
+        const isFive = i % 5 === 0;
+        zTicks += `<line x1="395" y1="${zy.toFixed(1)}" x2="${isFive ? 430 : 414}" y2="${zy.toFixed(1)}" stroke="#0f172a" stroke-width="${isFive ? 2.2 : 1.45}"/>`;
+        zTicks += `<text x="${isFive ? 435 : 419}" y="${(zy + 3.5).toFixed(1)}" font-size="${isFive ? 9.5 : 8.5}" font-weight="${isFive ? "800" : "700"}" fill="#0f172a">${i}</text>`;
+      }
+      const halfZy = zDatumY + (i + 0.5 - clean) * zPxPerMm;
+      if (i < 25 && halfZy >= zDatumY - 0.01 && halfZy <= 188) {
+        zTicks += `<line x1="378" y1="${halfZy.toFixed(1)}" x2="395" y2="${halfZy.toFixed(1)}" stroke="#0f172a" stroke-width="1.5"/>`;
+      }
+    }
+    let zThTicks = "";
     for (let off = -3; off <= 3; off++) {
       const div = (t + off + 50) % 50;
-      const x = 176 - off * 8.5;
-      const isC = off === 0;
-      thTicks += `<line x1="${x.toFixed(1)}" y1="${(thimbleBottomY - 2).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(thimbleBottomY - (isC ? 16 : 10)).toFixed(1)}" stroke="${isC ? "#dc2626" : "#0f172a"}" stroke-width="${isC ? 2 : 1}"/>`;
-      if (isC || div % 5 === 0) {
-        thTicks += `<text x="${x.toFixed(1)}" y="${(thimbleBottomY - 20).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="${isC ? "800" : "600"}" fill="${isC ? "#dc2626" : "#1e293b"}">${div}</text>`;
+      const zx = 395 - off * 11;
+      const isC = !hideLegend && off === 0;
+      const isFive = div % 5 === 0;
+      const col = isC ? "#dc2626" : "#0f172a";
+      zThTicks += `<line x1="${zx.toFixed(1)}" y1="${zDatumY}" x2="${zx.toFixed(1)}" y2="${zDatumY - (isFive ? 18 : 11)}" stroke="${col}" stroke-width="${isC || isFive ? 2.1 : 1.25}"/>`;
+      if (isC || isFive) {
+        zThTicks += `<text x="${zx.toFixed(1)}" y="${zDatumY - 20}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${col}">${div}</text>`;
       }
     }
 
     return `
-      <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;">
+      <svg viewBox="0 0 500 202" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block;margin:0 auto;color-scheme:only light;">
+        <rect x="0" y="0" width="500" height="202" rx="6" fill="#ffffff"/>
         <!-- Workpiece surface & blind slot -->
-        <path d="M25,134 L145,134 L145,172 L215,172 L215,134 L335,134 L335,178 L25,178 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+        <path d="M18,146 L125,146 L125,186 L195,186 L195,146 L288,146 L288,194 L18,194 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
         <!-- Hardened Base (Stock) -->
-        <rect x="88" y="122" width="180" height="12" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
-        <text x="108" y="131" font-size="8" font-weight="700" fill="#ffffff">Stock Base</text>
+        <rect x="72" y="134" width="168" height="12" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+        <text x="84" y="143" font-size="8" font-weight="700" fill="#ffffff">Stock Base</text>
         <!-- Sleeve -->
-        <rect x="154" y="34" width="48" height="88" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
-        <line x1="176" y1="34" x2="176" y2="122" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="132" y="42" width="66" height="92" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+        <line x1="156" y1="42" x2="156" y2="134" stroke="#0f172a" stroke-width="1.6"/>
         ${ticks}
         <!-- Protruding Measuring Rod -->
-        <rect x="174" y="134" width="5" height="${Math.max(2, rodExtendPx).toFixed(1)}" fill="#1d4ed8"/>
+        <rect x="154" y="146" width="5" height="${Math.max(2, rodExtendPx).toFixed(1)}" fill="#1d4ed8"/>
         <!-- Thimble (slides downward as depth increases, covering 0->25!) -->
-        <rect x="148" y="${thimbleTopY.toFixed(1)}" width="60" height="48" rx="3" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.7"/>
+        <rect x="120" y="${thimbleTopY.toFixed(1)}" width="74" height="38" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/>
         ${thTicks}
-        <rect x="163" y="${(thimbleTopY - 12).toFixed(1)}" width="30" height="12" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+        <rect x="142" y="${(thimbleTopY - 10).toFixed(1)}" width="30" height="10" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
         <!-- Explanation labels -->
-        <text x="278" y="54" font-size="9.5" font-weight="700" fill="#dc2626">Reverse Scale (0→25)</text>
-        <text x="278" y="69" font-size="8.5" fill="#334155">0 से ${s.toFixed(1)} mm ढँका है</text>
-        <text x="278" y="84" font-size="8.5" fill="#334155">Rod: ${rodBase}–${rodBase + 25} mm</text>
-        <text x="278" y="102" font-size="10" font-weight="800" fill="#15803d">कुल गहराई: ${(rodBase + clean).toFixed(2)} mm</text>
+        <text x="302" y="24" font-size="10" font-weight="800" fill="#dc2626">Reverse Scale (0→25)</text>
+        <text x="302" y="40" font-size="8.8" fill="#334155">${hideLegend ? "Thimble ने कितना ढँका?" : `0 से ${s.toFixed(1)} mm ढँका है`}</text>
+        <text x="302" y="56" font-size="9" font-weight="700" fill="#1e293b">Extension Rod: ${rodBase}–${rodBase + 25} mm</text>
+        <text x="302" y="74" font-size="10.5" font-weight="800" fill="#15803d">${hideLegend ? "गहराई = ? mm" : `कुल गहराई: ${(rodBase + clean).toFixed(2)} mm`}</text>
+        <!-- 4x Zoom Loupe -->
+        <rect x="302" y="88" width="186" height="106" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+        <text x="310" y="101" font-size="8" font-weight="800" fill="#1d4ed8">🔍 4× Zoom (Thimble Edge)</text>
+        <rect x="330" y="107" width="130" height="${zDatumY - 107}" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+        <rect x="352" y="${zDatumY}" width="96" height="53" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+        <line x1="395" y1="${zDatumY}" x2="395" y2="188" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="326" y1="${zDatumY}" x2="462" y2="${zDatumY}" stroke="#1e293b" stroke-width="1.6"/>
+        ${zTicks}
+        ${zThTicks}
       </svg>
     `;
   }
@@ -4150,17 +4266,17 @@
   }
 
   const TOOL_CATALOG = [
-    { id: "micrometer", cat: "measuring", title: "Outside Micrometer (0.01 mm)", desc: "Spindle, Sleeve, Thimble घुमाव व 47–49 Trap प्रैक्टिस", badge: "Year 1 • TT Ch.5" },
-    { id: "vernier", cat: "measuring", title: "Vernier Caliper (0.02 mm)", desc: "10× Zoom Loupe व Zero Error सुधार सहित", badge: "Year 1 • TT Ch.4" },
-    { id: "bevel", cat: "measuring", title: "Vernier Bevel Protractor (5')", desc: "Acute व Obtuse (180°−R) कोण सिम्युलेटर", badge: "Year 1 • TT Ch.6" },
-    { id: "depth-micrometer", cat: "measuring", title: "Depth Micrometer (Reverse Scale)", desc: "उल्टा स्केल (0→25) व Extension Rods (0–150 mm)", badge: "Year 1 • TT Ch.5" },
-    { id: "sine-bar", cat: "measuring", title: "Sine Bar + Slip Gauge Builder", desc: "sin θ = H/L व M112 Slip Gauge ब्लॉक जोड़ें", badge: "Y1/Y2 • TT Ch.6/2.2" },
-    { id: "dti", cat: "measuring", title: "Dial Test Indicator (DTI 0.01 mm)", desc: "Plunger/Lever डायल सुई व Runout (TIR) जाँच", badge: "Y1/Y2 • TT Ch.6/2.2" },
-    { id: "tap-drill", cat: "calc", title: "Tap Drill, Die & Reamer Calculator", desc: "Metric (D−P), BSW (D−1/TPI), Die Blank (D−0.1P)", badge: "Year 1 • TT Ch.11" },
-    { id: "turning-taper", cat: "calc", title: "Lathe RPM, Taper & Change Gear", desc: "V=πDN/1000, Tailstock Setover व DR/DN गियर", badge: "Year 1 • TT Ch.13" },
-    { id: "limits-fits", cat: "calc", title: "Limits, Fits & Tolerance Visualizer", desc: "H7/g6, H7/p6, Clearance/Interference ज़ोन चार्ट", badge: "Year 1 • TT Ch.12" },
-    { id: "grinding-wheel", cat: "decoder", title: "Grinding Wheel BIS Code Decoder", desc: "IS: 551 7-अंकीय कोड (51 A 46 L 5 V 23) डिकोडर", badge: "Year 1 • TT Ch.12" },
-    { id: "gear-belt", cat: "decoder", title: "Gear Module & Pulley RPM (Year 2)", desc: "m = PCD/T, OD, Centre Distance व N₁D₁ = N₂D₂", badge: "Year 2 • TT2 Ch.4" }
+    { id: "micrometer", cat: "measuring", ch: "tt_5_micrometer", sub: "5.3", title: "Outside Micrometer (0.01 mm)", desc: "Spindle, Sleeve, Thimble घुमाव व 47–49 Trap प्रैक्टिस", badge: "Year 1 • TT Ch.5" },
+    { id: "vernier", cat: "measuring", ch: "tt_4_calipers", sub: "4.2", title: "Vernier Caliper (0.02 mm)", desc: "10× Zoom Loupe व Zero Error सुधार सहित", badge: "Year 1 • TT Ch.4" },
+    { id: "bevel", cat: "measuring", ch: "tt_6_marking", sub: "6.5", title: "Vernier Bevel Protractor (5')", desc: "Acute व Obtuse (180°−R) कोण सिम्युलेटर", badge: "Year 1 • TT Ch.6" },
+    { id: "depth-micrometer", cat: "measuring", ch: "tt_5_micrometer", sub: "5.5", title: "Depth Micrometer (Reverse Scale)", desc: "उल्टा स्केल (0→25) व Extension Rods (0–150 mm)", badge: "Year 1 • TT Ch.5" },
+    { id: "sine-bar", cat: "measuring", ch: "tt_6_marking", sub: "6.6", y2Ch: "tt2_2_precision_surface", y2Sub: "2.2.1", title: "Sine Bar + Slip Gauge Builder", desc: "sin θ = H/L व M112 Slip Gauge ब्लॉक जोड़ें", badge: "Y1/Y2 • TT Ch.6/2.2" },
+    { id: "dti", cat: "measuring", ch: "tt_6_marking", sub: "6.6", y2Ch: "tt2_2_precision_surface", y2Sub: "2.2.1", title: "Dial Test Indicator (DTI 0.01 mm)", desc: "Plunger/Lever डायल सुई व Runout (TIR) जाँच", badge: "Y1/Y2 • TT Ch.6/2.2" },
+    { id: "tap-drill", cat: "calc", ch: "tt_11_drilling_threads", sub: "11.3", title: "Tap Drill, Die & Reamer Calculator", desc: "Metric (D−P), BSW (D−1/TPI), Die Blank (D−0.1P)", badge: "Year 1 • TT Ch.11" },
+    { id: "turning-taper", cat: "calc", ch: "tt_13_lathe_maint", sub: "13.2", title: "Lathe RPM, Taper & Change Gear", desc: "V=πDN/1000, Tailstock Setover व DR/DN गियर", badge: "Year 1 • TT Ch.13" },
+    { id: "limits-fits", cat: "calc", ch: "tt_12_fits_grinding", sub: "12.3", title: "Limits, Fits & Tolerance Visualizer", desc: "H7/g6, H7/p6, Clearance/Interference ज़ोन चार्ट", badge: "Year 1 • TT Ch.12" },
+    { id: "grinding-wheel", cat: "decoder", ch: "tt_12_fits_grinding", sub: "12.1", title: "Grinding Wheel BIS Code Decoder", desc: "IS: 551 7-अंकीय कोड (51 A 46 L 5 V 23) डिकोडर", badge: "Year 1 • TT Ch.12" },
+    { id: "gear-belt", cat: "decoder", ch: "tt2_4_power_hydraulics", sub: "2.4.2", title: "Gear Module & Pulley RPM (Year 2)", desc: "m = PCD/T, OD, Centre Distance व N₁D₁ = N₂D₂", badge: "Year 2 • TT2 Ch.4" }
   ];
 
   function mountToolWidget(mount, toolId) {
@@ -4834,7 +4950,10 @@
             <h1 class="title-with-icon" style="margin:0;font-size:1.38rem;">${IC.tool} <span>इंटरैक्टिव टूल्स लैब (ITI Fitter Workshop Lab)</span></h1>
             <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.88rem;">बिना कोई अध्याय खोले सीधे सभी मापन सिम्युलेटर, रीडिंग चैलेंज और वर्कशॉप कैलकुलेटर यहाँ चलाएँ।</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="toolsOpenChallengeBtn">${IC.zap} Scale Reading Challenge</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="toolsOpenNotesBtn">${IC.book} संबंधित नोट्स में पढ़ें</button>
+            <button type="button" class="btn btn-primary btn-sm" id="toolsOpenChallengeBtn">${IC.zap} Scale Reading Challenge</button>
+          </div>
         </div>
         <div class="settings-tabs" role="tablist" aria-label="Tools Category">
           ${cats.map((c) => `<button type="button" class="settings-tab-btn ${activeToolsLabCategory === c.id ? "active" : ""}" role="tab" aria-selected="${activeToolsLabCategory === c.id ? "true" : "false"}" data-tools-cat="${c.id}">${c.label}</button>`).join("")}
@@ -4862,8 +4981,20 @@
     const activeMount = document.getElementById("toolsActiveMount");
     mountToolWidget(activeMount, activeToolsLabSelected);
 
+    document.getElementById("toolsOpenNotesBtn")?.addEventListener("click", () => {
+      const meta = TOOL_CATALOG.find((t) => t.id === activeToolsLabSelected);
+      if (!meta || !meta.ch) return;
+      const targetCh = state.yearFilter === "y2" && meta.y2Ch ? meta.y2Ch : meta.ch;
+      const targetSub = state.yearFilter === "y2" && meta.y2Sub ? meta.y2Sub : meta.sub;
+      const isY2 = /^(tt2|es2|wcs2|ed2|pr2)_/.test(targetCh);
+      if ((isY2 && state.yearFilter === "y1") || (!isY2 && state.yearFilter === "y2")) {
+        setYearFilterAndRefresh("mix");
+      }
+      openChapter(targetCh, targetSub || null, { scrollToTool: meta.id });
+    });
+
     document.getElementById("toolsOpenChallengeBtn")?.addEventListener("click", () => {
-      const rcTool = activeToolsLabSelected === "vernier" ? "vernier" : activeToolsLabSelected === "bevel" ? "bevel" : "micrometer";
+      const rcTool = activeToolsLabSelected === "vernier" ? "vernier" : activeToolsLabSelected === "bevel" ? "bevel" : activeToolsLabSelected === "depth-micrometer" ? "depth" : "micrometer";
       openReadingChallengeModal(rcTool);
     });
 
@@ -9979,7 +10110,7 @@
     const streakGoalOptions = Array.from(new Set([0, 1, 3, 5, 10, 15, 20, 25, 30, 50, 75, 100, streakGoalVal])).sort((a, b) => a - b);
     const streakSecuredToday = stStats.lastActiveDate === getLocalDateStr();
     const streakRemainGP = Math.max(0, streakGoalVal - streakDoneUnits);
-    const streakTodayText = streakGoalVal === 0 ? `${streakDoneUnits} GP` : `${streakDoneUnits} / ${streakGoalVal} GP`;
+    const streakTodayText = streakGoalVal === 0 ? `${streakDoneUnits} पाठ` : `${streakDoneUnits} / ${streakGoalVal} पाठ`;
 
     function renderToggleRow({ id, title, desc, checked, icon, disabled }) {
       return `
@@ -10153,16 +10284,16 @@
       <div class="card settings-section ${secHidden("streak")}" data-settings-sec="streak">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:8px;">
-            <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.zap} <span>स्ट्रीक व दैनिक लक्ष्य (Streaks &amp; GoalPoints)</span></h2>
-            <button type="button" class="icon-btn" id="streakInfoBtn" style="width:28px;height:28px;font-size:0.86rem;font-weight:800;" aria-expanded="${streakInfoOpen ? "true" : "false"}" title="GP व Streak नियम जानें">ⓘ</button>
+            <h2 class="title-with-icon" style="margin:0;font-size:1.12rem;">${IC.zap} <span>स्ट्रीक व दैनिक लक्ष्य (Streaks &amp; पाठ पॉइंट्स)</span></h2>
+            <button type="button" class="icon-btn" id="streakInfoBtn" style="width:28px;height:28px;font-size:0.86rem;font-weight:800;" aria-expanded="${streakInfoOpen ? "true" : "false"}" title="पाठ पॉइंट्स व Streak नियम जानें">ⓘ</button>
           </div>
           <span class="badge ${streakSecuredToday ? "badge-green" : "badge-amber"}" style="padding:4px 10px;">
-            ${streakSecuredToday ? "✓ आज की Streak पक्की" : streakGoalVal === 0 ? "⏳ आज ऐप सक्रिय करें" : `⏳ ${streakRemainGP} GP बाकी`}
+            ${streakSecuredToday ? "✓ आज की Streak पक्की" : streakGoalVal === 0 ? "⚡ आज ऐप सक्रिय करें" : `📖 ${streakRemainGP} पाठ बाकी`}
           </span>
         </div>
 
         <div id="streakInfoBox" class="callout tip ${streakInfoOpen ? "" : "hidden"}" style="margin-top:0;margin-bottom:10px;font-size:0.83rem;">
-          <strong>GoalPoints (GP) कैसे मिलते हैं? (+1 GP प्रत्येक)</strong>
+          <strong>पाठ पॉइंट्स (पाठ) कैसे मिलते हैं? (+1 पाठ प्रत्येक)</strong>
           <ul style="margin:4px 0 8px 18px;padding:0;">
             <li>CBT Quiz: हर हल किया गया प्रश्न (Skipped छोड़कर)</li>
             <li>Question Bank / PYQ Bank: हर नया प्रश्न हल करने पर</li>
@@ -10170,7 +10301,7 @@
             <li>Scale Reading Challenge: हर प्रयास पर</li>
             <li>Notes: किसी टॉपिक को Read (✓) मार्क करने पर</li>
           </ul>
-          <strong>Streak नियम:</strong> रोज़ तय <strong>दैनिक लक्ष्य (Daily Goal GP)</strong> (<code>0</code> = सिर्फ़ ऐप खोलने पर) पूरे होते ही आज की Streak अपने-आप <code>+1</code> बढ़कर पक्की हो जाती है। 1 दिन चूकने पर Current Streak <code>0</code> होता है, पर <strong>Best Streak</strong> सुरक्षित रहता है।
+          <strong>Streak नियम:</strong> रोज़ तय <strong>दैनिक लक्ष्य (Daily Goal पाठ)</strong> (<code>0</code> = सिर्फ़ ऐप खोलने पर) पूरे होते ही आज की Streak अपने-आप <code>+1</code> बढ़कर पक्की हो जाती है। 1 दिन चूकने पर Current Streak <code>0</code> होता है, पर <strong>Best Streak</strong> सुरक्षित रहता है।
         </div>
 
         <div class="chip-row" style="margin-top:0;margin-bottom:12px;">
@@ -10179,29 +10310,23 @@
           <span class="meta-pill-muted">📊 आज: <strong>${streakTodayText}</strong> (${stStats.dailyQuestions} प्रश्न • ${stStats.dailyTopics} टॉपिक)</span>
         </div>
 
-        <label class="field-label" style="margin-bottom:10px;">दैनिक लक्ष्य व Streak सीमा (Daily Goal)
-          <select id="prefDailyGoalSel" class="field-select">
-            ${streakGoalOptions.map((g) => `<option value="${g}" ${streakGoalVal === g ? "selected" : ""}>${g === 0 ? "0 GP (सिर्फ़ ऐप खोलने पर Streak)" : `${g} GP / दिन`}</option>`).join("")}
-          </select>
-        </label>
-
-        <div class="setting-rows-list">
-          ${renderToggleRow({
-            id: "prefShowDailyGoalCardChk",
-            title: "Dashboard पर लक्ष्य व स्ट्रीक कार्ड दिखाएँ",
-            desc: "बंद करने पर Dashboard साफ़ रहेगा (बैकग्राउंड में GP व Streak ट्रैकिंग फिर भी चालू रहेगी)।",
-            checked: prefs.showDailyGoalCard !== false
-          })}
+        <div class="setting-rows-list" style="margin-bottom:12px;">
           ${renderToggleRow({
             id: "prefShowStreakBadgeChk",
-            title: "🔥 Topbar व Dashboard Streak बैज दिखाएँ",
+            title: "🔥 Streaks Service",
             desc: "Topbar का Streak आइकन और Dashboard बैज दिखाएँ।",
             checked: prefs.showStreakBadge !== false
           })}
         </div>
 
+        <label class="field-label" style="margin-bottom:10px;">दैनिक लक्ष्य व Streak सीमा (Daily Goal)
+          <select id="prefDailyGoalSel" class="field-select">
+            ${streakGoalOptions.map((g) => `<option value="${g}" ${streakGoalVal === g ? "selected" : ""}>${g === 0 ? "0 पाठ (सिर्फ़ ऐप खोलने पर Streak)" : `${g} पाठ / दिन`}</option>`).join("")}
+          </select>
+        </label>
+
         <div style="margin-top:12px;display:flex;justify-content:flex-end;">
-          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetStreakBtn">${IC.refresh} सिर्फ Streak व आज के GP रीसेट करें</button>
+          <button type="button" class="btn btn-sm btn-danger-outline" id="setResetStreakBtn">${IC.refresh} सिर्फ Streak व आज के पाठ पॉइंट्स रीसेट करें</button>
         </div>
       </div>
 
@@ -10597,15 +10722,7 @@
       saveProgress();
       syncTopbarStreakUI();
       renderSettings(container);
-      showToast(val === 0 ? "अब सिर्फ़ ऐप खोलने पर भी Streak बढ़ेगी।" : `दैनिक लक्ष्य व Streak सीमा ${val} GP सेट की गई।`);
-    });
-
-    document.getElementById("prefShowDailyGoalCardChk")?.addEventListener("change", (e) => {
-      const next = { ...loadPrefs(), showDailyGoalCard: e.target.checked };
-      savePrefs(next);
-      syncTopbarStreakUI();
-      renderSettings(container);
-      showToast(e.target.checked ? "Dashboard पर लक्ष्य व स्ट्रीक कार्ड दिखेगा।" : "Dashboard से लक्ष्य कार्ड छिपाया गया।");
+      showToast(val === 0 ? "अब सिर्फ़ ऐप खोलने पर भी Streak बढ़ेगी।" : `दैनिक लक्ष्य व Streak सीमा ${val} पाठ सेट की गई।`);
     });
 
     document.getElementById("prefShowStreakBadgeChk")?.addEventListener("change", (e) => {
@@ -10616,7 +10733,7 @@
     });
 
     document.getElementById("setResetStreakBtn")?.addEventListener("click", () => {
-      if (!window.confirm("क्या आप अपना Streak, Best Streak और आज के GP रीसेट करना चाहते हैं?")) return;
+      if (!window.confirm("क्या आप अपना Streak, Best Streak और आज के पाठ पॉइंट्स रीसेट करना चाहते हैं?")) return;
       suppressAutoVisitStreak = true;
       awardedTopicKeysToday.clear();
       awardedFcIdsToday.clear();
@@ -10627,7 +10744,7 @@
       saveProgress();
       syncTopbarStreakUI();
       renderSettings(container);
-      showToast("Streak व आज के GP रीसेट हो गए।");
+      showToast("Streak व आज के पाठ पॉइंट्स रीसेट हो गए।");
     });
 
     // Quiz Defaults listeners

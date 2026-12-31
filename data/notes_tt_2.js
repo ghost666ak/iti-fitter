@@ -398,8 +398,6 @@ window.ITI_NOTES["tt_6_marking"] = {
               </ul>
             </div>
             <div id="bevelSimMount"></div>
-        <div data-tool-widget="sine-bar"></div>
-        <div data-tool-widget="dti"></div>
             <div class="callout warn">
               <div class="callout-title">⚠️ रखरखाव व भारी दबाव से बचाव</div>
               <p>Bevel Protractor से कोण मापते समय हल्का दबाव (Light Pressure) ही लगाएँ — भारी दबाव डालने से दोनों स्केल समानांतर नहीं रहेंगे और गलत रीडिंग आएगी। उपयोग के बाद साफ कर पतला तेल लगाएँ।</p>
